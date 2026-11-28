@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>樣本 B｜暗房</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700;900&family=Noto+Serif+TC:wght@300;700&family=Syne:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* 暗房：像走進一間只有作品發光的展廳。全幅作品、橫向展廊、慢速推近。 */
+:root{--bg:#0c0c0b;--fg:#ece8df;--mute:#8b877e;--amber:#e6b56a;--line:#ffffff1f;--d:"Syne",sans-serif;--s:"Noto Sans TC",sans-serif;--sr:"Noto Serif TC",serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:300 16px/1.85 var(--s);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.g{padding-left:max(20px,5vw);padding-right:max(20px,5vw)}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;mix-blend-mode:difference;color:#fff}
+.bar b{font:800 15px var(--d);letter-spacing:.3em}
+.bar nav{display:flex;gap:30px;font-size:14px;letter-spacing:.14em}
+/* hero */
+.hero{position:relative;height:min(100svh,940px);min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:push 24s ease-out both;filter:brightness(.62) contrast(1.08)}
+@keyframes push{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0c0c0b00 40%,#0c0c0b 100%)}
+.hero .t{position:relative;z-index:2;padding-bottom:7vh;width:100%}
+.hero .en{font:800 min(13.5vw,210px)/.86 var(--d);letter-spacing:-.03em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+.hero .en span{color:var(--fg);-webkit-text-stroke:0}
+.hero .meta{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-top:26px;align-items:end}
+.hero .meta p{font-family:var(--sr);font-size:clamp(18px,2vw,24px);font-weight:300;max-width:22em}
+.hero .meta small{font-size:12px;letter-spacing:.2em;color:var(--mute);text-align:right}
+.hero .meta small b{color:var(--amber);font-weight:400}
+/* doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);margin-top:10vh}
+.door{background:var(--bg);position:relative;overflow:hidden;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;padding:40px}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;transition:opacity .7s,transform 1.2s}
+.door:hover img{opacity:.55;transform:scale(1.05)}
+.door *:not(img){position:relative}
+.door .k{font:500 13px var(--d);letter-spacing:.3em;color:var(--amber)}
+.door h2{font:900 min(12vw,104px)/1 var(--s);margin:10px 0 14px}
+.door p{max-width:26em;color:#cfcac0}
+.door .go{margin-top:22px;font:500 13px var(--d);letter-spacing:.24em;border-bottom:1px solid var(--amber);align-self:flex-start;padding-bottom:4px}
+/* gallery */
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-top:140px;padding-bottom:40px;flex-wrap:wrap}
+.sh h3{font:800 min(9vw,88px)/.95 var(--d);text-transform:uppercase;letter-spacing:-.02em}
+.sh h3 small{display:block;font:700 18px var(--s);letter-spacing:.2em;color:var(--amber);margin-top:14px}
+.sh p{color:var(--mute);max-width:24em}
+.rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:30px;scrollbar-width:thin;scrollbar-color:var(--amber) transparent}
+.wk{flex:0 0 min(78vw,520px);scroll-snap-align:start}
+.wk .fr{overflow:hidden;aspect-ratio:4/5;background:#1a1a18}
+.wk img{width:100%;height:100%;object-fit:cover;transition:transform 1s,filter 1s;filter:brightness(.85)}
+.wk:hover img{transform:scale(1.04);filter:brightness(1)}
+.wk .c{display:flex;justify-content:space-between;gap:12px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.wk b{font:700 19px var(--s)}.wk small{display:block;color:var(--mute);font-size:13px}
+.wk .y{font:800 22px var(--d);color:var(--amber)}
+.hint{font:500 12px var(--d);letter-spacing:.3em;color:var(--mute);margin-top:4px}
+/* teaching numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:120px}
+.nums div{padding:44px 26px;border-right:1px solid var(--line)}.nums div:last-child{border:0}
+.nums b{display:block;font:800 min(11vw,84px)/1 var(--d);color:var(--amber)}
+.nums span{display:block;margin-top:12px;color:#cfcac0;font-size:15px}
+/* elara */
+.el{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:6px}
+.el figure{position:relative;overflow:hidden}
+.el img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;transition:transform 1.2s}
+.el figure:first-child{grid-row:1/3}.el figure:first-child img{aspect-ratio:auto}
+.el figure:hover img{transform:scale(1.05)}
+.el figcaption{position:absolute;left:16px;bottom:12px;font:800 22px var(--d);letter-spacing:.2em;text-shadow:0 2px 12px #000}
+.el figure:nth-child(n+4){display:none}
+.quote{text-align:center;padding-top:160px;padding-bottom:140px}
+.quote p{font:300 min(8vw,64px)/1.35 var(--sr)}
+.quote p b{font-weight:700;color:var(--amber)}
+.quote small{display:block;margin-top:18px;font:500 13px var(--d);letter-spacing:.4em;color:var(--mute)}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:40px;font-size:14px;color:var(--mute)}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a:hover{color:var(--amber)}
+@media(max-width:760px){
+ .bar nav{gap:14px;font-size:13px}.bar nav a:nth-child(n+3){display:none}
+ .hero{height:86svh}.hero .en{-webkit-text-stroke-width:1px}.hero .meta small{text-align:left}
+ .doors{grid-template-columns:1fr}.door{min-height:360px;padding:28px 20px}
+ .nums{grid-template-columns:1fr 1fr}.nums div:nth-child(2){border-right:0}.nums div{border-bottom:1px solid var(--line);padding:30px 18px}
+ .el{grid-template-columns:1fr 1fr}.el figure:first-child{grid-row:auto;grid-column:1/-1}.el figure:first-child img{aspect-ratio:4/5}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header class="bar g"><b>KUO-CHENG TSENG</b><nav><a href="#">教學</a><a href="#">創作</a><a href="#">演講</a><a href="#">關於</a></nav></header>
+<section class="hero"><img id="heroImg" alt="《膜之息》">
+  <div class="t g"><h1 class="en">Kuo-Cheng<br><span>Tseng</span></h1>
+  <div class="meta"><p>曾國正。美術教師，也是藝術創作者。<br>在教室與工作室之間，用藝術連結生活。</p><small>NOW SHOWING<br><b>《膜之息》Breath of Membrane, 2026</b></small></div></div>
+</section>
+<div class="doors">
+  <a class="door" href="#"><img src="../img/vr-5.jpg" alt=""><span class="k">01 — TEACHING</span><h2>教學</h2><p>從學生的學習問題出發，去找方法與工具。課程、成果影片與自製 AI 教學工具。</p><span class="go">ENTER →</span></a>
+  <a class="door" href="#"><img id="doorArt" alt=""><span class="k">02 — CREATION</span><h2>創作</h2><p>五個作品系列，與虛擬女子團體 ELARA。從自然、居所、文明到身體。</p><span class="go">ENTER →</span></a>
+</div>
+<div class="sh g"><h3>Selected<br>Works<small>作品選集 2023—2026</small></h3><p>左右滑動瀏覽。點作品開啟作品頁。</p></div>
+<div class="rail g" id="rail"></div>
+<p class="hint g">← DRAG / SWIPE →</p>
+<div class="nums g">
+  <div><b>1997</b><span>開始在國中任教美術</span></div>
+  <div><b>6</b><span>年課程成果影片（109–114）</span></div>
+  <div><b>12</b><span>件自製 AI 教學工具</span></div>
+  <div><b>5</b><span>個長期創作系列</span></div>
+</div>
+<div class="sh g"><h3>ELARA<small>虛擬女子團體</small></h3><p>角色、歌曲、影像與敘事整合成一個持續發展的創作世界。</p></div>
+<div class="el g">
+  <figure><img src="../img/elara-hana.jpg" alt="HANA"><figcaption>HANA</figcaption></figure>
+  <figure><img src="../img/elara-mia.jpg" alt="MIA"><figcaption>MIA</figcaption></figure>
+  <figure><img src="../img/elara-zoe.jpg" alt="ZOE"><figcaption>ZOE</figcaption></figure>
+  <figure><img src="../img/elara-lena.jpg" alt="LENA"><figcaption>LENA</figcaption></figure>
+  <figure><img src="../img/elara-chloe.jpg" alt="CHLOE"><figcaption>CHLOE</figcaption></figure>
+</div>
+<section class="quote g"><p>你的人生，<br>就是你的<b>藝術品</b>。</p><small>LIFE IS YOUR OWN WORK OF ART</small></section>
+<footer class="g"><span>© 2026 曾國正 Kuo-Cheng Tseng</span><nav><a href="#">作品集</a><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">Facebook</a></nav></footer>
+<script src="common.js"></script>
+<script>
+heroImg.src=img(WORKS[4]);doorArt.src=img(WORKS[5]);
+rail.innerHTML=WORKS.filter((w,i)=>i!==4).map(w=>`<a class="wk" href="${href(w)}" target="_blank" rel="noopener"><div class="fr"><img src="${img(w)}" alt="${w[0]}" loading="lazy"></div><div class="c"><div><b>《${w[0]}》</b><small>${w[1]} ・ ${w[3]}</small></div><span class="y">${w[2].slice(0,4)}</span></div></a>`).join("");
+</script>
+</body></html>

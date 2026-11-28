@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>樣本 C｜孔版印刷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 孔版印刷（Risograph）：螢光粉＋藍兩色套印、錯版、網點，像獨立出版的藝術書。 */
+:root{--paper:#fbfaf6;--ink:#1b1b1f;--pink:#ff4fa8;--blue:#1f63ff;--yel:#ffe14d;--d:"Anton",sans-serif;--s:"Noto Sans TC",sans-serif;--m:"Space Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.8 var(--s);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.g{padding-left:max(18px,4vw);padding-right:max(18px,4vw)}
+.dots{background-image:radial-gradient(var(--pink) 28%,transparent 30%);background-size:9px 9px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;font:700 13px var(--m);letter-spacing:.06em;border-bottom:3px solid var(--ink)}
+.bar nav{display:flex;gap:6px}.bar nav a{padding:3px 10px;border:2px solid var(--ink);border-radius:99px}
+.bar nav a:hover{background:var(--yel)}
+/* riso duotone image */
+.riso{position:relative;background:var(--pink);overflow:hidden;isolation:isolate}
+.riso img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(1.05);mix-blend-mode:multiply}
+.riso::after{content:"";position:absolute;inset:0;background:var(--blue);mix-blend-mode:screen;opacity:.0;transition:opacity .4s}
+.riso.b{background:var(--blue)}.riso.y{background:var(--yel)}
+.riso:hover img{filter:none;mix-blend-mode:normal}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;padding-top:5vw;padding-bottom:5vw;align-items:center;position:relative}
+.hero h1{font:400 min(19vw,250px)/.82 var(--d);text-transform:uppercase;letter-spacing:-.01em;position:relative}
+.hero h1 span{display:block;color:var(--pink);position:relative}
+.hero h1 span::before{content:attr(data-t);position:absolute;left:5px;top:4px;color:var(--blue);mix-blend-mode:multiply;z-index:-1}
+.hero .zh{font:900 min(9vw,56px)/1.1 var(--s);margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hero .zh i{font:700 13px var(--m);font-style:normal;background:var(--ink);color:var(--paper);padding:4px 10px}
+.hero .lead{margin-top:22px;max-width:28em;font-size:17px}
+.hero .art{position:relative;aspect-ratio:4/5}
+.hero .art .riso{position:absolute;inset:0;transform:rotate(2.5deg);border:3px solid var(--ink)}
+.hero .art .stk{position:absolute;left:-26px;bottom:34px;z-index:3;background:var(--yel);border:3px solid var(--ink);padding:10px 14px;font:700 13px/1.4 var(--m);transform:rotate(-6deg);box-shadow:5px 5px 0 var(--ink)}
+.hero .art .circ{position:absolute;right:-22px;top:-22px;width:110px;height:110px;border-radius:50%;z-index:3;display:grid;place-items:center;text-align:center;font:400 22px/1 var(--d);background:var(--blue);color:#fff;border:3px solid var(--ink);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* marquee */
+.mq{border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;font:400 34px/1.6 var(--d);letter-spacing:.04em}
+.mq div{display:inline-block;animation:mq 26s linear infinite}
+.mq b{color:var(--pink);font-weight:400}.mq em{color:var(--yel);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-top:70px;padding-bottom:70px}
+.door{border:3px solid var(--ink);padding:30px;position:relative;background:var(--paper);box-shadow:10px 10px 0 var(--blue);transition:transform .25s,box-shadow .25s}
+.door.c{box-shadow:10px 10px 0 var(--pink)}
+.door:hover{transform:translate(-4px,-4px);box-shadow:14px 14px 0 var(--ink)}
+.door .tag{font:700 12px var(--m);letter-spacing:.1em}
+.door h2{font:900 min(14vw,96px)/1 var(--s);margin:6px 0 12px}
+.door.t h2{color:var(--blue)}.door.c h2{color:var(--pink)}
+.door ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.door li{font:700 12px var(--m);border:2px solid var(--ink);border-radius:99px;padding:2px 10px}
+.door .big{position:absolute;right:20px;top:16px;font:400 80px/1 var(--d);color:transparent;-webkit-text-stroke:2px var(--ink)}
+/* works zine grid */
+.hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-top:3px solid var(--ink);padding-top:26px;margin-bottom:30px}
+.hd h3{font:400 min(13vw,110px)/.9 var(--d);text-transform:uppercase}
+.hd h3 span{color:var(--pink)}
+.hd p{font:400 13px var(--m);max-width:30em}
+.zine{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;padding-bottom:80px}
+.z{display:block}.z .riso{border:3px solid var(--ink);aspect-ratio:1}
+.z:nth-child(1){grid-column:span 3;grid-row:span 2}.z:nth-child(1) .riso{aspect-ratio:auto;height:calc(100% - 52px)}
+.z:nth-child(2),.z:nth-child(3){grid-column:span 3}.z:nth-child(2) .riso,.z:nth-child(3) .riso{aspect-ratio:16/9}
+.z:nth-child(n+4){grid-column:span 2}
+.z .c{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font:700 12px/1.4 var(--m)}
+.z .c b{font:900 16px var(--s)}
+.z:nth-child(3n+2) .riso{background:var(--blue)}.z:nth-child(3n) .riso{background:var(--yel)}
+/* teaching list */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--ink);margin-bottom:80px}
+.tl a{padding:24px;border-right:3px solid var(--ink);position:relative;min-height:220px;display:flex;flex-direction:column;gap:8px;transition:background .2s}
+.tl a:last-child{border-right:0}
+.tl a:nth-child(1):hover{background:var(--pink)}.tl a:nth-child(2):hover{background:var(--yel)}.tl a:nth-child(3):hover{background:var(--blue);color:#fff}.tl a:nth-child(4):hover{background:var(--pink)}
+.tl .n{font:400 46px/1 var(--d)}
+.tl b{font:900 21px/1.3 var(--s)}
+.tl p{font-size:14px}
+/* elara */
+.el{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding-bottom:90px}
+.el figure .riso{border:3px solid var(--ink);aspect-ratio:3/4}
+.el figure:nth-child(even) .riso{background:var(--blue);transform:rotate(1.5deg)}
+.el figure:nth-child(odd) .riso{transform:rotate(-1.5deg)}
+.el figcaption{font:400 26px var(--d);margin-top:10px;text-align:center}
+footer{background:var(--pink);border-top:3px solid var(--ink);padding-top:70px;padding-bottom:40px}
+footer q{display:block;font:900 min(10vw,76px)/1.2 var(--s);quotes:none}
+footer small{display:block;font:700 13px var(--m);margin-top:12px;letter-spacing:.1em}
+footer nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:40px}
+footer nav a{border:2px solid var(--ink);background:var(--paper);padding:4px 14px;border-radius:99px;font:700 13px var(--m)}
+@media(max-width:760px){
+ .bar nav a:nth-child(n+3){display:none}
+ .hero{grid-template-columns:1fr;gap:40px}.hero .art{margin:0 22px}
+ .doors{grid-template-columns:1fr}
+ .zine{grid-template-columns:1fr 1fr;gap:14px}.z,.z:nth-child(n){grid-column:span 1;grid-row:auto}.z:nth-child(1){grid-column:1/-1}.z:nth-child(1) .riso{height:auto;aspect-ratio:1}
+ .z:nth-child(2) .riso,.z:nth-child(3) .riso{aspect-ratio:1}
+ .tl{grid-template-columns:1fr}.tl a{border-right:0;border-bottom:3px solid var(--ink);min-height:0}.tl a:last-child{border-bottom:0}
+ .el{grid-template-columns:repeat(2,1fr)}.el figure:last-child{grid-column:1/-1;max-width:60%;margin:0 auto}
+ .mq{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header class="bar g"><span>TSENG KUO-CHENG ／ 曾國正</span><nav><a href="#">教學</a><a href="#">創作</a><a href="#">演講</a><a href="#">關於</a></nav></header>
+<section class="hero g">
+  <div>
+    <h1>Art<span data-t="Teach">Teach</span>Create</h1>
+    <p class="zh">曾國正 <i>ART EDUCATOR × ARTIST</i></p>
+    <p class="lead">高中美術教師，也是藝術創作者。在教室和工作室之間來回，用 AI 與多元媒材探索藝術表達，也陪學生找到自己的聲音。</p>
+  </div>
+  <div class="art"><div class="riso"><img id="heroImg" alt="《幸福樂園》"></div><span class="circ">2023<br>—<br>2026</span><span class="stk">《幸福樂園》2024<br>溫柔巨物系列</span></div>
+</section>
+<div class="mq"><div>用藝術連結生活 <b>✺</b> 用教育啟發創造 <em>✺</em> 你的人生就是你的藝術品 <b>✺</b> LIFE IS YOUR OWN WORK OF ART <em>✺</em> 用藝術連結生活 <b>✺</b> 用教育啟發創造 <em>✺</em> 你的人生就是你的藝術品 <b>✺</b> LIFE IS YOUR OWN WORK OF ART <em>✺</em>&nbsp;</div></div>
+<div class="doors g">
+  <a class="door t" href="#"><span class="big">A</span><span class="tag">PART A ／ TEACHING</span><h2>教學</h2><p>課程設計、課堂成果與自製 AI 教學工具。</p><ul><li>感官轉譯</li><li>公共藝術</li><li>攝影探索</li><li>12 件教學工具</li></ul></a>
+  <a class="door c" href="#"><span class="big">B</span><span class="tag">PART B ／ CREATION</span><h2>創作</h2><p>五個作品系列與虛擬女子團體 ELARA。</p><ul><li>凝形・自然</li><li>溫柔巨物</li><li>居所・記憶</li><li>文明</li><li>ELARA</li></ul></a>
+</div>
+<section class="g">
+  <div class="hd"><h3>Works <span>作品</span></h3><p>雙色套印效果。滑過作品看原色，點作品開啟作品頁。</p></div>
+  <div class="zine" id="zine"></div>
+  <div class="hd"><h3>Class <span>課堂</span></h3><p>從學生的學習問題出發，去找方法與工具。</p></div>
+  <div class="tl">
+    <a href="#"><span class="n">01</span><b>感官轉譯</b><p>名畫 → 聲音 → 新的畫面，說明每一次轉換的選擇。</p></a>
+    <a href="#"><span class="n">02</span><b>校園公共藝術</b><p>觀察場域、手繪構想、AI 模擬、修正提案。</p></a>
+    <a href="#"><span class="n">03</span><b>攝影探索</b><p>先在模擬器預測，再到校園實拍。</p></a>
+    <a href="#"><span class="n">04</span><b>自製 AI 工具</b><p>立體書、虛擬畫室、相機練習場等 12 件。</p></a>
+  </div>
+  <div class="hd"><h3>ELARA <span>虛擬女團</span></h3><p>角色、歌曲、影像與敘事，由我和 AI 協作完成。</p></div>
+  <div class="el">
+    <figure><div class="riso"><img src="../img/elara-hana.jpg" alt="HANA"></div><figcaption>HANA</figcaption></figure>
+    <figure><div class="riso"><img src="../img/elara-mia.jpg" alt="MIA"></div><figcaption>MIA</figcaption></figure>
+    <figure><div class="riso"><img src="../img/elara-zoe.jpg" alt="ZOE"></div><figcaption>ZOE</figcaption></figure>
+    <figure><div class="riso"><img src="../img/elara-lena.jpg" alt="LENA"></div><figcaption>LENA</figcaption></figure>
+    <figure><div class="riso"><img src="../img/elara-chloe.jpg" alt="CHLOE"></div><figcaption>CHLOE</figcaption></figure>
+  </div>
+</section>
+<footer class="g"><q>你的人生，就是你的藝術品。</q><small>LIFE IS YOUR OWN WORK OF ART ／ © 2026 曾國正</small><nav><a href="#">作品集</a><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">Facebook</a></nav></footer>
+<script src="common.js"></script>
+<script>
+heroImg.src=img(WORKS[0]);
+zine.innerHTML=WORKS.slice(1).map(w=>`<a class="z" href="${href(w)}" target="_blank" rel="noopener"><div class="riso"><img src="${img(w)}" alt="${w[0]}" loading="lazy"></div><div class="c"><b>《${w[0]}》</b><span>${w[2]}</span></div></a>`).join("");
+</script>
+</body></html>
