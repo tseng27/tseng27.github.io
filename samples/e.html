@@ -9,16 +9,16 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:400 15px/1.7 var(--s);-webkit-font-smoothing:antialiased;padding:18px max(16px,2vw) 60px}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.stage{background:radial-gradient(120% 90% at 50% 10%,var(--blue2),var(--blue) 60%,#1733b3);border-radius:var(--r);color:#fff;position:relative;overflow:hidden;max-width:1440px;margin:0 auto;min-height:min(86vh,780px);padding:22px 26px}
+.stage{--wt:76px;--wh:min(20vw,296px);--at:calc(var(--wt) + var(--wh) + 64px);--aw:min(30vw,420px);background:radial-gradient(120% 90% at 50% 10%,var(--blue2),var(--blue) 60%,#1733b3);border-radius:var(--r);color:#fff;position:relative;overflow:hidden;max-width:1440px;margin:0 auto;min-height:calc(var(--at) + var(--aw) + 48px);padding:22px 26px}
 .nav{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:5}
 .nav .ps{display:flex;gap:6px}
 .nav .ps a{padding:7px 16px;border-radius:99px;font-size:13px;font-weight:700;border:1.5px solid #ffffff55;transition:background .3s,color .3s}
 .nav .ps a:first-child,.nav .ps a:hover{background:#fff;color:var(--blue)}
 .brand{font-weight:800;font-size:15px;letter-spacing:.02em;text-align:center;line-height:1.2}.brand em{display:block;font-family:var(--c);font-weight:500;font-size:15px;opacity:.8}
-.word{position:absolute;left:0;right:0;top:15%;text-align:center;font:800 min(25vw,370px)/.8 var(--s);letter-spacing:-.06em;white-space:nowrap;z-index:1;pointer-events:none;transition:transform .2s ease-out}
+.word{position:absolute;left:0;right:0;top:var(--wt);text-align:center;font:800 min(25vw,370px)/.8 var(--s);letter-spacing:-.06em;white-space:nowrap;z-index:1;pointer-events:none;transition:transform .2s ease-out}
 .word span{display:inline-block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.studio{position:absolute;left:50%;top:13%;z-index:3;font-family:var(--c);font-style:italic;font-size:clamp(20px,2.4vw,34px);transform:translateX(-50%)}
-.hero-art{position:absolute;left:50%;top:22%;width:min(36vw,470px);aspect-ratio:1;transform:translateX(-50%);z-index:2;transition:transform .2s ease-out}
+.studio{position:absolute;left:50%;top:calc(var(--wt) + var(--wh) + 14px);z-index:3;font-family:var(--c);font-style:italic;font-size:clamp(20px,2.4vw,34px);transform:translateX(-50%)}
+.hero-art{position:absolute;left:50%;top:var(--at);width:var(--aw);aspect-ratio:1;transform:translateX(-50%);z-index:2;transition:transform .2s ease-out}
 .hero-art img{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 50px 80px -30px #000a;position:absolute;inset:0;opacity:0;transition:opacity .9s}
 .hero-art img.on{opacity:1}
 .intro{position:absolute;left:26px;bottom:110px;max-width:300px;z-index:3;font-size:14px;opacity:.9}
@@ -27,14 +27,14 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{fon
 .dots{position:absolute;left:26px;bottom:34px;display:flex;gap:8px;z-index:3}
 .dots button{width:38px;height:38px;border-radius:50%;background:#ffffff22;border:1.5px solid #ffffff66;color:#fff;font-size:12px;font-weight:700;transition:all .3s}
 .dots button.on{background:#fff;color:var(--blue)}
-.cap{position:absolute;right:28px;top:120px;text-align:right;z-index:3;font-size:13px;max-width:220px}
+.cap{position:absolute;right:28px;top:var(--at);text-align:right;z-index:3;font-size:13px;max-width:220px}
 .cap b{display:block;font-size:18px}.cap em{font-family:var(--c);font-size:17px;opacity:.85}
 .float{position:absolute;right:26px;bottom:30px;z-index:4;background:#fff;color:var(--ink);border-radius:24px;padding:14px;display:flex;gap:14px;align-items:center;width:330px;box-shadow:0 30px 50px -20px #0008;animation:bob 5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .float img{width:86px;height:104px;object-fit:cover;object-position:top;border-radius:16px}
 .float b{display:block;font-size:15px}.float small{color:var(--mute);font-size:12.5px;display:block;line-height:1.5}
 .float a{display:inline-block;margin-top:8px;background:var(--blue);color:#fff;border-radius:99px;padding:5px 14px;font-size:12px;font-weight:700}
-.scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;width:30px;height:46px;border:1.5px solid #ffffff88;border-radius:99px}
+.scroll{display:none;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;width:30px;height:46px;border:1.5px solid #ffffff88;border-radius:99px}
 .scroll::after{content:"";position:absolute;left:50%;top:9px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:#fff;animation:sc 1.8s infinite}
 @keyframes sc{60%{transform:translateY(14px);opacity:0}}
 /* below */
@@ -56,10 +56,10 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{fon
 .quote span{display:block;font:800 clamp(18px,2vw,26px) var(--s);font-style:normal;color:var(--blue)}
 @media(max-width:900px){
  body{padding:10px 10px 40px}.stage{min-height:0;padding:16px 16px 20px;border-radius:28px;display:flex;flex-direction:column}
- .nav .ps a:nth-child(n+3){display:none}
- .word{position:relative;top:auto;margin-top:46px;font-size:27vw}
- .studio{top:96px;font-size:18px}
- .hero-art{position:relative;left:auto;top:auto;transform:none;width:78%;margin:-14vw auto 0}
+ .nav .ps a:nth-child(n+3){display:none}.nav .ps a{padding:6px 11px;font-size:12px;white-space:nowrap}.brand{font-size:13px}.brand em{font-size:12px}
+ .word{position:relative;top:auto;margin-top:40px;font-size:27vw;line-height:.85}
+ .studio{position:relative;top:auto;left:auto;transform:none;text-align:center;margin-top:10px;font-size:18px}
+ .hero-art{position:relative;left:auto;top:auto;transform:none;width:78%;margin:18px auto 0}
  .cap{position:relative;right:auto;top:auto;text-align:left;margin-top:18px;max-width:none}
  .intro{position:relative;left:auto;bottom:auto;margin-top:12px;max-width:none}
  .dots{position:relative;left:auto;bottom:auto;margin-top:18px}
@@ -90,10 +90,10 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{fon
 </section>
 <script src="common.js"></script>
 <script>
-const SHOW=[6,0,2,5].map(i=>WORKS[i]);
-ha.innerHTML=SHOW.map((w,i)=>`<img src="${img(w)}" alt="《${w[0]}》" class="${i?"":"on"}">`).join("");
+const LOCAL=w=>"../img/works/"+w[5].replace(/\.(jpeg|png)$/,".jpg");const SHOW=[6,0,2,5].map(i=>WORKS[i]);
+ha.innerHTML=SHOW.map((w,i)=>`<img src="${LOCAL(w)}" alt="《${w[0]}》" class="${i?"":"on"}">`).join("");
 dots.innerHTML=SHOW.map((w,i)=>`<button data-i="${i}" class="${i?"":"on"}">0${i+1}</button>`).join("");
-cimgs.innerHTML=[1,3,4].map(i=>`<img src="${img(WORKS[i])}" alt="">`).join("");
+cimgs.innerHTML=[1,3,4].map(i=>`<img src="${LOCAL(WORKS[i])}" alt="">`).join("");
 let cur=0,t;
 function show(i){cur=i%SHOW.length;const w=SHOW[cur];
  ha.querySelectorAll("img").forEach((m,k)=>m.classList.toggle("on",k===cur));
@@ -103,7 +103,7 @@ function show(i){cur=i%SHOW.length;const w=SHOW[cur];
  clearTimeout(t);t=setTimeout(()=>show(cur+1),5000);}
 dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
 if(matchMedia("(hover:hover)").matches)stage.addEventListener("mousemove",e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
- word.style.transform=`translate(${x*-40}px,${y*-20}px)`;ha.style.transform=`translateX(-50%) translate(${x*24}px,${y*18}px) rotateY(${x*8}deg)`;});
+ word.style.transform=`translate(${x*-24}px,${y*-8}px)`;ha.style.transform=`translateX(-50%) translate(${x*24}px,${y*18}px) rotateY(${x*8}deg)`;});
 show(0);
 </script>
 </body></html>
