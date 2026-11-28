@@ -54,6 +54,11 @@ body.free #gl{touch-action:none;cursor:grab}
 .halls button.on{color:var(--ink)}.halls button.on i{background:var(--ink);transform:scale(1.25)}
 .walk{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:none;align-items:center;gap:10px;padding:8px 8px 8px 18px;font-size:13px;white-space:nowrap}
 body.free .walk{display:flex}
+.walk .nb{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.joy{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 68px);z-index:6;width:112px;height:112px;border-radius:50%;display:none;touch-action:none;background:#ffffff66;border:1.5px solid #ffffffcc;box-shadow:0 10px 30px -12px #0005;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--ink);box-shadow:0 4px 12px #0004}
+.joy b{position:absolute;left:0;right:0;top:-22px;text-align:center;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 4px #0008}
+@media(max-width:860px){.walk{padding:6px;gap:6px}.walk #walkTip{display:none}.walk button{padding:9px 13px}}
 .walk button{background:var(--ink);color:#fff;font-weight:700;padding:8px 14px;border-radius:99px;font-size:13px}
 body.free .ch,body.free .cue{display:none}
 .hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;padding:22px 26px;text-align:center;display:none;max-width:300px}
@@ -80,7 +85,7 @@ footer p{font:500 clamp(28px,3.6vw,46px)/1.3 "Noto Serif TC",serif}footer i{font
  .nav{padding:6px 6px 6px 14px}.nav b{font-size:15px}.nav b i{display:none}.nav nav a:not(.k){display:none}.nav nav a,.nav nav button{padding:6px 11px;font-size:12px}
  .ch{left:12px;right:12px;bottom:12px;max-width:none;padding:16px 18px}.ch h2{font-size:28px}.ch p{font-size:13.5px}
  .intro{top:15vh;left:50%;right:auto;width:92%}
- .label{right:12px;left:auto;top:70px;bottom:auto;width:200px;padding:10px 13px}.label b{font-size:16px}.label i{font-size:15px}
+ .label{right:12px;left:12px;top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 84px);width:auto;padding:10px 14px}.label b{font-size:16px}.label i{font-size:15px}
  .halls{top:auto;bottom:auto;right:10px;top:46%;gap:9px}.halls button span{display:none}
  .doors{grid-template-columns:1fr}
 }
@@ -98,7 +103,8 @@ footer p{font:500 clamp(28px,3.6vw,46px)/1.3 "Noto Serif TC",serif}footer i{font
   <aside class="label glass" id="label"></aside>
   <nav class="halls" id="halls" aria-label="展館"></nav>
   <div class="cue" id="cue">SCROLL<i></i></div>
-  <div class="walk glass" id="walk"><span id="walkTip">拖曳轉頭・點地板走過去</span><button id="exitBtn">回到導覽</button></div>
+  <div class="joy" id="joy" aria-label="移動搖桿"><b>推動走路</b><i></i></div>
+  <div class="walk glass" id="walk"><span id="walkTip">拖曳轉頭・點地板走過去</span><button class="nb" id="prevBtn">‹ 上一件</button><button class="nb" id="nextBtn">下一件 ›</button><button id="exitBtn">回到導覽</button></div>
   <div class="hint glass" id="hint"><b>自由走動</b><ul id="hintList"></ul><button id="hintOk">開始</button></div>
  </div>
 </section>
@@ -321,41 +327,58 @@ addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){mx=e.clientX/inne
 let free=false,yaw=0,pitch=0,fx=0,fz=0,walkT=null,keysDown={};
 const fp=new THREE.Vector3();
 const touch=matchMedia("(pointer:coarse)").matches;
-hintList.innerHTML=(touch?[["☝️","拖曳畫面：轉頭看四周"],["👆","點地板：走過去"],["🖼️","點作品：走到作品前"]]:[["🖱️","拖曳：轉頭看四周"],["👆","點地板：走過去"],["⌨️","W A S D／方向鍵：移動"]]).map(([a,b])=>`<li><span>${a}</span>${b}</li>`).join("");
-walkTip.textContent=touch?"拖曳轉頭・點地板走過去":"拖曳轉頭・點地板走過去・WASD 移動";
+if(touch)document.body.classList.add("touch");
+hintList.innerHTML=(touch?[["👆","手指按住畫面往上滑＝前進，往下滑＝後退"],["↔️","同時左右滑＝轉彎"],["›","「下一件」：自動走到下一件作品"]]:[["🖱️","拖曳：轉頭看四周"],["👆","點地板：走過去"],["⌨️","W A S D／方向鍵：移動"]]).map(([a,b])=>`<li><span>${a}</span>${b}</li>`).join("");
+walkTip.textContent=touch?"上滑前進・下滑後退・左右轉彎":"拖曳轉頭・點地板走過去・WASD 移動";
+/* 搖桿：上下＝前進後退，左右＝轉身 */
+let jx=0,jy=0,jid=null;const knob=joy.querySelector("i");
+function joyMove(e){const r=joy.getBoundingClientRect();let dx=(e.clientX-r.left-r.width/2)/(r.width/2),dy=(e.clientY-r.top-r.height/2)/(r.height/2);const L=Math.hypot(dx,dy);if(L>1){dx/=L;dy/=L}jx=dx;jy=dy;knob.style.transform=`translate(${dx*32}px,${dy*32}px)`}
+joy.addEventListener("pointerdown",e=>{jid=e.pointerId;joy.setPointerCapture(jid);walkT=null;route=[];joyMove(e);e.preventDefault()});
+joy.addEventListener("pointermove",e=>{if(e.pointerId===jid)joyMove(e)});
+const joyEnd=e=>{if(e.pointerId!==jid)return;jid=null;jx=jy=0;knob.style.transform=""};joy.addEventListener("pointerup",joyEnd);joy.addEventListener("pointercancel",joyEnd);
+/* 路徑：跨館時先走到門洞再穿過去 */
+let route=[];
+function doorsBetween(z1,z2){const ws=[0,-LOBBY,...HALLS.slice(0,-1).map((h,i)=>roomZ1(i))];const lo=Math.min(z1,z2),hi=Math.max(z1,z2);return ws.filter(w=>w>lo&&w<hi).sort((a,b)=>z2<z1?b-a:a-b)}
+function planTo(x,z,face){route=[];doorsBetween(fz,z).forEach(w=>{const dir=z<fz?-1:1;route.push({x:0,z:w-dir*1.6},{x:0,z:w+dir*1.6})});route.push({x,z,face});walkT=route.shift()}
+function nearestItem(){let bi=0,bd=1e9;items.forEach((a,i)=>{const d=Math.hypot(a.pos.x-fx,a.pos.z-fz);if(d<bd){bd=d;bi=i}});return {bi,bd}}
+let curItem=-1;const ART_D=innerWidth<innerHeight?9:6.5;
+function goItem(step){let i;if(curItem>=0)i=curItem+step;else if(fz>-LOBBY)i=step>0?0:items.length-1;else{const {bi}=nearestItem();i=step>0?bi:bi-1}i=(i+items.length)%items.length;curItem=i;const a=items[i];const t=a.pos.clone().addScaledVector(a.n,ART_D);planTo(t.x,t.z,Math.atan2(a.n.x,a.n.z))}
+nextBtn.onclick=()=>goItem(1);prevBtn.onclick=()=>goItem(-1);
 function valid(x,z){// 可走範圍：館外廣場＋館內，牆只能從門洞穿過
  if(z>0.6)return Math.abs(x)<30&&z<70&&!(Math.abs(z-6)<1.1&&Math.abs(x)>2.6&&Math.abs(x)<14);
- if(z<BEND+1||Math.abs(x)>BW/2-1)return false;
+ if(z<BEND+1||Math.abs(x)>BW/2-2)return false;
  if(Math.abs(z)<0.8)return Math.abs(x)<DOOR/2-.5;
  for(let i=0;i<HALLS.length;i++){const zw=roomZ1(i);if(Math.abs(z-zw)<0.9)return Math.abs(x)<DOOR/2-.6}
  if(Math.abs(z+LOBBY)<0.9)return Math.abs(x)<DOOR/2-.6;
  return true}
-function enterFree(){if(free)return;free=true;document.body.classList.add("free");const p=cam.position,d=new THREE.Vector3();cam.getWorldDirection(d);
+function enterFree(){if(free)return;free=true;freeBtn.textContent="回到導覽";document.body.classList.add("free");const p=cam.position,d=new THREE.Vector3();cam.getWorldDirection(d);
  fx=p.x;fz=p.z;if(p.y>EYE+2||!valid(fx,fz)){fx=0;fz=10;yaw=0}else{yaw=Math.atan2(-d.x,-d.z)}pitch=0;fp.set(fx,EYE,fz);
  let seen=false;try{seen=localStorage.getItem("museumHint")==="1"}catch(e){}if(!seen)hint.classList.add("on");resize()}
-function exitFree(){free=false;walkT=null;document.body.classList.remove("free");hint.classList.remove("on");
+function exitFree(){free=false;freeBtn.textContent="自由走動";walkT=null;document.body.classList.remove("free");hint.classList.remove("on");
  // 回到導覽時，捲到最接近目前位置的停點
  let bi=0,bd=1e9;keys.forEach((k,i)=>{const d=k[0].distanceTo(fp);if(d<bd){bd=d;bi=i}});const max=tour.offsetHeight-innerHeight;cur=tgt=bi/(NK-1);scrollTo({top:tour.offsetTop+max*tgt});resize()}
 freeBtn.onclick=()=>free?exitFree():enterFree();exitBtn.onclick=exitFree;
 document.addEventListener("click",e=>{if(e.target.closest("[data-free]"))enterFree()});
 hintOk.onclick=()=>{hint.classList.remove("on");try{localStorage.setItem("museumHint","1")}catch(e){}};
-function walkTo(x,z,teleport){if(teleport){fx=x;fz=z;walkT=null;return}walkT={x,z}}
-let down=null;const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
+function walkTo(x,z,teleport){if(teleport){fx=x;fz=z;walkT=null;route=[];return}planTo(x,z)}
+let down=null,dragF=0;const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
 gl.addEventListener("pointerdown",e=>{if(!free)return;down={x:e.clientX,y:e.clientY,yaw,pitch,moved:false};gl.setPointerCapture(e.pointerId)});
 gl.addEventListener("pointermove",e=>{if(!free||!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.hypot(dx,dy)>6)down.moved=true;
- yaw=down.yaw+dx*.0045;pitch=Math.max(-.6,Math.min(.6,down.pitch+dy*.0035))});
-gl.addEventListener("pointerup",e=>{if(!free||!down)return;const wasMove=down.moved;down=null;if(wasMove)return;
+ if(e.pointerType==="touch"){yaw=down.yaw-dx*.005;if(down.moved){dragF=Math.max(-1,Math.min(1,-dy/70));if(Math.abs(dragF)>.12){walkT=null;route=[]}}}else{yaw=down.yaw+dx*.0045;pitch=Math.max(-.6,Math.min(.6,down.pitch+dy*.0035))}});
+gl.addEventListener("pointercancel",()=>{down=null;dragF=0});
+gl.addEventListener("pointerup",e=>{dragF=0;if(!free||!down)return;const wasMove=down.moved;down=null;if(wasMove)return;
  v2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(v2,cam);
  const hitA=ray.intersectObjects(items.map(a=>a.pic))[0];
- if(hitA){const a=items.find(a=>a.pic===hitA.object);const t=a.pos.clone().addScaledVector(a.n,6.5);walkTo(t.x,t.z);walkT.face=Math.atan2(a.n.x,a.n.z);return}
+ if(hitA){const a=items.find(a=>a.pic===hitA.object);const t=a.pos.clone().addScaledVector(a.n,ART_D);curItem=items.indexOf(a);planTo(t.x,t.z,Math.atan2(a.n.x,a.n.z));return}
  const hit=ray.intersectObjects([ground,plaza,scene.children.find(m=>m.material===woodM)].filter(Boolean))[0];
  if(hit){walkTo(hit.point.x,hit.point.z);ring.style.left=e.clientX+"px";ring.style.top=e.clientY+"px";ring.style.opacity=1;setTimeout(()=>ring.style.opacity=0,500)}});
 addEventListener("keydown",e=>{keysDown[e.key.toLowerCase()]=true;if(e.key==="Escape"&&free)exitFree()});addEventListener("keyup",e=>{keysDown[e.key.toLowerCase()]=false});
 function stepFree(dt){let mvx=0,mvz=0;const f=(keysDown.w||keysDown.arrowup?1:0)-(keysDown.s||keysDown.arrowdown?1:0),st=(keysDown.d?1:0)-(keysDown.a?1:0);
  if(keysDown.arrowleft)yaw+=dt*1.6;if(keysDown.arrowright)yaw-=dt*1.6;
- if(f||st){walkT=null;const sp=8*dt;mvx=(-Math.sin(yaw)*f+Math.cos(yaw)*st)*sp;mvz=(-Math.cos(yaw)*f-Math.sin(yaw)*st)*sp}
- else if(walkT){const dx=walkT.x-fx,dz=walkT.z-fz,d=Math.hypot(dx,dz);if(d<.15){if(walkT.face!==undefined){const fa=walkT.face+Math.PI;let dy=((fa-yaw+Math.PI*3)%(Math.PI*2))-Math.PI;yaw+=dy*Math.min(1,dt*4);if(Math.abs(dy)<.02)walkT=null}else walkT=null}
-  else{const sp=Math.min(d,9*dt);mvx=dx/d*sp;mvz=dz/d*sp;if(walkT.face===undefined){const want=Math.atan2(-dx,-dz);let dy=((want-yaw+Math.PI*3)%(Math.PI*2))-Math.PI;yaw+=dy*Math.min(1,dt*2.5)}}}
+ const jf=Math.abs(jy)>.18?-jy:Math.abs(dragF)>.12?dragF:0,jt=Math.abs(jx)>.18?jx:0;yaw-=jt*dt*1.9;
+ if(f||st||jf){walkT=null;route=[];const F=f||jf,sp=8*dt*(f?1:Math.min(1,Math.abs(jf)*1.2));mvx=(-Math.sin(yaw)*Math.sign(F)+Math.cos(yaw)*st)*sp;mvz=(-Math.cos(yaw)*Math.sign(F)-Math.sin(yaw)*st)*sp}
+ else if(walkT){const dx=walkT.x-fx,dz=walkT.z-fz,d=Math.hypot(dx,dz);if(d<.15){if(walkT.face!==undefined){const fa=walkT.face;let dy=((fa-yaw+Math.PI*3)%(Math.PI*2))-Math.PI;yaw+=dy*Math.min(1,dt*4);if(Math.abs(dy)<.02)walkT=route.shift()||null}else walkT=route.shift()||null}
+  else{const sp=Math.min(d,Math.max(9,Math.min(22,(d+(route.length?RD:0))*1.1))*dt);mvx=dx/d*sp;mvz=dz/d*sp;{const want=walkT.face!==undefined&&d<2.5?walkT.face:Math.atan2(-dx,-dz);let dy=((want-yaw+Math.PI*3)%(Math.PI*2))-Math.PI;yaw+=dy*Math.min(1,dt*2.5)}}}
  if(mvx||mvz){if(valid(fx+mvx,fz+mvz)){fx+=mvx;fz+=mvz}else if(valid(fx+mvx,fz)){fx+=mvx}else if(valid(fx,fz+mvz)){fz+=mvz}else walkT=null}
  fp.lerp(new THREE.Vector3(fx,EYE,fz),.25);cam.position.copy(fp);cam.rotation.set(0,0,0);cam.rotation.order="YXZ";cam.rotation.y=yaw;cam.rotation.x=-pitch*.0+pitch;}
 /* ---------- 介面更新 ---------- */
