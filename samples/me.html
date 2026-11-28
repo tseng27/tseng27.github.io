@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>立體相片｜曾國正</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f4;--ink:#16181d;--mute:#6b6f7b;--blue:#1f3fd1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.7 "Manrope","Noto Serif TC",sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.wrap{display:grid;grid-template-columns:minmax(0,520px) minmax(0,300px);gap:48px;align-items:center;max-width:1000px;width:100%}
+.frame{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#ddd;box-shadow:0 40px 80px -40px #0006;cursor:grab;touch-action:none}
+canvas{display:block;width:100%;height:100%}
+.k{font-size:12px;letter-spacing:.2em;color:var(--blue);font-weight:700}
+h1{font-family:"Noto Serif TC",serif;font-size:44px;line-height:1.2;margin:8px 0 2px}
+h1 em{display:block;font:italic 500 24px "Cormorant Garamond",serif;color:var(--mute)}
+p{color:var(--mute);margin-top:18px}
+.hint{margin-top:22px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.hint b{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.2}}
+button{margin-top:14px;font:inherit;font-size:13px;border:1.5px solid var(--ink);background:none;border-radius:99px;padding:7px 16px;cursor:pointer}
+@media(max-width:820px){.wrap{grid-template-columns:1fr;gap:24px}h1{font-size:34px}}
+</style></head><body>
+<div class="wrap">
+  <div class="frame" id="f"><canvas id="c"></canvas></div>
+  <div>
+    <span class="k">2.5D PORTRAIT</span>
+    <h1>曾國正<em>Kuo-Cheng Tseng</em></h1>
+    <p>美術教師、藝術創作者。照片本身沒有改動，只是加上景深：移動滑鼠、拖曳，或在手機上傾斜，人會從畫面裡浮出來。</p>
+    <div class="hint"><b></b><span id="h">移動滑鼠看看</span></div>
+    <button id="g" hidden>開啟手機傾斜</button>
+  </div>
+</div>
+<script src="three.min.js"></script>
+<script src="stereo.js"></script>
+<script>
+const R=new THREE.WebGLRenderer({canvas:c,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-.4,.4,.5,-.5,.1,10);cam.position.z=2;
+const me=makeStereo(THREE,{img:"../img/stereo/intro.jpg",depth:"../img/stereo/intro-depth.png",width:.86,height:1.075,relief:.055});scene.add(me);
+function size(){const r=f.getBoundingClientRect();R.setSize(r.width,r.height,false)}addEventListener("resize",size);size();
+let tx=0,ty=0,x=0,y=0,t0=performance.now(),touched=false;
+const aim=(cx,cy)=>{const r=f.getBoundingClientRect();tx=((cx-r.left)/r.width-.5)*2;ty=-((cy-r.top)/r.height-.5)*2;touched=true};
+addEventListener("pointermove",e=>aim(e.clientX,e.clientY));
+f.addEventListener("pointerdown",e=>aim(e.clientX,e.clientY));
+function ori(e){if(e.gamma==null)return;tx=Math.max(-1,Math.min(1,e.gamma/25));ty=Math.max(-1,Math.min(1,(45-e.beta)/25));touched=true}
+if(window.DeviceOrientationEvent){if(typeof DeviceOrientationEvent.requestPermission==="function"){if(matchMedia("(pointer:coarse)").matches)g.hidden=false;g.onclick=()=>DeviceOrientationEvent.requestPermission().then(s=>{if(s==="granted"){addEventListener("deviceorientation",ori);g.hidden=true}})}else addEventListener("deviceorientation",ori)}
+function tick(now){if(!touched){const k=(now-t0)/1000;tx=Math.sin(k*.6)*.9;ty=Math.sin(k*.9)*.4}
+ x+=(tx-x)*.08;y+=(ty-y)*.08;me.userData.setEye(x*1.1,y*.8,2);me.rotation.y=x*.05;me.rotation.x=-y*.04;
+ R.render(scene,cam);requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+</script>
+</body></html>
