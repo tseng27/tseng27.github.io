@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>曾國正｜美術教師・藝術創作者</title>
+<meta name="description" content="曾國正 Kuo-Cheng Tseng：高中美術教師、藝術創作者、AI 藝術探索者。教學實踐與藝術創作作品集。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--paper:#fff;--ink:#111;--red:#e03c31;--yel:#f2c230;--blue:#1d4e9e;--mute:#555;--b:3px solid var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.75 "Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.num,.en{font-family:Oswald,"Noto Sans TC",sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:4px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:22px;line-height:1.1}
+.logo small{display:block;font:500 11px Oswald;letter-spacing:.18em}
+.mark{display:flex;gap:3px}.mark i{width:14px;height:14px;display:block}
+.mark i:nth-child(1){background:var(--red);border-radius:50%}.mark i:nth-child(2){background:var(--yel)}.mark i:nth-child(3){width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid var(--blue)}
+nav.main{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{text-decoration:none;font-weight:700;font-size:16px;padding:6px 12px;border:2px solid transparent}
+nav.main a:hover{border-color:var(--ink)}
+nav.main a[aria-current=page]{background:var(--ink);color:#fff}
+nav.main a.t[aria-current=page]{background:var(--blue)}nav.main a.c[aria-current=page]{background:var(--red)}
+/* common */
+section{padding:72px 0;border-bottom:4px solid var(--ink)}
+section.w{background:var(--paper)}
+.eyebrow{display:inline-block;font:500 13px Oswald;letter-spacing:.22em;background:var(--ink);color:#fff;padding:4px 10px;margin-bottom:16px}
+h1{font-size:60px;line-height:1.12;font-weight:900;letter-spacing:-.01em}
+h2{font-size:38px;line-height:1.25;font-weight:900;display:flex;align-items:center;gap:14px;margin-bottom:10px}
+h2 .k{flex:none;width:52px;height:52px;display:grid;place-items:center;font:700 24px Oswald;color:#fff;background:var(--red)}
+h2 .k.b{background:var(--blue)}h2 .k.y{background:var(--yel);color:var(--ink)}
+h3{font-size:21px;line-height:1.4;font-weight:900}
+.lead{font-size:19px;max-width:760px;border-left:8px solid var(--yel);padding-left:16px;margin:18px 0 0}
+.sd{color:var(--mute);margin-bottom:28px;max-width:760px}
+.note{font-size:14px;color:var(--mute)}
+.grid{display:grid;gap:22px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--paper);border:var(--b);padding:22px}
+section.w .card:not(.r):not(.y):not(.b){background:var(--bg)}
+.card p{margin-top:6px}
+.card.r{background:var(--red);color:#fff}.card.y{background:var(--yel)}.card.b{background:var(--blue);color:#fff}
+.card.r .note,.card.b .note{color:#fffc}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;font-weight:900;text-decoration:none;border:var(--b);background:var(--paper);cursor:pointer;font-size:16px}
+.btn.k{background:var(--ink);color:#fff}.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--ink);padding:4px 12px;font-weight:700;font-size:15px;background:var(--paper)}
+.chip:nth-child(4n+1){background:var(--red);color:#fff}.chip:nth-child(4n+2){background:var(--yel)}.chip:nth-child(4n+3){background:var(--blue);color:#fff}
+.st{display:inline-block;font-size:13px;font-weight:700;border:2px solid var(--ink);padding:0 8px;margin-top:10px}
+.st.ok{background:#e8f3e0}.st.wip{background:#fff3c4}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero{background:linear-gradient(90deg,transparent 62%,var(--blue) 62%);padding:64px 0 80px}
+.hero .poster{border:6px solid var(--ink);box-shadow:16px 16px 0 var(--yel);background:#fff}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.roles span{border:2px solid var(--ink);padding:4px 12px;font-weight:700;font-size:15px;background:var(--paper)}
+.roles span:nth-child(1){background:var(--red);color:#fff}.roles span:nth-child(2){background:var(--yel)}.roles span:nth-child(3){background:var(--blue);color:#fff}
+/* doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;border-bottom:4px solid var(--ink)}
+.door{display:block;text-decoration:none;padding:56px 48px;position:relative;overflow:hidden;min-height:340px}
+.door.t{background:var(--blue);color:#fff;border-right:4px solid var(--ink)}.door.c{background:var(--red);color:#fff}
+.door .big{font:700 120px/1 Oswald;opacity:.18;position:absolute;right:24px;bottom:-12px}
+.door h2{font-size:48px}.door p{max-width:440px;font-size:18px}
+.door ul{list-style:none;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.door li{border:2px solid #fff;padding:2px 10px;font-weight:700;font-size:15px}
+.door .go{display:inline-block;margin-top:26px;background:#fff;color:var(--ink);border:var(--b);padding:10px 18px;font-weight:900}
+.door:hover .go{box-shadow:5px 5px 0 var(--ink);transform:translate(-2px,-2px)}
+.door::after{content:"";position:absolute;width:120px;height:120px;top:-30px;right:-30px}
+.door.t::after{background:var(--yel);border-radius:50%}.door.c::after{background:var(--yel);transform:rotate(45deg)}
+/* quote */
+.quote{background:var(--ink);color:#fff;text-align:center}
+.quote p.q{font-size:44px;font-weight:900;color:var(--yel);line-height:1.3}
+.quote .en{letter-spacing:.2em;margin-top:8px;opacity:.8}
+/* page head */
+.phead{padding:56px 0 48px}
+.phead.t{background:var(--blue);color:#fff}.phead.c{background:var(--red);color:#fff}.phead.a{background:var(--yel)}
+.phead .lead{border-color:#fff}.phead.a .lead{border-color:var(--ink)}
+.phead .eyebrow{background:#fff;color:var(--ink)}.phead.a .eyebrow{background:var(--ink);color:#fff}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.subnav a{font-weight:700;text-decoration:none;border:2px solid currentColor;padding:4px 12px;font-size:15px}
+.subnav a:hover{background:#fff;color:var(--ink)}
+/* timeline */
+.tline{list-style:none;border-left:6px solid var(--ink);margin-left:8px}
+.tline li{position:relative;padding:0 0 26px 30px}
+.tline li::before{content:"";position:absolute;left:-15px;top:6px;width:24px;height:24px;background:var(--red);border:3px solid var(--ink)}
+.tline li:nth-child(3n+2)::before{background:var(--yel);border-radius:50%}.tline li:nth-child(3n)::before{background:var(--blue)}
+.tline .y{font:700 18px Oswald;color:var(--red)}
+.tline b{display:block;font-size:19px}
+/* media */
+.ph{border:var(--b);background:#ddd;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+figure figcaption{margin-top:8px}
+figure figcaption b{display:block}
+.vid{position:relative;aspect-ratio:16/9;border:var(--b);background:#000;cursor:pointer;width:100%;padding:0;overflow:hidden}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.vid .pl{position:absolute;inset:0;margin:auto;width:64px;height:64px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:26px;border:3px solid #fff}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .fb{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;padding:12px;text-align:center}
+/* cases */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;background:var(--paper);border:var(--b);padding:26px;margin-bottom:26px}
+section.w .case{background:var(--bg)}
+.case .tag{display:inline-block;font:700 14px Oswald;letter-spacing:.14em;background:var(--blue);color:#fff;padding:2px 10px;margin-bottom:10px}
+.route{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.route span{font-size:14px;font-weight:700;background:var(--yel);padding:2px 10px;border:2px solid var(--ink)}
+.case ul{padding-left:1.2em;margin-top:8px}
+/* tools */
+.tool{background:var(--paper);border:var(--b);padding:20px;display:flex;flex-direction:column;gap:6px}
+.tool .ic{width:44px;height:44px;display:grid;place-items:center;color:#fff;background:var(--red);border:2px solid var(--ink);font:700 16px Oswald}
+.tool:nth-child(3n+2) .ic{background:var(--yel);color:var(--ink)}.tool:nth-child(3n) .ic{background:var(--blue)}
+.tool a.lk{font-weight:700;font-size:15px;margin-top:auto;padding-top:8px}
+/* series */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{font:700 16px "Noto Sans TC";border:var(--b);background:var(--paper);padding:8px 16px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.work{text-decoration:none;display:block;background:var(--paper);border:var(--b)}
+.work .wi{aspect-ratio:1;border-bottom:var(--b);display:grid;place-items:center;text-align:center;font-weight:700;padding:10px;position:relative;overflow:hidden}
+.work .wi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.work .cap{padding:10px 12px}.work .cap small{display:block;color:var(--mute)}
+.work:hover{box-shadow:8px 8px 0 var(--ink);transform:translate(-3px,-3px)}
+.wc0{background:var(--yel)}.wc1{background:var(--red);color:#fff}.wc2{background:var(--blue);color:#fff}.wc3{background:#ddd}
+/* elara */
+.members{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.members figure img{border:var(--b);aspect-ratio:3/4;object-fit:cover;width:100%}
+.members figure:nth-child(3n+1) img{box-shadow:8px 8px 0 var(--red)}.members figure:nth-child(3n+2) img{box-shadow:8px 8px 0 var(--yel)}.members figure:nth-child(3n) img{box-shadow:8px 8px 0 var(--blue)}
+.members figcaption{margin-top:14px}.members b{font:700 20px Oswald;letter-spacing:.1em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;background:var(--paper);border:2px solid var(--ink);padding:12px}
+.steps li::before{content:counter(s,decimal-leading-zero);font:700 18px Oswald;background:var(--ink);color:#fff;display:grid;place-items:center;height:36px}
+/* about */
+.bio{list-style:none}.bio li{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:8px 0;border-bottom:2px solid var(--ink)}
+.bio li:last-child{border:0}.bio .d{font:700 16px Oswald;color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+.figs figure img{border:2px solid var(--ink);aspect-ratio:2/3;object-fit:cover;width:100%}
+.figs figcaption{font:500 12px Oswald;text-align:center;margin-top:4px}
+/* talks */
+.talk{display:grid;grid-template-columns:170px 1fr auto;gap:24px;align-items:center;border-bottom:var(--b);padding:24px 0}
+.talk:first-child{border-top:var(--b)}
+.talk .d{font:700 26px Oswald;color:var(--red)}
+.talk .d small{display:block;font-size:14px;color:var(--mute);letter-spacing:.1em}
+/* footer */
+footer{background:var(--ink);color:#fff;padding:56px 0 40px}
+footer .grid{grid-template-columns:1.2fr 1fr 1fr}
+footer h4{color:var(--yel);font-size:16px;margin-bottom:10px}
+footer a{display:block;text-decoration:none;opacity:.9;padding:3px 0}footer a:hover{color:var(--yel)}
+footer .cp{margin-top:36px;font-size:13px;opacity:.6}
+.view{display:none}.view.on{display:block}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (max-width:960px){
+  .wrap{padding:0 16px}
+  h1{font-size:38px}h2{font-size:28px}h2 .k{width:42px;height:42px;font-size:20px}
+  section{padding:48px 0}
+  .top .wrap{flex-direction:column;align-items:flex-start;padding-top:10px;padding-bottom:10px;gap:6px}
+  nav.main a{font-size:15px;padding:4px 9px}
+  .hero{background:none;padding:28px 0 48px}.hero .wrap{grid-template-columns:1fr;gap:28px}.hero .poster{order:-1;box-shadow:10px 10px 0 var(--yel)}
+  .doors{grid-template-columns:1fr}.door{padding:40px 20px;min-height:0}.door.t{border-right:0;border-bottom:4px solid var(--ink)}.door h2{font-size:36px}.door .big{font-size:80px}
+  .g2,.g3,.g4,.case,footer .grid{grid-template-columns:1fr}
+  .works{grid-template-columns:repeat(2,1fr);gap:12px}
+  .members{grid-template-columns:repeat(2,1fr)}
+  .figs{grid-template-columns:repeat(3,1fr)}
+  .talk{grid-template-columns:1fr;gap:6px}
+  .quote p.q{font-size:28px}
+  .bio li{grid-template-columns:96px 1fr}
+}
+@media print{.top,footer{display:none}.view{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><span class="mark"><i></i><i></i><i></i></span><span>曾國正<small>KUO-CHENG TSENG</small></span></a>
+  <nav class="main" aria-label="主選單">
+    <a href="#home" data-v="home">首頁</a><a href="#teaching" data-v="teaching" class="t">教學</a><a href="#creation" data-v="creation" class="c">創作</a><a href="#talks" data-v="talks">演講</a><a href="#about" data-v="about">關於我</a>
+  </nav>
+</div></header>
+
+<main id="app"></main>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><h4>曾國正 Kuo-Cheng Tseng</h4><p>國立屏北高級中學 美術教師<br>藝術創作者・AI 藝術探索者</p><p style="margin-top:14px;color:var(--yel);font-weight:900;font-size:20px">你的人生，就是你的藝術品。</p></div>
+    <div><h4>網站與作品集</h4><div id="ftSites"></div></div>
+    <div><h4>社群</h4><div id="ftSocial"></div></div>
+  </div>
+  <p class="cp">© 2026 曾國正。課堂照片中的學生臉孔與姓名已模糊處理。</p>
+</div></footer>
+
+<script>
+/* ===== 內容設定：改內容只需要改這一區 ===== */
+const PORT="https://tseng-kuo-cheng-art.tseng27.chatgpt.site";
+const LINKS={
+  lecture:["彰師大講座互動網站","https://tseng27.github.io/lecture-2026-ncue/"],
+  observatory:["AI 教學觀察所網站","https://kuocheng-art-education.tseng27.chatgpt.site"],
+  portfolio:["藝術作品集網站",PORT],
+  canva:["作品集（Canva）","https://www.canva.com/design/DAGYZRfGULw/VMoA14CijdGm-n02kVFcMA/view"],
+  tut:["臺南應用科大美術系：藝術家專訪","https://art.tut.edu.tw/p/404-1073-40636.php?Lang=zh-tw"],
+  github:["GitHub","https://github.com/tseng27"],
+  fbTeach:["AI 教學觀察所 Facebook","https://www.facebook.com/educationforfuture/"],
+  fbArt:["AI 藝術創新實驗室 Facebook","https://www.facebook.com/tsengkuocheng/"],
+  fbElara:["ELARA Facebook","https://www.facebook.com/ELARA.5GIRLS"],
+  igMe:["個人 IG @art27tw","https://www.instagram.com/art27tw/"],
+  igArt:["AI 藝術創作 IG @tseng27tw","https://www.instagram.com/tseng27tw/"],
+  igElara:["ELARA IG @elara5girls","https://www.instagram.com/elara5girls/"],
+  ytTeach:["YouTube：AI 教學觀察所","https://www.youtube.com/@aiteachlab"],
+  ytElara:["YouTube：ELARA Official","https://www.youtube.com/@ELARAOfficialStudio"],
+  ytArt:["YouTube：AI 藝術創新實驗室","https://www.youtube.com/@tw.aiartlab"],
+  ytMusic:["YouTube：iMusicLab","https://www.youtube.com/@iMusicLab-f2k"],
+  cameraSim:["相機模擬器 CameraSim","https://www.camerasim.com/"],
+  paWs:["校園公共藝術設計構想學習單（數位版）","https://tseng27.github.io/ai-teaching-observatory/public-art-worksheet/"],
+  pfWs:["課程學習成果檔案學習單（數位版）","https://tseng27.github.io/ai-teaching-observatory/portfolio-worksheet/"],
+  artGpt:["藝術鑑賞學伴 GPT","https://chatgpt.com/g/g-690b7690c5a48191b61fdbee6847c622-yi-shu-jian-shang-xue-ban-art-companion-for-students"],
+  learning:["學習歷程檔案自學網站","https://tseng27.github.io/lecture-2026-ncue-learning/"],
+  elaraDebut:["ELARA 出道〈You Are the Light〉","https://www.facebook.com/share/p/1FDAf5JaD7/"]
+};
+/* 教學歷程（取自講座網站「在 AI 出現之前」頁，年份只寫有紀錄的） */
+const ROOTS=[
+  ["1997–2004","屏東縣立鹽埔國中","美術專任教師，兼任資料組長、註冊組長。"],
+  ["2004–","國立屏北高級中學","訓育組長、學務主任；現為美術專任教師。"],
+  ["2010–","教育部高中課程美術學科中心","種子教師、研究教師。"],
+  ["108 學年度起","AR、VR、平板帶進美術課","SketchAR、Google Expeditions、借平板接上學習平台。不是因為有了科技才改變，而是想改變，才去找科技。"],
+  ["109 年","科技輔助自主學習教學模式優良教學師選拔","數位教學特色組第二名（屏北高中）。"],
+  ["2022–","教育部高級中等學校教學輔導團委員","持續探索數位教材、互動式學習與科技融入美術教學。"],
+  ["2024","生成式 AI 進入課堂","學生用手機與平板，透過 Google Classroom、Canva 與 AI 分析配色；以 ChatGPT 設計色彩學 WSQ 學習。"],
+  ["2025–2026","多 AI 協作與自建教學平台","互動教材、自主學習網站、AI Agent 與工作流程自動化。"]
+];
+/* 成果影片（講者 YouTube 頻道） */
+const TVIDS=[
+  ["3QZlTPCcTmA","114 年","優高亮點課程・高一美術"],
+  ["Zadb_fesAZA","113 年","優高亮點課程・高一美術"],
+  ["J5AzOkKUqOo","112 年","優高亮點課程・新媒體藝術"],
+  ["tILuOecbuuw","111 年","高中優質化亮點課程"],
+  ["wx_GeDekO_I","109 年","科技輔助自主學習優良教學（數位教學特色組第二名）"],
+  ["1WTJF81KjIs","攝影課","攝影課程紀錄"]
+];
+/* 自製 AI 教學工具 */
+const TOOLS=[
+  ["ATELIER 虛擬繪畫工作室","在網頁上作畫的虛擬工作室。","https://tseng27.github.io/virtual-painting-atelier/"],
+  ["歐元建築立體書","可翻頁、彈出的互動建築立體書。","https://claude.ai/artifact/ADKj8txRxCPFeGJbsPfzQ3"],
+  ["單眼相機練習場","在網頁上練習光圈、快門、ISO。","https://claude.ai/artifact/M8Wo1nabKWWYPZbdaruCHS"],
+  ["速寫植物圖鑑","植物速寫的觀察與記錄。","https://claude.ai/artifact/RAHTaHiu4KkAgMgNdUM8rU"],
+  ["愛與思考的世界","學生依任務自主學習的網站。","https://claude.ai/artifact/HhmsVzq1mrVactKUZaB1qX"],
+  ["音樂實驗工作站","在網頁上實驗音樂與聲音創作。","https://huggingface.co/spaces/tseng27/music-lab-studio"],
+  ["轉盤動畫工作台","製作轉盤式動畫的網頁工作台。","https://claude.ai/artifact/BfhhUDaKqdf9ZTUBi6bPei"],
+  ["台灣程式空拍","用程式模擬空拍，從空中看台灣地景。","https://claude.ai/artifact/4DppFZ9WHFUi1uWuH5cdkG"],
+  ["地球時區與洋流","在地球上看時區與洋流的互動教材。","https://claude.ai/artifact/GWm6gm4maGgrERzy1RF7JU"],
+  ["AI 品牌識別與商業空間設計工作室","品牌識別與商業空間設計的 AI 輔助工具。","https://share.gemini.google/ZpHU90ECEYKO"],
+  ["VR 360° 平台","屏北 360 校園導覽與虛擬展覽空間。","https://claude.ai/artifact/4M3EdsMnMeiASxWnSvSJ9c"],
+  ["藝術鑑賞學伴 GPT","陪學生鑑賞藝術、只追問不代寫的 GPT。",LINKS.artGpt[1]]
+];
+/* 創作：五個系列（作品圖與年代取自作品集網站） */
+const SERIES={
+  "01 凝形・自然":["CONDENSATION — NATURE","冰、花與消逝的風景將時間凝結成可感的尺度；《冰原的記憶》邀請觀者以身體進入自然的脆弱。",[["冰凍的過往","約 2023–2024","frozen-past","portfolio-5.jpeg"],["永恆的美麗","約 2023–2024","eternal-beauty","portfolio-6.jpeg"],["消逝的風景","約 2023–2024","vanishing-landscape","portfolio-7.jpeg"],["冰原的記憶","約 2023–2024","ice-field-memory","portfolio-8.jpeg"]]],
+  "02 溫柔巨物":["SOFT MONUMENTS","針織、絨毛與共生動物把紀念性尺度轉為安撫與停留的空間。",[["幸福樂園","2024/01/22","happiness-paradise","happiness-paradise.jpg"],["編織溫暖的夢・貓系列","2024","weaving-warm-dreams","portfolio-10.jpeg"],["寧靜與豐盛","2024","tranquility-abundance","portfolio-13.jpeg"],["共生系列・貓頭鷹","2024/10/04","symbiosis","symbiosis-owl.png"],["沉睡的巨貓","2025/09/17","sleeping-giant-cat","sleeping-giant-cat.png"]]],
+  "03 居所・記憶・身份":["DWELLING / MEMORY / IDENTITY","居所既保存生活記憶，也可能取代面孔、塑造身份；家與制度因此成為彼此交疊的結構。",[["透明的距離：封存的孤獨與凝視","2024/01/05","transparent-distance","portfolio-15.jpeg"],["肉身與靈魂的透明界限","2024","transparent-boundaries","portfolio-16.jpeg"],["居所的記憶","2024/04/28","dwelling-memory","dwelling.jpg"],["無面之人","2025/09/08","faceless-ones","faceless-ones.jpg"]]],
+  "04 文明・集體記憶":["CIVILIZATION / COLLECTIVE MEMORY","從個人的痕跡走向集體身影與文明流變，森林、巨像與移動的形體承載共同記憶。",[["戰爭之後的孩子","2026/05/15","child-after-war","child-after-war.jpg"],["游動的文明","2026/07/18","civilization-in-motion","civilization-in-motion.jpg"],["墨・林","約 2026/09/16","ink-forest","ink-forest.jpg"]]],
+  "05 身體・存在":["BODY / EXISTENCE","以膜與呼吸呈現身體的邊界，追問存在如何被感覺、遮蔽，又再次浮現。",[["膜之息","2026/06/03","membrane","membrane.jpg"]]]
+};
+const P7=[["生活圖像","從自己拍的照片、生活裡的場景出發，而不是從工具出發。"],["提示詞","讓 AI 讀這張圖，把畫面轉成一段文字描述，當作第一份提示詞。"],["分析","比對幾組描述：哪些詞在講材質、色彩、比例、環境？哪些是 AI 誤讀？"],["提取","留下想要的關鍵詞，整理成自己的句子。"],["生成","用整理後的提示詞大量生成：先發散，看見更多可能。"],["增加","加入自己的概念、材質或風格參考，調整形式與議題。"],["再生成","再次生成並挑選、修改，收斂成作品；選擇本身就是創作者的觀點。"]];
+const AIJ=[["2023","AI 影像與藝術創作探索","從文字生成影像，到個人藝術語彙的探索。","Midjourney、ChatGPT"],["2024","跨媒體創作與動態影像","從靜態影像走向動態影像。","Luma、Kling、Pika、PixVerse、Runway"],["2025","AI 融入教學與跨媒材藝術","從個人創作走向學生學習與多元表達。","ChatGPT、Midjourney、Suno"],["2026","AI Agent 與自主工作流程","從使用 AI 工具走向建構自己的 AI 系統。","Claude、Codex、Gemini、Grok、ComfyUI、Flow、Seedance"]];
+const MEMBERS=[["HANA","黑色中分長直髮"],["MIA","栗棕色下巴短鮑伯"],["ZOE","粉紅長直髮、空氣瀏海"],["LENA","白金側分長直髮"],["CHLOE","黑色長波浪、側分"]];
+const TALKS=[
+  ["2026.11.27","彰化","AI 時代的藝術與教育：從創作突破到教學新模式","國立彰化師範大學｜對象：師培生、大學生、碩士班學生",LINKS.lecture],
+  ["2024.08.26","講座","藝術的力量與未來","公視講座｜AI 藝術創作七步流程、數位學習「四學」策略",null],
+  ["2021.11.22","研習","ICT 融入美術教學","高中美術學科中心研習｜〈時代之窗〉數位新浪潮單元（與鄭伊璟老師合講）",null]
+];
+const FIGS=[["about-01","畫家"],["about-02","Design Master"],["about-03","Art Pro"],["about-04","Sound Genius"],["about-05","Code Pro"],["about-06","Coffee Artist"],["about-07","Green Thumb"],["about-08","Lab Guru"],["about-09","Sky Captain"]];
+
+/* ===== 以下為版面程式 ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const lk=([t,u],cls="btn")=>`<a class="${cls}" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`;
+const yt=(id,t)=>`<button type="button" class="vid" data-yt="${id}" aria-label="播放影片：${t}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pl" aria-hidden="true">▶</span></button>`;
+const ph=(src,alt,ratio="4/3")=>`<div class="ph" style="aspect-ratio:${ratio}"><img src="img/${src}" alt="${alt}" loading="lazy"></div>`;
+
+const V={};
+V.home=()=>`
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">ART EDUCATOR · ARTIST · AI EXPLORER</span>
+    <h1>用藝術連結生活<br>用教育啟發創造</h1>
+    <p class="lead">我是曾國正，國立屏北高級中學的美術教師，也是藝術創作者。在教學與創作之間，探索藝術 × 科技 × 人的可能。</p>
+    <div class="roles"><span>美術教師</span><span>藝術創作者</span><span>AI 藝術探索</span><span>課程設計</span><span>終身學習</span></div>
+    <div class="btns"><a class="btn k" href="#teaching">看教學成果 →</a><a class="btn" href="#creation">看創作作品 →</a></div>
+  </div>
+  <img class="poster" src="img/cover-me.jpg" alt="曾國正個人海報：美術教師、藝術創作者、AI 藝術探索">
+</div></section>
+<div class="doors">
+  <a class="door t" href="#teaching"><span class="big">TEACH</span><span class="eyebrow" style="background:#fff;color:#111">01</span><h2>教學</h2><p>從學生的學習問題出發，去找方法與工具。課程設計、課堂成果，還有我自己做的 AI 教學工具。</p><ul><li>感官轉譯</li><li>攝影探索</li><li>校園公共藝術</li><li>我的美好人生</li><li>12 個自製教學工具</li></ul><span class="go">進入教學 →</span></a>
+  <a class="door c" href="#creation"><span class="big">CREATE</span><span class="eyebrow" style="background:#fff;color:#111">02</span><h2>創作</h2><p>從自己在意的感受與議題出發，用 AI 與多元媒材探索藝術表達。五個作品系列，與虛擬女子團體 ELARA。</p><ul><li>凝形・自然</li><li>溫柔巨物</li><li>居所・記憶・身份</li><li>文明・集體記憶</li><li>ELARA</li></ul><span class="go">進入創作 →</span></a>
+</div>
+<section class="w"><div class="wrap">
+  <h2><span class="k y">★</span>近期</h2><p class="sd">最新的演講與課程成果。</p>
+  <div class="grid g3">
+    <a class="card r" style="text-decoration:none" href="#talks"><span class="note">演講・2026.11.27</span><h3 style="margin-top:6px">AI 時代的藝術與教育</h3><p>國立彰化師範大學。講座互動網站可以重看全部內容。</p></a>
+    <div class="card y"><span class="note">成果影片・114 年</span><h3 style="margin-top:6px">優高亮點課程・高一美術</h3><div style="margin-top:12px">${yt("3QZlTPCcTmA","114 優高亮點課程・高一美術")}</div></div>
+    <a class="card b" style="text-decoration:none" href="#creation"><span class="note">創作・2026</span><h3 style="margin-top:6px">文明・集體記憶</h3><p>《戰爭之後的孩子》《游動的文明》《墨・林》，從個人痕跡走向集體身影。</p></a>
+  </div>
+</div></section>
+<section class="quote"><div class="wrap"><p class="q">你的人生，就是你的藝術品。</p><p class="en">LIFE IS YOUR OWN WORK OF ART.</p></div></section>`;
+
+V.teaching=()=>`
+<div class="phead t"><div class="wrap"><span class="eyebrow">TEACHING</span><h1>教學</h1>
+<p class="lead">在美術課裡，AI 是工具，引導學生探索自己才是目的。我不是因為有了科技才改變教學，而是因為想改變教學，所以開始尋找科技。</p>
+<div class="subnav"><a href="#teaching/path">教學歷程</a><a href="#teaching/cases">教學案例</a><a href="#teaching/videos">成果影片</a><a href="#teaching/tools">自製 AI 教學工具</a></div></div></div>
+<section id="path"><div class="wrap">
+  <h2><span class="k b">01</span>教學歷程</h2><p class="sd">從國中到高中，從數位教學到生成式 AI。</p>
+  <div class="grid g2" style="align-items:start"><ol class="tline">${ROOTS.map(([y,t,d])=>`<li><span class="y">${y}</span><b>${t}</b><p>${d}</p></li>`).join("")}</ol>
+  <div class="grid">${ph("vr-5.jpg","美術教室裡全班學生戴紙盒 VR 眼鏡觀看（臉部已模糊）","16/9")}<div class="grid g2">${ph("tablet-1.jpg","學生在平板上用 Google Arts & Culture 看藝術作品","4/3")}${ph("sketchar-1.jpg","學生用 SketchAR 擴增實境輔助繪圖","4/3")}</div><p class="note">108 學年度起的 VR、平板與 AR 課堂。學生臉孔已模糊處理。</p></div></div>
+</div></section>
+<section class="w" id="cases"><div class="wrap">
+  <h2><span class="k b">02</span>教學案例</h2><p class="sd">每個案例都寫下教學動機、流程與學生要想清楚的事。</p>
+  <div class="case"><div><span class="tag">CASE 01</span><h3>感官轉譯 × 藝術再創作</h3><p>一幅畫可以成為聲音的起點；聆聽之後，新的感受又可以長成新的畫面。真正的學習，是學生能說明每一次轉換的選擇。</p>
+    <p class="route"><span>觀看</span><span>認識背景</span><span>構成分析</span><span>寫下感受</span><span>寫歌詞</span><span>AI 作曲</span><span>分鏡畫面</span><span>動態影像</span><span>省思</span></p>
+    <p class="note">AI 只追問、不代寫；每一步都附提示詞與修改紀錄。</p></div>
+    <figure>${ph("sensory-padlet.jpg","名畫動起來課程 Padlet 學習牆（學生姓名已模糊）","16/9")}<figcaption class="note">114-2〈名畫動起來〉課程學習牆。學生姓名已模糊。</figcaption></figure></div>
+  <div class="case"><div><span class="tag">CASE 02</span><h3>校園公共藝術設計</h3><p>重點不是模擬圖有多精緻，而是學生如何思考作品和校園的關係。</p>
+    <p class="route"><span>校園觀察</span><span>選擇場域</span><span>提出構想</span><span>手繪草圖</span><span>AI 場域模擬</span><span>比較與修正</span><span>設計提案</span></p>
+    <ul><li>作品和校園環境有什麼關係？</li><li>材質與尺度、使用者與互動</li><li>AI 模擬圖哪裡和我想的不一樣？要改作品，還是改提示？</li></ul>
+    <div class="btns">${lk(LINKS.paWs)}</div></div>
+    <figure>${ph("public-art-worksheet.jpg","校園公共藝術設計構想學習單範例","3/4")}</figure></div>
+  <div class="case"><div><span class="tag">CASE 03</span><h3>觀看的力量：攝影探索</h3><p>學生每天拍照，卻很少停下來想「為什麼這樣拍」。從光線、陰影與構圖，到理解曝光三角，說出自己的形式選擇。</p>
+    <p class="route"><span>生活觀察</span><span>相機模擬器預測</span><span>校園實拍</span><span>作品分享</span></p>
+    <div class="btns">${lk(LINKS.cameraSim)}</div></div>
+    <figure>${yt("1WTJF81KjIs","攝影課程紀錄")}<figcaption><b>攝影課程紀錄</b></figcaption></figure></div>
+  <div class="case"><div><span class="tag">CASE 04</span><h3>我的美好人生</h3><p>學校只有高一一學期的美術課。我希望這份價值，學生能帶著走：如果人生是一件作品，每一天都是新的選擇。從感受與價值選擇，走向視覺表達。</p>
+    <p class="note" style="margin-top:10px">靈感來源：夏克蒂・高文《每一天，都是全新的時刻》（Creative Visualization）</p>
+    <div class="btns">${lk(LINKS.pfWs)}</div></div>
+    <div class="grid g2"><figure>${ph("life-artwork-portrait.jpg","你的人生，就是你的藝術品：肖像插畫","2/3")}</figure><figure>${ph("book-creative-visualization.jpg","《每一天，都是全新的時刻》書封","2/3")}</figure></div></div>
+</div></section>
+<section id="videos"><div class="wrap">
+  <h2><span class="k b">03</span>成果影片</h2><p class="sd">109 到 114 年的課程成果與教學紀錄，點縮圖播放。</p>
+  <div class="grid g3">${TVIDS.map(([id,y,t])=>`<figure>${yt(id,y+" "+t)}<figcaption><span class="num" style="color:var(--red);font-weight:700">${y}</span><b>${t}</b></figcaption></figure>`).join("")}</div>
+  <div class="btns">${lk(LINKS.ytTeach)}${lk(LINKS.fbTeach)}</div>
+</div></section>
+<section class="w" id="tools"><div class="wrap">
+  <h2><span class="k b">04</span>自製 AI 教學工具</h2><p class="sd">從使用現成的 AI 工具，到開發自己需要的教學工具。以下都是我用 Claude、Gemini、ChatGPT 等 AI 協作做出來、在課堂上用的工具。</p>
+  <div class="grid g4">${TOOLS.map(([t,d,u],i)=>`<div class="tool"><span class="ic">${String(i+1).padStart(2,"0")}</span><h3>${t}</h3><p>${d}</p><a class="lk" href="${u}" target="_blank" rel="noopener">開啟 ↗</a></div>`).join("")}</div>
+  <div class="case" style="margin-top:28px"><div><span class="tag">AURA FRAME</span><h3>本機 AI 創作室（範本可下載）</h3><p>文生圖、套風格、參考圖改圖、圖生影片、角色對嘴，都在自己的電腦上完成，背後接 ComfyUI。</p><p class="note">影片與對嘴需要 NVIDIA 16GB 以上顯示卡。範本下載在講座網站的工具箱。</p><div class="btns">${lk(["講座網站工具箱",LINKS.lecture[1]+"#lab"])}</div></div>${ph("tool-aura.jpg","AURA FRAME 本機 AI 創作室畫面","16/9")}</div>
+</div></section>`;
+
+V.creation=()=>`
+<div class="phead c"><div class="wrap"><span class="eyebrow">ART &amp; CREATION</span><h1>創作</h1>
+<p class="lead">從自己在意的感受與議題出發，運用 AI 與多元媒材，探索藝術表達的可能。AI 擴充了表達的可能，人的經驗與判斷仍是創作的核心。</p>
+<div class="subnav"><a href="#creation/series">五個作品系列</a><a href="#creation/elara">ELARA</a><a href="#creation/method">創作方法</a><a href="#creation/journey">AI 創作歷程</a></div></div></div>
+<section id="series"><div class="wrap">
+  <h2><span class="k">01</span>五個作品系列</h2><p class="sd">我長期關注的議題：</p>
+  <div class="chips" style="margin:-12px 0 30px">${["自然與環境","時間與記憶","居所與家的意義","生命與存在","人類的情感","身體與身份","戰爭與人類文明","幸福、溫柔與療癒"].map(x=>`<span class="chip">${x}</span>`).join("")}</div>
+  <div class="tabs" role="tablist">${Object.keys(SERIES).map((k,i)=>`<button type="button" role="tab" data-ser="${k}" aria-selected="${i===0}">${k}</button>`).join("")}</div>
+  <div id="serbox"></div>
+  <p class="note" style="margin-top:16px">作品圖、年代與系列說明取自作品集網站；點作品開啟作品頁。</p>
+  <div class="btns">${lk(LINKS.portfolio,"btn k")}${lk(LINKS.canva)}${lk(LINKS.tut)}</div>
+</div></section>
+<section class="w" id="elara"><div class="wrap">
+  <h2><span class="k y">02</span>ELARA 虛擬女子團體</h2><p class="sd">把角色、歌曲、影像與敘事整合成可持續發展的創作世界。五位成員的角色設定、歌曲與 MV，都由我和 AI 協作完成。</p>
+  <div class="members">${MEMBERS.map(([n,d])=>`<figure><img src="img/elara-${n.toLowerCase()}.jpg" alt="ELARA ${n} 官方形象圖" loading="lazy"><figcaption><b>${n}</b><p class="note">${d}</p></figcaption></figure>`).join("")}</div>
+  <div class="grid g3" style="margin-top:40px">
+    <figure>${yt("uBG2CkFvCS8","ELARA〈You Are the Light〉")}<figcaption><b>ELARA〈You Are the Light〉</b><span class="note">出道曲</span></figcaption></figure>
+    <figure>${yt("Own3ODpdmWM","HANA《我醒在世界之前》MV")}<figcaption><b>HANA《我醒在世界之前》MV</b></figcaption></figure>
+    <figure>${ph("mia-wardrobe.jpg","MIA《我把春天帶著走》MV 服裝設定圖","4/3")}<figcaption><b>MIA《我把春天帶著走》</b><span class="note">MV 服裝設定（製作中）</span></figcaption></figure>
+  </div>
+  <p class="note" style="margin-top:14px">工具組合：ChatGPT（歌詞）→ Suno AI（作曲）→ Flow（生圖）→ Seedance（生影片）→ 剪映（剪輯）。</p>
+  <div class="btns">${lk(LINKS.ytElara,"btn k")}${lk(LINKS.igElara)}${lk(LINKS.fbElara)}</div>
+</div></section>
+<section id="method"><div class="wrap">
+  <h2><span class="k b">03</span>我的創作方法：七個步驟</h2><p class="sd">從生活圖像出發，而不是從工具出發。（2024 公視講座〈藝術的力量與未來〉）</p>
+  <ol class="steps grid g2">${P7.map(([k,d])=>`<li><div><b>${k}</b><p>${d}</p></div></li>`).join("")}</ol>
+</div></section>
+<section class="w" id="journey"><div class="wrap">
+  <h2><span class="k">04</span>AI 創作歷程</h2><p class="sd">從使用 AI 生成作品，到使用 AI 實現創作理念。年份是階段歸納。</p>
+  <div class="grid g4">${AIJ.map(([y,t,d,tl],i)=>`<div class="card ${["r","y","b",""][i]}"><span class="num" style="font-size:34px;font-weight:700">${y}</span><h3>${t}</h3><p>${d}</p><p class="note" style="margin-top:10px">${tl}</p></div>`).join("")}</div>
+  <div class="btns">${lk(LINKS.igArt)}${lk(LINKS.fbArt)}${lk(LINKS.ytArt)}${lk(LINKS.ytMusic)}</div>
+</div></section>`;
+
+V.talks=()=>`
+<div class="phead a"><div class="wrap"><span class="eyebrow">TALKS &amp; WORKSHOPS</span><h1>演講・講座</h1>
+<p class="lead">分享一位高中美術教師的 AI 創作實踐、教學探索與反思。歡迎學校、師培單位與研習活動邀約。</p></div></div>
+<section><div class="wrap">
+  <div>${TALKS.map(([d,k,t,s,l])=>`<div class="talk"><div class="d">${d}<small>${k}</small></div><div><h3>${t}</h3><p class="note">${s}</p></div><div>${l?lk([l[0],l[1]],"btn k"):""}</div></div>`).join("")}</div>
+  <div class="grid g3" style="margin-top:40px">
+    <div class="card r"><h3>可分享的主題</h3><p>AI 時代的美術教學、生成式 AI 藝術創作、教師如何用 AI 備課與開發教學工具。</p></div>
+    <div class="card y"><h3>對象</h3><p>師培生、大學生、碩士班、高中職美術教師與跨科教師研習。</p></div>
+    <div class="card b"><h3>邀約</h3><p>請透過 Facebook 粉絲專頁「AI 教學觀察所」私訊聯絡。</p><div class="btns"><a class="btn" href="${LINKS.fbTeach[1]}" target="_blank" rel="noopener">私訊聯絡 ↗</a></div></div>
+  </div>
+</div></section>`;
+
+V.about=()=>`
+<div class="phead a"><div class="wrap"><span class="eyebrow">ABOUT</span><h1>關於我</h1>
+<p class="lead">一位在美術教學、藝術創作與生活中持續探索的終身學習者。我相信，美術不只是創作作品，更是觀察生活、表達自己，探索人生的方式。</p></div></div>
+<section><div class="wrap">
+  <div class="grid g3">
+    <div class="card r"><h3>美術教師</h3><p>從學生的生活出發，探索適合的教學方式，讓美術成為觀察、思考與表達的途徑。</p></div>
+    <div class="card y"><h3>藝術創作者</h3><p>從自己在意的感受與議題出發，運用 AI 與多元媒材，探索藝術表達的可能。</p></div>
+    <div class="card b"><h3>終身學習者</h3><p>喜歡新事物，享受學習與成長，讓每天的探索更靠近自己想過的生活。</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:40px;align-items:start">
+    <div class="card"><h3>學歷</h3><p>國立高雄師範大學美術系 碩士</p><h3 style="margin-top:18px">現職</h3><ul class="bio" style="margin-top:6px"><li><span class="d">現任</span><span>國立屏北高級中學 美術專任教師</span></li><li><span class="d">現任</span><span>教育部高級中等學校教學輔導團 委員</span></li><li><span class="d">現任</span><span>教育部高中課程美術學科中心 種子教師</span></li></ul></div>
+    <div class="card"><h3>經歷</h3><ul class="bio" style="margin-top:6px"><li><span class="d">1997–2004</span><span>屏東縣立鹽埔國中 美術專任教師、資料組長、註冊組長</span></li><li><span class="d">2004–</span><span>國立屏北高級中學 訓育組長、學務主任；現為美術專任教師</span></li><li><span class="d">2010–</span><span>教育部高中課程美術學科中心 種子教師、研究教師</span></li><li><span class="d">2022–</span><span>教育部高級中等學校教學輔導團 委員</span></li></ul></div>
+  </div>
+</div></section>
+<section class="w"><div class="wrap">
+  <h2><span class="k y">☺</span>九個我</h2><p class="sd">用 AI 做的公仔形象圖（AI 生成，不是照片）。</p>
+  <div class="figs">${FIGS.map(([f,l])=>`<figure><img src="img/${f}.jpg" alt="AI 生成公仔形象：${l}" loading="lazy"><figcaption>${l}</figcaption></figure>`).join("")}</div>
+</div></section>`;
+
+/* ===== 路由 ===== */
+function render(){
+  const h=(location.hash||"#home").slice(1).split("/");const v=V[h[0]]?h[0]:"home";
+  $("#app").innerHTML=V[v]();
+  $$("nav.main a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  document.title=({home:"曾國正｜美術教師・藝術創作者",teaching:"教學｜曾國正",creation:"創作｜曾國正",talks:"演講｜曾國正",about:"關於我｜曾國正"})[v];
+  if(v==="creation")showSer(Object.keys(SERIES)[0]);
+  const t=h[1]&&document.getElementById(h[1]);
+  if(t)setTimeout(()=>t.scrollIntoView(),0);else window.scrollTo(0,0);
+}
+function showSer(k){
+  const [en,d,w]=SERIES[k];
+  $$(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.ser===k));
+  $("#serbox").innerHTML=`<p class="num" style="letter-spacing:.15em;color:var(--red);font-weight:700">${en}</p><p style="font-size:19px;margin:4px 0 22px;max-width:760px">${d}</p>
+  <div class="works">${w.map(([t,y,slug,img],i)=>`<a class="work" href="${PORT}/works/${slug}/" target="_blank" rel="noopener"><div class="wi wc${i%4}"><span>《${t}》</span><img src="${PORT}/assets/${img}" alt="${t}" loading="lazy" onerror="this.remove()"></div><div class="cap"><b>《${t}》</b><small>${y}・作品頁 ↗</small></div></a>`).join("")}</div>`;
+}
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-ser]");if(s)showSer(s.dataset.ser);
+  const y=e.target.closest("[data-yt]");
+  if(y){const id=y.dataset.yt;y.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" title="YouTube 影片" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><a class="fb" href="https://youtu.be/${id}" target="_blank" rel="noopener" style="z-index:-1">在 YouTube 開啟 ↗</a>`;}
+});
+window.addEventListener("hashchange",render);
+$("#ftSites").innerHTML=[LINKS.portfolio,LINKS.observatory,LINKS.lecture,LINKS.github].map(l=>lk(l,"")).join("");
+$("#ftSocial").innerHTML=[LINKS.igMe,LINKS.igArt,LINKS.fbTeach,LINKS.fbArt,LINKS.ytTeach,LINKS.ytElara].map(l=>lk(l,"")).join("");
+render();
+</script>
+</body>
+</html>
