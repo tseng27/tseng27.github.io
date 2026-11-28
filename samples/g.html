@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>樣本 G｜虛擬美術館</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* 虛擬美術館：往下捲動，鏡頭從館外戶外展區走進館內展廳。白色現代建築＋古典列柱。 */
+:root{--bg:#eef0f3;--glass:#ffffffbf;--ink:#15171c;--mute:#7a7e88;--blue:#2443d6;--red:#d7261e;--s:"Manrope","Noto Sans TC",sans-serif;--c:"Cormorant Garamond","Noto Serif TC",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.7 var(--s);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.tour{height:700vh;position:relative}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.glass{background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid #ffffffd8;border-radius:22px;box-shadow:0 18px 40px -22px #1b2a6b45}
+.nav{position:absolute;left:max(16px,3vw);right:max(16px,3vw);top:16px;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:9px 10px 9px 20px}
+.nav b{font:700 17px "Noto Serif TC",serif;letter-spacing:.1em}.nav b i{font:italic 500 15px var(--c);color:var(--mute);margin-left:8px;letter-spacing:0}
+.nav nav{display:flex;gap:4px}.nav nav a{font-size:13px;font-weight:700;padding:7px 13px;border-radius:99px}.nav nav a.k{background:var(--ink);color:#fff}
+.ch{position:absolute;left:max(16px,3vw);bottom:12vh;z-index:4;max-width:440px;padding:24px 26px;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s;pointer-events:none}
+.ch.on{opacity:1;transform:none;pointer-events:auto}
+.ch .k{font-size:11px;font-weight:800;letter-spacing:.28em;color:var(--blue)}
+.ch h2{font:500 clamp(32px,3.6vw,54px)/1.08 var(--c);margin:8px 0 10px}
+.ch h2 em{color:var(--blue)}
+.ch p{color:#3e4149;font-size:15px}
+.ch .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ch .btns a{font-size:13px;font-weight:700;padding:9px 16px;border-radius:99px;background:var(--ink);color:#fff}
+.ch .btns a.w{background:#fff;color:var(--ink)}
+.intro{left:50%;bottom:auto;top:20vh;transform:translate(-50%,20px);text-align:center;max-width:640px;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.intro.on{transform:translate(-50%,0)}
+.intro h1{font:500 clamp(46px,6vw,96px)/1 var(--c);text-shadow:0 2px 30px #fff}
+.intro h1 em{color:var(--blue)}
+.intro p{margin-top:12px;font-size:16px;color:#2c2f36;text-shadow:0 1px 12px #fff}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:4;font-size:11px;font-weight:800;letter-spacing:.3em;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .5s}
+.cue i{width:1.5px;height:34px;background:linear-gradient(var(--ink),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.label{position:absolute;right:max(16px,3vw);bottom:12vh;z-index:4;width:260px;padding:18px 20px;opacity:0;transition:opacity .5s}
+.label.on{opacity:1}
+.label .k{font-size:11px;font-weight:800;letter-spacing:.24em;color:var(--mute)}
+.label b{display:block;font:700 21px/1.35 "Noto Serif TC",serif;margin-top:6px}
+.label i{font-family:var(--c);font-size:17px;color:var(--mute)}
+.label small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.label a{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;border-bottom:1.5px solid var(--red)}
+.prog{position:absolute;right:max(16px,3vw);top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.prog button{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--mute)}
+.prog button span{opacity:0;transition:opacity .3s}.prog button:hover span,.prog button.on span{opacity:1}
+.prog button i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);transition:all .3s}
+.prog button.on{color:var(--ink)}.prog button.on i{background:var(--ink);transform:scale(1.25)}
+.fb{position:absolute;inset:0;display:none;place-items:center;color:var(--mute)}
+/* after */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1320px;margin:80px auto 0;padding:0 max(16px,3vw)}
+.door{background:#fff;border-radius:32px;padding:32px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .4s,box-shadow .4s}
+.door:hover{transform:translateY(-5px);box-shadow:0 30px 60px -36px #1b2a6b66}
+.door .n{font-family:var(--c);font-style:italic;font-size:20px;color:var(--blue)}
+.door h3{font:900 clamp(40px,4.6vw,64px)/1 var(--s);margin:8px 0 10px}
+.door p{color:var(--mute);max-width:24em}
+footer{text-align:center;padding:100px 20px 60px}
+footer p{font:500 clamp(28px,3.6vw,46px)/1.3 "Noto Serif TC",serif}footer i{font-family:var(--c);font-size:22px;color:var(--mute)}
+@media(max-width:860px){
+ .nav nav a:not(.k){display:none}.nav b i{display:none}
+ .ch{left:12px;right:12px;bottom:14px;max-width:none;padding:18px}.ch h2{font-size:30px}
+ .intro{left:50%;right:auto;top:16vh;width:92%}
+ .label{right:12px;left:auto;top:76px;bottom:auto;width:210px;padding:12px 14px}.label b{font-size:17px}
+ .prog{display:none}
+ .doors{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<section class="tour" id="tour">
+ <div class="sticky">
+  <canvas id="gl" aria-label="虛擬美術館，捲動即可參觀"></canvas><div class="fb" id="fb">此裝置不支援 3D 顯示</div>
+  <header class="nav glass"><b>曾國正<i>Kuo-Cheng Tseng</i></b><nav><a href="#">教學</a><a href="#">創作</a><a href="#">ELARA</a><a class="k" href="#">聯絡</a></nav></header>
+  <div class="ch intro on" data-a="0" data-b=".08"><h1>The <em>Tseng</em><br>Museum</h1><p>曾國正的虛擬美術館。往下捲動，從館外的戶外展區走進展廳。</p></div>
+  <div class="ch glass" data-a=".1" data-b=".34"><span class="k">01 — OUTDOOR</span><h2>戶外展區<br><em>Sculpture Garden</em></h2><p>溫柔巨物與凝形系列：巨大、柔軟、會被時間凝結的物件，放在天空底下。</p></div>
+  <div class="ch glass" data-a=".38" data-b=".52"><span class="k">02 — ENTRANCE</span><h2>穿過列柱<br><em>into the hall.</em></h2><p>古典的列柱，現代的白盒子。藝術教育也是這樣：從傳統出發，走向新的工具。</p></div>
+  <div class="ch glass" data-a=".56" data-b=".84"><span class="k">03 — GALLERY</span><h2>展廳<br><em>The Gallery</em></h2><p>居所、文明與身體。每一件作品，都從一個生活裡的提問開始。</p></div>
+  <div class="ch glass" data-a=".88" data-b="1.1"><span class="k">04 — CONTINUE</span><h2>教學與創作<br><em>two studios.</em></h2><p>看完展覽，繼續看我的課堂與完整作品集。</p><div class="btns"><a href="#">教學 →</a><a class="w" href="#">創作 →</a></div></div>
+  <aside class="label glass" id="label"></aside>
+  <nav class="prog" id="prog" aria-label="導覽段落"></nav>
+  <div class="cue" id="cue">SCROLL<i></i></div>
+ </div>
+</section>
+<section class="doors">
+  <a class="door" href="#"><div><span class="n">I. Teaching</span><h3>教學</h3><p>從學生的學習問題出發，去找方法與工具。課程、成果影片與 12 件自製 AI 教學工具。</p></div></a>
+  <a class="door" href="#"><div><span class="n">II. Creation</span><h3>創作</h3><p>五個作品系列與虛擬女子團體 ELARA。</p></div></a>
+</section>
+<footer><p>你的人生，就是你的藝術品。</p><i>Life is your own work of art.</i></footer>
+<script src="common.js"></script>
+<script src="three.min.js"></script>
+<script>
+const LOCAL=w=>"../img/works/"+w[5].replace(/\.(jpeg|png)$/,".jpg");
+const chs=[...document.querySelectorAll(".ch")];
+const STOPS=[[0,"館外"],[.2,"戶外展區"],[.44,"入口"],[.66,"展廳"],[.95,"出口"]];
+prog.innerHTML=STOPS.map(([p,n])=>`<button data-p="${p}"><span>${n}</span><i></i></button>`).join("");
+prog.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const max=tour.offsetHeight-innerHeight;scrollTo({top:tour.offsetTop+max*b.dataset.p,behavior:"smooth"})});
+let ok=false;try{ok=!!document.createElement("canvas").getContext("webgl")}catch(e){}
+if(!ok||!window.THREE){fb.style.display="grid"}else{
+const wide=()=>innerWidth>=860;
+const R=new THREE.WebGLRenderer({canvas:gl,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,wide()?2:1.5));
+R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=wide();R.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+// sky
+const skyGeo=new THREE.SphereGeometry(200,32,16);const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{},vertexShader:`varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 p;void main(){float h=clamp(p.y*1.4,0.,1.);vec3 c=mix(vec3(.93,.94,.96),vec3(.62,.74,.93),pow(h,.7));gl_FragColor=vec4(c,1.);}`});scene.add(new THREE.Mesh(skyGeo,skyMat));
+scene.fog=new THREE.Fog(0xe9ecf1,40,140);
+const cam=new THREE.PerspectiveCamera(48,1,.1,400);
+scene.add(new THREE.HemisphereLight(0xffffff,0xc9ccd4,.75));scene.add(new THREE.AmbientLight(0xffffff,.12));[-36,-22,-8].forEach(z=>{const l=new THREE.PointLight(0xfff3e0,.45,30,1.8);l.position.set(0,10,z);scene.add(l);});
+const sun=new THREE.DirectionalLight(0xfff6ea,.85);sun.position.set(-30,40,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:1,far:120});scene.add(sun);
+const M=(c,r=.9,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const white=M(0xf4f4f2,.85),stone=M(0xe6e4df,.95),dark=M(0x2a2c31,.6),floorM=M(0xdedfe2,.55);
+function box(w,h,d,mat,x,y,z,sh=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=sh;m.receiveShadow=true;scene.add(m);return m}
+// ground & plaza
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),M(0xd9dcd5,1));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+box(70,.2,90,stone,0,.1,10,false);
+// reflecting pool
+const pool=new THREE.Mesh(new THREE.PlaneGeometry(10,34),new THREE.MeshStandardMaterial({color:0x9fb3cc,roughness:.08,metalness:.6}));pool.rotation.x=-Math.PI/2;pool.position.set(0,.22,30);scene.add(pool);
+box(10.8,.35,.4,stone,0,.2,13);box(10.8,.35,.4,stone,0,.2,47);box(.4,.35,34.8,stone,-5.2,.2,30);box(.4,.35,34.8,stone,5.2,.2,30);
+// museum: white box (z from -40 to 0), width 36, height 12
+const MZ0=-44,MZ1=0,MW=36,MH=12;
+box(MW,.4,MZ1-MZ0,floorM,0,.4,(MZ0+MZ1)/2,false);
+box(.8,MH,MZ1-MZ0,white,-MW/2,MH/2,(MZ0+MZ1)/2);box(.8,MH,MZ1-MZ0,white,MW/2,MH/2,(MZ0+MZ1)/2);box(MW,MH,.8,white,0,MH/2,MZ0);
+// roof with skylight gap
+box(MW+2,1,15,white,0,MH+.5,-7.5-1);box(MW+2,1,15,white,0,MH+.5,MZ0+7.5);box(MW+2,1,8,white,-11,MH+.5,-22);box(MW+2,1,8,white,11,MH+.5,-22);
+// front facade: glass + portico
+const glass=new THREE.MeshStandardMaterial({color:0xcfe0f2,roughness:.05,metalness:.2,transparent:true,opacity:.28});
+const gf=new THREE.Mesh(new THREE.PlaneGeometry(MW,MH),glass);gf.position.set(0,MH/2,0);scene.add(gf);
+box(MW,.6,.3,dark,0,MH-.3,.1);for(let i=-3;i<=3;i++)box(.18,MH,.25,dark,i*5.2,MH/2,.1);
+// doorway gap: remove glass center by darker frame
+box(6,7,.05,new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.0}),0,3.5,.2,false);
+// classical portico
+const colM=M(0xf7f6f2,.7);
+for(let i=0;i<8;i++){const x=-15.75+i*4.5;const sh=new THREE.Mesh(new THREE.CylinderGeometry(.62,.72,10.4,24),colM);sh.position.set(x,5.9,6);sh.castShadow=true;scene.add(sh);
+ box(1.8,.4,1.8,colM,x,.6,6);box(1.9,.45,1.9,colM,x,11.3,6);}
+box(38,1.4,4,colM,0,12.2,6);
+const ped=new THREE.Shape();ped.moveTo(-19.5,0);ped.lineTo(19.5,0);ped.lineTo(0,3.4);ped.lineTo(-19.5,0);
+const pg=new THREE.Mesh(new THREE.ExtrudeGeometry(ped,{depth:3.6,bevelEnabled:false}),colM);pg.position.set(0,12.9,4.2);pg.castShadow=true;scene.add(pg);
+for(let s=0;s<3;s++)box(40-s*1.2,.3,6.6-s*.8,stone,0,.35+s*.3,6.2+s*.1);
+// artworks
+const loader=new THREE.TextureLoader();const arts=[];
+function art(w,x,y,z,ry,size,frame=true,plinth=false){const tex=loader.load(LOCAL(w),t=>{const a=t.image.width/t.image.height;const W=a>=1?size:size*a,H=a>=1?size/a:size;pic.scale.set(W,H,1);fr.scale.set(W+.5,H+.5,1);if(plinth){g.position.y=H/2+2.2;pl.scale.set(W+.6,1,1)}});
+ tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;
+ const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);
+ const fr=new THREE.Mesh(new THREE.BoxGeometry(1,1,.25),frame?M(0x1d1f24,.5):white);fr.position.z=-.14;fr.castShadow=true;g.add(fr);
+ const pic=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshStandardMaterial({map:tex,roughness:.85}));g.add(pic);
+ let pl;if(plinth){pl=box(1,2.2,1.2,white,x,1.1+.2,z-Math.cos(ry)*.3);pl.rotation.y=ry}
+ arts.push({w,pos:new THREE.Vector3(x,y,z),g});return g}
+// outdoor: freestanding on plinths along the pool
+art(WORKS[0],-11,5,34,Math.PI/2*.55,6.2,false,true);
+art(WORKS[6],11,5,26,-Math.PI/2*.55,6,false,true);
+art(WORKS[1],-11,5,18,Math.PI/2*.5,5.2,false,true);
+// interior walls
+art(WORKS[2],-MW/2+.6,5.8,-10,Math.PI/2,7.4);
+art(WORKS[3],MW/2-.6,5.8,-14,-Math.PI/2,6.4);
+art(WORKS[7],-MW/2+.6,5.8,-24,Math.PI/2,6.4);
+art(WORKS[5],MW/2-.6,5.8,-28,-Math.PI/2,7.2);
+art(WORKS[8],0,6,MZ0+.6,0,9);
+art(WORKS[4],-MW/2+.6,5.8,-36,Math.PI/2,5.6);
+// benches
+box(6,.5,1.4,white,0,.9,-18);box(6,.5,1.4,white,0,.9,-32);
+// trees (abstract)
+const treeM=M(0xa9b9a3,1);for(const [x,z,s] of [[-26,30,1],[24,38,1.2],[-28,12,.9],[27,14,1.1],[-22,46,1.3],[30,52,.9]]){const t=new THREE.Mesh(new THREE.SphereGeometry(3*s,20,14),treeM);t.position.set(x,4.2*s,z);t.castShadow=true;scene.add(t);box(.4,3*s,.4,M(0x8a8f86),x,1.5*s,z)}
+// camera path
+const P=v=>new THREE.Vector3(...v);
+const pathPts=[[38,30,85],[22,14,62],[2,4.2,50],[0,3.4,36],[-2,3.2,24],[0,3.2,12],[0,3.4,2],[0,3.4,-8],[2,3.4,-20],[-1,3.4,-30],[0,3.6,-34]].map(P);
+const lookPts=[[0,6,0],[0,5,10],[-8,5,34],[-11,5,34],[11,5,26],[-11,5,18],[0,7,-10],[-17,5.8,-10],[17,5.8,-14],[-17,5.8,-24],[0,6,-44]].map(P);
+const path=new THREE.CatmullRomCurve3(pathPts),look=new THREE.CatmullRomCurve3(lookPts);
+let tgt=0,cur=0,mx=0,my=0;
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<700?62:48;cam.updateProjectionMatrix()}
+addEventListener("resize",resize);resize();
+function onScroll(){const max=tour.offsetHeight-innerHeight;tgt=Math.min(1,Math.max(0,(scrollY-tour.offsetTop)/max));}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+let lastNear=null;
+function ui(p){chs.forEach(c=>c.classList.toggle("on",p>=+c.dataset.a&&p<+c.dataset.b));cue.style.opacity=p>.03?0:1;
+ prog.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",p>=+b.dataset.p&&(i===STOPS.length-1||p<STOPS[i+1][0])));
+ let best=null,bd=1e9;const fwd=new THREE.Vector3();cam.getWorldDirection(fwd);
+ arts.forEach(a=>{const v=a.g.position.clone().sub(cam.position);const d=v.length();if(v.normalize().dot(fwd)>.8&&d<bd){bd=d;best=a}});
+ if(best&&bd<26){if(best!==lastNear){lastNear=best;const w=best.w;label.innerHTML=`<span class="k">NOW VIEWING</span><b>《${w[0]}》</b><i>${w[1]}</i><small>${w[3]}・${w[2]}</small><a href="${href(w)}" target="_blank" rel="noopener">作品頁 ↗</a>`}label.classList.add("on")}else label.classList.remove("on");}
+function tick(){cur+=(tgt-cur)*.07;const p=Math.min(.999,cur);
+ const pos=path.getPointAt(p),lk=look.getPointAt(p);cam.position.copy(pos);cam.position.x+=mx*1.2;cam.position.y-=my*.6;cam.lookAt(lk);
+ ui(p);R.render(scene,cam);requestAnimationFrame(tick)}
+tick();}
+</script>
+</body></html>
