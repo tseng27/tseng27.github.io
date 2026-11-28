@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>曾國正美術館</title>
+<meta name="description" content="曾國正的虛擬美術館：依作品系列分館展出，另有 ELARA 館與教學成果館。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* 多館虛擬美術館：往下捲動跟著導覽走，或切到「自由走動」用拖曳轉頭、點地板走過去。 */
+:root{--bg:#eef0f3;--glass:#ffffffc7;--ink:#15171c;--mute:#70747e;--blue:#2443d6;--red:#d7261e;--s:"Manrope","Noto Sans TC",sans-serif;--c:"Cormorant Garamond","Noto Serif TC",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.7 var(--s);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.tour{position:relative}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#e9ecf1}
+body.free{overflow:hidden}
+body.free .sticky{position:fixed;inset:0;z-index:30;height:100%}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+body.free #gl{touch-action:none;cursor:grab}
+.glass{background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid #ffffffd8;border-radius:22px;box-shadow:0 18px 40px -22px #1b2a6b45}
+.nav{position:absolute;left:max(16px,3vw);right:max(16px,3vw);top:max(14px,env(safe-area-inset-top));z-index:5;display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 20px;gap:10px}
+.nav b{font:700 17px "Noto Serif TC",serif;letter-spacing:.1em;white-space:nowrap}.nav b i{font:italic 500 15px var(--c);color:var(--mute);margin-left:8px;letter-spacing:0}
+.nav nav{display:flex;gap:4px;align-items:center}.nav nav a,.nav nav button{font-size:13px;font-weight:700;padding:7px 13px;border-radius:99px;white-space:nowrap}
+.nav nav .k{background:var(--ink);color:#fff}
+.ch{position:absolute;left:max(16px,3vw);bottom:11vh;z-index:4;max-width:430px;padding:22px 24px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s;pointer-events:none}
+.ch.on{opacity:1;transform:none;pointer-events:auto}
+.ch .k{font-size:11px;font-weight:800;letter-spacing:.26em;color:var(--blue)}
+.ch h2{font:500 clamp(30px,3.4vw,50px)/1.1 var(--c);margin:8px 0 8px}
+.ch h2 em{color:var(--blue)}
+.ch p{color:#3e4149;font-size:14.5px}
+.ch .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ch .btns a,.ch .btns button{font-size:13px;font-weight:700;padding:9px 16px;border-radius:99px;background:var(--ink);color:#fff}
+.ch .btns .w{background:#fff;color:var(--ink)}
+.intro{left:50%;bottom:auto;top:19vh;transform:translate(-50%,16px);text-align:center;width:min(640px,92%);max-width:none;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.intro.on{transform:translate(-50%,0)}
+.intro h1{font:500 clamp(44px,6vw,92px)/1 var(--c);text-shadow:0 2px 30px #fff}
+.intro h1 em{color:var(--blue)}
+.intro p{margin-top:12px;font-size:16px;color:#2c2f36;text-shadow:0 1px 12px #fff}
+.intro .btns{justify-content:center}
+.cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:4;font-size:11px;font-weight:800;letter-spacing:.3em;display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .5s}
+.cue i{width:1.5px;height:34px;background:linear-gradient(var(--ink),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.label{position:absolute;right:max(16px,3vw);bottom:11vh;z-index:4;width:270px;padding:16px 20px;opacity:0;transition:opacity .4s;pointer-events:none}
+.label.on{opacity:1;pointer-events:auto}
+.label .k{font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--mute)}
+.label b{display:block;font:700 20px/1.35 "Noto Serif TC",serif;margin-top:6px}
+.label i{font-family:var(--c);font-size:17px;color:var(--mute)}
+.label small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.label a{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;border-bottom:1.5px solid var(--red)}
+.halls{position:absolute;right:max(16px,3vw);top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.halls button{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--mute)}
+.halls button span{opacity:0;transition:opacity .3s;background:#ffffffcc;padding:2px 8px;border-radius:99px}.halls:hover button span,.halls button.on span{opacity:1}
+.halls button i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);transition:all .3s;flex:none}
+.halls button.on{color:var(--ink)}.halls button.on i{background:var(--ink);transform:scale(1.25)}
+.walk{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:none;align-items:center;gap:10px;padding:8px 8px 8px 18px;font-size:13px;white-space:nowrap}
+body.free .walk{display:flex}
+.walk button{background:var(--ink);color:#fff;font-weight:700;padding:8px 14px;border-radius:99px;font-size:13px}
+body.free .ch,body.free .cue{display:none}
+.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;padding:22px 26px;text-align:center;display:none;max-width:300px}
+.hint.on{display:block}
+.hint b{display:block;font:700 18px "Noto Serif TC",serif;margin-bottom:10px}
+.hint ul{list-style:none;text-align:left;font-size:14px;display:grid;gap:6px}
+.hint li span{display:inline-block;width:26px}
+.hint button{margin-top:14px;background:var(--ink);color:#fff;font-weight:700;padding:8px 18px;border-radius:99px;font-size:13px}
+.ring{position:absolute;z-index:3;width:46px;height:46px;margin:-23px 0 0 -23px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #0003;pointer-events:none;opacity:0;transition:opacity .4s}
+.load{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:#eef0f3;transition:opacity .8s}
+.load.done{opacity:0;pointer-events:none}
+.load div{font:italic 500 22px var(--c);color:var(--mute)}
+.fb{position:absolute;inset:0;display:none;place-items:center;color:var(--mute);z-index:9;background:var(--bg)}
+/* after the tour */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1320px;margin:80px auto 0;padding:0 max(16px,3vw)}
+.door{background:#fff;border-radius:32px;padding:32px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .4s,box-shadow .4s}
+.door:hover{transform:translateY(-5px);box-shadow:0 30px 60px -36px #1b2a6b66}
+.door .n{font-family:var(--c);font-style:italic;font-size:20px;color:var(--blue)}
+.door h3{font:900 clamp(40px,4.6vw,64px)/1 var(--s);margin:8px 0 10px}
+.door p{color:var(--mute);max-width:24em}
+footer{text-align:center;padding:100px 20px 60px}
+footer p{font:500 clamp(28px,3.6vw,46px)/1.3 "Noto Serif TC",serif}footer i{font-family:var(--c);font-size:22px;color:var(--mute)}
+@media(max-width:860px){
+ .nav{padding:6px 6px 6px 14px}.nav b{font-size:15px}.nav b i{display:none}.nav nav a:not(.k){display:none}.nav nav a,.nav nav button{padding:6px 11px;font-size:12px}
+ .ch{left:12px;right:12px;bottom:12px;max-width:none;padding:16px 18px}.ch h2{font-size:28px}.ch p{font-size:13.5px}
+ .intro{top:15vh;left:50%;right:auto;width:92%}
+ .label{right:12px;left:auto;top:70px;bottom:auto;width:200px;padding:10px 13px}.label b{font-size:16px}.label i{font-size:15px}
+ .halls{top:auto;bottom:auto;right:10px;top:46%;gap:9px}.halls button span{display:none}
+ .doors{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<section class="tour" id="tour">
+ <div class="sticky">
+  <canvas id="gl" aria-label="虛擬美術館：捲動跟著導覽，或切換自由走動"></canvas>
+  <div class="ring" id="ring"></div>
+  <div class="fb" id="fb">這個裝置無法顯示 3D，請改看下方的教學與創作頁。</div>
+  <div class="load" id="load"><div>The Tseng Museum…</div></div>
+  <header class="nav glass"><b>曾國正<i>Kuo-Cheng Tseng</i></b><nav><a href="#">教學</a><a href="#">創作</a><a href="#">演講</a><button class="k" id="freeBtn">自由走動</button></nav></header>
+  <div id="chs"></div>
+  <aside class="label glass" id="label"></aside>
+  <nav class="halls" id="halls" aria-label="展館"></nav>
+  <div class="cue" id="cue">SCROLL<i></i></div>
+  <div class="walk glass" id="walk"><span id="walkTip">拖曳轉頭・點地板走過去</span><button id="exitBtn">回到導覽</button></div>
+  <div class="hint glass" id="hint"><b>自由走動</b><ul id="hintList"></ul><button id="hintOk">開始</button></div>
+ </div>
+</section>
+<section class="doors">
+  <a class="door" href="#"><div><span class="n">I. Teaching</span><h3>教學</h3><p>從學生的學習問題出發，去找方法與工具。課程、成果影片與 12 件自製 AI 教學工具。</p></div></a>
+  <a class="door" href="#"><div><span class="n">II. Creation</span><h3>創作</h3><p>五個作品系列與虛擬女子團體 ELARA。</p></div></a>
+</section>
+<footer><p>你的人生，就是你的藝術品。</p><i>Life is your own work of art.</i></footer>
+<script src="three.min.js"></script>
+<script src="RoomEnvironment.js"></script>
+<script src="stereo.js"></script>
+<script>
+/* ---------- 內容：館別與展品（作品圖與年代取自作品集網站） ---------- */
+const PORT="https://tseng-kuo-cheng-art.tseng27.chatgpt.site";
+const W=(t,en,y,slug,file)=>({t,en,meta:y,src:"../img/works/"+file,href:PORT+"/works/"+slug+"/"});
+const HALLS=[
+ {n:"01",zh:"凝形・自然",en:"Condensation — Nature",wall:0xc9d5dd,ink:"#1c2a36",
+  d:"冰、花與消逝的風景將時間凝結成可感的尺度，邀請觀者以身體進入自然的脆弱。",
+  items:[W("冰原的記憶","Memory of the Ice Field","2023–24","ice-field-memory","portfolio-8.jpg"),W("冰凍的過往","Frozen Past","約 2023–24","frozen-past","portfolio-5.jpg"),W("永恆的美麗","Eternal Beauty","約 2023–24","eternal-beauty","portfolio-6.jpg"),W("消逝的風景","Vanishing Landscape","約 2023–24","vanishing-landscape","portfolio-7.jpg")]},
+ {n:"02",zh:"溫柔巨物",en:"Soft Monuments",wall:0xe8d5c9,ink:"#3a241b",
+  d:"針織、絨毛與共生動物，把紀念性的尺度轉為安撫與停留的空間。",
+  items:[W("幸福樂園","Happiness Paradise","2024","happiness-paradise","happiness-paradise.jpg"),W("沉睡的巨貓","Sleeping Giant Cat","2025","sleeping-giant-cat","sleeping-giant-cat.jpg")]},
+ {n:"03",zh:"居所・記憶・身份",en:"Dwelling / Memory / Identity",wall:0xcdd5c3,ink:"#1f2a1c",
+  d:"居所既保存生活記憶，也可能取代面孔、塑造身份；家與制度成為彼此交疊的結構。",
+  items:[W("居所的記憶","Memory of Dwelling","2024","dwelling-memory","dwelling.jpg"),W("無面之人","The Faceless Ones","2025","faceless-ones","faceless-ones.jpg")]},
+ {n:"04",zh:"文明・集體記憶",en:"Civilization / Collective Memory",wall:0x30343b,ink:"#ffffff",
+  d:"從個人的痕跡走向集體身影與文明流變，森林、巨像與移動的形體承載共同記憶。",
+  items:[W("戰爭之後的孩子","Child After War","2026","child-after-war","child-after-war.jpg"),W("墨・林","Ink Forest","2026","ink-forest","ink-forest.jpg"),W("游動的文明","Civilization in Motion","2026","civilization-in-motion","civilization-in-motion.jpg")]},
+ {n:"05",zh:"身體・存在",en:"Body / Existence",wall:0xdcc6b8,ink:"#3b2418",
+  d:"以膜與呼吸呈現身體的邊界，追問存在如何被感覺、遮蔽，又再次浮現。",
+  items:[W("膜之息","Breath of Membrane","2026","membrane","membrane.jpg")]},
+ {n:"06",zh:"ELARA",en:"Virtual Girl Group",wall:0xd9d1e8,ink:"#2a2140",
+  d:"虛擬女子團體。五位成員的角色、歌曲、影像與敘事，都由我和 AI 協作完成。",
+  items:["HANA","MIA","ZOE","LENA","CHLOE"].map(m=>({t:m,en:"ELARA member",meta:"ELARA 官方形象",src:"../img/elara-"+m.toLowerCase()+".jpg",href:"https://www.instagram.com/elara5girls/"}))},
+ {n:"07",zh:"教學成果",en:"Teaching",wall:0x2443d6,ink:"#ffffff",
+  d:"從學生的學習問題出發，去找方法與工具：VR、平板、AR、學習牆與自製 AI 教學工具。",
+  items:[
+   {t:"紙盒 VR 看藝術",en:"Cardboard VR",meta:"美術課・臉部已模糊",src:"../img/vr-5.jpg"},
+   {t:"平板看名畫",en:"Google Arts & Culture",meta:"美術課",src:"../img/tablet-1.jpg"},
+   {t:"SketchAR 輔助繪圖",en:"AR Drawing",meta:"美術課",src:"../img/sketchar-1.jpg"},
+   {t:"名畫動起來學習牆",en:"Padlet Wall",meta:"學生姓名已模糊",src:"../img/sensory-padlet.jpg"},
+   {t:"校園公共藝術學習單",en:"Public Art Worksheet",meta:"學習單範例",src:"../img/public-art-worksheet.jpg"},
+   {t:"AURA FRAME",en:"Local AI Studio",meta:"自製 AI 教學工具",src:"../img/tool-aura.jpg"}]}
+];
+/* ---------- 建築尺寸 ---------- */
+const BW=26,BH=10,LOBBY=14,RD=19,DOOR=5,DOORH=6.4,EYE=3.3;
+const roomZ0=i=>-LOBBY-i*RD, roomZ1=i=>-LOBBY-(i+1)*RD, BEND=roomZ1(HALLS.length-1);
+/* ---------- 導覽段落（文字卡）與停點 ---------- */
+const chs=[];
+chs.push(`<div class="ch intro on" data-s="0"><h1>The <em>Tseng</em><br>Museum</h1><p>曾國正的虛擬美術館，依作品系列分成七個展館。往下捲動跟著導覽走，或按「自由走動」自己逛。</p><div class="btns"><button class="w" data-free>自由走動</button></div></div>`);
+chs.push(`<div class="ch glass" data-s="1"><span class="k">ENTRANCE</span><h2>歡迎光臨<br><em>Welcome.</em></h2><p>入口的立牌是我的立體相片，走過時人會從畫面浮出來。穿過古典列柱，進入白色的展館。</p></div>`);
+chs.push(`<div class="ch glass" data-s="2"><span class="k">LOBBY</span><h2>大廳<br><em>Seven halls.</em></h2><p>五個作品系列、ELARA 與教學成果，一個主題一間展館。右側的圓點可以直接跳館。</p></div>`);
+HALLS.forEach((h,i)=>chs.push(`<div class="ch glass" data-s="${3+i}"><span class="k">HALL ${h.n}</span><h2>${h.zh}<br><em>${h.en}</em></h2><p>${h.d}</p></div>`));
+chs.push(`<div class="ch glass" data-s="${3+HALLS.length}"><span class="k">THANK YOU</span><h2>教學與創作<br><em>two studios.</em></h2><p>看完展覽，繼續看我的課堂與完整作品集。</p><div class="btns"><a href="#">教學 →</a><a class="w" href="#">創作 →</a></div></div>`);
+document.getElementById("chs").innerHTML=chs.join("");
+const chEls=[...document.querySelectorAll(".ch")];
+halls.innerHTML=[["入口",1],["大廳",2],...HALLS.map((h,i)=>[h.n+" "+h.zh,3+i])].map(([n,s])=>`<button data-s="${s}"><span>${n}</span><i></i></button>`).join("");
+
+let ok=false;try{ok=!!document.createElement("canvas").getContext("webgl")}catch(e){}
+if(!ok||!window.THREE){fb.style.display="grid";load.classList.add("done");tour.style.height="100vh"}else{
+const small=()=>Math.min(innerWidth,innerHeight)<700;
+const R=new THREE.WebGLRenderer({canvas:gl,antialias:true,powerPreference:"high-performance"});
+R.setPixelRatio(Math.min(devicePixelRatio,small()?1.5:2));
+R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.82;
+R.shadowMap.enabled=!small();R.shadowMap.type=THREE.PCFSoftShadowMap;R.physicallyCorrectLights=false;
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(50,1,.1,500);
+const aniso=Math.min(8,R.capabilities.getMaxAnisotropy());
+const loader=new THREE.TextureLoader();
+/* ---------- 程序化材質：木地板、牆面、石材 ---------- */
+function canvasTex(w,h,draw,rep){const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=aniso;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const woodTex=canvasTex(1024,1024,(g,w,h)=>{const rows=8,ph=h/rows;for(let r=0;r<rows;r++){let x=-rnd(0,w*.6);while(x<w){const L=rnd(w*.35,w*.7),l=rnd(58,70),hue=rnd(30,36),sat=rnd(28,38);g.fillStyle=`hsl(${hue},${sat}%,${l}%)`;g.fillRect(x,r*ph,L,ph);
+ for(let k=0;k<26;k++){g.strokeStyle=`hsla(${hue-4},${sat}%,${l-rnd(6,14)}%,${rnd(.08,.22)})`;g.lineWidth=rnd(.6,2.2);g.beginPath();const y0=r*ph+rnd(2,ph-2);g.moveTo(x,y0);for(let s=1;s<=8;s++)g.lineTo(x+L*s/8,y0+Math.sin(s*rnd(.5,1.2))*rnd(1,4));g.stroke()}
+ g.fillStyle="rgba(60,40,25,.35)";g.fillRect(x,r*ph,2,ph);x+=L}g.fillStyle="rgba(60,40,25,.4)";g.fillRect(0,r*ph,w,2)}},[3,3]);
+const plasterTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle="#f4f2ed";g.fillRect(0,0,w,h);for(let i=0;i<9000;i++){const v=rnd(-14,10);g.fillStyle=`rgba(${v<0?0:255},${v<0?0:255},${v<0?0:255},${Math.abs(v)/255})`;g.fillRect(rnd(0,w),rnd(0,h),rnd(1,3),rnd(1,3))}},[4,2]);
+const stoneTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle="#e2e0da";g.fillRect(0,0,w,h);for(let i=0;i<14000;i++){const v=rnd(0,26);g.fillStyle=`rgba(${v<13?90:255},${v<13?88:255},${v<13?84:255},${rnd(.03,.12)})`;g.fillRect(rnd(0,w),rnd(0,h),rnd(1,2.5),rnd(1,2.5))}g.strokeStyle="rgba(120,116,108,.35)";g.lineWidth=2;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(0,i*h/4);g.lineTo(w,i*h/4);g.stroke();g.beginPath();g.moveTo(i*w/4,0);g.lineTo(i*w/4,h);g.stroke()}},[12,12]);
+const M=(o)=>new THREE.MeshStandardMaterial(o);
+const wallM=M({color:0xffffff,map:plasterTex,roughness:.93,envMapIntensity:.45});
+const woodM=M({map:woodTex,roughness:.42,metalness:0,envMapIntensity:.9});
+const stoneM=M({map:stoneTex,roughness:.88});
+const whiteM=M({color:0xf6f5f1,roughness:.7});
+const darkM=M({color:0x1d1f24,roughness:.45,metalness:.2});
+const ceilM=M({color:0xfbfbf9,roughness:.95});
+const glowM=new THREE.MeshBasicMaterial({color:0xfff8ee});
+function box(w,h,d,mat,x,y,z,o={}){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=!!o.cast;m.receiveShadow=o.recv!==false;(o.parent||scene).add(m);return m}
+/* ---------- 天空、地面、陽光 ---------- */
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(300,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:`varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 p;void main(){float h=clamp(p.y*1.3,0.,1.);vec3 c=mix(vec3(.92,.93,.95),vec3(.55,.69,.92),pow(h,.65));gl_FragColor=vec4(c,1.);}`})));
+scene.fog=new THREE.Fog(0xe6e9ee,60,230);
+scene.add(new THREE.HemisphereLight(0xf2f5ff,0xb9b2a6,.35));
+const sun=new THREE.DirectionalLight(0xfff1df,1.1);sun.position.set(-40,60,50);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;
+Object.assign(sun.shadow.camera,{left:-50,right:50,top:50,bottom:-30,near:1,far:200});scene.add(sun);scene.add(sun.target);
+const grass=M({color:0xb7c2a8,roughness:1});const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),grass);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const plaza=new THREE.Mesh(new THREE.PlaneGeometry(64,70),stoneM);plaza.rotation.x=-Math.PI/2;plaza.position.set(0,.02,36);plaza.receiveShadow=true;scene.add(plaza);
+const pool=new THREE.Mesh(new THREE.PlaneGeometry(9,30),M({color:0x7f97b4,roughness:.05,metalness:.7}));pool.rotation.x=-Math.PI/2;pool.position.set(0,.06,42);scene.add(pool);
+[[9.8,.3,.4,0,.15,26.8],[9.8,.3,.4,0,.15,57.2],[.4,.3,30.8,-4.7,.15,42],[.4,.3,30.8,4.7,.15,42]].forEach(a=>box(...a.slice(0,3),stoneM,...a.slice(3)));
+const treeM=M({color:0x93a487,roughness:1}),trunkM=M({color:0x7b766c,roughness:1});
+for(const [x,z,s] of [[-24,22,1],[23,30,1.2],[-27,46,1.1],[26,50,.9],[-20,62,1.3],[30,14,1],[-34,6,1.2],[35,-10,1.1],[-36,-30,1.3],[36,-50,1],[-35,-80,1.2],[34,-100,1.1]]){const t=new THREE.Mesh(new THREE.IcosahedronGeometry(3.2*s,2),treeM);t.position.set(x,4.6*s,z);t.castShadow=true;scene.add(t);box(.45,3.4*s,.45,trunkM,x,1.7*s,z,{cast:true})}
+/* ---------- 建築：長形白盒子＋古典門廊 ---------- */
+const BL=-BEND, midZ=BEND/2;
+box(BW+1.2,.35,BL,woodM,0,.17,midZ,{recv:true});           // 室內木地板
+woodTex.repeat.set(BW/6,BL/6);
+box(.6,BH,BL,wallM,-BW/2-.3,BH/2,midZ);box(.6,BH,BL,wallM,BW/2+.3,BH/2,midZ);box(BW+1.2,BH,.6,wallM,0,BH/2,BEND-.3);
+const roof=box(BW+3,1,BL+1,whiteM,0,BH+.5,midZ,{cast:true});
+const ceil=new THREE.Mesh(new THREE.PlaneGeometry(BW+1.2,BL),ceilM);ceil.rotation.x=Math.PI/2;ceil.position.set(0,BH-.02,midZ);scene.add(ceil);
+// 踢腳板
+box(.08,.32,BL,darkM,-BW/2+.02,.5,midZ,{recv:false});box(.08,.32,BL,darkM,BW/2-.02,.5,midZ,{recv:false});
+// 正立面：玻璃＋門
+const glassM=M({color:0xdbe7f3,roughness:.04,metalness:.1,transparent:true,opacity:.22,envMapIntensity:1.4});
+const facade=new THREE.Group();scene.add(facade);
+[[-(BW/2+DOOR/2)/2-0.6,BW/2-DOOR/2-1.2],[(BW/2+DOOR/2)/2+0.6,BW/2-DOOR/2-1.2]].forEach(([x,w])=>{const g=new THREE.Mesh(new THREE.PlaneGeometry(w+1.2,BH),glassM);g.position.set(x,BH/2,0);facade.add(g)});
+const tr=new THREE.Mesh(new THREE.PlaneGeometry(DOOR+.4,BH-DOORH),glassM);tr.position.set(0,DOORH+(BH-DOORH)/2,0);facade.add(tr);
+for(let i=-3;i<=3;i++)if(i!==0)box(.16,BH,.2,darkM,i*BW/6.6,BH/2,0,{recv:false});
+box(BW+1.2,.3,.25,darkM,0,DOORH,0,{recv:false});box(.2,DOORH,.25,darkM,-DOOR/2,DOORH/2,0,{recv:false});box(.2,DOORH,.25,darkM,DOOR/2,DOORH/2,0,{recv:false});
+// 古典門廊
+const colM=M({color:0xf7f5ef,roughness:.6});
+for(let i=0;i<6;i++){const x=-12.5+i*5;if(Math.abs(x)<3)continue;const c=new THREE.Mesh(new THREE.CylinderGeometry(.58,.68,BH+.6,28),colM);c.position.set(x,BH/2+.6,6);c.castShadow=true;c.receiveShadow=true;scene.add(c);
+ for(let f=0;f<20;f++){} box(1.6,.36,1.6,colM,x,.55,6,{cast:true});box(1.7,.4,1.7,colM,x,BH+1.1,6,{cast:true});}
+for(const x of [-2.5,2.5]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.58,.68,BH+.6,28),colM);c.position.set(x*1.7,BH/2+.6,6);c.castShadow=true;scene.add(c);box(1.6,.36,1.6,colM,x*1.7,.55,6,{cast:true});box(1.7,.4,1.7,colM,x*1.7,BH+1.1,6,{cast:true})}
+box(30,1.3,3.8,colM,0,BH+1.95,5.8,{cast:true});
+const ped=new THREE.Shape();ped.moveTo(-15.5,0);ped.lineTo(15.5,0);ped.lineTo(0,3);ped.lineTo(-15.5,0);
+const pg=new THREE.Mesh(new THREE.ExtrudeGeometry(ped,{depth:3.4,bevelEnabled:false}),colM);pg.position.set(0,BH+2.6,4.1);pg.castShadow=true;scene.add(pg);
+for(let s=0;s<3;s++)box(32-s*1.2,.3,6.6-s*.8,stoneM,0,.15+s*.3,6.2+s*.1,{cast:true});
+// 館名
+function textTex(w,h,draw){const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");draw(g,w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=aniso;return t}
+const texts=[];// 字型載入後重畫
+function textPlane(w,h,pxw,pxh,draw,parent,pos,ry=0){const mat=new THREE.MeshBasicMaterial({transparent:true,toneMapped:false,map:textTex(pxw,pxh,draw)});const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.copy(pos);m.rotation.y=ry;(parent||scene).add(m);texts.push(()=>{mat.map.dispose();mat.map=textTex(pxw,pxh,draw);mat.needsUpdate=true});return m}
+textPlane(16,1.4,1600,140,(g,w,h)=>{g.fillStyle="#4a4d55";g.font="600 92px 'Cormorant Garamond'";g.textAlign="center";g.textBaseline="middle";g.fillText("THE  TSENG  MUSEUM",w/2,h/2)},null,new THREE.Vector3(0,BH+1.95,7.75));
+/* ---------- 展牆工具 ---------- */
+const items=[];// 所有可點的展品
+function lightWash(parent,w,h){// 投射燈在牆上的光暈
+ const t=textTex(256,256,(g,W2,H2)=>{const r=g.createRadialGradient(W2/2,H2*.42,4,W2/2,H2*.5,W2*.55);r.addColorStop(0,"rgba(255,236,205,.55)");r.addColorStop(.55,"rgba(255,236,205,.18)");r.addColorStop(1,"rgba(255,236,205,0)");g.fillStyle=r;g.fillRect(0,0,W2,H2)});
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w*1.9,h*1.9+2),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));m.position.set(0,.6,.02);parent.add(m)}
+function spot(parent,x,y,z){// 天花板軌道燈（造型）
+ const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
+ const c=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,.55,16),darkM);c.rotation.x=Math.PI/2.6;g.add(c);
+ const lens=new THREE.Mesh(new THREE.CircleGeometry(.15,16),glowM);lens.position.set(0,-.12,.25);lens.rotation.x=-.7;g.add(lens)}
+function hang(it,x,y,z,ry,maxW,maxH,plaqueSide=1){
+ const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);
+ const fr=new THREE.Mesh(new THREE.BoxGeometry(1,1,.14),darkM);fr.position.z=.07;fr.castShadow=true;g.add(fr);
+ const mat=new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false});const pic=new THREE.Mesh(new THREE.PlaneGeometry(1,1),mat);pic.position.z=.145;g.add(pic);
+ const mount=new THREE.Mesh(new THREE.PlaneGeometry(1,1),M({color:0xfbfaf7,roughness:.9}));mount.position.z=.142;g.add(mount);
+ lightWash(g,maxW,maxH);
+ const pl=new THREE.Group();g.add(pl);
+ loader.load(it.src,t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=aniso;mat.map=t;mat.needsUpdate=true;const a=t.image.width/t.image.height;let w=maxW,h=w/a;if(h>maxH){h=maxH;w=h*a}
+  pic.scale.set(w,h,1);mount.scale.set(w+.5,h+.5,1);fr.scale.set(w+.8,h+.8,1);pl.position.set(plaqueSide*(w/2+1.35),-(h/2)+.45,.03)});
+ textPlane(1.5,.75,600,300,(c,w,h)=>{c.fillStyle="#fbfaf6";c.fillRect(0,0,w,h);c.fillStyle="#1d1f24";c.font="700 54px 'Noto Serif TC'";c.fillText(it.t.length>9?it.t.slice(0,9)+"…":it.t,34,92);c.font="italic 500 40px 'Cormorant Garamond'";c.fillStyle="#555a63";c.fillText(it.en,34,160);c.font="500 32px 'Noto Sans TC'";c.fillText(it.meta,34,232)},pl,new THREE.Vector3(0,0,0));
+ const n=new THREE.Vector3(Math.sin(ry),0,Math.cos(ry));
+ items.push({it,g,pic,pos:new THREE.Vector3(x,y,z),n});return g}
+function bench(x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);box(4.2,.22,1.3,M({color:0x8a6a4c,roughness:.5}),0,1.15,0,{parent:g,cast:true});box(.18,.95,1.1,darkM,-1.8,.6,0,{parent:g});box(.18,.95,1.1,darkM,1.8,.6,0,{parent:g})}
+/* ---------- 大廳 ---------- */
+// 大廳與一館之間的隔牆（有門洞）
+function partition(z,color){const side=(BW-DOOR)/2,m=M({color,roughness:.92,map:plasterTex,envMapIntensity:.3});
+ box(side,BH,.5,m,-(DOOR/2+side/2),BH/2,z);box(side,BH,.5,m,DOOR/2+side/2,BH/2,z);box(DOOR,BH-DOORH,.5,m,0,DOORH+(BH-DOORH)/2,z);
+ box(.14,DOORH,.62,darkM,-DOOR/2,DOORH/2,z,{recv:false});box(.14,DOORH,.62,darkM,DOOR/2,DOORH/2,z,{recv:false});box(DOOR+.14,.14,.62,darkM,0,DOORH,z,{recv:false});}
+partition(-LOBBY,0xf1efea);
+// 大廳導覽牆（面向入口）
+textPlane(9.4,4.6,1400,690,(g,w,h)=>{g.fillStyle="#1d1f24";g.font="italic 500 64px 'Cormorant Garamond'";g.fillText("Directory",0,70);g.font="700 30px 'Noto Sans TC'";g.fillStyle="#70747e";g.fillText("館內導覽",0,118);
+ HALLS.forEach((hh,i)=>{const y=190+i*70;g.fillStyle="#2443d6";g.font="600 40px 'Cormorant Garamond'";g.fillText(hh.n,0,y);g.fillStyle="#1d1f24";g.font="700 40px 'Noto Serif TC'";g.fillText(hh.zh,90,y);g.fillStyle="#70747e";g.font="italic 500 34px 'Cormorant Garamond'";g.fillText(hh.en,520,y)})},null,new THREE.Vector3(-7.6,4.6,-LOBBY+.3));
+// 接待桌與長椅
+box(6,1.1,1.6,whiteM,7,0.72,-6.5,{cast:true});box(6.2,.08,1.8,woodM,7,1.3,-6.5,{cast:true});
+bench(-6,-6,Math.PI/2);
+/* ---------- 各展館 ---------- */
+HALLS.forEach((h,i)=>{
+ const z0=roomZ0(i),z1=roomZ1(i),zc=(z0+z1)/2;
+ if(i<HALLS.length-1)partition(z1,h.wall);else{box(BW,BH,.5,M({color:h.wall,roughness:.92,map:plasterTex,envMapIntensity:.3}),0,BH/2,z1);
+  textPlane(5,2.4,1000,480,(g,w,hh)=>{g.fillStyle=h.ink;g.textAlign='center';g.font="700 64px 'Noto Serif TC'";g.fillText('人生，就是你的藝術品。',w/2,170);g.font="italic 500 54px 'Cormorant Garamond'";g.globalAlpha=.85;g.fillText('Life is your own work of art.',w/2,270)},null,new THREE.Vector3(0,7.6,z1+.27))}
+ // 標題（後牆左側，面向進門的人）
+ textPlane(8.4,4.4,1260,660,(g,w,hh)=>{g.fillStyle=h.ink;g.font="600 70px 'Cormorant Garamond'";g.fillText("HALL "+h.n,0,80);g.font="900 104px 'Noto Serif TC'";g.fillText(h.zh,0,215);g.font="italic 500 58px 'Cormorant Garamond'";g.globalAlpha=.8;g.fillText(h.en,0,295);g.globalAlpha=.85;g.font="500 34px 'Noto Sans TC'";
+  const chars=[...h.d];let line="",y=390;for(const ch of chars){if(g.measureText(line+ch).width>w-40){g.fillText(line,0,y);line="";y+=52}line+=ch}g.fillText(line,0,y)},null,new THREE.Vector3(-(DOOR/2+(BW-DOOR)/4)-.2,5.4,z1+.27));
+ // 軌道燈
+ [-7,0,7].forEach(dz=>{spot(scene,-BW/2+3,BH-.4,zc+dz);spot(scene,BW/2-3,BH-.4,zc+dz)});
+ // 天窗燈片
+ const sky=new THREE.Mesh(new THREE.PlaneGeometry(BW-8,RD-8),glowM);sky.rotation.x=Math.PI/2;sky.position.set(0,BH-.05,zc);scene.add(sky);
+ box(BW-7.6,.12,RD-7.6,whiteM,0,BH-.08,zc,{recv:false}).material=darkM;sky.position.y=BH-.15;
+ // 展品配置
+ const its=h.items,n=its.length,L=-BW/2+.32,Rx=BW/2-.32,backX=DOOR/2+(BW-DOOR)/4;
+ const slots=[];
+ if(n===1)slots.push(["back"]);
+ else if(n<=5){const order=[["back"],["L",0],["R",0],["L",1],["R",1]];const sideN={L:Math.ceil((n-1)/2),R:Math.floor((n-1)/2)};let li=0,ri=0;slots.push(["back"]);for(let k=1;k<n;k++){if(k%2){slots.push(["L",li++,sideN.L])}else slots.push(["R",ri++,sideN.R])}}
+ else{for(let k=0;k<n;k++)slots.push([k<n/2?"L":"R",k<n/2?k:k-Math.ceil(n/2),k<n/2?Math.ceil(n/2):Math.floor(n/2)])}
+ its.forEach((it,k)=>{const s=slots[k];
+  if(s[0]==="back"){hang(it,backX,4.6,z1+.3,0,n===1?7.2:6.4,5.4,-1)}
+  else{const cnt=s[2]||1,span=RD-6,step=span/cnt,zz=z0-3-step/2-s[1]*step,mw=Math.min(6.2,step-2.6),mh=5;
+   if(s[0]==="L")hang(it,L,4.5,zz,Math.PI/2,mw,mh,1);else hang(it,Rx,4.5,zz,-Math.PI/2,mw,mh,1)}});
+ bench(0,zc,0);
+});
+/* ---------- 入口歡迎立牌（2.5D 立體相片） ---------- */
+const ME=makeStereo(THREE,{img:"../img/stereo/intro.jpg",depth:"../img/stereo/intro-depth.png",width:4.6,height:5.75,relief:.75});
+const stand=new THREE.Group();stand.position.set(-6.4,0,15);stand.rotation.y=.38;scene.add(stand);
+ME.position.set(0,4.25,.08);stand.add(ME);
+box(4.9,6.05,.12,darkM,0,4.25,0,{parent:stand,cast:true});box(.14,1.3,.14,darkM,0,.65,-.05,{parent:stand});box(1.6,.12,1,darkM,0,.06,-.05,{parent:stand,cast:true});
+/* ---------- 導覽路線（每個控制點＝一個鏡頭） ---------- */
+const P=(x,y,z)=>new THREE.Vector3(x,y,z);
+const keys=[];// [pos, look, stop]
+keys.push([P(34,26,96),P(0,5,0),0],[P(18,12,70),P(0,5,8),0],[P(2,EYE+.6,46),P(-3,4,15),1],[P(-1,EYE,26),P(-6.4,4.2,15),1],[P(0,EYE,12),P(0,4,-6),1]);
+keys.push([P(0,EYE,2),P(-7.6,4.6,-LOBBY),2],[P(2,EYE,-7),P(0,4,-LOBBY-8),2]);
+HALLS.forEach((h,i)=>{const z0=roomZ0(i),z1=roomZ1(i),zc=(z0+z1)/2,s=3+i;
+ keys.push([P(0,EYE,z0-2.5),P(-3,4.6,z1),s]);
+ keys.push([P(2.5,EYE,zc+2),P(-BW/2,4.4,zc+1),s]);
+ keys.push([P(-2.5,EYE,zc-1),P(BW/2,4.4,zc-2),s]);
+ keys.push([P(-1,EYE,z1+4.5),P(DOOR/2+(BW-DOOR)/4,4.4,z1),s]);});
+keys.push([P(0,EYE+.8,BEND+12.5),P(0,5,BEND),3+HALLS.length]);
+const path=new THREE.CatmullRomCurve3(keys.map(k=>k[0]),false,"centripetal"),look=new THREE.CatmullRomCurve3(keys.map(k=>k[1]),false,"centripetal");
+const NK=keys.length;
+tour.style.height=(NK*55+100)+"vh";
+const stopT=s=>{const i=keys.findIndex(k=>k[2]===s);return Math.max(0,i)/(NK-1)};
+/* ---------- 捲動導覽 ---------- */
+let tgt=0,cur=0,mx=0,my=0;
+function onScroll(){const max=tour.offsetHeight-innerHeight;tgt=Math.min(1,Math.max(0,(scrollY-tour.offsetTop)/max))}
+addEventListener("scroll",onScroll,{passive:true});
+function goStop(s){if(free){const i=keys.findIndex(k=>k[2]===s);const k=keys[Math.min(NK-1,i+1)]||keys[i];walkTo(k[0].x,k[0].z,true);return}
+ const max=tour.offsetHeight-innerHeight;scrollTo({top:tour.offsetTop+max*stopT(s),behavior:"smooth"})}
+halls.addEventListener("click",e=>{const b=e.target.closest("button");if(b)goStop(+b.dataset.s)});
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?66:50;cam.updateProjectionMatrix()}
+addEventListener("resize",resize);resize();
+addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}});
+/* ---------- 自由走動 ---------- */
+let free=false,yaw=0,pitch=0,fx=0,fz=0,walkT=null,keysDown={};
+const fp=new THREE.Vector3();
+const touch=matchMedia("(pointer:coarse)").matches;
+hintList.innerHTML=(touch?[["☝️","拖曳畫面：轉頭看四周"],["👆","點地板：走過去"],["🖼️","點作品：走到作品前"]]:[["🖱️","拖曳：轉頭看四周"],["👆","點地板：走過去"],["⌨️","W A S D／方向鍵：移動"]]).map(([a,b])=>`<li><span>${a}</span>${b}</li>`).join("");
+walkTip.textContent=touch?"拖曳轉頭・點地板走過去":"拖曳轉頭・點地板走過去・WASD 移動";
+function valid(x,z){// 可走範圍：館外廣場＋館內，牆只能從門洞穿過
+ if(z>0.6)return Math.abs(x)<30&&z<70&&!(Math.abs(z-6)<1.1&&Math.abs(x)>2.6&&Math.abs(x)<14);
+ if(z<BEND+1||Math.abs(x)>BW/2-1)return false;
+ if(Math.abs(z)<0.8)return Math.abs(x)<DOOR/2-.5;
+ for(let i=0;i<HALLS.length;i++){const zw=roomZ1(i);if(Math.abs(z-zw)<0.9)return Math.abs(x)<DOOR/2-.6}
+ if(Math.abs(z+LOBBY)<0.9)return Math.abs(x)<DOOR/2-.6;
+ return true}
+function enterFree(){if(free)return;free=true;document.body.classList.add("free");const p=cam.position,d=new THREE.Vector3();cam.getWorldDirection(d);
+ fx=p.x;fz=p.z;if(p.y>EYE+2||!valid(fx,fz)){fx=0;fz=10;yaw=0}else{yaw=Math.atan2(-d.x,-d.z)}pitch=0;fp.set(fx,EYE,fz);
+ let seen=false;try{seen=localStorage.getItem("museumHint")==="1"}catch(e){}if(!seen)hint.classList.add("on");resize()}
+function exitFree(){free=false;walkT=null;document.body.classList.remove("free");hint.classList.remove("on");
+ // 回到導覽時，捲到最接近目前位置的停點
+ let bi=0,bd=1e9;keys.forEach((k,i)=>{const d=k[0].distanceTo(fp);if(d<bd){bd=d;bi=i}});const max=tour.offsetHeight-innerHeight;cur=tgt=bi/(NK-1);scrollTo({top:tour.offsetTop+max*tgt});resize()}
+freeBtn.onclick=()=>free?exitFree():enterFree();exitBtn.onclick=exitFree;
+document.addEventListener("click",e=>{if(e.target.closest("[data-free]"))enterFree()});
+hintOk.onclick=()=>{hint.classList.remove("on");try{localStorage.setItem("museumHint","1")}catch(e){}};
+function walkTo(x,z,teleport){if(teleport){fx=x;fz=z;walkT=null;return}walkT={x,z}}
+let down=null;const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
+gl.addEventListener("pointerdown",e=>{if(!free)return;down={x:e.clientX,y:e.clientY,yaw,pitch,moved:false};gl.setPointerCapture(e.pointerId)});
+gl.addEventListener("pointermove",e=>{if(!free||!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.hypot(dx,dy)>6)down.moved=true;
+ yaw=down.yaw+dx*.0045;pitch=Math.max(-.6,Math.min(.6,down.pitch+dy*.0035))});
+gl.addEventListener("pointerup",e=>{if(!free||!down)return;const wasMove=down.moved;down=null;if(wasMove)return;
+ v2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(v2,cam);
+ const hitA=ray.intersectObjects(items.map(a=>a.pic))[0];
+ if(hitA){const a=items.find(a=>a.pic===hitA.object);const t=a.pos.clone().addScaledVector(a.n,6.5);walkTo(t.x,t.z);walkT.face=Math.atan2(a.n.x,a.n.z);return}
+ const hit=ray.intersectObjects([ground,plaza,scene.children.find(m=>m.material===woodM)].filter(Boolean))[0];
+ if(hit){walkTo(hit.point.x,hit.point.z);ring.style.left=e.clientX+"px";ring.style.top=e.clientY+"px";ring.style.opacity=1;setTimeout(()=>ring.style.opacity=0,500)}});
+addEventListener("keydown",e=>{keysDown[e.key.toLowerCase()]=true;if(e.key==="Escape"&&free)exitFree()});addEventListener("keyup",e=>{keysDown[e.key.toLowerCase()]=false});
+function stepFree(dt){let mvx=0,mvz=0;const f=(keysDown.w||keysDown.arrowup?1:0)-(keysDown.s||keysDown.arrowdown?1:0),st=(keysDown.d?1:0)-(keysDown.a?1:0);
+ if(keysDown.arrowleft)yaw+=dt*1.6;if(keysDown.arrowright)yaw-=dt*1.6;
+ if(f||st){walkT=null;const sp=8*dt;mvx=(-Math.sin(yaw)*f+Math.cos(yaw)*st)*sp;mvz=(-Math.cos(yaw)*f-Math.sin(yaw)*st)*sp}
+ else if(walkT){const dx=walkT.x-fx,dz=walkT.z-fz,d=Math.hypot(dx,dz);if(d<.15){if(walkT.face!==undefined){const fa=walkT.face+Math.PI;let dy=((fa-yaw+Math.PI*3)%(Math.PI*2))-Math.PI;yaw+=dy*Math.min(1,dt*4);if(Math.abs(dy)<.02)walkT=null}else walkT=null}
+  else{const sp=Math.min(d,9*dt);mvx=dx/d*sp;mvz=dz/d*sp;if(walkT.face===undefined){const want=Math.atan2(-dx,-dz);let dy=((want-yaw+Math.PI*3)%(Math.PI*2))-Math.PI;yaw+=dy*Math.min(1,dt*2.5)}}}
+ if(mvx||mvz){if(valid(fx+mvx,fz+mvz)){fx+=mvx;fz+=mvz}else if(valid(fx+mvx,fz)){fx+=mvx}else if(valid(fx,fz+mvz)){fz+=mvz}else walkT=null}
+ fp.lerp(new THREE.Vector3(fx,EYE,fz),.25);cam.position.copy(fp);cam.rotation.set(0,0,0);cam.rotation.order="YXZ";cam.rotation.y=yaw;cam.rotation.x=-pitch*.0+pitch;}
+/* ---------- 介面更新 ---------- */
+let lastNear=null;const fwd=new THREE.Vector3();
+function ui(p){const k=keys[Math.round(p*(NK-1))];let s=k?k[2]:0;
+ if(free){const z=fp.z;s=z>0?1:z>-LOBBY?2:3+Math.min(HALLS.length-1,Math.floor((-LOBBY-z)/RD))}
+ chEls.forEach(c=>c.classList.toggle("on",+c.dataset.s===s&&(s!==0||p<.03)));cue.style.opacity=p>.02?0:1;
+ halls.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.s===s));
+ let best=null,bd=1e9;cam.getWorldDirection(fwd);
+ items.forEach(a=>{const v=a.pos.clone().sub(cam.position);const d=v.length();if(v.normalize().dot(fwd)>.82&&d<bd){bd=d;best=a}});
+ if(best&&bd<16){if(best!==lastNear){lastNear=best;const w=best.it;label.innerHTML=`<span class="k">NOW VIEWING</span><b>${w.href?"《"+w.t+"》":w.t}</b><i>${w.en}</i><small>${w.meta}</small>${w.href?`<a href="${w.href}" target="_blank" rel="noopener">作品頁 ↗</a>`:""}`}label.classList.add("on")}else label.classList.remove("on")}
+/* ---------- 迴圈 ---------- */
+let last=performance.now(),frames=0;
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(free)stepFree(dt);else{cur+=(tgt-cur)*Math.min(1,dt*4.2);const p=Math.min(1,Math.max(0,cur));const pos=path.getPoint(p),lk=look.getPoint(p);cam.position.copy(pos);cam.position.x+=mx*.9;cam.position.y-=my*.5;cam.lookAt(lk);fp.copy(cam.position)}
+ ME.userData.update(cam);
+ sun.position.set(cam.position.x-40,60,cam.position.z+50);sun.target.position.set(cam.position.x,0,cam.position.z);
+ ui(free?0:cur);R.render(scene,cam);if(++frames===3)load.classList.add("done");requestAnimationFrame(tick)}
+onScroll();requestAnimationFrame(tick);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>texts.forEach(f=>f()));
+window.__museum={keys,enterFree,walkTo,HALLS};
+}
+</script>
+</body></html>
