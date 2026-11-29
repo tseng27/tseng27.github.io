@@ -61,7 +61,7 @@ body.free .walk{display:flex}
 @media(max-width:860px){.walk{padding:6px;gap:6px}.walk #walkTip{display:none}.walk button{padding:9px 13px}}
 .walk button{background:var(--ink);color:#fff;font-weight:700;padding:8px 14px;border-radius:99px;font-size:13px}
 body.free .ch,body.free .cue{display:none}
-.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;padding:22px 26px;text-align:center;display:none;max-width:300px}
+.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;padding:22px 26px;text-align:center;display:none;max-width:340px}
 .hint.on{display:block}
 .hint b{display:block;font:700 18px "Noto Serif TC",serif;margin-bottom:10px}
 .hint ul{list-style:none;text-align:left;font-size:14px;display:grid;gap:6px}
@@ -328,8 +328,8 @@ let free=false,yaw=0,pitch=0,fx=0,fz=0,walkT=null,keysDown={};
 const fp=new THREE.Vector3();
 const touch=matchMedia("(pointer:coarse)").matches;
 if(touch)document.body.classList.add("touch");
-hintList.innerHTML=(touch?[["👆","手指按住畫面往上滑＝前進，往下滑＝後退"],["↔️","同時左右滑＝轉彎"],["›","「下一件」：自動走到下一件作品"]]:[["🖱️","拖曳：轉頭看四周"],["👆","點地板：走過去"],["⌨️","W A S D／方向鍵：移動"]]).map(([a,b])=>`<li><span>${a}</span>${b}</li>`).join("");
-walkTip.textContent=touch?"上滑前進・下滑後退・左右轉彎":"拖曳轉頭・點地板走過去・WASD 移動";
+hintList.innerHTML=(touch?[["👆","手指按住畫面往上滑＝前進，往下滑＝後退"],["↔️","同時左右滑＝轉彎"],["›","「下一件」：自動走到下一件作品"]]:[["🖱️","左鍵拖曳：旋轉視角"],["✋","右鍵拖曳：平移（像拖著地板移動）"],["⚙️","滾輪：前進／後退"],["👆","點地板或作品：自動走過去"],["⌨️","方向鍵或 WASD 也可以"]]).map(([a,b])=>`<li><span>${a}</span>${b}</li>`).join("");
+walkTip.textContent=touch?"上滑前進・下滑後退・左右轉彎":"左鍵旋轉・右鍵平移・滾輪前後・點地板走過去";
 /* 搖桿：上下＝前進後退，左右＝轉身 */
 let jx=0,jy=0,jid=null;const knob=joy.querySelector("i");
 function joyMove(e){const r=joy.getBoundingClientRect();let dx=(e.clientX-r.left-r.width/2)/(r.width/2),dy=(e.clientY-r.top-r.height/2)/(r.height/2);const L=Math.hypot(dx,dy);if(L>1){dx/=L;dy/=L}jx=dx;jy=dy;knob.style.transform=`translate(${dx*32}px,${dy*32}px)`}
@@ -353,29 +353,37 @@ function valid(x,z){// 可走範圍：館外廣場＋館內，牆只能從門洞
  return true}
 function enterFree(){if(free)return;free=true;freeBtn.textContent="回到導覽";document.body.classList.add("free");const p=cam.position,d=new THREE.Vector3();cam.getWorldDirection(d);
  fx=p.x;fz=p.z;if(p.y>EYE+2||!valid(fx,fz)){fx=0;fz=10;yaw=0}else{yaw=Math.atan2(-d.x,-d.z)}pitch=0;fp.set(fx,EYE,fz);
- let seen=false;try{seen=localStorage.getItem("museumHint")==="1"}catch(e){}if(!seen)hint.classList.add("on");resize()}
+ let seen=false;try{seen=localStorage.getItem("museumHint3")==="1"}catch(e){}if(!seen)hint.classList.add("on");resize()}
 function exitFree(){free=false;freeBtn.textContent="自由走動";walkT=null;document.body.classList.remove("free");hint.classList.remove("on");
  // 回到導覽時，捲到最接近目前位置的停點
  let bi=0,bd=1e9;keys.forEach((k,i)=>{const d=k[0].distanceTo(fp);if(d<bd){bd=d;bi=i}});const max=tour.offsetHeight-innerHeight;cur=tgt=bi/(NK-1);scrollTo({top:tour.offsetTop+max*tgt});resize()}
 freeBtn.onclick=()=>free?exitFree():enterFree();exitBtn.onclick=exitFree;
 document.addEventListener("click",e=>{if(e.target.closest("[data-free]"))enterFree()});
-hintOk.onclick=()=>{hint.classList.remove("on");try{localStorage.setItem("museumHint","1")}catch(e){}};
+hintOk.onclick=()=>{hint.classList.remove("on");try{localStorage.setItem("museumHint3","1")}catch(e){}};
 function walkTo(x,z,teleport){if(teleport){fx=x;fz=z;walkT=null;route=[];return}planTo(x,z)}
 let down=null,dragF=0;const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
-gl.addEventListener("pointerdown",e=>{if(!free)return;down={x:e.clientX,y:e.clientY,yaw,pitch,moved:false};gl.setPointerCapture(e.pointerId)});
+gl.addEventListener("pointerdown",e=>{if(!free)return;down={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,yaw,pitch,moved:false,btn:e.button,touch:e.pointerType==="touch"};gl.setPointerCapture(e.pointerId)});
+gl.addEventListener("contextmenu",e=>{if(free)e.preventDefault()});
 gl.addEventListener("pointermove",e=>{if(!free||!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.hypot(dx,dy)>6)down.moved=true;
- if(e.pointerType==="touch"){yaw=down.yaw-dx*.005;if(down.moved){dragF=Math.max(-1,Math.min(1,-dy/70));if(Math.abs(dragF)>.12){walkT=null;route=[]}}}else{yaw=down.yaw+dx*.0045;pitch=Math.max(-.6,Math.min(.6,down.pitch+dy*.0035))}});
+ if(down.touch){yaw=down.yaw-dx*.005;if(down.moved){dragF=Math.max(-1,Math.min(1,-dy/70));if(Math.abs(dragF)>.12){walkT=null;route=[]}}}
+ else if(down.btn===2||down.btn===1){/* 右鍵（或中鍵）拖曳：平移，像拖著地板走 */const ddx=e.clientX-down.lx,ddy=e.clientY-down.ly;down.lx=e.clientX;down.ly=e.clientY;walkT=null;route=[];
+  const k=.035,rx=Math.cos(yaw),rz=-Math.sin(yaw),fwx=-Math.sin(yaw),fwz=-Math.cos(yaw);const mx2=(-ddx*rx+ddy*fwx)*k,mz2=(-ddx*rz+ddy*fwz)*k;
+  if(valid(fx+mx2,fz+mz2)){fx+=mx2;fz+=mz2}else if(valid(fx+mx2,fz))fx+=mx2;else if(valid(fx,fz+mz2))fz+=mz2}
+ else{/* 左鍵拖曳：旋轉視角 */yaw=down.yaw+dx*.0045;pitch=Math.max(-.6,Math.min(.6,down.pitch+dy*.0035))}});
+/* 滑鼠滾輪：往前滾＝前進，往後滾＝後退 */
+let wheelV=0;gl.addEventListener("wheel",e=>{if(!free)return;e.preventDefault();walkT=null;route=[];wheelV=Math.max(-1,Math.min(1,wheelV-e.deltaY/250))},{passive:false});
 gl.addEventListener("pointercancel",()=>{down=null;dragF=0});
-gl.addEventListener("pointerup",e=>{dragF=0;if(!free||!down)return;const wasMove=down.moved;down=null;if(wasMove)return;
+gl.addEventListener("pointerup",e=>{dragF=0;if(!free||!down)return;const wasMove=down.moved||down.btn!==0;down=null;if(wasMove)return;
  v2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(v2,cam);
  const hitA=ray.intersectObjects(items.map(a=>a.pic))[0];
  if(hitA){const a=items.find(a=>a.pic===hitA.object);const t=a.pos.clone().addScaledVector(a.n,ART_D);curItem=items.indexOf(a);planTo(t.x,t.z,Math.atan2(a.n.x,a.n.z));return}
  const hit=ray.intersectObjects([ground,plaza,scene.children.find(m=>m.material===woodM)].filter(Boolean))[0];
  if(hit){walkTo(hit.point.x,hit.point.z);ring.style.left=e.clientX+"px";ring.style.top=e.clientY+"px";ring.style.opacity=1;setTimeout(()=>ring.style.opacity=0,500)}});
 addEventListener("keydown",e=>{keysDown[e.key.toLowerCase()]=true;if(e.key==="Escape"&&free)exitFree()});addEventListener("keyup",e=>{keysDown[e.key.toLowerCase()]=false});
-function stepFree(dt){let mvx=0,mvz=0;const f=(keysDown.w||keysDown.arrowup?1:0)-(keysDown.s||keysDown.arrowdown?1:0),st=(keysDown.d?1:0)-(keysDown.a?1:0);
- if(keysDown.arrowleft)yaw+=dt*1.6;if(keysDown.arrowright)yaw-=dt*1.6;
- const jf=Math.abs(jy)>.18?-jy:Math.abs(dragF)>.12?dragF:0,jt=Math.abs(jx)>.18?jx:0;yaw-=jt*dt*1.9;
+function stepFree(dt){let mvx=0,mvz=0;const f=(keysDown.w||keysDown.arrowup?1:0)-(keysDown.s||keysDown.arrowdown?1:0),st=0;
+ if(keysDown.arrowleft||keysDown.a)yaw+=dt*1.8;if(keysDown.arrowright||keysDown.d)yaw-=dt*1.8;
+ wheelV*=Math.pow(.02,dt);if(Math.abs(wheelV)<.05)wheelV=0;
+ const jf=Math.abs(jy)>.18?-jy:Math.abs(dragF)>.12?dragF:wheelV,jt=Math.abs(jx)>.18?jx:0;yaw-=jt*dt*1.9;
  if(f||st||jf){walkT=null;route=[];const F=f||jf,sp=8*dt*(f?1:Math.min(1,Math.abs(jf)*1.2));mvx=(-Math.sin(yaw)*Math.sign(F)+Math.cos(yaw)*st)*sp;mvz=(-Math.cos(yaw)*Math.sign(F)-Math.sin(yaw)*st)*sp}
  else if(walkT){const dx=walkT.x-fx,dz=walkT.z-fz,d=Math.hypot(dx,dz);if(d<.15){if(walkT.face!==undefined){const fa=walkT.face;let dy=((fa-yaw+Math.PI*3)%(Math.PI*2))-Math.PI;yaw+=dy*Math.min(1,dt*4);if(Math.abs(dy)<.02)walkT=route.shift()||null}else walkT=route.shift()||null}
   else{const sp=Math.min(d,Math.max(9,Math.min(22,(d+(route.length?RD:0))*1.1))*dt);mvx=dx/d*sp;mvz=dz/d*sp;{const want=walkT.face!==undefined&&d<2.5?walkT.face:Math.atan2(-dx,-dz);let dy=((want-yaw+Math.PI*3)%(Math.PI*2))-Math.PI;yaw+=dy*Math.min(1,dt*2.5)}}}
