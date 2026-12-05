@@ -331,7 +331,7 @@ const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/Math.max(1,r
 $('lw').innerHTML=[...'LIVING ART'].map((c,i)=>`<span style="animation-delay:${i*45}ms">${c===' '?'&nbsp;':c}</span>`).join('');
 const first=['whale','rhino','wolf','tiger','elephant','glasswhale','cat','owl','e_group'].map(n=>`img/${n}.jpg`);
 let done=0;const tick=()=>{done++;const p=done/first.length;$('loader').style.setProperty('--lp',p);$('ln').textContent=Math.round(p*100)+'%';if(done===first.length)open()};
-let opened=false;const open=()=>{if(opened)return;opened=true;setTimeout(()=>{$('loader').classList.add('gone');document.body.classList.add('ready');t0=performance.now();setTimeout(()=>$('loader').remove(),1300)},reduce?0:500)};
+let opened=false;const open=()=>{if(opened)return;opened=true;setTimeout(()=>{$('loader').classList.add('gone');document.body.classList.add('ready');t0=performance.now()+(reduce?0:550);setTimeout(()=>$('loader').remove(),1300)},reduce?0:500)};
 first.forEach(s=>{const i=new Image();i.onload=i.onerror=tick;i.src=s});setTimeout(open,4000);
 
 /* manifesto text */
@@ -387,7 +387,7 @@ const rot3=(x,y,z,ax,az)=>{let c=Math.cos(az),s=Math.sin(az);[x,y]=[x*c-y*s,x*s+
 const ringPt=(r,t)=>{let x=Math.cos(t),y=Math.sin(t),z=0;[y,z]=[y*Math.cos(r.tx),y*Math.sin(r.tx)];const c=Math.cos(r.tz),s=Math.sin(r.tz);return[(x*c-y*s)*r.rr,(x*s+y*c)*r.rr,z*r.rr]};
 const nodes=all.map((w,i)=>{const ring=rings[i%3],t=Math.floor(i/3)*Math.PI*2/3+(i%3)*Math.PI*2/9+.3;
 const a=Math.random()*Math.PI*2,b=Math.random()*Math.PI-Math.PI/2;
-return{w,i,ring,t,from:[Math.cos(a)*Math.cos(b)*4,Math.sin(b)*4,Math.sin(a)*Math.cos(b)*4-1.5],delay:.15+i*.11}});
+const D=7+Math.random()*3;return{w,i,ring,t,from:[Math.cos(a)*Math.cos(b)*D,Math.sin(b)*D*.8,Math.sin(a)*Math.cos(b)*D-2],delay:.05+i*.07}});
 $('nodes').innerHTML=nodes.map(n=>`<button class="nd" data-n="${n.i}" aria-label="放大檢視：${n.w[1]}"><span class="ball" style="background-image:url(img/${n.w[0]}.jpg)"></span><img src="img/${n.w[0]}.jpg" alt="${n.w[1]}，${n.w[2]}" draggable="false"><span class="lb">${n.w[1]}<span class="ai">AI 生成影像</span></span></button>`).join('');
 const els=[...document.querySelectorAll('.nd')];
 let R,RX,F,BASE,DPR,CY;
@@ -418,8 +418,16 @@ g.strokeStyle=`rgba(21,21,21,${.16*fade*cl((T-.4)/1.2)})`;g.lineWidth=1;g.stroke
 /* an electron travels each ring */
 const e=proj(ringPt(r,T*.5+r.tz));if(e.vis&&e.k>0){g.beginPath();g.arc(e.x,e.y,3*e.k,0,7);g.fillStyle=`rgba(36,64,216,${.8*fade*cl((T-1)/1)})`;g.fill()}});
 /* place works */
-const P=nodes.map(n=>{const tg=ringPt(n.ring,n.t+(reduce?0:T*n.ring.sp)),u=reduce?1:ease(cl((T-n.delay)/1.6));
-const pos=[lerp(n.from[0],tg[0],u),lerp(n.from[1],tg[1],u),lerp(n.from[2],tg[2],u)];return{n,u,q:proj(pos)}});
+const xo=t=>t>=1?1:1-Math.pow(2,-10*t);/* expo-out: a rush, then a soft landing */
+const P=nodes.map(n=>{const tg=ringPt(n.ring,n.t+(reduce?0:T*n.ring.sp)),lt=(T-n.delay)/1.15,u=reduce?1:xo(cl(lt));
+const at=v=>[lerp(n.from[0],tg[0],v),lerp(n.from[1],tg[1],v),lerp(n.from[2],tg[2],v)];
+const q=proj(at(u));
+/* speed streak behind each incoming work */
+if(!reduce&&lt>0&&lt<.75){const b=proj(at(xo(cl(lt-.2))));if(q.vis&&b.vis&&q.k>0&&b.k>0){const gr=g.createLinearGradient(b.x,b.y,q.x,q.y);gr.addColorStop(0,'rgba(36,64,216,0)');gr.addColorStop(1,`rgba(36,64,216,${.8*(1-lt/.75)})`);
+g.strokeStyle=gr;g.lineWidth=Math.max(1,BASE*sizes[n.i]*q.k*.22);g.lineCap='round';g.beginPath();g.moveTo(b.x,b.y);g.lineTo(q.x,q.y);g.stroke();g.lineCap='butt'}}
+/* landing ripple */
+if(!reduce&&lt>.55&&lt<1.25&&q.vis&&q.k>0){const f=(lt-.55)/.7;g.beginPath();g.arc(q.x,q.y,BASE*sizes[n.i]*q.k*(.55+f*.9),0,7);g.strokeStyle=`rgba(36,64,216,${.45*(1-f)})`;g.lineWidth=1.5;g.stroke()}
+return{n,u,q}});
 /* lines: nucleus to works, and work to work like bonds */
 const C={x:W/2,y:CY};
 P.forEach((a,i)=>{const b=P[(i+3)%P.length],c2=P[(i+1)%P.length];const al=Math.min(a.u,b.u)*fade;
@@ -432,7 +440,7 @@ P.forEach(({n,u,q})=>{const el=els[n.i],ar=n.w[3],bw=BASE*sizes[n.i],bh=bw,k=q.k
 if(!q.vis||u<=0){el.style.opacity=0;el.style.visibility='hidden';return}el.style.visibility='';
 el.style.width=bw+'px';el.style.height=bh+'px';
 el.style.transform=`translate3d(${(q.x-bw*k/2).toFixed(1)}px,${(q.y-bh*k/2).toFixed(1)}px,0) scale(${k.toFixed(3)})`;
-el.style.opacity=(cl(u*1.4)*cl(.35+k*.55)*(1-cl((k-2.2)/1.2))).toFixed(3);
+el.style.opacity=(cl(u*3)*cl(.35+k*.55)*(1-cl((k-2.2)/1.2))).toFixed(3);
 el.style.zIndex=Math.max(1,400-Math.round(q.z/2));
 if(!el._b)el._b=el.firstElementChild;el._b.style.backgroundPositionX=(50+45*Math.sin(ry+n.t+T*n.ring.sp)).toFixed(1)+'%';el.style.filter=k<.85?`saturate(${(.5+k*.5).toFixed(2)})`:''})};
 let lastY=scrollY,vel=0,mqx=0;
