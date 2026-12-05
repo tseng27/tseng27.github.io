@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LIVING ART 互動原型 v0.5</title>
+<title>LIVING ART 互動原型 v0.6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -53,7 +53,16 @@ nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;b
 nav a.on{color:var(--ink)}nav a.on::after{transform:scaleX(1)}
 @media(hover:hover){nav a:hover{color:var(--ink)}}
 header.onimg{color:#fff}header.onimg nav a{color:rgba(255,255,255,.8)}header.onimg nav a.on{color:#fff}
-@media(max-width:700px){nav{display:none}}
+.mb{display:none}
+@media(max-width:700px){
+.mb{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(21,21,21,.22);border-radius:99px;padding:8px 14px;font:500 13px "Noto Sans TC",sans-serif;letter-spacing:.08em;background:rgba(250,249,247,.85);color:var(--ink);cursor:pointer}
+.mb i,.mb i::before{display:block;width:14px;height:1.5px;background:currentColor;position:relative;transition:transform .3s var(--out)}
+.mb i::before{content:"";position:absolute;top:-5px}
+header.open .mb i{transform:rotate(45deg)}header.open .mb i::before{transform:translateY(5px) rotate(-90deg)}
+nav{position:absolute;top:62px;right:14px;flex-direction:column;gap:0;min-width:180px;padding:8px 0;background:rgba(250,249,247,.97);border-radius:16px;box-shadow:0 20px 50px -20px rgba(20,16,10,.35);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .35s var(--out)}
+nav a{padding:12px 22px;font-size:15px;color:var(--ink)}nav a::after{display:none}
+header.open nav{opacity:1;transform:none;pointer-events:auto}
+header.onimg nav a{color:var(--ink)}}
 
 /* hero: an atom of works. Nucleus = the wordmark; works orbit on tilted rings, joined by fine lines.
    Drag (or swipe) to turn it 360°. Works keep their true proportions. */
@@ -82,7 +91,21 @@ header.onimg{color:#fff}header.onimg nav a{color:rgba(255,255,255,.8)}header.oni
 .ready .hint{opacity:var(--ho,1)}
 .hint b{font-weight:500;color:var(--ink)}
 .hcap{position:absolute;z-index:3;left:max(5vw,18px);right:max(5vw,18px);bottom:max(7vh,36px);opacity:var(--co,0)}
-@media(max-width:700px){.hint{flex-direction:column;align-items:center;text-align:center;gap:2px}}
+.hint .hm{display:none}
+.ready .stage.focus .hint{opacity:0;transition:opacity .3s}
+.stage.focus .nd.f .lb .ai{display:none}
+.stage.focus .nd.f .lb{opacity:1}
+.stage.focus .nd.pl.f .lb{opacity:0}
+.gx{position:absolute;left:0;right:0;bottom:max(3.5vh,20px);z-index:600;display:flex;align-items:center;justify-content:center;gap:22px;padding:0 18px;opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.gx.on{opacity:1;transform:none}
+.gx div{display:flex;flex-direction:column;align-items:flex-start;line-height:1.35}
+.gx b{font:500 20px/1.3 "Noto Serif TC",serif;letter-spacing:.06em}
+.gx i{font:italic 400 13px Jost,sans-serif;color:var(--soft);letter-spacing:.04em}
+.gx small{font-size:12px;color:var(--blue);margin-top:2px}
+.gb{border:1px solid rgba(21,21,21,.25);border-radius:99px;padding:10px 18px;font:500 13px "Noto Sans TC",sans-serif;background:rgba(250,249,247,.9);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
+.gb:hover{background:#fff;border-color:var(--blue)}
+.gb:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:700px){.gx{gap:14px}.gx b{font-size:17px}.gb{padding:9px 14px}}@media(max-width:700px){.hint{flex-direction:column;align-items:center;text-align:center;gap:2px;font-size:12px}.hint .hx{display:none}.hint .hm{display:inline}.nd.pl .lb{font-size:12px;letter-spacing:.03em;top:calc(100% + 4px);background:rgba(244,243,240,.82);padding:1px 7px;border-radius:99px}.nd.pl .lb small{font-size:10px;margin-left:4px}}
 
 /* reveal helpers */
 .ln{display:block;overflow:hidden;padding-bottom:.06em}
@@ -248,16 +271,18 @@ footer{background:var(--ink);color:#e9e6df;padding-top:clamp(70px,10vw,130px);pa
 <div class="grain" aria-hidden="true"></div>
 
 <header class="band" id="hd"><div class="in"><a class="logo" href="#top"><i></i>LIVING ART</a>
-<nav aria-label="主選單"><a href="#doors">入口</a><a href="#gallery">創作</a><a href="#material">材質</a><a href="#elara">ELARA</a><a href="#news">近期</a></nav></div></header>
+<button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mnav"><i></i>選單</button>
+<nav aria-label="主選單" id="mnav"><a href="#doors">入口</a><a href="#gallery">創作</a><a href="#material">材質</a><a href="#elara">ELARA</a><a href="#news">近期</a></nav></div></header>
 
 <main>
 <section class="hero" id="top">
-<div class="stage" id="stage" aria-label="作品宇宙：拖曳可旋轉，點主題或作品可放大">
+<div class="stage" id="stage" aria-label="作品宇宙：六個主題星系，點一個星系飛進去看作品，拖曳可轉動">
 <canvas id="cv" aria-hidden="true"></canvas>
 <div class="core" id="core"><h1 class="word" id="word" aria-label="LIVING ART"><span>LIVING</span><span>ART</span></h1>
 <p class="tg">曾國正・藝術與教育　｜　你的人生，就是你的藝術品。</p></div>
 <div id="nodes"></div>
-<div class="hint" id="hint"><span><b>拖曳或滑動</b>，360° 轉動作品宇宙；點主題星球看整組作品，點衛星看單件</span><span>六個主題、20 件作品，皆為 AI 生成影像（雕塑、裝置與建築構想），名稱為暫名</span></div>
+<div class="gx" id="gx" hidden><button class="gb" id="gback" type="button">← 回到宇宙</button><div><b id="gt"></b><i id="ge"></i><small id="gc"></small></div></div>
+<div class="hint" id="hint"><span><b>點一個星系</b>，飛進去看作品<span class="hx">；拖曳或滑動可轉動宇宙</span></span><span>六個主題星系、31 件作品，皆為 AI 生成影像<span class="hx">（雕塑、裝置與建築構想），部分名稱為暫名</span></span></div>
 </div></section>
 
 <section class="mani band" id="mani"><div class="st"><div class="in">
@@ -313,7 +338,7 @@ footer{background:var(--ink);color:#e9e6df;padding-top:clamp(70px,10vw,130px);pa
 
 <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 <div class="cur" id="cur" aria-hidden="true"><em id="curt"></em></div>
-<div class="mark">互動原型 v0.5｜非正式網站</div>
+<div class="mark">互動原型 v0.6｜非正式網站</div>
 
 <dialog class="view" id="view" aria-label="作品檢視"><button class="pb vx" id="vx">關閉</button>
 <div class="vw"><div class="pic"><img id="vimg" alt=""></div>
@@ -379,97 +404,139 @@ const all=[['rhino','犀牛（暫名）','《存在的殘影》　2024　雕塑�
 ['wolf','狼（暫名）','《存在的殘影》　2024　雕塑構想',1,'破碎的磚石構成動物的軀殼，裡面是空的。這組作品想問：當生命離開，留下來的形狀還算不算存在？'],
 ['tiger','虎（暫名）','《存在的殘影》　2024　雕塑構想',1,'破碎的磚石構成動物的軀殼，裡面是空的。這組作品想問：當生命離開，留下來的形狀還算不算存在？'],
 ['whale','座頭鯨（暫名）','《存在的殘影》　2024　裝置構想',1,'破碎的磚石構成動物的軀殼，裡面是空的。這組作品想問：當生命離開，留下來的形狀還算不算存在？'],
-['elephant','毛線大象（暫名）','溫柔巨物　2024　雕塑構想',1,'柔軟的毛線編織，讓巨物變得可以擁抱。'],
+['elephant','《幸福樂園》－毛線大象','2024.11　雕塑構想',1,'巨型針織動物休憩於想像的樂園，世界被呈現為可以被安放的地方：幸福可以很大，也可以很軟。'],
 ['glasswhale','透明鯨魚（暫名）','玻璃與居所　雕塑構想',900/504,'透明的玻璃讓身體被看穿，也被隔開。'],
 ['cat','〈沉睡的巨貓〉','2025.09',1,'一隻巨貓，替忙碌的城市按下暫停鍵。'],
-['owl','〈共生系列－貓頭鷹〉','溫柔巨物　2024',1,'溫柔巨物系列。'],
+['owl','Symbiosis 共生系列〈貓頭鷹〉','2024　雕塑構想',1,'大型動物身上覆滿針織苔蘚與微型城鎮，象徵生命體與人造文明的共生。巨物不再只是可愛，而是承載聚落的生態隱喻。'],
 ['e_group','ELARA 官方團體照','虛擬藝術團體　左起 MIA、HANA、LENA、CHLOE、ZOE',16/9,'ELARA 為虛擬人物，所有影像與聲音皆為 AI 生成，並非現實中的真人。'],
-['cloudtown','雲上的城鎮（暫名）','裝置構想',1000/554,'雲朵承載著樹與房子，懸在展廳上方，像一座漂浮的記憶。'],
+['cloudtown','雲上的城鎮（暫名）','2025.12　裝置構想',1000/554,'雲朵承載著樹與房子，懸在展廳上方，像一座漂浮的記憶。'],
 ['faces','懸浮的臉（暫名）','2024.04　裝置構想',1,'一張張巨大的臉印在半透明的網上，觀眾從人群的凝視底下走過。'],
-['cars','懸吊的車（暫名）','2024.04　裝置構想',1,'舊式汽車被細線懸在空中，日常的交通工具變成靜止的時間。'],
-['leafhall','葉脈建築（暫名）','2024.04　建築構想',1,'葉脈般的外殼張開成一座發光的建築。'],
+['cars','Where do you want to go（暫名）','2024.04　裝置構想',1,'舊式汽車被細線懸在空中，日常的交通工具變成靜止的時間。'],
+['leafhall','Light Tree（暫名）','2024.04　建築構想',1,'葉脈般的外殼張開成一座發光的建築。'],
 ['knitrhino','編織犀牛（暫名）','2025.06　雕塑構想',1,'色彩鮮豔的編織紋樣包覆巨大的犀牛，溫柔巨物系列的延伸。'],
 ['vinerhino','藤編犀牛（暫名）','2025.06　雕塑構想',1,'以藤條編出的巨大犀牛，自然材料長成動物的身體。'],
 ['woodhare','木條巨獸（暫名）','2025.06　公共藝術構想',1,'無數木條彎曲成一隻奇幻巨獸，孩子們在牠身邊奔跑。'],
 ['memory','哪一顆是我的記憶？（暫名）','2025.06　裝置構想',1,'一整面牆的膠囊，每一顆裡面都是一段風景。老人站在牆前尋找自己的記憶。'],
 ['nest','枝條洞穴（暫名）','2025.05　裝置構想',1,'成千上萬的枝條交織成可以走進去的洞穴。'],
 ['cloudface','雲中沉睡的臉（暫名）','2025.04　雕塑構想',1,'一張閉著眼的巨大臉孔躺在雲裡，像一場還沒醒的夢。'],
-['gorilla','編織猩猩（暫名）','2025.06　雕塑構想',1,'編織紋樣覆蓋的巨大猩猩，溫柔巨物系列的延伸。']];
-/* a small universe: each theme is a planet, its works are moons around it */
-const themes=[{k:'凝形・自然',c:['#C9D6C2','#6E8B6A'],w:['leafhall','vinerhino','woodhare','nest']},
-{k:'溫柔巨物',c:['#F6CDB8','#C9785A'],w:['elephant','knitrhino','gorilla','cat','owl']},
-{k:'居所・記憶・身份',c:['#EADFC6','#A8916A'],w:['cloudtown','memory','glasswhale']},
-{k:'文明・集體記憶',c:['#D3D8E0','#6B7687'],w:['cars','faces']},
-{k:'身體・存在',c:['#D9C9BE','#7E6253'],w:['rhino','wolf','tiger','whale','cloudface']},
-{k:'ELARA',c:['#3A4785','#0D1230'],w:['e_group'],gold:1}];
+['gorilla','編織猩猩（暫名）','2025.06　雕塑構想',1,'編織紋樣覆蓋的巨大猩猩，溫柔巨物系列的延伸。'],
+['transhouse','「肉身與靈魂的透明界限」','2024.03　裝置構想',1,'透明屋、身體與內外邊界的裝置想像。作品讓建築變成精神容器，提問肉身與靈魂之間是否真有可透視的牆。'],
+['knitcat','「編織溫暖的夢」－貓系列','2024.03　公共藝術構想',1,'巨型針織貓蜷臥於展場，將寵物帶來的溫暖轉譯為可以走進的尺度。紗線的柔軟對抗城市的堅硬，讓「照顧」成為空間經驗。'],
+['screenhouse','「時光的棲居：記憶與建築的對話」','2024.04　裝置構想',1,'懸空的老屋被一幅幅人像環繞。建築成為個人與集體記憶的容器，承載歷史、社會變遷與數位影像留下的痕跡。'],
+['cathedral','《懸浮的信仰》','2024.05　裝置構想',1,'以輕盈、半透明、如幽影般的結構重新詮釋哥德式教堂，思考信仰與文化價值在現代社會中的位置。'],
+['splitfaces','裂開的三張臉（暫名）','2024.08　雕塑構想',1,'花崗岩般的頭像裂成三張閉眼的臉，一個人的不同面向同時存在。'],
+['lotus','蓮花建築（暫名）','2024.11　建築構想',1,'白色充氣花瓣在城市街角綻開成一座可以走進的蓮花空間。'],
+['twigbeasts','鐵絲大象（暫名）','2024.11　雕塑構想',1,'生鏽的鐵絲一圈圈纏繞成巨大的大象，在玻璃大廳裡低頭行走。'],
+['parthenon','雲上的神殿（暫名）','2025.01　裝置構想',1,'古典神殿從雲層中升起，在幽暗的展廳裡發光。'],
+['fables','〈Fables of Civilization〉','2025.07　雕塑構想',1,'碎裂的白色巨球裡露出層層屋舍與廢墟，談文明的崩解與重生。'],
+['faceless','〈無面之人〉','2025.09　雕塑構想',1,'當房屋遮住面容，我們看見的是一個人，還是他被安放的位置？〈無面之人〉探問身分、人的存在本質與束縛。'],
+['silenthouse','《無聲之屋》','2025.12　裝置構想',1,'瘦削的人坐在半毀的屋前，黑鳥從屋頂飛散。疲憊與孤寂之中，仍在尋找出路。']];
+/* a universe of galaxies: each theme is its own slowly turning galaxy; tap one to fly into it */
+const themes=[{k:'凝形・自然',en:'Form & Nature',c:['#C9D6C2','#6E8B6A'],w:['leafhall','vinerhino','woodhare','nest','lotus','twigbeasts']},
+{k:'溫柔巨物',en:'Gentle Giants',c:['#F6CDB8','#C9785A'],w:['elephant','knitcat','knitrhino','gorilla','cat','owl']},
+{k:'居所・記憶・身份',en:'Dwelling, Memory & Identity',c:['#EADFC6','#A8916A'],w:['transhouse','screenhouse','faceless','silenthouse','cloudtown','memory','glasswhale']},
+{k:'文明・集體記憶',en:'Civilization & Collective Memory',c:['#D3D8E0','#6B7687'],w:['cars','faces','cathedral','parthenon','fables']},
+{k:'身體・存在',en:'Body & Existence',c:['#D9C9BE','#7E6253'],w:['rhino','wolf','tiger','whale','cloudface','splitfaces']},
+{k:'ELARA',en:'Beyond the Frame',c:['#3A4785','#0D1230'],w:['e_group'],gold:1}];
 const idx=Object.fromEntries(all.map((w,i)=>[w[0],i]));
-const rot3=(x,y,z,ax,az)=>{let c=Math.cos(az),s=Math.sin(az);[x,y]=[x*c-y*s,x*s+y*c];c=Math.cos(ax);s=Math.sin(ax);[y,z]=[y*c-z*s,y*s+z*c];return[x,y,z]};
-const orbit=(o,t)=>{let x=Math.cos(t),y=Math.sin(t),z=0;[y,z]=[y*Math.cos(o.tx),y*Math.sin(o.tx)];const c=Math.cos(o.tz),s=Math.sin(o.tz);return[(x*c-y*s)*o.r,(x*s+y*c)*o.r,z*o.r]};
-const fromFar=()=>{const a=Math.random()*Math.PI*2,b=Math.random()*Math.PI-Math.PI/2,D=7+Math.random()*3;return[Math.cos(a)*Math.cos(b)*D,Math.sin(b)*D*.8,Math.sin(a)*Math.cos(b)*D-2]};
-const pr=[.34,.55,.74,.92,1.08,1.22],portrait=innerHeight>innerWidth*1.1;
-const nodes=[];let order=0;
-themes.forEach((th,ti)=>{th.o={r:pr[ti],tx:(portrait?.62:1.2)+(ti%3)*.08,tz:(ti-2.5)*.18,sp:.11-ti*.012};th.t0=ti*Math.PI*2/themes.length+ti*.4;
-const pn={type:'p',th,ti,size:.9+th.w.length*.07,delay:.05+ti*.09,from:fromFar(),id:nodes.length};nodes.push(pn);
-th.w.forEach((wk,j)=>{nodes.push({type:'m',th,ti,i:idx[wk],w:all[idx[wk]],parent:pn,mo:{r:.2+th.w.length*.02,tx:.9+j*.25,tz:ti*.7+j*.5,sp:.38+j*.06},t0:j*Math.PI*2/th.w.length,size:[1,.75,.9,.7,.85][j%5],delay:.35+ti*.09+j*.05,from:fromFar(),id:nodes.length})})});
+const MOB=Math.min(innerWidth,document.documentElement.clientWidth)<700||innerHeight>innerWidth*1.15;
+/* the six galaxies sit on one big ring in 3D space, seen from slightly above: near ones large and low, far ones small and high; the whole ring turns */
+const YOFF=[0,-.07,.05,-.05,.07,-.04],RX0=MOB?.9:.34,USPIN=.045;/* universe: about one turn every 2.3 minutes */
+const SPIN=.035;/* radians per second: one slow turn about every 3 minutes */
+let rnd=7;const rand=()=>(rnd=(rnd*16807)%2147483647)/2147483647;
+const nodes=[];
+themes.forEach((th,ti)=>{th.ta=1.02+(ti%3)*.08;th.tb=(ti%2?-1:1)*(.25+ti*.04);th.a0=ti*1.3;th.dir=ti%2?-1:1;
+/* spiral dust: two arms */
+th.dust=[];const N=MOB?120:180;for(let i=0;i<N;i++){const t=Math.pow(rand(),.7),arm=i%2;th.dust.push({r:.1+.95*t,a:arm*Math.PI+t*3.6+(rand()-.5)*.6,s:.5+rand()*1.3,o:(.25+rand()*.5)*(1-t*.45)})}
+const core={type:'p',th,ti,from:null,delay:.05+ti*.08,id:nodes.length};nodes.push(core);th.core=core;
+const n=th.w.length,rings=[.5,.84,.64,.95,.72,.58,.9,.78];
+th.w.forEach((wk,j)=>nodes.push({type:'m',th,ti,i:idx[wk],w:all[idx[wk]],r:rings[j%8],a:j*Math.PI*2/n+.4,sz:[1,.8,.92,.76,.86,.84,.78,.9][j%8],delay:.3+ti*.08+j*.05,id:nodes.length}))});
 $('nodes').innerHTML=nodes.map(n=>n.type==='p'
-?`<button class="nd pl${n.th.gold?' gold':''}" data-p="${n.ti}" aria-label="主題星球：${n.th.k}，${n.th.w.length} 件作品"><span class="ball" style="background:radial-gradient(circle at 34% 30%,${n.th.c[0]} 0,${n.th.c[1]} 78%)"></span><span class="lb">${n.th.k}<small>${n.th.w.length}</small></span></button>`
-:`<button class="nd" data-n="${n.i}" aria-label="放大檢視：${n.w[1]}"><span class="ball" style="background-image:url(img/${n.w[0]}.jpg)"></span><img src="img/${n.w[0]}.jpg" alt="${n.w[1]}，${n.w[2]}" draggable="false"><span class="lb">${n.w[1]}<span class="ai">AI 生成影像</span></span></button>`).join('');
+?`<button class="nd pl${n.th.gold?' gold':''}" data-g="${n.ti}" aria-label="星系：${n.th.k}，${n.th.w.length} 件作品"><span class="ball" style="background:radial-gradient(circle at 34% 30%,${n.th.c[0]} 0,${n.th.c[1]} 78%)"></span><span class="lb">${n.th.k}<small>${n.th.w.length}</small></span></button>`
+:`<button class="nd" data-g="${n.ti}" data-n="${n.i}" aria-label="${n.w[1]}"><span class="ball" style="background-image:url(img/${n.w[0]}.jpg)"></span><img src="img/${n.w[0]}.jpg" alt="${n.w[1]}，${n.w[2]}" draggable="false"><span class="lb">${n.w[1]}<span class="ai">AI 生成影像</span></span></button>`).join('');
 const els=[...document.querySelectorAll('.nd')];
-let R,RX,F,BASE,DPR,CY;
-/* the wordmark keeps the top of the room to itself; the atom turns in the space below it */
-const measure=()=>{W=document.documentElement.clientWidth;H=innerHeight;const mob=W<700;
+let DPR,CY,room,GR,FOC_Z,FOC_M,F=1600,F0=1600;const G=[];
+let lastW=0;
+const measure=()=>{W=document.documentElement.clientWidth;H=stage.clientHeight||innerHeight;const mob=MOB;lastW=W;
 core.style.setProperty('--wt',(mob?Math.max(92,H*.12):Math.max(84,H*.1))+'px');
-const wb=core.offsetTop+core.offsetHeight+(mob?20:28),foot=mob?84:64,room=H-wb-foot;
-CY=wb+room/2;R=room*(mob?.32:.42);RX=Math.min(W*(mob?.34:.33),R*(mob?1.1:1.9));F=Math.max(R,RX)*3.4;BASE=mob?Math.min(W*.15,64):Math.min(Math.max(W*.06,74),room*.15,108);
-DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;sizeGal()};
-var t0=performance.now();let ry=.4,rx=-.18,vy=reduce?0:.0016,vx=0,dragging=false,moved=0,px=0,py=0,scrollP=0;
-stage.addEventListener('pointerdown',e=>{if(e.button)return;dragging=true;moved=0;px=e.clientX;py=e.clientY;vy=vx=0;stage.classList.add('drag')});
+const hb=$('hint').offsetHeight,wb=core.offsetTop+core.offsetHeight+(mob?14:24),foot=mob?hb+Math.max(H*.035,20)+30:70;room=H-wb-foot;CY=wb+room/2;
+const Rr=mob?Math.min(W*.3,room*.42):Math.min(W*.3,room*.75);
+GR=mob?Math.min(W*.115,room*.11,80):Math.min(W*.08,room*.19,125);
+themes.forEach((_,i)=>{const a=i*Math.PI/3+Math.PI/2;G[i]=[Math.cos(a)*Rr,YOFF[i]*Rr,Math.sin(a)*Rr]});F0=Rr*(mob?2.4:2.8);
+/* near galaxies are bigger and sit lower: nudge the ring up so both ends fit the room */
+{const t=RX0,kn=F0/(F0-Rr*Math.cos(t)),kf=F0/(F0+Rr*Math.cos(t)),bot=(Rr*Math.sin(t)+GR)*kn,top=(Rr*Math.sin(t)+GR)*kf;CY-=(bot-top)/2}
+FOC_Z=Math.min(W*.5,room*.5)*.82/GR;FOC_M=Math.min(W,room)*(mob?.2:.2);
+F=F0;DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;sizeGal()};
+/* camera: drag turns the universe, it eases back to rest; focus flies into one galaxy */
+var t0=performance.now();let ry=.35,rx=RX0,vy=0,lastT=performance.now(),vx=0,dragging=false,moved=0,px=0,py=0,scrollP=0,foc=-1,fz=0,last=-1;
+stage.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.gx'))return;dragging=true;moved=0;px=e.clientX;py=e.clientY;vy=vx=0;stage.classList.add('drag')});
 addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
-vy=dx*.006;vx=(e.pointerType==='mouse'?dy*.006:0);ry+=vy;rx+=vx});
+vy=dx*.0035;vx=(e.pointerType==='mouse'?dy*.003:0);ry+=vy;rx+=vx});
 const endDrag=()=>{if(!dragging)return;dragging=false;stage.classList.remove('drag')};
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
-stage.addEventListener('click',e=>{const b=e.target.closest('.nd');if(!b||moved>8)return;if(b.dataset.p!==undefined){const th=themes[+b.dataset.p];const list=th.w.map(k=>idx[k]);openView(list[0],null,list);return}openView(+b.dataset.n,b.querySelector('img'))});
-stage.addEventListener('keydown',e=>{const d={ArrowLeft:-.3,ArrowRight:.3}[e.key];if(d&&!e.target.closest('dialog')){ry+=d}});
-const proj=([x,y,z])=>{let a=rot3(x,y,z,0,0);let c=Math.cos(ry),s=Math.sin(ry);[x,z]=[x*c-z*s,x*s+z*c];c=Math.cos(rx);s=Math.sin(rx);[y,z]=[y*c-z*s,y*s+z*c];
-const zz=z*RX-scrollP*RX*2.6,k=F/(F+zz);return{x:W/2+x*RX*k,y:CY+y*R*k,k,z:zz,vis:F+zz>40}};
-const atom=now=>{const T=(now-t0)/1000;
-if(!dragging){ry+=vy;rx+=vx;vx*=.94;if(!reduce)vy=lerp(vy,.0016,.02);else vy*=.9}
-rx=((rx+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
-const g=cx2;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
-const fade=1-cl(scrollP*1.6);
+const gx=$('gx');
+const focus=g=>{foc=g;if(g>=0)last=g;stage.classList.toggle('focus',g>=0);els.forEach((el,i)=>el.classList.toggle('f',nodes[i].ti===g));
+if(g>=0){const th=themes[g];$('gt').textContent=th.k;$('ge').textContent=th.en;$('gc').textContent=`${th.w.length} 件作品・AI 生成影像`;gx.hidden=false;requestAnimationFrame(()=>gx.classList.add('on'))}
+else{gx.classList.remove('on');setTimeout(()=>{if(foc<0)gx.hidden=true},400)}};
+$('gback').onclick=()=>focus(-1);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&foc>=0&&!view.open)focus(-1)});
+stage.addEventListener('click',e=>{const b=e.target.closest('.nd');if(!b||moved>8)return;const g=+b.dataset.g;
+if(foc!==g){focus(g);return}
+if(b.dataset.n!==undefined){openView(+b.dataset.n,b.querySelector('img'),themes[g].w.map(k=>idx[k]));return}
+const list=themes[g].w.map(k=>idx[k]);openView(list[0],null,list)});
+stage.addEventListener('keydown',e=>{const d={ArrowLeft:-.3,ArrowRight:.3}[e.key];if(d&&!e.target.closest('dialog'))ry+=d});
 const xo=t=>t>=1?1:1-Math.pow(2,-10*t);/* expo-out: a rush, then a soft landing */
-const show=cl((T-.4)/1.2)*fade;
-/* planet orbits around the centre */
-themes.forEach(th=>{g.beginPath();for(let j=0;j<=80;j++){const q=proj(orbit(th.o,j/80*Math.PI*2));j?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y)}g.strokeStyle=`rgba(21,21,21,${.13*show})`;g.lineWidth=1;g.stroke()});
-/* positions: planets first, then moons around them */
+const eio=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+/* a point in a galaxy's disc: local radius r (0–1 of GR) at angle a, tilted by ta/tb */
+const disc=(th,r,a,flat)=>{const R=r*GR;let x=Math.cos(a)*R,y=Math.sin(a)*R,z=0;const ta=lerp(th.ta,.32,flat);[y,z]=[y*Math.cos(ta),y*Math.sin(ta)];const c=Math.cos(th.tb),s=Math.sin(th.tb);return[x*c-y*s,x*s+y*c,z]};
+let CAM=[0,0,0],ZM=1;
+const rotv=([x,y,z])=>{let c=Math.cos(ry),s=Math.sin(ry);[x,z]=[x*c-z*s,x*s+z*c];c=Math.cos(rx);s=Math.sin(rx);[y,z]=[y*c-z*s,y*s+z*c];return[x,y,z]};
+const persp=(x,y,z)=>{z-=scrollP*F*.85;const k=F/(F+z);return{x:W/2+x*k,y:CY+y*k,k,z,vis:F+z>60}};
+const proj=p=>{const v=rotv([(p[0]-CAM[0])*ZM,(p[1]-CAM[1])*ZM,(p[2]-CAM[2])*ZM]);return persp(v[0],v[1],v[2])};
+/* a point in a galaxy: its disc turns with the universe, but the galaxy you fly into turns its face to you */
+const projG=(ti,o,oF,e)=>{const g=G[ti],b=rotv([(g[0]-CAM[0])*ZM,(g[1]-CAM[1])*ZM,(g[2]-CAM[2])*ZM]),w=rotv([o[0]*ZM,o[1]*ZM,o[2]*ZM]);
+return persp(b[0]+lerp(w[0],oF[0]*ZM,e),b[1]+lerp(w[1],oF[1]*ZM,e),b[2]+lerp(w[2],oF[2]*ZM,e))};
+const face=(r,a)=>{const R=r*GR;return[Math.cos(a)*R,Math.sin(a)*R*Math.cos(.32),Math.sin(a)*R*Math.sin(.32)]};
+const fromFar=()=>{const a=rand()*Math.PI*2,b=(rand()-.5)*2.4,D=Math.max(W,H)*2.4;return[Math.cos(a)*Math.cos(b)*D,Math.sin(b)*D*.7,Math.sin(a)*Math.cos(b)*D-D*.4]};
+const atom=now=>{const T=(now-t0)/1000;
+fz=reduce?(foc>=0?1:0):lerp(fz,foc>=0?1:0,.055);const e=eio(cl(fz)),fi=foc>=0?foc:last;
+const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+if(!dragging){ry+=vy;rx+=vx;vy*=.92;vx*=.9;rx=lerp(rx,RX0,.02);if(!reduce)ry+=USPIN*dt*(1-e)}
+const tgt=fi>=0?G[fi]:[0,0,0];CAM=[tgt[0]*e,tgt[1]*e,tgt[2]*e];ZM=lerp(1,FOC_Z,e);
+const g=cx2;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
+const fade=1-cl(scrollP*1.6),show=cl((T-.3)/1.4)*fade;
+/* faint constellation lines between galaxies */
+g.lineWidth=1;g.strokeStyle=`rgba(21,21,21,${.07*show*(1-e)})`;g.beginPath();G.forEach((p,i)=>{const q=proj(p);i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y)});g.stroke();
+/* galaxies: glow, spiral dust */
 const pos={};
-nodes.forEach(n=>{const lt=(T-n.delay)/1.15,u=reduce?1:xo(cl(lt));let tg;
-if(n.type==='p')tg=orbit(n.th.o,n.th.t0+(reduce?0:T*n.th.o.sp));
-else{const c=pos[n.parent.id].tg,m=orbit(n.mo,n.t0+(reduce?0:T*n.mo.sp));tg=[c[0]+m[0],c[1]+m[1],c[2]+m[2]]}
+themes.forEach((th,ti)=>{const own=ti===fi?1:1-e,born=reduce?1:xo(cl((T-th.core.delay)/1.3)),rot=th.a0+(reduce?0:T*SPIN*th.dir),flat=ti===fi?e:0;
+th.rot=rot;th.flat=flat;th.born=born;const c=proj(G[ti]);th.q=c;if(!c.vis||c.k<=0)return;
+const glowR=GR*c.k*ZM*(.94+.12*Math.sin(T*.25+ti))*born;const gr=g.createRadialGradient(c.x,c.y,0,c.x,c.y,Math.max(1,glowR));
+gr.addColorStop(0,th.c[0]+'CC');gr.addColorStop(.35,th.c[0]+'40');gr.addColorStop(1,th.c[0]+'00');g.globalAlpha=show*own*.9;g.fillStyle=gr;g.beginPath();g.arc(c.x,c.y,Math.max(1,glowR),0,7);g.fill();
+g.fillStyle=th.gold?'#C8A75A':th.c[1];
+th.dust.forEach(d=>{const o=disc(th,d.r*born,d.a+rot,0),q=projG(ti,o,face(d.r*born,d.a+rot),flat);if(!q.vis||q.k<=0)return;
+g.globalAlpha=d.o*show*own;g.beginPath();g.arc(q.x,q.y,d.s*Math.min(2.2,Math.sqrt(q.k*ZM)),0,7);g.fill()});g.globalAlpha=1});
+/* node positions: cores at galaxy centres, works ride the disc */
+nodes.forEach(n=>{const th=n.th,lt=(T-n.delay)/1.15,u=reduce?1:xo(cl(lt));if(!n.from)n.from=fromFar();
+let tg=G[n.ti],o=[0,0,0],oF=[0,0,0];if(n.type==='m'){const r=lerp(n.r,.82,th.flat);o=disc(th,r,n.a+th.rot,0);oF=face(r,n.a+th.rot);tg=[tg[0]+o[0],tg[1]+o[1],tg[2]+o[2]]}
 const at=v=>[lerp(n.from[0],tg[0],v),lerp(n.from[1],tg[1],v),lerp(n.from[2],tg[2],v)];
-const q=proj(at(u));pos[n.id]={tg,q,u,lt,at}});
-/* moon orbits, bonds, centre lines */
-const C={x:W/2,y:CY};
-nodes.forEach(n=>{const P=pos[n.id];
-if(n.type==='p'){g.strokeStyle=`rgba(21,21,21,${.08*P.u*fade})`;g.lineWidth=.8;g.beginPath();g.moveTo(C.x,C.y);g.lineTo(P.q.x,P.q.y);g.stroke();
-const mo=nodes.find(m=>m.parent===n);if(mo&&P.u>.9){g.beginPath();for(let j=0;j<=48;j++){const o=orbit(mo.mo,j/48*Math.PI*2),q=proj([P.tg[0]+o[0],P.tg[1]+o[1],P.tg[2]+o[2]]);j?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y)}g.strokeStyle=`rgba(36,64,216,${.18*show})`;g.stroke()}}
-else{const Q=pos[n.parent.id];g.strokeStyle=`rgba(36,64,216,${.3*Math.min(P.u,Q.u)*fade})`;g.setLineDash([2,4]);g.lineWidth=1;g.beginPath();g.moveTo(Q.q.x,Q.q.y);g.lineTo(P.q.x,P.q.y);g.stroke();g.setLineDash([])}
-/* speed streak and landing ripple */
-const q=P.q,bs=BASE*n.size;
-if(!reduce&&P.lt>0&&P.lt<.75){const b=proj(P.at(xo(cl(P.lt-.2))));if(q.vis&&b.vis&&q.k>0&&b.k>0){const gr=g.createLinearGradient(b.x,b.y,q.x,q.y);gr.addColorStop(0,'rgba(36,64,216,0)');gr.addColorStop(1,`rgba(36,64,216,${.8*(1-P.lt/.75)})`);
-g.strokeStyle=gr;g.lineWidth=Math.max(1,bs*q.k*.22);g.lineCap='round';g.beginPath();g.moveTo(b.x,b.y);g.lineTo(q.x,q.y);g.stroke();g.lineCap='butt'}}
-if(!reduce&&P.lt>.55&&P.lt<1.25&&q.vis&&q.k>0){const f=(P.lt-.55)/.7;g.beginPath();g.arc(q.x,q.y,bs*q.k*(.55+f*.9),0,7);g.strokeStyle=`rgba(36,64,216,${.45*(1-f)})`;g.lineWidth=1.5;g.stroke()}});
-/* the centre: a small sun */
-const sg=g.createRadialGradient(C.x,C.y,0,C.x,C.y,26);sg.addColorStop(0,`rgba(36,64,216,${.9*fade})`);sg.addColorStop(.25,`rgba(36,64,216,${.35*fade})`);sg.addColorStop(1,'rgba(36,64,216,0)');g.fillStyle=sg;g.beginPath();g.arc(C.x,C.y,26,0,7);g.fill();
-/* place the spheres; nearer = bigger and brighter */
-nodes.forEach(n=>{const P=pos[n.id],q=P.q,u=P.u,el=els[n.id],bw=BASE*n.size,k=q.k;
-if(!q.vis||u<=0){el.style.opacity=0;el.style.visibility='hidden';return}el.style.visibility='';
+pos[n.id]={q:u>=1?projG(n.ti,o,oF,th.flat):proj(at(u)),u,lt,at}});
+/* in focus: dashed bonds from the core to each work */
+if(fi>=0&&e>.05){const Q=pos[themes[fi].core.id].q;g.setLineDash([2,5]);g.lineWidth=1;g.strokeStyle=`rgba(36,64,216,${.35*e*fade})`;
+nodes.forEach(n=>{if(n.type!=='m'||n.ti!==fi)return;const P=pos[n.id].q;g.beginPath();g.moveTo(Q.x,Q.y);g.lineTo(P.x,P.y);g.stroke()});g.setLineDash([])}
+/* speed streaks while flying in */
+if(!reduce)nodes.forEach(n=>{const P=pos[n.id];if(P.lt>0&&P.lt<.75){const q=P.q,b=proj(P.at(xo(cl(P.lt-.2))));if(q.vis&&b.vis&&q.k>0&&b.k>0){const gr=g.createLinearGradient(b.x,b.y,q.x,q.y);gr.addColorStop(0,'rgba(36,64,216,0)');gr.addColorStop(1,`rgba(36,64,216,${.7*(1-P.lt/.75)})`);
+g.strokeStyle=gr;g.lineWidth=Math.max(1,GR*.18*q.k);g.lineCap='round';g.beginPath();g.moveTo(b.x,b.y);g.lineTo(q.x,q.y);g.stroke();g.lineCap='butt'}}});
+/* place the spheres */
+nodes.forEach(n=>{const P=pos[n.id],q=P.q,u=P.u,el=els[n.id],k=q.k,mine=n.ti===fi,own=mine?1:1-e;
+if(!q.vis||u<=0||own<.02){el.style.opacity=0;el.style.visibility='hidden';return}el.style.visibility='';
+const ov=n.type==='p'?GR*.46:GR*.36*n.sz,fs=n.type==='p'?GR*.5:FOC_M*n.sz,bw=mine?lerp(ov,fs,e):ov;
 el.style.width=bw+'px';el.style.height=bw+'px';
 el.style.transform=`translate3d(${(q.x-bw*k/2).toFixed(1)}px,${(q.y-bw*k/2).toFixed(1)}px,0) scale(${k.toFixed(3)})`;
-el.style.opacity=(cl(u*3)*cl(.35+k*.55)*(1-cl((k-2.2)/1.2))).toFixed(3);
-el.style.zIndex=Math.max(1,400-Math.round(q.z/2));
-if(n.type==='m'){if(!el._b)el._b=el.firstElementChild;el._b.style.backgroundPositionX=(50+45*Math.sin(ry+n.t0+T*n.mo.sp)).toFixed(1)+'%'}
-el.style.filter=k<.85?`saturate(${(.5+k*.5).toFixed(2)})`:''})};
+el.style.opacity=(cl(u*3)*cl(.4+k*.6)*own*(1-cl((k-2.4)/1.2))).toFixed(3);
+el.style.zIndex=Math.min(450,Math.max(1,300-Math.round(q.z/6)+(n.type==='p'?0:1)));
+if(n.type==='m'){if(!el._b)el._b=el.firstElementChild;el._b.style.backgroundPositionX=(50+40*Math.sin(n.a+th0(n))).toFixed(1)+'%'}})};
+const th0=n=>n.th.rot||0;
 let lastY=scrollY,vel=0,mqx=0;
 const hero=p=>{scrollP=reduce?0:ease(cl(p/.85));core.style.setProperty('--cs',1+scrollP*1.6);core.style.setProperty('--co',1-cl(scrollP*2));$('hint').style.setProperty('--ho',1-cl(scrollP*4));if(scrollY<$('top').offsetHeight)atom(performance.now())};
 const frame=()=>{raf=0;const y=scrollY;vel=lerp(vel,y-lastY,.2);
@@ -484,7 +551,8 @@ if(!reduce){mqx-=1+Math.abs(vel)*.35;const w1=$('mq1').scrollWidth/2;if(-mqx>w1)
 raf=requestAnimationFrame(frame)};
 let raf=0;
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(frame)},{passive:true});
-addEventListener('resize',()=>{measure();frame()});
+/* phone toolbars resize the viewport while scrolling: only re-measure when the width really changes */
+addEventListener('resize',()=>{if(MOB&&document.documentElement.clientWidth===lastW)return;measure();frame()});
 measure();frame();document.fonts&&document.fonts.ready.then(()=>{measure();setMat((mcur+0)||0)});
 
 /* reveals */
@@ -493,6 +561,9 @@ document.querySelectorAll('.ln,.fade,.door,.ph').forEach(el=>rv.observe(el));
 
 /* scrollspy */
 const links=[...document.querySelectorAll('nav a')];
+/* phones: a menu button opens the nav as a small panel */
+const menuBtn=$('mb');menuBtn.onclick=()=>{const o=!hd.classList.contains('open');hd.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o)};
+links.forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');menuBtn.setAttribute('aria-expanded',false)}));
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 ['doors','gallery','material','elara','news'].forEach(id=>spy.observe($(id)));
 
