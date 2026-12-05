@@ -411,7 +411,7 @@ const fade=1-cl(scrollP*1.6);
 rings.forEach(r=>{g.beginPath();for(let j=0;j<=72;j++){const q=proj(ringPt(r,j/72*Math.PI*2));j?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y)}
 g.strokeStyle=`rgba(21,21,21,${.16*fade*cl((T-.4)/1.2)})`;g.lineWidth=1;g.stroke();
 /* an electron travels each ring */
-const e=proj(ringPt(r,T*.5+r.tz));g.beginPath();g.arc(e.x,e.y,3*e.k,0,7);g.fillStyle=`rgba(36,64,216,${.8*fade*cl((T-1)/1)})`;g.fill()});
+const e=proj(ringPt(r,T*.5+r.tz));if(e.vis&&e.k>0){g.beginPath();g.arc(e.x,e.y,3*e.k,0,7);g.fillStyle=`rgba(36,64,216,${.8*fade*cl((T-1)/1)})`;g.fill()}});
 /* place works */
 const P=nodes.map(n=>{const tg=ringPt(n.ring,n.t),u=reduce?1:ease(cl((T-n.delay)/1.6));
 const pos=[lerp(n.from[0],tg[0],u),lerp(n.from[1],tg[1],u),lerp(n.from[2],tg[2],u)];return{n,u,q:proj(pos)}});
