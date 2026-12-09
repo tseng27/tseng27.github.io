@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LIVING ART 互動原型 v0.6</title>
+<meta name="description" content="LIVING ART｜曾國正・藝術與教育。高中美術教育與 AI 雕塑、裝置構想的個人美術館。你的人生，就是你的藝術品。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0f24'/%3E%3Crect x='5.5' y='5.5' width='21' height='21' fill='none' stroke='%23C9A96A'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23C9A96A'/%3E%3C/svg%3E">
+<title>LIVING ART 互動原型 v0.7</title>
+<meta name="claude:search" content="藝術家個人網站的互動首頁原型：深夜星空中有六個主題星系，作品像衛星繞行。點一個星系會穿過金色畫框飛進展廳，點作品會在金色光環與透視地面中放大。類似線上美術館或星系作品集。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -67,13 +70,28 @@ header.onimg nav a{color:var(--ink)}}
 /* hero: an atom of works. Nucleus = the wordmark; works orbit on tilted rings, joined by fine lines.
    Drag (or swipe) to turn it 360°. Works keep their true proportions. */
 .hero{height:190vh;height:190svh;position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(70% 60% at 50% 50%,#FBFAF8 0%,#EEEDEA 70%,#E6E4E0 100%);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--ink);background:radial-gradient(75% 65% at 50% 48%,#FFFFFF 0%,#F7F6F3 60%,#EEEDEA 100%);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .stage.drag{cursor:grabbing}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dawn{position:absolute;inset:0;z-index:590;background:var(--paper);opacity:var(--dw,0);pointer-events:none}
+.stage.focus .core{opacity:calc(var(--co,1)*.28);transition:opacity .8s ease}
+.core{transition:opacity .8s ease}
 .core{position:absolute;left:0;right:0;top:var(--wt,88px);transform:scale(var(--cs,1));transform-origin:50% 0;z-index:500;text-align:center;pointer-events:none;opacity:var(--co,1)}
 .word{display:flex;justify-content:center;gap:.26em;font:600 clamp(46px,10.5vw,176px)/.8 Jost;letter-spacing:-.015em;white-space:nowrap;opacity:0;filter:blur(12px);transition:opacity 1.6s var(--out) .9s,filter 1.6s var(--out) .9s}
 .ready .word{opacity:1;filter:none}
-.core .tg{margin-top:clamp(14px,2vh,24px);font:500 clamp(13px,1.2vw,16px)/1.7 "Noto Sans TC";letter-spacing:.08em;color:var(--soft);opacity:0;transition:opacity 1.2s ease 1.6s}
+.word span{background:linear-gradient(100deg,#7a5a24 0%,#b8924c 18%,#f1dca6 27%,#b38c47 36%,#6e5020 52%,#c7a462 72%,#8a6a2e 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 22px rgba(140,104,40,.22)) drop-shadow(0 1px 0 rgba(255,255,255,.9));animation:sheen 11s linear infinite}
+@keyframes sheen{from{background-position:100% 0}to{background-position:-160% 0}}
+.plate{position:relative;display:inline-block;padding:clamp(16px,2.4vw,34px) clamp(20px,3.4vw,56px) clamp(14px,2vw,28px)}
+.plate::before{content:"";position:absolute;inset:0;border:1px solid rgba(201,169,106,.5);box-shadow:0 0 30px -6px rgba(201,169,106,.25),inset 0 0 40px -14px rgba(201,169,106,.2);clip-path:inset(0 100% 0 0);transition:clip-path 1.8s var(--inout) 1.2s}
+.plate::after{content:"";position:absolute;inset:-7px;border:1px solid rgba(201,169,106,.18);opacity:0;transition:opacity 1.4s ease 2.4s}
+.ready .plate::before{clip-path:inset(0 0 0 0)}.ready .plate::after{opacity:1}
+.plate::before,.plate::after{display:none}
+.plate .pk.b{position:static;display:block;margin-top:clamp(14px,2vh,22px);font-size:12px;letter-spacing:.3em}
+.plate .pk{position:absolute;font:500 10.5px/1 Jost;letter-spacing:.24em;color:#8a6a2e;opacity:0;transition:opacity 1s ease 2.6s;white-space:nowrap}
+.plate .pk.a{left:0;top:-20px}.plate .pk.b{right:0;bottom:-24px;letter-spacing:.16em}
+.ready .plate .pk{opacity:1}
+.core .tg .en2{display:block;font:italic 400 clamp(13px,1.1vw,15px)/1.6 "Noto Serif TC",serif;letter-spacing:.06em;color:#7d766b}
+.core .tg{margin-top:clamp(26px,3.4vh,38px);font:500 clamp(13px,1.2vw,16px)/1.7 "Noto Sans TC";letter-spacing:.08em;color:var(--ink);opacity:0;transition:opacity 1.2s ease 1.6s}
 .ready .core .tg{opacity:1}
 .nd{position:absolute;left:0;top:0;padding:0;will-change:transform,opacity;transform-origin:0 0}
 .nd .ball{position:absolute;inset:0;border-radius:50%;background-size:auto 140%;background-repeat:no-repeat;background-position:50% 50%;box-shadow:0 22px 40px -16px rgba(20,16,10,.55);overflow:hidden}
@@ -81,10 +99,10 @@ header.onimg nav a{color:var(--ink)}}
 .nd .ball::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55) 0,rgba(255,255,255,.12) 18%,transparent 38%),radial-gradient(circle at 50% 50%,transparent 46%,rgba(0,0,0,.18) 64%,rgba(0,0,0,.62) 100%)}
 .nd .ball::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset -6px -8px 14px rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.25)}
 .nd img{display:none}
-.nd .lb{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 8px);white-space:nowrap;font-size:12px;color:var(--ink);background:rgba(250,249,247,.92);padding:2px 10px;border-radius:99px;opacity:0;transition:opacity .25s;pointer-events:none}
-.nd.pl .ball{box-shadow:0 26px 50px -18px rgba(20,16,10,.5)}
-.nd.pl .lb{opacity:1;top:calc(100% + 10px);background:none;font:500 13px/1.3 "Noto Serif TC",serif;letter-spacing:.06em;color:var(--ink);padding:0}
-.nd.pl .lb small{font:500 11px Jost;color:var(--blue);margin-left:6px;vertical-align:top}
+.nd .lb{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 8px);white-space:nowrap;font-size:12px;color:var(--ink);background:rgba(250,249,247,.94);padding:2px 10px;border-radius:99px;opacity:0;transition:opacity .25s;pointer-events:none}
+.nd.pl .ball{box-shadow:0 0 0 1px rgba(176,141,74,.25),0 26px 50px -18px rgba(20,16,10,.5)}
+.nd.pl .lb{opacity:1;top:calc(100% + 10px);background:rgba(255,255,255,.86);font:500 13px/1.3 "Noto Serif TC",serif;letter-spacing:.06em;color:var(--ink);padding:3px 10px 4px;border-radius:99px;box-shadow:0 0 0 1px rgba(176,141,74,.3)}
+.nd.pl .lb small{font:500 11px Jost;color:#8a6a2e;margin-left:6px;vertical-align:top}
 .nd.pl.gold .lb{font-family:Jost,sans-serif;letter-spacing:.2em}
 @media(hover:hover){.nd:hover .lb,.nd:focus-visible .lb{opacity:1}}
 .hint{position:absolute;left:0;right:0;bottom:max(3.5vh,20px);z-index:600;display:flex;justify-content:space-between;gap:16px;padding:0 max(5vw,18px);font-size:12.5px;color:var(--soft);pointer-events:none;opacity:0;transition:opacity 1s ease 2.2s}
@@ -101,11 +119,20 @@ header.onimg nav a{color:var(--ink)}}
 .gx div{display:flex;flex-direction:column;align-items:flex-start;line-height:1.35}
 .gx b{font:500 20px/1.3 "Noto Serif TC",serif;letter-spacing:.06em}
 .gx i{font:italic 400 13px Jost,sans-serif;color:var(--soft);letter-spacing:.04em}
-.gx small{font-size:12px;color:var(--blue);margin-top:2px}
-.gb{border:1px solid rgba(21,21,21,.25);border-radius:99px;padding:10px 18px;font:500 13px "Noto Sans TC",sans-serif;background:rgba(250,249,247,.9);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
-.gb:hover{background:#fff;border-color:var(--blue)}
+.gx small{font-size:12px;color:#8a6a2e;margin-top:2px}
+.gb{border:1px solid rgba(176,141,74,.55);border-radius:99px;padding:10px 18px;font:500 13px "Noto Sans TC",sans-serif;background:rgba(255,255,255,.9);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
+.gb:hover{background:#fff;border-color:#8a6a2e}
 .gb:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-@media(max-width:700px){.gx{gap:14px}.gx b{font-size:17px}.gb{padding:9px 14px}}@media(max-width:700px){.hint{flex-direction:column;align-items:center;text-align:center;gap:2px;font-size:12px}.hint .hx{display:none}.hint .hm{display:inline}.nd.pl .lb{font-size:12px;letter-spacing:.03em;top:calc(100% + 4px);background:rgba(244,243,240,.82);padding:1px 7px;border-radius:99px}.nd.pl .lb small{font-size:10px;margin-left:4px}}
+@media(max-width:700px){.gx{gap:14px}.gx b{font-size:17px}.gb{padding:9px 14px}}@media(max-width:700px){.hint{flex-direction:column;align-items:center;text-align:center;gap:2px;font-size:12px}.hint .hx{display:none}.hint .hm{display:inline}.nd.pl .lb{font-size:12px;letter-spacing:.03em;top:calc(100% + 4px);background:rgba(255,255,255,.86);padding:1px 7px;border-radius:99px}.nd.pl .lb small{font-size:10px;margin-left:4px}}
+
+/* A: walking through frames into a gallery */
+.warp{position:absolute;inset:0;z-index:560;pointer-events:none;overflow:hidden}
+.warp,.warpt{display:none}
+.warp b{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 50%,rgba(255,255,255,.96),rgba(250,249,247,.7) 70%,rgba(250,249,247,0));opacity:0}
+.warp i{position:absolute;left:0;top:0;border:1.5px solid rgba(160,122,52,.85);box-shadow:0 18px 40px -20px rgba(110,80,30,.35);outline:1px solid rgba(160,122,52,.3);outline-offset:6px;opacity:0;will-change:transform,opacity}
+.warpt{position:absolute;left:0;right:0;text-align:center;z-index:570;pointer-events:none;opacity:0;color:var(--ink)}
+.warpt small{display:block;font:500 13px "Noto Serif TC",serif;letter-spacing:.2em;color:#8a6a2e;margin-bottom:8px}
+.warpt b{font:500 clamp(22px,3vw,38px)/1.3 "Noto Serif TC",serif;letter-spacing:.12em}
 
 /* reveal helpers */
 .ln{display:block;overflow:hidden;padding-bottom:.06em}
@@ -169,20 +196,22 @@ header.onimg nav a{color:var(--ink)}}
 .gal.native .gbar{display:none}
 
 /* viewer */
-dialog.view{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(13,13,13,.96);color:#eee}
+dialog.view{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:radial-gradient(70% 70% at 40% 45%,#FFFFFF 0%,#F7F6F3 65%,#EEEDEA 100%);color:var(--ink)}
+.vc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vw{position:relative;z-index:1}
 dialog.view::backdrop{background:transparent}
 .vw{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,4vw,60px);align-items:center;padding:clamp(56px,7vw,90px) max(5vw,18px)}
 .vw .pic{height:100%;display:grid;place-items:center}
-.vw .pic img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transform-origin:0 0}
+.vw .pic img{max-width:92%;max-height:88%;width:auto;height:auto;object-fit:contain;transform-origin:0 0;box-shadow:0 0 0 1px rgba(160,122,52,.3),0 40px 90px -36px rgba(40,30,10,.55)}
 .vw h3{font:700 32px/1.3 "Noto Serif TC",serif}
-.vw .meta{font-size:13px;color:#aaa;margin:8px 0 20px}
-.vw .note{font-size:13px;color:#999;border-top:1px solid #333;padding-top:14px;margin-top:18px}
+.vw .meta{font-size:13px;color:var(--soft);margin:8px 0 20px}
+.vw .note{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
 .vw .info{opacity:0;transform:translateX(20px);transition:opacity .6s var(--out) .25s,transform .8s var(--out) .25s}
 .view.show .info{opacity:1;transform:none}
 .ctl{display:flex;gap:10px;margin-top:24px}
 .pb{min-height:44px;padding:0 20px;border:1px solid currentColor;border-radius:99px;font:500 13px Jost,"Noto Sans TC";letter-spacing:.06em;transition:background-color .2s,color .2s}
-@media(hover:hover){.pb:hover{background:#fff;color:#111}}
-.vx{position:absolute;top:16px;right:16px;z-index:2}
+@media(hover:hover){.pb:hover{background:var(--ink);color:#fff}}
+.vx{position:absolute;top:16px;right:16px;z-index:3}
 @media(max-width:800px){.vw{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;align-items:start}.vw h3{font-size:24px}}
 
 /* material */
@@ -206,8 +235,8 @@ dialog.view::backdrop{background:transparent}
 @media(max-width:800px){.mat .st{grid-template-columns:1fr;align-content:center;gap:18px;padding-top:76px}.mst{height:44svh}.mat .lead{display:none}.mtx{margin-top:16px;min-height:5.5em}.mtx b{font-size:18px}}
 
 /* ELARA */
-.el{background:radial-gradient(90% 70% at 70% 0%,#1d2550,transparent 60%),var(--night);color:#ece7dc}
-.el .hd p{color:#b9b3a6}
+.el{background:var(--paper);color:var(--ink)}
+.el .hd p{color:var(--soft)}
 .el .hd h2{font-family:Jost,sans-serif;font-weight:600;letter-spacing:.12em}
 .eg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .ph{position:relative;aspect-ratio:16/9;overflow:hidden;filter:grayscale(1) blur(8px);opacity:.4;transition:filter 2s var(--out),opacity 1.6s var(--out)}
@@ -215,19 +244,22 @@ dialog.view::backdrop{background:transparent}
 .ph img{width:100%;height:100%;object-fit:cover}
 .ph .spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--fx,25%) 48%,transparent 0 11%,rgba(8,11,30,.7) 24%);transition:opacity .5s}
 .ph .hs{position:absolute;top:0;bottom:0}
-.ph .hs span{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:500 11.5px Jost;letter-spacing:.14em;background:rgba(13,18,48,.75);color:var(--gold);padding:2px 10px;border-radius:99px;opacity:0;transition:opacity .3s}
+.ph .spot{display:none}
+.ph .hs::after{content:"";position:absolute;left:18%;right:18%;bottom:6px;height:2px;background:#C9A96A;transform:scaleX(0);transition:transform .5s var(--out)}
+.ph .hs.on::after{transform:scaleX(1)}
+.ph .hs span{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:500 11.5px Jost;letter-spacing:.14em;background:rgba(255,255,255,.92);color:#8a6a2e;padding:2px 10px;border-radius:99px;opacity:0;transition:opacity .3s}
 .ph .hs.on span{opacity:1}
-.cap2{font-size:12.5px;color:#9d978a;margin-top:12px}
-.info .n{font:600 clamp(44px,5vw,72px)/1 Jost;letter-spacing:.06em;color:var(--gold)}
-.info .k{font:500 12.5px Jost;letter-spacing:.18em;color:#cfc6b2;margin:10px 0 18px}
+.cap2{font-size:12.5px;color:var(--soft);margin-top:12px}
+.info .n{font:600 clamp(44px,5vw,72px)/1 Jost;letter-spacing:.06em;color:#8a6a2e}
+.info .k{font:500 12.5px Jost;letter-spacing:.18em;color:var(--soft);margin:10px 0 18px}
 .info .z{font:700 19px "Noto Serif TC",serif}
-.info .d{color:#bdb6a8;margin-top:6px;min-height:3.8em}
+.info .d{color:var(--soft);margin-top:6px;min-height:3.8em}
 .info .x{display:block;opacity:0;transform:translateY(10px)}
 .info .x.on{opacity:1;transform:none;transition:opacity .5s var(--out) calc(var(--i)*60ms),transform .7s var(--out) calc(var(--i)*60ms)}
 .dots{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.dots button{min-height:40px;padding:0 16px;border:1px solid rgba(201,169,106,.45);border-radius:99px;font:500 12px Jost;letter-spacing:.12em;color:#d9cfb9;transition:background-color .3s,color .3s}
-.dots button[aria-pressed=true]{background:var(--gold);color:var(--night);border-color:var(--gold)}
-.dis{font-size:12.5px;color:#8e887b;border-top:1px solid rgba(255,255,255,.12);margin-top:24px;padding-top:14px}
+.dots button{min-height:40px;padding:0 16px;border:1px solid rgba(138,106,46,.45);border-radius:99px;font:500 12px Jost;letter-spacing:.12em;color:var(--ink);transition:background-color .3s,color .3s}
+.dots button[aria-pressed=true]{background:#8a6a2e;color:#fff;border-color:#8a6a2e}
+.dis{font-size:12.5px;color:var(--soft);border-top:1px solid var(--line);margin-top:24px;padding-top:14px}
 @media(max-width:860px){.eg{grid-template-columns:1fr}}
 
 /* highlights */
@@ -277,10 +309,10 @@ footer{background:var(--ink);color:#e9e6df;padding-top:clamp(70px,10vw,130px);pa
 <main>
 <section class="hero" id="top">
 <div class="stage" id="stage" aria-label="作品宇宙：六個主題星系，點一個星系飛進去看作品，拖曳可轉動">
-<canvas id="cv" aria-hidden="true"></canvas>
-<div class="core" id="core"><h1 class="word" id="word" aria-label="LIVING ART"><span>LIVING</span><span>ART</span></h1>
-<p class="tg">曾國正・藝術與教育　｜　你的人生，就是你的藝術品。</p></div>
-<div id="nodes"></div>
+<canvas id="cv" aria-hidden="true"></canvas><div class="dawn" id="dawn" aria-hidden="true"></div>
+<div class="core" id="core"><div class="plate"><h1 class="word" id="word" aria-label="LIVING ART"><span>LIVING</span><span>ART</span></h1><span class="pk b" aria-hidden="true">曾國正・藝術與教育</span></div>
+<p class="tg">你的人生，就是你的藝術品。<span class="en2">Your Life Is Your Work of Art.</span></p></div>
+<div id="nodes"></div><div class="warp" id="warp" aria-hidden="true"></div><div class="warpt" id="warpt" aria-hidden="true"><small id="wk"></small><b id="wtt"></b></div>
 <div class="gx" id="gx" hidden><button class="gb" id="gback" type="button">← 回到宇宙</button><div><b id="gt"></b><i id="ge"></i><small id="gc"></small></div></div>
 <div class="hint" id="hint"><span><b>點一個星系</b>，飛進去看作品<span class="hx">；拖曳或滑動可轉動宇宙</span></span><span>六個主題星系、31 件作品，皆為 AI 生成影像<span class="hx">（雕塑、裝置與建築構想），部分名稱為暫名</span></span></div>
 </div></section>
@@ -315,7 +347,7 @@ footer{background:var(--ink);color:#e9e6df;padding-top:clamp(70px,10vw,130px);pa
 </div></section>
 
 <section class="band sec el" id="elara"><div class="in">
-<div class="hd"><h2>ELARA</h2><p>五位虛擬成員，五種看藝術的方式。把滑鼠移到照片上，或點選名字。</p></div>
+<div class="hd"><h2>ELARA</h2><p>五位虛擬成員，五種看藝術的方式。把滑鼠移到成員身上，或點選名字。</p></div>
 <div class="eg"><div><div class="ph" id="ph"><img src="img/e_group.jpg" alt="ELARA 官方團體照，左起 MIA、HANA、LENA、CHLOE、ZOE"><div class="spot" id="spot"></div></div>
 <p class="cap2">ELARA 官方團體照　左起 MIA、HANA、LENA、CHLOE、ZOE<span class="ai">AI 生成影像</span></p></div>
 <div class="info" aria-live="polite"><div class="n x" id="en"></div><div class="k x" id="ek"></div><div class="z x" id="ez"></div><div class="d x" id="ed"></div>
@@ -338,9 +370,9 @@ footer{background:var(--ink);color:#e9e6df;padding-top:clamp(70px,10vw,130px);pa
 
 <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 <div class="cur" id="cur" aria-hidden="true"><em id="curt"></em></div>
-<div class="mark">互動原型 v0.6｜非正式網站</div>
+<div class="mark">互動原型 v0.7｜非正式網站</div>
 
-<dialog class="view" id="view" aria-label="作品檢視"><button class="pb vx" id="vx">關閉</button>
+<dialog class="view" id="view" aria-label="作品檢視"><canvas class="vc" id="vc" aria-hidden="true"></canvas><button class="pb vx" id="vx">關閉</button>
 <div class="vw"><div class="pic"><img id="vimg" alt=""></div>
 <div class="info"><h3 id="vt"></h3><div class="meta" id="vm"></div>
 <p id="vd"></p>
@@ -444,6 +476,9 @@ const MOB=Math.min(innerWidth,document.documentElement.clientWidth)<700||innerHe
 const YOFF=[0,-.07,.05,-.05,.07,-.04],RX0=MOB?.9:.34,USPIN=.045;/* universe: about one turn every 2.3 minutes */
 const SPIN=.035;/* radians per second: one slow turn about every 3 minutes */
 let rnd=7;const rand=()=>(rnd=(rnd*16807)%2147483647)/2147483647;
+const stars=Array.from({length:MOB?170:320},()=>({x:rand(),y:rand(),z:.3+rand()*.7,s:rand()<.08?2:1.1,o:.25+rand()*.6,sp:.3+rand()*1.2,ph:rand()*6,c:rand()<.35?'#B08D4A':rand()<.3?'#2440D8':'#9a958c'}));
+const haze=[{x:.22,y:.62,r:.42,c:'#C9D3FF'},{x:.8,y:.35,r:.38,c:'#F1E2BE'},{x:.55,y:.8,r:.34,c:'#E6DCC8'}];
+const ribbons=[{dy:.02,a:.16,f:7,sp:.22,ph:0,c:'#2440D8'},{dy:.08,a:.11,f:5,sp:-.17,ph:2,c:'#B08D4A'},{dy:-.06,a:.09,f:9,sp:.13,ph:4,c:'#7C8FD8'}];
 const nodes=[];
 themes.forEach((th,ti)=>{th.ta=1.02+(ti%3)*.08;th.tb=(ti%2?-1:1)*(.25+ti*.04);th.a0=ti*1.3;th.dir=ti%2?-1:1;
 /* spiral dust: two arms */
@@ -475,7 +510,7 @@ vy=dx*.0035;vx=(e.pointerType==='mouse'?dy*.003:0);ry+=vy;rx+=vx});
 const endDrag=()=>{if(!dragging)return;dragging=false;stage.classList.remove('drag')};
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
 const gx=$('gx');
-const focus=g=>{foc=g;if(g>=0)last=g;stage.classList.toggle('focus',g>=0);els.forEach((el,i)=>el.classList.toggle('f',nodes[i].ti===g));
+const focus=g=>{if(g!==foc)warpGo(g);foc=g;if(g>=0)last=g;stage.classList.toggle('focus',g>=0);els.forEach((el,i)=>el.classList.toggle('f',nodes[i].ti===g));
 if(g>=0){const th=themes[g];$('gt').textContent=th.k;$('ge').textContent=th.en;$('gc').textContent=`${th.w.length} 件作品・AI 生成影像`;gx.hidden=false;requestAnimationFrame(()=>gx.classList.add('on'))}
 else{gx.classList.remove('on');setTimeout(()=>{if(foc<0)gx.hidden=true},400)}};
 $('gback').onclick=()=>focus(-1);
@@ -485,6 +520,15 @@ if(foc!==g){focus(g);return}
 if(b.dataset.n!==undefined){openView(+b.dataset.n,b.querySelector('img'),themes[g].w.map(k=>idx[k]));return}
 const list=themes[g].w.map(k=>idx[k]);openView(list[0],null,list)});
 stage.addEventListener('keydown',e=>{const d={ArrowLeft:-.3,ArrowRight:.3}[e.key];if(d&&!e.target.closest('dialog'))ry+=d});
+/* A: when you fly into a galaxy you pass through a run of gilded frames, as if walking through the doors of a gallery */
+const warpEl=$('warp'),warpT=$('warpt');warpEl.innerHTML='<b></b>';const wv=warpEl.firstChild,wf=[...warpEl.querySelectorAll('i')];let wS=-1,wDir=1;
+const warpGo=g=>{if(reduce)return;wS=performance.now();wDir=g>=0?1:-1;if(g>=0){$('wk').textContent=`第${'一二三四五六'[g]}展廳`;$('wtt').textContent=themes[g].k}};
+const warpDraw=now=>{if(wS<0)return;const D=wDir>0?1500:1000,p=cl((now-wS)/D);if(p>=1){wS=-1;wf.forEach(f=>f.style.opacity=0);warpT.style.opacity=0;wv.style.opacity=0;return}
+wv.style.opacity=(wDir>0?.85:.4)*Math.sin(p*Math.PI);
+const bw=Math.min(W*.34,room*.62*1.3),bh=bw/1.3,cy=CY;
+wf.forEach((f,i)=>{let d=.5+i*.5-(wDir>0?eio(p):1-eio(p))*3.4;if(wDir<0)d+=0;const sc=1/Math.max(d,.04),op=d<=.06?0:cl(d/.35)*cl((3.3-d)/1.2)*Math.sin(p*Math.PI)**.6;
+f.style.width=bw+'px';f.style.height=bh+'px';f.style.transform=`translate3d(${W/2-bw/2}px,${cy-bh/2}px,0) scale(${sc.toFixed(3)})`;f.style.opacity=op.toFixed(3)});
+warpT.style.top=(cy-30)+'px';warpT.style.opacity=wDir>0?(Math.sin(cl((p-.2)/.8)*Math.PI)).toFixed(3):0};
 const xo=t=>t>=1?1:1-Math.pow(2,-10*t);/* expo-out: a rush, then a soft landing */
 const eio=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 /* a point in a galaxy's disc: local radius r (0–1 of GR) at angle a, tilted by ta/tb */
@@ -505,27 +549,42 @@ if(!dragging){ry+=vy;rx+=vx;vy*=.92;vx*=.9;rx=lerp(rx,RX0,.02);if(!reduce)ry+=US
 const tgt=fi>=0?G[fi]:[0,0,0];CAM=[tgt[0]*e,tgt[1]*e,tgt[2]*e];ZM=lerp(1,FOC_Z,e);
 const g=cx2;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
 const fade=1-cl(scrollP*1.6),show=cl((T-.3)/1.4)*fade;
-/* faint constellation lines between galaxies */
-g.lineWidth=1;g.strokeStyle=`rgba(21,21,21,${.07*show*(1-e)})`;g.beginPath();G.forEach((p,i)=>{const q=proj(p);i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y)});g.stroke();
+/* B: a night sky. Stars drift with the universe, haze breathes, light flows between the galaxies */
+const ap=cl(T/1.6)*fade;
+stars.forEach(st=>{const x=((st.x*W+ry*W*.05*st.z)%W+W)%W,y=st.y*H+(rx-RX0)*H*.06*st.z;
+g.globalAlpha=ap*st.o*.55*(.35+.65*Math.sin(T*st.sp+st.ph)**2);g.fillStyle=st.c;g.fillRect(x,y,st.s,st.s)});
+haze.forEach((h,i)=>{const x=W*(h.x+.04*Math.sin(T*.05+i)),y=H*(h.y+.03*Math.cos(T*.04+i*2)),R=Math.max(W,H)*h.r;const gr=g.createRadialGradient(x,y,0,x,y,R);
+gr.addColorStop(0,h.c+'55');gr.addColorStop(1,h.c+'00');g.globalAlpha=ap*(1-e*.5);g.fillStyle=gr;g.fillRect(x-R,y-R,R*2,R*2)});
+{const fl=ap*(1-e*.85);
+ribbons.forEach(rb=>{const pts=[];for(let k=0;k<=48;k++){const u=k/48,x=-W*.08+u*W*1.16;pts.push([x,CY+rb.dy*room+room*rb.a*Math.sin(u*rb.f+T*rb.sp+rb.ph)+room*rb.a*.4*Math.sin(u*rb.f*2.3-T*rb.sp*.7)])}
+const lg=g.createLinearGradient(0,0,W,0);lg.addColorStop(0,rb.c+'00');lg.addColorStop(.25+.15*Math.sin(T*.2+rb.ph),rb.c+'AA');lg.addColorStop(.7,rb.c+'55');lg.addColorStop(1,rb.c+'00');
+[[6,.05],[1.1,.45]].forEach(([lw,al])=>{g.globalAlpha=fl*al;g.strokeStyle=lg;g.lineWidth=lw;g.beginPath();pts.forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));g.stroke()})});
+/* streams: a curved filament from each galaxy to the next, a pulse of light travelling along it */
+const Q=G.map(p=>proj(p));Q.forEach((a,i)=>{const b=Q[(i+1)%Q.length];if(!a.vis||!b.vis)return;const mx=(a.x+b.x)/2,my=(a.y+b.y)/2-Math.hypot(b.x-a.x,b.y-a.y)*.18;
+g.globalAlpha=fl*.45;g.strokeStyle='#B08D4A';g.lineWidth=1;g.beginPath();g.moveTo(a.x,a.y);g.quadraticCurveTo(mx,my,b.x,b.y);g.stroke();
+const t=((T*.09+i*.37)%1),it=1-t,px=it*it*a.x+2*it*t*mx+t*t*b.x,py=it*it*a.y+2*it*t*my+t*t*b.y,R=6+GR*.12;const pg=g.createRadialGradient(px,py,0,px,py,R);
+pg.addColorStop(0,'rgba(140,104,40,.9)');pg.addColorStop(.3,'rgba(176,141,74,.35)');pg.addColorStop(1,'rgba(176,141,74,0)');g.globalAlpha=fl*Math.sin(t*Math.PI);g.fillStyle=pg;g.beginPath();g.arc(px,py,R,0,7);g.fill()})}
+g.globalAlpha=1;
 /* galaxies: glow, spiral dust */
 const pos={};
 themes.forEach((th,ti)=>{const own=ti===fi?1:1-e,born=reduce?1:xo(cl((T-th.core.delay)/1.3)),rot=th.a0+(reduce?0:T*SPIN*th.dir),flat=ti===fi?e:0;
 th.rot=rot;th.flat=flat;th.born=born;const c=proj(G[ti]);th.q=c;if(!c.vis||c.k<=0)return;
 const glowR=GR*c.k*ZM*(.94+.12*Math.sin(T*.25+ti))*born;const gr=g.createRadialGradient(c.x,c.y,0,c.x,c.y,Math.max(1,glowR));
-gr.addColorStop(0,th.c[0]+'CC');gr.addColorStop(.35,th.c[0]+'40');gr.addColorStop(1,th.c[0]+'00');g.globalAlpha=show*own*.9;g.fillStyle=gr;g.beginPath();g.arc(c.x,c.y,Math.max(1,glowR),0,7);g.fill();
-g.fillStyle=th.gold?'#C8A75A':th.c[1];
+gr.addColorStop(0,(th.gold?'#E8CB86':th.c[0])+'CC');gr.addColorStop(.35,(th.gold?'#C9A96A':th.c[0])+'40');gr.addColorStop(1,th.c[0]+'00');g.globalAlpha=show*own*.9;g.fillStyle=gr;g.beginPath();g.arc(c.x,c.y,Math.max(1,glowR),0,7);g.fill();
+g.fillStyle=th.gold?'#B08D4A':th.c[1];
 th.dust.forEach(d=>{const o=disc(th,d.r*born,d.a+rot,0),q=projG(ti,o,face(d.r*born,d.a+rot),flat);if(!q.vis||q.k<=0)return;
-g.globalAlpha=d.o*show*own;g.beginPath();g.arc(q.x,q.y,d.s*Math.min(2.2,Math.sqrt(q.k*ZM)),0,7);g.fill()});g.globalAlpha=1});
+g.globalAlpha=d.o*show*own*1.1;g.beginPath();g.arc(q.x,q.y,d.s*Math.min(2.2,Math.sqrt(q.k*ZM)),0,7);g.fill()});g.globalAlpha=1});
+g.globalCompositeOperation='source-over';
 /* node positions: cores at galaxy centres, works ride the disc */
 nodes.forEach(n=>{const th=n.th,lt=(T-n.delay)/1.15,u=reduce?1:xo(cl(lt));if(!n.from)n.from=fromFar();
 let tg=G[n.ti],o=[0,0,0],oF=[0,0,0];if(n.type==='m'){const r=lerp(n.r,.82,th.flat);o=disc(th,r,n.a+th.rot,0);oF=face(r,n.a+th.rot);tg=[tg[0]+o[0],tg[1]+o[1],tg[2]+o[2]]}
 const at=v=>[lerp(n.from[0],tg[0],v),lerp(n.from[1],tg[1],v),lerp(n.from[2],tg[2],v)];
 pos[n.id]={q:u>=1?projG(n.ti,o,oF,th.flat):proj(at(u)),u,lt,at}});
 /* in focus: dashed bonds from the core to each work */
-if(fi>=0&&e>.05){const Q=pos[themes[fi].core.id].q;g.setLineDash([2,5]);g.lineWidth=1;g.strokeStyle=`rgba(36,64,216,${.35*e*fade})`;
+if(fi>=0&&e>.05){const Q=pos[themes[fi].core.id].q;g.setLineDash([2,5]);g.lineWidth=1;g.strokeStyle=`rgba(140,104,40,${.4*e*fade})`;
 nodes.forEach(n=>{if(n.type!=='m'||n.ti!==fi)return;const P=pos[n.id].q;g.beginPath();g.moveTo(Q.x,Q.y);g.lineTo(P.x,P.y);g.stroke()});g.setLineDash([])}
 /* speed streaks while flying in */
-if(!reduce)nodes.forEach(n=>{const P=pos[n.id];if(P.lt>0&&P.lt<.75){const q=P.q,b=proj(P.at(xo(cl(P.lt-.2))));if(q.vis&&b.vis&&q.k>0&&b.k>0){const gr=g.createLinearGradient(b.x,b.y,q.x,q.y);gr.addColorStop(0,'rgba(36,64,216,0)');gr.addColorStop(1,`rgba(36,64,216,${.7*(1-P.lt/.75)})`);
+if(!reduce)nodes.forEach(n=>{const P=pos[n.id];if(P.lt>0&&P.lt<.75){const q=P.q,b=proj(P.at(xo(cl(P.lt-.2))));if(q.vis&&b.vis&&q.k>0&&b.k>0){const gr=g.createLinearGradient(b.x,b.y,q.x,q.y);gr.addColorStop(0,'rgba(176,141,74,0)');gr.addColorStop(1,`rgba(160,122,52,${.6*(1-P.lt/.75)})`);
 g.strokeStyle=gr;g.lineWidth=Math.max(1,GR*.18*q.k);g.lineCap='round';g.beginPath();g.moveTo(b.x,b.y);g.lineTo(q.x,q.y);g.stroke();g.lineCap='butt'}}});
 /* place the spheres */
 nodes.forEach(n=>{const P=pos[n.id],q=P.q,u=P.u,el=els[n.id],k=q.k,mine=n.ti===fi,own=mine?1:1-e;
@@ -534,11 +593,12 @@ const ov=n.type==='p'?GR*.46:GR*.36*n.sz,fs=n.type==='p'?GR*.5:FOC_M*n.sz,bw=min
 el.style.width=bw+'px';el.style.height=bw+'px';
 el.style.transform=`translate3d(${(q.x-bw*k/2).toFixed(1)}px,${(q.y-bw*k/2).toFixed(1)}px,0) scale(${k.toFixed(3)})`;
 el.style.opacity=(cl(u*3)*cl(.4+k*.6)*own*(1-cl((k-2.4)/1.2))).toFixed(3);
-el.style.zIndex=Math.min(450,Math.max(1,300-Math.round(q.z/6)+(n.type==='p'?0:1)));
-if(n.type==='m'){if(!el._b)el._b=el.firstElementChild;el._b.style.backgroundPositionX=(50+40*Math.sin(n.a+th0(n))).toFixed(1)+'%'}})};
+el.style.zIndex=Math.min(n.type==='p'&&e<.5?470:450,Math.max(1,300-Math.round(q.z/6)+(n.type==='p'?(e<.5?120:0):1)));
+if(n.type==='m'){if(!el._b)el._b=el.firstElementChild;el._b.style.backgroundPositionX=(50+40*Math.sin(n.a+th0(n))).toFixed(1)+'%'}});
+warpDraw(now)};
 const th0=n=>n.th.rot||0;
 let lastY=scrollY,vel=0,mqx=0;
-const hero=p=>{scrollP=reduce?0:ease(cl(p/.85));core.style.setProperty('--cs',1+scrollP*1.6);core.style.setProperty('--co',1-cl(scrollP*2));$('hint').style.setProperty('--ho',1-cl(scrollP*4));if(scrollY<$('top').offsetHeight)atom(performance.now())};
+const hero=p=>{scrollP=reduce?0:ease(cl(p/.85));const dw=reduce?0:cl((p-.45)/.4);$('dawn').style.setProperty('--dw',dw);core.style.setProperty('--cs',1+scrollP*1.6);core.style.setProperty('--co',1-cl(scrollP*2));$('hint').style.setProperty('--ho',1-cl(scrollP*4));if(scrollY<$('top').offsetHeight)atom(performance.now())};
 const frame=()=>{raf=0;const y=scrollY;vel=lerp(vel,y-lastY,.2);
 hd.classList.toggle('solid',y>H*2.6);hd.classList.toggle('hide',y>H&&y>lastY+2&&!hd.matches(':focus-within'));if(y<lastY-2)hd.classList.remove('hide');lastY=y;
 hero(prog($('top')));
@@ -571,9 +631,28 @@ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.
 const view=$('view'),vimg=$('vimg');let vi=0;
 let vlist=[0,1,2,3];
 const fill=i=>{vi=(i+vlist.length)%vlist.length;const w=all[vlist[vi]];vimg.src=`img/${w[0]}.jpg`;vimg.alt=`${w[1]}，${w[2]}`;$('vt').textContent=w[1];$('vm').innerHTML=`${w[2]}<span class="ai">AI 生成影像</span>`;$('vd').textContent=w[4]};
-const openView=(i,src,list)=>{vlist=list||all.map((_,j)=>j);fill(vlist.indexOf(i));view.showModal();requestAnimationFrame(()=>{view.classList.add('show');if(reduce||!src)return;
+const openView=(i,src,list)=>{vlist=list||all.map((_,j)=>j);fill(vlist.indexOf(i));view.showModal();if(!reduce)startV();requestAnimationFrame(()=>{view.classList.add('show');if(reduce||!src)return;
 const a=src.getBoundingClientRect(),b=vimg.getBoundingClientRect();if(!b.width)return;
 vimg.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},{transform:'none'}],{duration:750,easing:'cubic-bezier(.16,1,.3,1)'})})};
+/* D: when a work is enlarged, gilded rings turn around it, dust spirals in and a perspective floor runs to the horizon */
+const vc=$('vc'),vx2=vc.getContext('2d');let vRaf=0;const vp=Array.from({length:MOB?90:180},()=>({r:Math.random(),a:Math.random()*7,s:.6+Math.random()*1.4,v:.5+Math.random()}));
+const vLoop=now=>{if(!view.open){vRaf=0;return}const T=now/1000,dpr=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;if(vc.width!==w*dpr){vc.width=w*dpr;vc.height=h*dpr}
+const c=vx2;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);const b=vimg.getBoundingClientRect();if(!b.width){vRaf=requestAnimationFrame(vLoop);return}
+const cx=b.left+b.width/2,cy=b.top+b.height/2,R=Math.max(b.width,b.height)*.62;
+/* floor */
+const hz=b.bottom-b.height*.08;c.globalAlpha=.5;c.strokeStyle='rgba(140,104,40,.25)';c.lineWidth=1;
+for(let k=-12;k<=12;k++){c.beginPath();c.moveTo(cx,hz);c.lineTo(cx+k*w*.12,h+40);c.stroke()}
+for(let k=0;k<9;k++){const u=((k+(T*.25)%1)/9),y=hz+(h-hz)*u*u;c.globalAlpha=.5*u;c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}
+/* spotlight */
+const sg=c.createRadialGradient(cx,cy,R*.2,cx,cy,R*1.6);sg.addColorStop(0,'rgba(241,220,166,.35)');sg.addColorStop(1,'rgba(241,220,166,0)');c.globalAlpha=1;c.fillStyle=sg;c.fillRect(0,0,w,h);
+/* rings: broken arcs on tilted ellipses */
+[[1,.3,.12,.55],[1.18,.22,-.08,.35],[1.36,.36,.05,.22]].forEach(([k,tilt,sp,al],i)=>{const rr=R*k,rot=Math.sin(T*.15+i)*.25+i*.6;c.strokeStyle=`rgba(150,112,44,${al*1.2})`;c.lineWidth=i?1:1.4;
+for(let j=0;j<3;j++){const st=T*sp*6+j*2.1;c.beginPath();c.ellipse(cx,cy,rr,rr*tilt,rot,st,st+1.4);c.stroke()}});
+/* dust spiralling in */
+vp.forEach(q=>{q.r-=.0016*q.v;q.a+=.004*q.v/(q.r+.15);if(q.r<.05){q.r=1;q.a=Math.random()*7}const rr=R*(.55+q.r*1.1),x=cx+Math.cos(q.a)*rr,y=cy+Math.sin(q.a)*rr*.38;
+c.globalAlpha=Math.sin(q.r*Math.PI)*.8;c.fillStyle=q.r>.6?'#C9A45E':'#8a6a2e';c.fillRect(x,y,q.s,q.s)});
+c.globalCompositeOperation='source-over';c.globalAlpha=1;vRaf=requestAnimationFrame(vLoop)};
+const startV=()=>{if(!vRaf)vRaf=requestAnimationFrame(vLoop)};
 const closeView=()=>{view.classList.remove('show');setTimeout(()=>view.close(),reduce?0:180)};
 $('cards').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)openView(+b.dataset.i,b.querySelector('img'),[0,1,2,3])});
 $('vx').onclick=closeView;view.addEventListener('cancel',e=>{e.preventDefault();closeView()});
