@@ -4,17 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="LIVING ART｜曾國正・藝術與教育。高中美術教育與 AI 雕塑、裝置構想的個人美術館。你的人生，就是你的藝術品。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0f24'/%3E%3Crect x='5.5' y='5.5' width='21' height='21' fill='none' stroke='%23C9A96A'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23C9A96A'/%3E%3C/svg%3E">
-<title>LIVING ART 互動原型 v0.7</title>
-<meta name="claude:search" content="藝術家個人網站的互動首頁原型：深夜星空中有六個主題星系，作品像衛星繞行。點一個星系會穿過金色畫框飛進展廳，點作品會在金色光環與透視地面中放大。類似線上美術館或星系作品集。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c43fa'/%3E%3Crect x='5.5' y='5.5' width='21' height='21' fill='none' stroke='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ffffff'/%3E%3C/svg%3E">
+<title>LIVING ART｜曾國正・藝術與教育</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE  a quiet museum that suddenly opens its doors: white silence, then one big gesture per room.
-   IDEA   walking through an exhibition: the visitor scrolls INTO the whale, reads the wall text, walks a long gallery.
-   PICTURE the artworks themselves, always shown at their true proportions; motion comes from the camera, not from cropping.
-   COLOUR silk white #F2F1EE + ink; ultramarine #2440D8 as the signature; ELARA keeps night navy and gold.
-   TYPE   Noto Serif TC for wall text, Jost for the wordmark and Latin, Noto Sans TC for body. */
 :root{color-scheme:light;--bg:#F2F1EE;--paper:#FAF9F7;--ink:#151515;--soft:#5d5a55;--dim:#c8c4bd;--line:#dcd8d1;
 --blue:#2440D8;--night:#0D1230;--gold:#C9A96A;--out:cubic-bezier(.16,1,.3,1);--inout:cubic-bezier(.65,0,.35,1)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -31,18 +25,6 @@ h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .lat{font-family:Jost,sans-serif}
 .serif{font-family:"Noto Serif TC",serif}
 .ai{display:inline-block;font:400 11.5px/1.8 "Noto Sans TC";border:1px solid currentColor;border-radius:99px;padding:0 9px;margin-left:8px;opacity:.75;white-space:nowrap;vertical-align:middle}
-.mark{position:fixed;right:0;bottom:0;z-index:80;background:var(--blue);color:#fff;font-size:12px;padding:5px 12px calc(5px + env(safe-area-inset-bottom,0px))}
-.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-/* loader */
-.loader{position:fixed;inset:0;z-index:100;background:var(--paper);display:grid;place-items:center;transition:clip-path 1.1s var(--inout);clip-path:inset(0 0 0 0)}
-.loader.gone{clip-path:inset(0 0 100% 0)}
-.loader .w{font:600 clamp(40px,9vw,120px)/1 Jost;letter-spacing:.02em;display:flex;overflow:hidden}
-.loader .w span{display:inline-block;transform:translateY(110%);animation:up .9s var(--out) forwards}
-.loader .n{position:absolute;left:max(5vw,18px);bottom:max(4vh,24px);font:400 13px Jost;letter-spacing:.08em;color:var(--soft)}
-.loader .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--blue);width:calc(var(--lp,0)*100%);transition:width .3s ease}
-@keyframes up{to{transform:none}}
-
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:60;transition:transform .5s var(--out),background-color .3s,color .3s}
 header.hide{transform:translateY(-100%)}
@@ -134,67 +116,6 @@ header.onimg nav a{color:var(--ink)}}
 .warpt small{display:block;font:500 13px "Noto Serif TC",serif;letter-spacing:.2em;color:#8a6a2e;margin-bottom:8px}
 .warpt b{font:500 clamp(22px,3vw,38px)/1.3 "Noto Serif TC",serif;letter-spacing:.12em}
 
-/* reveal helpers */
-.ln{display:block;overflow:hidden;padding-bottom:.06em}
-.ln>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--out) var(--d,0s)}
-.vis .ln>span,.ln.vis>span{transform:none}
-.fade{opacity:0;transform:translateY(24px);transition:opacity 1s var(--out) var(--d,0s),transform 1.1s var(--out) var(--d,0s)}
-.fade.vis{opacity:1;transform:none}
-
-/* manifesto: wall text that lights up as you read */
-.mani{height:230vh;position:relative;background:var(--paper)}
-.mani .st{position:sticky;top:0;height:100vh;height:100svh;display:grid;align-content:center}
-.mani .k{font:500 13px Jost;letter-spacing:.06em;color:var(--soft);margin-bottom:28px}
-.mani p.big{font:500 clamp(26px,3.7vw,56px)/1.55 "Noto Serif TC",serif;max-width:21em;letter-spacing:.03em}
-.mani p.big span{color:var(--dim);transition:color .25s}
-.mani p.big span.on{color:var(--ink)}
-.mani p.big span.blue.on{color:var(--blue)}
-
-/* two doors */
-.sec{padding-top:clamp(80px,12vw,170px);padding-bottom:clamp(80px,12vw,170px)}
-.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(36px,5vw,64px);flex-wrap:wrap}
-.hd h2{font:700 clamp(34px,5vw,72px)/1.1 "Noto Serif TC",serif;letter-spacing:.02em}
-.hd p{max-width:30em;color:var(--soft)}
-.doors{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px)}
-.door{position:relative;display:block;aspect-ratio:1;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--inout) var(--d,0s)}
-.door.vis{clip-path:inset(0 0 0 0)}
-.door img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.8s var(--out) var(--d,0s)}
-.door.vis img{transform:scale(1)}
-.door.edu{background:var(--blue);color:#fff;display:grid;align-content:space-between;padding:clamp(24px,4vw,56px)}
-.door.edu q{font:700 clamp(28px,3.6vw,54px)/1.35 "Noto Serif TC",serif;quotes:"「" "」"}
-.door.edu small{font-size:15px;opacity:.85;max-width:24em}
-.dcap{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;gap:12px}
-.dcap b{font:500 20px "Noto Sans TC"}
-.dcap span{font-size:13px;color:var(--soft)}
-.door .go{position:absolute;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font:500 18px Jost;transform:scale(0);transition:transform .5s var(--out)}
-.door.edu .go{background:#fff;color:var(--blue)}
-@media(hover:hover) and (pointer:fine){.door:hover .go{transform:scale(1)}.door:not(.edu):hover img{transform:scale(1.03);transition-duration:1.2s;transition-delay:0s}}
-@media(max-width:700px){.doors{grid-template-columns:1fr}}
-
-/* horizontal gallery */
-.gal{position:relative;background:var(--ink);color:#f3f1ec;height:var(--gh,400vh)}
-.gal .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
-.track{display:flex;align-items:center;gap:clamp(40px,6vw,110px);padding:0 max(5vw,18px);will-change:transform}
-.gintro{flex:none;width:min(440px,80vw)}
-.gintro h2{font:700 clamp(40px,5.4vw,84px)/1.1 "Noto Serif TC",serif}
-.gintro .en{font:500 13px Jost;letter-spacing:.14em;color:#a9a59d;margin:10px 0 22px}
-.gintro p{color:#cfcbc3;max-width:24em}
-.card{flex:none;width:var(--cw);perspective:1200px}
-.card button{display:block;width:100%;text-align:left}
-.card .f{aspect-ratio:var(--ar,1);overflow:hidden;transform:rotateY(var(--ry,0deg)) scale(var(--cs,1));transition:transform .2s linear;box-shadow:0 30px 70px -30px rgba(0,0,0,.8);background:#222}
-.card img{width:100%;height:100%;object-fit:cover}
-.card .m{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font-size:13.5px;color:#bdb8af;opacity:var(--mo,1)}
-.card .m b{color:#fff;font:500 17px "Noto Sans TC";display:block}
-.gend{flex:none;width:min(360px,76vw);color:#bdb8af;font-size:14px}
-.gend b{display:block;font:700 28px/1.4 "Noto Serif TC",serif;color:#fff;margin-bottom:12px}
-.gbar{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:max(4vh,22px);height:1px;background:rgba(255,255,255,.18)}
-.gbar i{position:absolute;inset:0;background:#fff;transform-origin:0 50%;transform:scaleX(var(--gp,0))}
-.gal.native{height:auto}
-.gal.native .st{position:relative;height:auto;padding:clamp(70px,12vw,140px) 0}
-.gal.native .track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:30px;scrollbar-width:none;transform:none!important}
-.gal.native .card,.gal.native .gintro,.gal.native .gend{scroll-snap-align:center}
-.gal.native .gbar{display:none}
-
 /* viewer */
 dialog.view{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:radial-gradient(70% 70% at 40% 45%,#FFFFFF 0%,#F7F6F3 65%,#EEEDEA 100%);color:var(--ink)}
 .vc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -213,26 +134,6 @@ dialog.view::backdrop{background:transparent}
 @media(hover:hover){.pb:hover{background:var(--ink);color:#fff}}
 .vx{position:absolute;top:16px;right:16px;z-index:3}
 @media(max-width:800px){.vw{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;align-items:start}.vw h3{font-size:24px}}
-
-/* material */
-.mat{height:330vh;position:relative;background:var(--paper)}
-.mat .st{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);align-items:center;padding-top:70px;padding-bottom:30px}
-.mat h2{font:700 clamp(32px,4.4vw,64px)/1.2 "Noto Serif TC",serif}
-.mat .lead{color:var(--soft);margin:18px 0 26px;max-width:24em}
-.sw{display:inline-flex;position:relative;border:1px solid var(--line);border-radius:99px;padding:4px;background:#fff}
-.sw button{position:relative;z-index:1;min-height:42px;padding:0 22px;border-radius:99px;font-size:14px;transition:color .3s}
-.sw button[aria-checked=true]{color:#fff}
-.sw .pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:99px;background:var(--ink);transition:transform .6s var(--out),width .6s var(--out)}
-.mtx{position:relative;margin-top:30px;min-height:7em}
-.mtx div{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:opacity .6s var(--out),transform .8s var(--out)}
-.mtx div.on{opacity:1;transform:none}
-.mtx b{display:block;font:700 22px/1.5 "Noto Serif TC",serif;margin-bottom:6px}
-.mtx span{color:var(--soft);font-size:13.5px}
-.mst{position:relative;height:min(74vh,46vw);display:grid;place-items:center}
-.mst img{position:absolute;max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 40px 80px -36px rgba(30,24,14,.5);clip-path:circle(var(--r,0%) at 50% 50%)}
-.mst img:first-child{clip-path:none}
-.mpg{position:absolute;right:0;bottom:-26px;font:500 12px Jost;letter-spacing:.08em;color:var(--soft)}
-@media(max-width:800px){.mat .st{grid-template-columns:1fr;align-content:center;gap:18px;padding-top:76px}.mst{height:44svh}.mat .lead{display:none}.mtx{margin-top:16px;min-height:5.5em}.mtx b{font-size:18px}}
 
 /* ELARA */
 #elara{background:white;--blue:#183efa;padding-block:clamp(38px,5vw,80px);font-weight:400;color:#101115}
@@ -285,96 +186,138 @@ body:has(#mnav [href="#elara"].on) header.solid{background:#fffffff5}
 @media(max-width:780px){.el .tracks{grid-template-columns:repeat(2,1fr)}.el .tracks article:first-child{grid-row:auto}.el .moment{grid-template-columns:100px 1fr}.el .moment p{grid-column:1/-1}.el .ph{aspect-ratio:2.1}.el .bio{grid-template-columns:1fr;min-height:185px}.el .mast{margin-bottom:16px}.el .row{margin-top:42px}.el .ey{font-size:11px}}
 @media(max-width:540px){.el .tracks{display:block}.el .tracks article{margin-bottom:28px}.el .dots button{letter-spacing:0}.el .mast p{letter-spacing:0}.el .row{gap:5px}}
 @media(prefers-reduced-motion:reduce){.el .ph:not(.vis) img{clip-path:none}}
-/* highlights */
-.hl a{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:center;padding:22px 0;border-top:1px solid var(--line);position:relative}
-.hl a:last-child{border-bottom:1px solid var(--line)}
-.hl a::before{content:"";position:absolute;inset:0 -2vw;background:#fff;transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s var(--out);z-index:-1}
-@media(hover:hover) and (pointer:fine){.hl a:hover::before{transform:scaleY(1)}.hl a:hover .t{transform:translateX(10px)}}
-.hl .th{aspect-ratio:1;overflow:hidden;background:var(--line);display:grid;place-items:center;font-size:11px;color:var(--soft)}
-.hl .th img{width:100%;height:100%;object-fit:cover}
-.hl .t{font:700 clamp(18px,2vw,26px)/1.4 "Noto Serif TC",serif;transition:transform .5s var(--out)}
-.hl .s{font-size:14px;color:var(--soft)}
-.hl .y{font:500 13px Jost;color:var(--soft);white-space:nowrap}
-.hlw{position:relative;isolation:isolate}
-.peek{position:fixed;left:0;top:0;z-index:55;width:240px;aspect-ratio:1;pointer-events:none;overflow:hidden;transform:translate(var(--x),var(--y)) scale(.6) rotate(-4deg);opacity:0;transition:opacity .3s,transform .5s var(--out)}
-.peek.on{opacity:1;transform:translate(var(--x),var(--y)) scale(1) rotate(0)}
-.peek img{width:100%;height:100%;object-fit:cover}
-@media(max-width:600px){.hl a{grid-template-columns:64px minmax(0,1fr)}.hl .y{grid-column:2}}
-
-/* footer */
-footer{background:var(--ink);color:#e9e6df;padding-top:clamp(70px,10vw,130px);padding-bottom:60px;overflow:hidden}
-.mq{white-space:nowrap;font:700 clamp(48px,8vw,128px)/1.2 "Noto Serif TC",serif;display:flex;will-change:transform}
-.mq span{flex:none;padding-right:.6em}
-.mq.b{font:500 clamp(28px,4vw,60px)/1.4 Jost;color:#77736b;letter-spacing:.02em}
-.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:clamp(50px,7vw,90px);font-size:14px;color:#aaa59b}
-.fcols h5{font:500 12px Jost;letter-spacing:.14em;color:#fff;margin-bottom:10px}
-@media(max-width:700px){.fcols{grid-template-columns:1fr}}
-
-/* cursor */
-.cur{position:fixed;left:0;top:0;z-index:95;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;display:grid;place-items:center;transform:translate(var(--x,-100px),var(--y,-100px)) scale(.12);transition:transform .45s var(--out),opacity .3s;font:500 12px "Noto Sans TC";color:#000}
-.cur.big{transform:translate(var(--x),var(--y)) scale(1)}
-.cur em{font-style:normal;opacity:0;transition:opacity .2s}
-.cur.big em{opacity:1}
-@media not ((hover:hover) and (pointer:fine)){.cur{display:none}}
-
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
-.hero,.mani,.mat{height:auto}.stage{position:relative}.mani .st,.mat .st{position:relative;height:auto;padding-top:120px;padding-bottom:120px}.mani p.big span{color:var(--ink)}.cur{display:none}}
-</style>
-</head>
-<body>
-<div class="loader" id="loader" aria-hidden="true"><div class="w" id="lw"></div><div class="n" id="ln">0%</div><div class="bar"></div></div>
-<div class="grain" aria-hidden="true"></div>
-
-<header class="band" id="hd"><div class="in"><a class="logo" href="#top"><i></i>LIVING ART</a>
+:root{--bg:white;--paper:white;--blue:#1c43fa;--ink:#101114;--line:#d6d9e1;--soft:#4e5562}
+body{font:400 16px/1.7 Arial,"Noto Sans TC",sans-serif}
+header{background:#fffffffa;border-bottom:1px solid var(--line);z-index:1000}
+.logo{font:800 22px Arial;letter-spacing:-.055em}.logo i{width:15px;height:15px}.logo small{font:500 12px Arial;letter-spacing:.07em;margin-left:14px}
+nav a{font-weight:500;color:#111;font-size:15px}nav a.on,nav a:hover,em,.tag,.strip button:hover,footer a:hover{color:var(--blue)}
+#top{padding-top:69px}
+.splash{display:grid;grid-template-columns:44% 56%;align-items:center;min-height:calc(100svh - 146px);padding-block:32px}
+.tag,.strip{font:700 13px/1.5 Arial,sans-serif;letter-spacing:.085em}
+.headline h1{font:900 min(13.4vw,185px)/.85 Arial,sans-serif;letter-spacing:-.088em;margin:.21em 0 .32em -.055em}
+.headline h1 span{display:block;animation:rise .96s var(--out) both}
+.headline h1 span+span{animation-delay:.13s}
+@keyframes rise{from{clip-path:inset(100% 0 0);transform:translateY(20px)}to{clip-path:inset(0);transform:none}}
+.headline p{font-size:clamp(17px,1.8vw,26px);letter-spacing:.08em}
+.headline small{color:var(--soft);font-size:16px}
+#orbit{touch-action:pan-y;user-select:none;position:relative}
+#system{position:relative;aspect-ratio:1.21;display:grid;place-items:center;transition:transform .65s var(--out)}
+#planet,.ring button{aspect-ratio:1;border-radius:50%;overflow:hidden;position:absolute}
+#planet{width:70%;cursor:zoom-in;animation:unfold 1.2s var(--out)}
+#orbit img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .7s var(--out)}
+#orbit button:hover img,.poster:hover img,#showArt:hover img,.story:hover img{transform:scale(1.05)}
+.ring{position:absolute;width:106%;height:61%;border:1px solid #9baee4;transform:rotate(-25deg);border-radius:50%;pointer-events:none;animation:turn 19s ease-in-out infinite alternate}
+.ring button{pointer-events:auto;width:16%;border:4px solid white;top:50%;transform:translate(-50%,-50%) rotate(25deg);left:0}
+.ring #moon2{left:100%;width:13%}.ring i{width:10px;height:10px;background:var(--blue);border-radius:100%;position:absolute;top:0;left:50%;transform:translate(-50%,-50%)}.ring i+i{top:100%}
+@keyframes turn{to{transform:rotate(-10deg)}}
+@keyframes unfold{from{clip-path:circle(0% at 30% 60%)}to{clip-path:circle(76%)}}
+.caption,.controls,.strip,.newshead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.caption{justify-content:center}.caption button,.controls button{font:400 24px Arial;min-width:46px;height:52px}
+#current{font:600 17px Arial,sans-serif;min-width:185px}#current small{display:block;font-size:10px;letter-spacing:.1em;color:var(--blue);margin-top:4px}
+.strip{border-top:1px solid var(--line);padding:10px 0;min-height:74px}.strip button,.controls button,.caption button{min-height:44px}.strip button:first-child{font-size:16px;color:var(--blue)}
+.stage,dialog.view{background:white}.stage{position:relative;min-height:610px}.stage .word span{background:none;color:var(--ink);filter:none;animation:none}.stage .plate:after,.stage .plate:before,.stage .pk{display:none}.stage .word{font:800 clamp(33px,5vw,82px)/.85 Arial;letter-spacing:-.06em}.stage .core{top:25px}.stage .tg{color:var(--ink)}
+#universe{position:relative;scroll-margin-top:-68px}.leave{position:absolute;top:78px;right:4vw;z-index:700;padding:10px;background:white;color:var(--blue)}
+.sec{padding-block:clamp(55px,7vw,108px);border-top:1px solid var(--line)}
+h2,.vw h3{font-family:Arial,"Noto Sans TC",sans-serif;font-weight:900;letter-spacing:-.065em;line-height:1.1}
+h2{font-size:clamp(42px,6.6vw,95px);margin:24px 0 36px}
+.pair,.journal{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}
+.poster{overflow:hidden;position:relative;aspect-ratio:1.65;margin-bottom:12px}
+.poster img,.display>img,.story img{width:100%;height:100%;object-fit:cover;transition:transform .85s var(--out)}
+.pair a,#featured{font-size:clamp(22px,2.6vw,40px);font-weight:800;letter-spacing:-.04em;text-align:left}
+.pair small{font-size:.77em}.pair strong{position:absolute;top:10%;left:6%;color:#101114;font-size:.83em}
+.pair a:first-child img{filter:grayscale(1);opacity:.72}.pair svg{position:absolute;top:26%;width:100%;pointer-events:none}.pair path{animation:flow 5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-90}}
+em{font-style:normal}.statement{margin-top:44px;font-size:24px;font-weight:700}.intro{max-width:47em;margin-top:10px;color:var(--soft)}
+.split{display:grid;grid-template-columns:38% 57%;gap:5%;align-items:center}
+.split p{margin:24px 0;font-size:clamp(17px,1.45vw,22px)}.split p.sub,.credit{font-size:14px;color:var(--soft)}.credit{margin-top:10px}
+#gallery h2{font-size:min(10vw,134px);line-height:1.01}#material h2{font-size:min(5.55vw,76px)}
+#thumbs{display:flex;gap:7px}#thumbs img{width:100%;aspect-ratio:1;object-fit:cover}#thumbs button{flex:1;padding-bottom:5px;border-bottom:3px solid transparent}
+#thumbs [aria-pressed=true]{border-color:var(--blue)}
+.controls small{margin-left:auto}
+.display{display:block;position:relative;width:100%;aspect-ratio:1;cursor:zoom-in;overflow:hidden;touch-action:pan-y}
+.display b{position:absolute;right:4%;bottom:4%;background:var(--blue);color:white;font-size:24px;border-radius:50%;width:44px;height:44px}
+#sw button{display:flex;align-items:center;gap:18px;width:100%;border-top:1px solid var(--line);padding:12px 0;font-weight:600}
+#sw [aria-pressed=true],#filter [aria-pressed=true],.story:hover,.caption button:hover,.controls button:hover{color:var(--blue)}
+#sw img{width:clamp(52px,5vw,74px);aspect-ratio:1;object-fit:cover;border-radius:100%}
+#glass{position:absolute;width:34%;aspect-ratio:1;overflow:hidden;border-radius:100%;border:2px solid var(--blue);pointer-events:none;box-shadow:0 0 0 3px white;transform:translate(-50%,-50%)}
+#glass img{position:absolute;object-fit:cover;max-width:none}
+#lab h2{margin:0;line-height:1.2}.el .mast h2{margin-block:0}.el summary:hover{color:var(--blue)}
+.newshead{flex-wrap:wrap;margin-bottom:24px}.newshead h2{margin-bottom:8px}
+#filter button{padding:10px 14px;font-weight:600}
+.journal{grid-template-columns:43% 1fr;gap:4%;align-items:start}#featured .poster{aspect-ratio:1.08}#featured{font-size:24px}
+.story{display:flex;align-items:center;gap:18px;width:100%;padding:16px 0;border-top:1px solid var(--line);text-align:left;font-weight:700;font-size:clamp(17px,1.6vw,26px)}
+.story img{width:19%;aspect-ratio:1.35}.story small{display:block;font-size:12px;color:var(--blue)}.story em{margin-left:auto}
+footer{border-top:1px solid var(--line);padding-top:46px}.up{font:900 min(10vw,132px) Arial;letter-spacing:-.08em}.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin:36px 0;font-size:14px}.fcols h3{margin-bottom:10px}footer .strip{font-size:11px}
+@media(max-width:940px){.logo small{display:none}.split{grid-template-columns:41% 55%;gap:4%}.split p{margin:12px 0}}
+@media(max-width:700px){
+nav{visibility:hidden;background:white}header.open nav{visibility:visible}
+.splash,.pair,.split,.journal,.fcols{grid-template-columns:1fr;gap:24px}
+.splash{min-height:calc(100svh - 135px);padding:23px 0 12px;gap:6px}
+.headline h1{font-size:16vw;display:flex;gap:.23em;margin:.32em 0 .24em -.055em}
+.headline small{font-size:13px}.tag,.strip{font-size:10px}.strip button:first-child{font-size:13px}.strip{gap:5px;min-height:62px;flex-wrap:wrap}
+#orbit{width:min(100%,460px);margin:auto}.caption{gap:4px}
+#doors h2{font-size:9vw}.pair svg{display:none}.statement{font-size:20px}
+#gallery h2,#material h2{font-size:10vw;margin:15px 0}#gallery br{display:none}
+#thumbs{max-width:300px;margin-top:14px}#thumbs img{max-height:60px}.controls{max-width:300px}
+#sw{display:flex;gap:8px}#sw button{justify-content:center;flex-direction:column;gap:4px;font-size:13px}#sw small{display:none}
+#filter button{padding:9px}.leave{top:66px;font-size:12px}.stage .core{top:108px}
+#lab .mast h2{font-size:9vw!important}#lab .moment h4{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.stage .word,.stage .tg,.stage .hint{opacity:1;filter:none}}
+#top{overflow:clip}
+#system{width:96%;margin-inline:auto}
+.ring{width:102%}
+#planet{width:74%}
+.logo,.headline h1{letter-spacing:-.072em}
+#pause{font-size:12px}
+#lab .moment{scroll-margin-top:100px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:700px){#system{width:92%}.ring{width:99%}#planet{width:78%}.headline h1{font-size:15.8vw}.splash{align-content:space-evenly}.headline p{font-size:16px}.strip{letter-spacing:0}.strip button:first-child,#pause{font-size:12px}}
+</style></head><body class="ready">
+<header class="band" id="hd"><div class="in"><a class="logo" href="#top"><i></i>LIVING ART<small>曾國正　 /　 TSENG KUO-CHENG</small></a>
 <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mnav"><i></i>選單</button>
 <nav aria-label="主選單" id="mnav"><a href="#doors">入口</a><a href="#gallery">創作</a><a href="#material">材質</a><a href="#lab">年表</a><a href="#elara">ELARA</a><a href="#news">近期</a></nav></div></header>
 
 <main>
-<section class="hero" id="top">
+<section class="band" id="top"><div class="in">
+<div class="splash"><div class="headline"><div class="tag">01　/　作品宇宙　 +　 ART UNIVERSE</div>
+<h1><span>LIVING</span><span>ART</span></h1>
+<p>你的人生，就是你的藝術品。</p><small>Your Life Is Your Work of Art.</small></div>
+<div id="orbit" aria-label="精選作品，左右滑動切換"><div id="system">
+<button id="planet" aria-label="放大目前作品"><img id="mainPic" src="img/rhino.jpg" alt="存在的殘影"></button>
+<div class="ring"><i></i><i></i><button id="moon1" aria-label="上一個主題"><img alt=""></button><button id="moon2" aria-label="下一個主題"><img alt=""></button></div></div>
+<div class="caption"><button id="prev" aria-label="上一個主題">←</button><button id="current"></button><button id="next" aria-label="下一個主題">→</button></div></div></div>
+<div class="strip"><button id="expand" aria-controls="universe" aria-expanded="false">探索全部星系　↗</button><span>06 THEMES　 /　 31 WORKS</span><button id="pause">暫停動態 Ⅱ</button></div>
+</div></section>
+<section id="universe" hidden><button class="leave" id="leave">收合 ↑</button>
 <div class="stage" id="stage" aria-label="作品宇宙：六個主題星系，點一個星系飛進去看作品，拖曳可轉動">
 <canvas id="cv" aria-hidden="true"></canvas><div class="dawn" id="dawn" aria-hidden="true"></div>
-<div class="core" id="core"><div class="plate"><h1 class="word" id="word" aria-label="LIVING ART"><span>LIVING</span><span>ART</span></h1><span class="pk b" aria-hidden="true">曾國正・藝術與教育</span></div>
+<div class="core" id="core"><div class="plate"><div class="word" id="word" aria-label="LIVING ART"><span>LIVING</span><span>ART</span></div><span class="pk b" aria-hidden="true">曾國正・藝術與教育</span></div>
 <p class="tg">你的人生，就是你的藝術品。<span class="en2">Your Life Is Your Work of Art.</span></p></div>
 <div id="nodes"></div><div class="warp" id="warp" aria-hidden="true"></div><div class="warpt" id="warpt" aria-hidden="true"><small id="wk"></small><b id="wtt"></b></div>
 <div class="gx" id="gx" hidden><button class="gb" id="gback" type="button">← 回到宇宙</button><div><b id="gt"></b><i id="ge"></i><small id="gc"></small></div></div>
 <div class="hint" id="hint"><span><b>點一個星系</b>，飛進去看作品<span class="hx">；拖曳或滑動可轉動宇宙</span></span><span>六個主題星系、31 件作品，皆為 AI 生成影像<span class="hx">（雕塑、裝置與建築構想），部分名稱為暫名</span></span></div>
 </div></section>
-
-<section class="mani band" id="mani"><div class="st"><div class="in">
-<div class="k">關於 LIVING ART</div>
-<p class="big" id="big"></p></div></div></section>
-
 <section class="band sec" id="doors"><div class="in">
-<div class="hd"><h2><span class="ln"><span>兩扇門，</span></span><span class="ln"><span style="--d:.1s">同一個提問。</span></span></h2><p class="fade">教室和工作室問的是同一件事：一個人要怎麼看見自己，並把它做出來。</p></div>
-<div class="doors">
-<div><a class="door edu" href="#doors" data-cur="教室"><q>你在乎什麼？</q><small>答案就是作品的起點。《我的美好人生》課程裡，學生把自己的人生當成一件作品來創作。</small><span class="go" aria-hidden="true">→</span></a>
-<div class="dcap fade"><b>教室</b><span>教育實踐</span></div></div>
-<div><a class="door" href="#gallery" style="--d:.15s" data-cur="工作室"><img src="img/rhino.jpg" alt="《存在的殘影》犀牛：由破碎磚石構成的犀牛雕塑構想"><span class="go" aria-hidden="true">→</span></a>
-<div class="dcap fade" style="--d:.15s"><b>工作室</b><span>雕塑與裝置構想<span class="ai">AI 生成影像</span></span></div></div>
-</div></div></section>
-
-<section class="gal" id="gallery"><div class="st" id="gst">
-<div class="track" id="track">
-<div class="gintro"><h2>存在的殘影</h2><div class="en">SHADOWS OF EXISTENCE · 2024</div><p>破碎的磚石長成犀牛、狼、虎與鯨魚的身體。空心的軀殼裡沒有血肉，只剩時間留下的形狀。點作品可以放大。</p></div>
-<div id="cards" style="display:contents"></div>
-<div class="gend"><b>當生命離開，留下來的形狀還算不算存在？</b>作品名稱為暫名。系列皆為 AI 生成影像，呈現雕塑與裝置構想，尚未實際製作。</div>
-</div>
-<div class="gbar"><i></i></div></div></section>
-
-<section class="mat band" id="material"><div class="st in">
-<div><h2><span class="ln"><span>材質，</span></span><span class="ln"><span style="--d:.1s">能不能說出情感？</span></span></h2>
-<p class="lead">同一個形體，換一種材質，就換了一種情感。繼續往下捲，或直接選一種材質。</p>
-<div class="sw" role="radiogroup" aria-label="材質" id="sw"><span class="pill" id="pill"></span></div>
-<div class="mtx" id="mtx" aria-live="polite"></div></div>
-<div class="mst" id="mst"><span class="mpg lat" id="mpg"></span></div>
-</div></section>
-
+<div class="tag">02　/　TWO ENTRANCES</div><h2>兩扇門，同一個提問。</h2>
+<div class="pair">
+<a href="https://tseng27.github.io/#teaching"><div class="poster"><img src="img/cloudface.jpg" alt="雲中沉睡的臉"><strong>你在乎什麼？</strong></div>教室 <small>/　EDUCATION</small> <em>↗</em></a>
+<a href="#gallery"><div class="poster"><img src="img/cloudtown.jpg" alt="雲上的城鎮"></div>工作室 <small>/　STUDIO</small> <em>↘</em></a>
+<svg viewBox="0 0 1000 160" aria-hidden="true"><path d="M290 93 Q485 197 719 23" fill="none" stroke="#1646ff" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/><circle cx="290" cy="93" r="6" fill="#1646ff"/><circle cx="719" cy="23" r="9" fill="#1646ff"/></svg></div>
+<p class="statement">把人生當作品，把作品當提問。</p><p class="intro">在高中美術教室裡，曾國正邀請學生從自己在乎的事出發，把人生創作成一件作品。在 AI 藝術創新實驗室裡，他用生成影像，為還不存在的雕塑與裝置留下草圖。</p></div></section>
+<section class="band sec" id="gallery"><div class="in split"><div><div class="tag">03　/　SELECTED WORKS</div><h2>存在的<br>殘影</h2><small>SHADOWS OF EXISTENCE　 /　 2024</small>
+<p>當生命離開，留下來的形狀還算不算存在？</p><p class="sub">破碎的磚石長成犀牛、狼、虎與鯨魚的身體。空心的軀殼裡，只剩時間留下的形狀。</p>
+<div id="thumbs"></div><div class="controls"><button id="gp" aria-label="上一件作品">←</button><button id="gn" aria-label="下一件作品">→</button><small id="count"></small></div></div>
+<div><button class="display" id="showArt" aria-label="放大作品"><img src="img/rhino.jpg" id="art" alt="犀牛"><b>＋</b></button><div class="credit" id="credit"></div></div></div></section>
+<section class="band sec" id="material"><div class="in split"><div><div class="tag">04　/　MATERIAL STUDIES</div><h2>材質，能不能<br>說出情感？</h2>
+<p id="matText" aria-live="polite"></p><div id="sw" role="group" aria-label="材質"></div></div>
+<div><div class="display" id="inspect" tabindex="0" aria-label="移動指標或觸碰圖片放大細節，也可使用方向鍵"><img id="detail" src="img/elephant.jpg" alt="毛線大象"><div id="glass"><img id="zoom" alt=""></div></div><div id="matCap" class="credit"></div></div></div></section>
 <section class="band sec el" id="lab"><div class="in">
 <div class="ey">AI ART INNOVATION LAB　 /　 FACEBOOK　 2024 — 2026</div>
 <div class="mast"><h2 style="font-size:clamp(26px,5vw,76px)">AI 藝術創新實驗室</h2><a href="https://www.facebook.com/tsengkuocheng/" target="_blank" rel="noopener">前往粉絲專頁 ↗</a></div>
 <p style="max-width:42em;line-height:2;margin-bottom:2em">一朵光纖做的雲，如何在影片裡流動？一個住在雲上的角色，又如何成為掌中的實物？沿著曾國正的粉專記事，看看同一個念頭如何穿過不同媒材。</p>
 <div class="ey">創作年表　 /　 40 則選輯　 ·　 依粉專發表與回顧日期整理</div>
-<details open><summary style="padding:1em 0;border-bottom:1px solid #bcc3ce;font-size:clamp(17px,2vw,28px);cursor:pointer">2024　從水墨到裝置</summary><div class="moment"><time datetime="2024-01-06">2024.01.06</time><h4>凝形・自然系列</h4><p>分享自 2023 年 4 月起的展覽連結，從這份作品集回看早期創作。</p></div>
+<details><summary style="padding:1em 0;border-bottom:1px solid #bcc3ce;font-size:clamp(17px,2vw,28px);cursor:pointer">2024　從水墨到裝置</summary><div class="moment"><time datetime="2024-01-06">2024.01.06</time><h4>凝形・自然系列</h4><p>分享自 2023 年 4 月起的展覽連結，從這份作品集回看早期創作。</p></div>
 <div class="moment"><time datetime="2024-01-06">2024.01.06</time><h4>透明與隱藏</h4><p>一片透明塑膠能讓人看見，也能遮蔽視線。作品從這個矛盾談起，人如何決定讓別人看見多少自己？</p></div>
 <div class="moment"><time datetime="2024-01-07">2024.01.07</time><h4>第三自然</h4><p>以回收塑膠瓶構想裝置，探問人造材料如何改變我們眼中的自然。</p></div>
 <div class="moment"><time datetime="2024-01-08">2024.01.08</time><h4>從畢業製作再出發</h4><p>曾國正把合板、木片與竹筷做成的畢業作品交給 AI 重新演繹，再次探索種子萌發的形態。</p></div>
@@ -413,7 +356,7 @@ footer{background:var(--ink);color:#e9e6df;padding-top:clamp(70px,10vw,130px);pa
 <div class="moment"><time datetime="2026-06-03">2026.06.03</time><h4>膜之息</h4><p>Breath Beneath the Membrane。從一層膜的內外，想像呼吸的形狀。</p></div>
 <div class="moment"><time datetime="2026-06-06">2026.06.06</time><h4>研究所的草圖</h4><p>翻出研究所時期的草圖，重看當年的創作構想。</p></div>
 <div class="moment"><time datetime="2026-06-07">2026.06.07</time><h4>尋找永恆的寧靜</h4><p>從「尋找」這個動作出發，回望早期水墨作品中的靜謐。</p></div>
-<div class="moment"><time datetime="2026-12-05">2026.12.05</time><h4>懸浮的棲居</h4><p>影像作品 Suspended Dwelling。當居所離開地面，人還能在哪裡安頓？</p></div></details></div></section>
+<div class="moment" id="dwelling"><time datetime="2026-12-05">2026.12.05</time><h4>懸浮的棲居</h4><p>影像作品 Suspended Dwelling。當居所離開地面，人還能在哪裡安頓？</p></div></details></div></section>
 <section class="band sec el" id="elara"><div class="in">
 <div class="ey">05　 /　 VIRTUAL ARTISTS</div>
 <div class="mast"><h2>ELARA</h2><div><p>五位虛擬成員，五種看藝術的方式。</p><a href="#elara-music">音樂作品 ↓</a><a href="#elara-story">粉專記事 ↓</a></div></div>
@@ -449,28 +392,18 @@ footer{background:var(--ink);color:#e9e6df;padding-top:clamp(70px,10vw,130px);pa
 <div class="moment"><time datetime="2025-12-15">2025.12.15</time><h4>五道光芒，初次相遇</h4><p>粉專公開星系共鳴的標誌設計與團體介紹。五位成員從星光中相遇，第一首原創單曲是〈You Are the Light〉。</p></div>
 <p class="note">選錄自 ELARA 粉絲專頁，日期依貼文刊登時間。影片連結來自 ELARA Official 與 iMusicLab。</p></div></section>
 
-<section class="band sec" id="news"><div class="in">
-<div class="hd"><h2><span class="ln"><span>近期亮點</span></span></h2><p class="fade">教學、創作與 ELARA 的最新動態。</p></div>
-<div class="hlw"><div class="hl" id="hl"></div></div></div></section>
-</main>
-
-<footer id="contact">
-<div class="mq" id="mq1"></div><div class="mq b" id="mq2"></div>
-<div class="band"><div class="in fcols">
-<div><h5>關於</h5>曾國正，現任高中美術教師，主持「AI 藝術創新實驗室」。創作以雕塑與裝置為主，透過 AI 生成影像發展構想。</div>
-<div><h5>報導</h5>Art People Gallery<br>“Where fantasy intertwines with reality”<br>2024.03.05</div>
-<div><h5>官方管道</h5>Instagram tseng27tw、art27tw<br><a href="https://www.facebook.com/tsengkuocheng/">Facebook AI 藝術創新實驗室 ↗</a><br>HUG hug.art/artists/tseng27</div>
-</div></div></footer>
-
-<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
-<div class="cur" id="cur" aria-hidden="true"><em id="curt"></em></div>
-<div class="mark">互動原型 v0.7｜非正式網站</div>
-
+<section class="band sec" id="news"><div class="in"><div class="tag">06　/　JOURNAL</div><div class="newshead"><h2>近期亮點</h2><div id="filter" role="group" aria-label="亮點分類"></div></div>
+<div class="journal"><button id="featured"><div class="poster"><img src="img/owl.jpg" alt="共生系列貓頭鷹"></div><span>共生系列 — 貓頭鷹</span> <em>↗</em></button><div id="stories"></div></div></div></section></main>
+<footer class="band" id="contact"><div class="in"><a href="#top" class="up">LIVING ART　↑</a>
+<div class="fcols"><div><h3>曾國正　/　Tseng Kuo-Cheng</h3>高中美術教師、AI 藝術創作者。主持「AI 藝術創新實驗室」，以生成影像探索雕塑與裝置的可能。</div>
+<div><h3>媒體報導</h3>Art People Gallery　2024.03.05<br>“Where fantasy intertwines with reality”</div>
+<div><h3>更多作品與教學</h3><a href="https://www.facebook.com/tsengkuocheng/">AI 藝術創新實驗室 ↗</a><br><a href="https://www.facebook.com/educationforfuture/">AI 教學觀察所 ↗</a><br><a href="https://www.instagram.com/tseng27tw/">Instagram ↗</a>　<a href="https://www.instagram.com/art27tw/">art27tw ↗</a>　<a href="https://thehug.xyz/artists/tseng27">HUG ↗</a></div></div>
+<div class="strip">© 曾國正　 LIVING ART <span>作品圖像由 AI 生成，部分作品名稱為暫名。</span> v0.8</div></div></footer>
 <dialog class="view" id="view" aria-label="作品檢視"><canvas class="vc" id="vc" aria-hidden="true"></canvas><button class="pb vx" id="vx">關閉</button>
 <div class="vw"><div class="pic"><img id="vimg" alt=""></div>
 <div class="info"><h3 id="vt"></h3><div class="meta" id="vm"></div>
 <p id="vd"></p>
-<p class="note">作品名稱為暫名。本作品為 AI 生成影像，呈現雕塑或裝置的構想，尚未實際製作。</p>
+<p class="note">AI 生成影像。雕塑、裝置與建築作品為創作構想，部分名稱為暫名。</p>
 <div class="ctl"><button class="pb" id="vp">上一件</button><button class="pb" id="vn">下一件</button></div></div></div></dialog>
 
 <script>{
@@ -481,48 +414,9 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-innerHeight))};
-
-/* loader: real progress over the first images */
-$('lw').innerHTML=[...'LIVING ART'].map((c,i)=>`<span style="animation-delay:${i*45}ms">${c===' '?'&nbsp;':c}</span>`).join('');
-const first=['whale','rhino','wolf','tiger','elephant','cat','owl','cloudtown','knitrhino','memory'].map(n=>`img/${n}.jpg`);
-let done=0;const tick=()=>{done++;const p=done/first.length;$('loader').style.setProperty('--lp',p);$('ln').textContent=Math.round(p*100)+'%';if(done===first.length)open()};
-let opened=false;const open=()=>{if(opened)return;opened=true;setTimeout(()=>{$('loader').classList.add('gone');document.body.classList.add('ready');t0=performance.now()+(reduce?0:550);setTimeout(()=>$('loader').remove(),1300)},reduce?0:500)};
-first.forEach(s=>{const i=new Image();i.onload=i.onerror=tick;i.src=s});setTimeout(open,4000);
-
-/* manifesto text */
-const mani=[['把人生當作品，'],['把作品當提問。',1],['曾國正在高中美術教室裡，讓學生把自己的人生創作成一件作品；'],['在 AI 藝術創新實驗室裡，'],['用 AI 生成影像，建造還不存在的雕塑與裝置。'],['這裡收藏教學、作品與思考，會一直長大。',1]];
-$('big').innerHTML=mani.map(([t,b])=>[...t].map(c=>`<span${b?' class="blue"':''}>${c}</span>`).join('')).join('');
-const chars=[...$('big').children];
-
-/* gallery cards */
-const works=[['rhino','犀牛','雕塑構想'],['wolf','狼','雕塑構想'],['tiger','虎','雕塑構想'],['whale','座頭鯨','裝置構想']];
-$('cards').innerHTML=works.map((w,i)=>`<div class="card"><button data-i="${i}" data-cur="放大" aria-label="放大檢視：${w[1]}"><div class="f"><img src="img/${w[0]}.jpg" alt="《存在的殘影》${w[1]}：破碎磚石構成的${w[1]}，${w[2]}" loading="lazy"></div></button><div class="m"><div><b>${w[1]}（暫名）</b>2024　${w[2]}</div><span class="ai">AI 生成影像</span></div></div>`).join('');
-const cards=[...document.querySelectorAll('.card')];
-const gal=$('gallery'),track=$('track');
-const nativeGal=reduce||innerWidth<760;
-if(nativeGal)gal.classList.add('native');
-const sizeGal=()=>{const s=Math.min(innerHeight*.6,innerWidth*.78,720);cards.forEach(c=>c.style.setProperty('--cw',s+'px'));
-if(!nativeGal){gal.style.setProperty('--gh',(track.scrollWidth-innerWidth+innerHeight)+'px')}};
-
-/* material */
 const mats=[{k:'毛線',img:'elephant',t:'柔軟的毛線編織，讓巨物變得可以擁抱。',c:'溫柔巨物　雕塑構想'},
 {k:'透明',img:'glasswhale',t:'透明的玻璃讓身體被看穿，也被隔開。',c:'玻璃與居所　雕塑構想'},
 {k:'磚石',img:'wolf',t:'破碎的磚石，讓軀殼只剩下時間的痕跡。',c:'存在的殘影　雕塑構想'}];
-$('sw').insertAdjacentHTML('beforeend',mats.map((m,i)=>`<button role="radio" aria-checked="false" tabindex="-1" data-i="${i}">${m.k}</button>`).join(''));
-$('mst').insertAdjacentHTML('afterbegin',mats.map(m=>`<img src="img/${m.img}.jpg" alt="${m.k}材質的動物${m.c.split('　')[1]}" loading="lazy">`).join(''));
-$('mtx').innerHTML=mats.map(m=>`<div><b>${m.t}</b><span>${m.c}<span class="ai">AI 生成影像</span></span></div>`).join('');
-const mb=[...$('sw').querySelectorAll('button')],mi=[...$('mst').querySelectorAll('img')],mt=[...$('mtx').children];
-let mcur=-1;
-const setMat=i=>{if(i===mcur)return;mcur=i;mb.forEach((b,j)=>{b.setAttribute('aria-checked',i===j);b.tabIndex=i===j?0:-1});mt.forEach((d,j)=>d.classList.toggle('on',i===j));
-const b=mb[i];$('pill').style.width=b.offsetWidth+'px';$('pill').style.transform=`translateX(${b.offsetLeft-4}px)`;$('mpg').textContent=`${i+1} / ${mats.length}`;
-if(reduce)mi.forEach((im,j)=>{im.style.setProperty('--r',j<=i?'100%':'0%');im.style.opacity=j===i?1:0})};
-const matEl=$('material');
-const goMat=i=>{if(reduce){setMat(i);return}const top=matEl.offsetTop,span=matEl.offsetHeight-innerHeight;scrollTo({top:top+span*(i===0?0.05:i===1?.5:.95),behavior:'smooth'})};
-$('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goMat(+b.dataset.i)});
-$('sw').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(mcur+d+3)%3;goMat(n);setMat(n);mb[n].focus()}});
-setMat(0);if(reduce)mi.forEach((im,j)=>im.style.opacity=j?0:1);
-
-/* the scroll engine: one rAF per frame drives every scene */
 const hd=$('hd'),stage=$('stage'),core=$('core'),cv=$('cv'),cx2=cv.getContext('2d');
 let W,H;
 /* all works shown in the atom; the gallery uses the first four */
@@ -595,7 +489,7 @@ themes.forEach((_,i)=>{const a=i*Math.PI/3+Math.PI/2;G[i]=[Math.cos(a)*Rr,YOFF[i
 /* near galaxies are bigger and sit lower: nudge the ring up so both ends fit the room */
 {const t=RX0,kn=F0/(F0-Rr*Math.cos(t)),kf=F0/(F0+Rr*Math.cos(t)),bot=(Rr*Math.sin(t)+GR)*kn,top=(Rr*Math.sin(t)+GR)*kf;CY-=(bot-top)/2}
 FOC_Z=Math.min(W*.5,room*.5)*.82/GR;FOC_M=Math.min(W,room)*(mob?.2:.2);
-F=F0;DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;sizeGal()};
+F=F0;DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;};
 /* camera: drag turns the universe, it eases back to rest; focus flies into one galaxy */
 var t0=performance.now();let ry=.35,rx=RX0,vy=0,lastT=performance.now(),vx=0,dragging=false,moved=0,px=0,py=0,scrollP=0,foc=-1,fz=0,last=-1;
 stage.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.gx'))return;dragging=true;moved=0;px=e.clientX;py=e.clientY;vy=vx=0;stage.classList.add('drag')});
@@ -639,7 +533,7 @@ const fromFar=()=>{const a=rand()*Math.PI*2,b=(rand()-.5)*2.4,D=Math.max(W,H)*2.
 const atom=now=>{const T=(now-t0)/1000;
 fz=reduce?(foc>=0?1:0):lerp(fz,foc>=0?1:0,.055);const e=eio(cl(fz)),fi=foc>=0?foc:last;
 const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
-if(!dragging){ry+=vy;rx+=vx;vy*=.92;vx*=.9;rx=lerp(rx,RX0,.02);if(!reduce)ry+=USPIN*dt*(1-e)}
+if(!dragging){ry+=vy;rx+=vx;vy*=.92;vx*=.9;rx=lerp(rx,RX0,.02);if(!reduce&&!paused)ry+=USPIN*dt*(1-e)}
 const tgt=fi>=0?G[fi]:[0,0,0];CAM=[tgt[0]*e,tgt[1]*e,tgt[2]*e];ZM=lerp(1,FOC_Z,e);
 const g=cx2;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
 const fade=1-cl(scrollP*1.6),show=cl((T-.3)/1.4)*fade;
@@ -691,24 +585,6 @@ el.style.zIndex=Math.min(n.type==='p'&&e<.5?470:450,Math.max(1,300-Math.round(q.
 if(n.type==='m'){if(!el._b)el._b=el.firstElementChild;el._b.style.backgroundPositionX=(50+40*Math.sin(n.a+th0(n))).toFixed(1)+'%'}});
 warpDraw(now)};
 const th0=n=>n.th.rot||0;
-let lastY=scrollY,vel=0,mqx=0;
-const hero=p=>{scrollP=reduce?0:ease(cl(p/.85));const dw=reduce?0:cl((p-.45)/.4);$('dawn').style.setProperty('--dw',dw);core.style.setProperty('--cs',1+scrollP*1.6);core.style.setProperty('--co',1-cl(scrollP*2));$('hint').style.setProperty('--ho',1-cl(scrollP*4));if(scrollY<$('top').offsetHeight)atom(performance.now())};
-const frame=()=>{raf=0;const y=scrollY;vel=lerp(vel,y-lastY,.2);
-hd.classList.toggle('solid',y>H*2.6);hd.classList.toggle('hide',y>H&&y>lastY+2&&!hd.matches(':focus-within'));if(y<lastY-2)hd.classList.remove('hide');lastY=y;
-hero(prog($('top')));
-if(!reduce){const p=prog($('mani'));const n=Math.round(cl(p/.85)*chars.length);chars.forEach((c,i)=>c.classList.toggle('on',i<n))}
-if(!nativeGal){const p=prog(gal);const max=track.scrollWidth-W;track.style.transform=`translate3d(${-p*max}px,0,0)`;gal.style.setProperty('--gp',p);
-cards.forEach(c=>{const r=c.getBoundingClientRect();const d=cl(((r.left+r.width/2)-W/2)/(W*.7),-1,1);c.style.setProperty('--ry',(-d*14).toFixed(2)+'deg');c.style.setProperty('--cs',(1-Math.abs(d)*.1).toFixed(3));c.style.setProperty('--mo',(1-Math.abs(d)*.8).toFixed(2))})}
-if(!reduce){const p=prog(matEl),f=p*3;mi.forEach((im,j)=>{if(!j)return;const t=cl((f-j+.25)/.45);im.style.setProperty('--r',(ease(t)*75)+'%')});
-mi.forEach((im,j)=>{const nxt=mi[j+1];im.style.opacity=nxt&&parseFloat(nxt.style.getPropertyValue('--r'))>=74?0:1});setMat(Math.min(2,Math.floor(cl(f+.1,0,2.99))))}
-if(!reduce){mqx-=1+Math.abs(vel)*.35;const w1=$('mq1').scrollWidth/2;if(-mqx>w1)mqx+=w1;$('mq1').style.transform=`translate3d(${mqx}px,0,0)`;$('mq2').style.transform=`translate3d(${-w1-mqx}px,0,0)`}
-raf=requestAnimationFrame(frame)};
-let raf=0;
-addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(frame)},{passive:true});
-/* phone toolbars resize the viewport while scrolling: only re-measure when the width really changes */
-addEventListener('resize',()=>{if(MOB&&document.documentElement.clientWidth===lastW)return;measure();frame()});
-measure();frame();document.fonts&&document.fonts.ready.then(()=>{measure();setMat((mcur+0)||0)});
-
 /* reveals */
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');rv.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('.ln,.fade,.door,.ph').forEach(el=>rv.observe(el));
@@ -748,7 +624,6 @@ c.globalAlpha=Math.sin(q.r*Math.PI)*.8;c.fillStyle=q.r>.6?'#C9A45E':'#8a6a2e';c.
 c.globalCompositeOperation='source-over';c.globalAlpha=1;vRaf=requestAnimationFrame(vLoop)};
 const startV=()=>{if(!vRaf)vRaf=requestAnimationFrame(vLoop)};
 const closeView=()=>{view.classList.remove('show');setTimeout(()=>view.close(),reduce?0:180)};
-$('cards').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)openView(+b.dataset.i,b.querySelector('img'),[0,1,2,3])});
 $('vx').onclick=closeView;view.addEventListener('cancel',e=>{e.preventDefault();closeView()});
 view.addEventListener('click',e=>{if(e.target===view||e.target.classList.contains('vw')||e.target.classList.contains('pic'))closeView()});
 $('vp').onclick=()=>fill(vi-1);$('vn').onclick=()=>fill(vi+1);
@@ -771,28 +646,54 @@ $('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)s
 if(fine){ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),x=((e.clientX-r.left)/r.width*100+16)/1.16;spot.style.setProperty('--fx',x+'%');const k=mem.findIndex(m=>x>=m[4]&&x<m[5]);if(k>-1)setM(k)});
 ph.addEventListener('pointerleave',()=>spot.style.setProperty('--fx',(mem[mc][4]+mem[mc][5])/2+'%'))}
 setM(0);
-
-/* highlights */
-const hl=[['elephant','溫柔巨物：《幸福樂園》與花朵毛線動物','巨大，卻柔軟；虛構，卻讓人想伸手擁抱。','2024'],
-['e_group','〈You Are the Light〉','ELARA 的第一首原創單曲，2026 年以全新影像重現。','2026.10'],
-['cat','〈沉睡的巨貓〉','一隻巨貓，替忙碌的城市按下暫停鍵。','2025.09'],
-['owl','〈共生系列－貓頭鷹〉','溫柔巨物系列。','2024'],
-[null,'Art People Gallery 專文','介紹「靈魂的堡壘」大理石與玻璃系列。','2024.03']];
-$('hl').innerHTML=hl.map(h=>`<a href="${h[0]==='e_group'?'#elara-music':'#news'}" data-img="${h[0]||''}" class="fade"><div class="th">${h[0]?`<img src="img/${h[0]}.jpg" alt="" loading="lazy">`:'畫面待選'}</div><div><div class="t">${h[1]}</div><div class="s">${h[2]}${h[0]?'<span class="ai">AI 生成影像</span>':''}</div></div><div class="y">${h[3]}</div></a>`).join('');
-$('hl').querySelectorAll('.fade').forEach((a,i)=>{a.style.setProperty('--d',i*.07+'s');rv.observe(a)});
-if(fine&&!reduce){const pk=$('peek'),pi=pk.querySelector('img');
-$('hl').addEventListener('pointermove',e=>{const a=e.target.closest('a'),src=a&&a.dataset.img;pk.style.setProperty('--x',e.clientX+30+'px');pk.style.setProperty('--y',e.clientY-130+'px');
-if(src){if(!pi.src.endsWith(src+'.jpg'))pi.src=`img/${src}.jpg`;pk.classList.add('on')}else pk.classList.remove('on')});
-$('hl').addEventListener('pointerleave',()=>pk.classList.remove('on'))}
-
-/* footer marquee */
-const r1='你的人生，就是你的藝術品。',r2='Your Life Is Your Work of Art — LIVING ART — Tseng Kuo-Cheng — ';
-$('mq1').innerHTML=`<span>${r1}</span>`.repeat(6);$('mq2').innerHTML=`<span>${r2}</span>`.repeat(6);
-
-/* cursor */
-if(fine&&!reduce){const c=$('cur'),ct=$('curt');addEventListener('pointermove',e=>{c.style.setProperty('--x',e.clientX+'px');c.style.setProperty('--y',e.clientY+'px');
-const t=e.target.closest&&e.target.closest('[data-cur]');c.classList.toggle('big',!!t);if(t)ct.textContent=t.dataset.cur},{passive:true})}
-}</script>
-</body>
-</html>
-
+const picks=[['rhino',4,'存在的殘影'],['elephant',1,'溫柔巨物'],['leafhall',0,'凝形・自然'],['faces',3,'文明・集體記憶'],['e_group',5,'ELARA'],['cloudtown',2,'居所・記憶・身份']];
+const path=k=>'img/'+k+'.jpg',urlPic=i=>path(picks[(i+6)%6][0]);
+let posn=0,paused=reduce,deadline=0;
+function revealPic(im){if(!reduce)im.animate([{clipPath:'circle(0% at 35% 60%)'},{clipPath:'circle(100% at 35% 60%)'}],{duration:820,easing:'cubic-bezier(.16,1,.3,1)'})}
+function pick(i){
+posn=(i+6)%6;const [k,n,label]=picks[posn];
+$('mainPic').src=path(k);$('mainPic').alt=all[idx[k]][1];
+$('moon1').firstChild.src=urlPic(posn-1);$('moon2').firstChild.src=urlPic(posn+1);
+$('current').innerHTML=label+'<small>0'+(posn+1)+'　/　'+themes[n].en.toUpperCase()+'</small>';
+deadline=Date.now()+7400;if(i!==0||document.readyState==='complete')revealPic($('mainPic'))}
+pick(0);
+function stopAnim(v){paused=v;$('pause').textContent=v?'播放動態 ▷':'暫停動態 ‖';document.querySelector('.ring').style.animationPlayState=v?'paused':'running';deadline=Date.now()+7400}
+stopAnim(reduce);$('pause').onclick=()=>stopAnim(!paused)
+setInterval(()=>{if(!paused&&!document.hidden&&!view.open&&scrollY<innerHeight*.4&&Date.now()>deadline&&!$('orbit').matches(':hover,:focus-within'))pick(posn+1)},500)
+let block=0;
+for(const name of ['moon1','prev','moon2','next'])$(name).onclick=()=>{if(Date.now()>block)pick(posn+(['moon1','prev'].includes(name)?-1:1))}
+$('planet').onclick=$('current').onclick=()=>{if(Date.now()>block){let [k,n]=picks[posn];openView(idx[k],$('mainPic'),themes[n].w.map(w=>idx[w]))}}
+function swipe(el,fn){let start;el.addEventListener('pointerdown',e=>{start=e.clientX});el.addEventListener('pointercancel',()=>start=null);el.addEventListener('pointerup',e=>{if(start!=null&&Math.abs(e.clientX-start)>32){block=Date.now()+300;fn(e.clientX<start?1:-1)}start=null})}
+swipe($('orbit'),d=>pick(posn+d))
+$('orbit').onpointermove=e=>{if(!reduce&&e.pointerType==='mouse'){let b=$('orbit').getBoundingClientRect();$('system').style.transform='translate('+((e.clientX-b.left)/b.width-.5)*22+'px,'+((e.clientY-b.top)/b.height-.5)*18+'px)'}}
+$('orbit').onpointerleave=()=>$('system').style.transform=''
+let running=false;
+const universe=$('universe')
+function renderSky(t){if(!running)return;if(!view.open)atom(t);requestAnimationFrame(renderSky)}
+new IntersectionObserver(([entry])=>{if(entry.isIntersecting&&!running){running=true;measure();requestAnimationFrame(renderSky)}else if(!entry.isIntersecting)running=false}).observe(universe)
+function toggleSky(show){universe.hidden=!show;$('expand').setAttribute('aria-expanded',show);$('expand').textContent=show?'收合星系 ↑':'探索全部星系　↗';if(show){measure();t0=performance.now()-(reduce?5000:0);universe.scrollIntoView();$('leave').focus({preventScroll:true})}else{focus(-1);$('top').scrollIntoView();$('expand').focus({preventScroll:true})}}
+$('expand').onclick=()=>toggleSky(universe.hidden);$('leave').onclick=()=>toggleSky(false)
+let gi=0;
+$('thumbs').innerHTML=all.slice(0,4).map((w,j)=>`<button aria-label="選擇${w[1]}"><img src="${path(w[0])}" alt=""></button>`).join('')
+function selectArt(i){gi=(i+4)%4;let w=all[gi];$('art').src=path(w[0]);$('art').alt=w[1];$('count').textContent='0'+(gi+1)+'　/　04';$('credit').textContent=w[1]+'　 /　 AI 生成影像';[...$('thumbs').children].forEach((b,j)=>{b.setAttribute('aria-pressed',gi===j);b.onclick=()=>selectArt(j)});revealPic($('art'))}
+selectArt(0);$('gp').onclick=()=>selectArt(gi-1);$('gn').onclick=()=>selectArt(gi+1);$('showArt').onclick=()=>{if(Date.now()>block)openView(gi,$('art'),[0,1,2,3])};swipe($('showArt'),d=>selectArt(gi+d))
+let mx=.32,my=.59;
+function lens(x=mx,y=my){mx=cl(x,0,1);my=cl(y,0,1);let b=$('inspect').clientWidth,D=$('glass').clientWidth,z=2.45;
+$('glass').style.left=cl(mx,.18,.82)*100+'%';$('glass').style.top=cl(my,.18,.82)*100+'%';
+$('zoom').style.cssText='width:'+b*z+'px;height:'+b*z+'px;left:'+(D/2-cl(mx*b*z,D/2,b*z-D/2))+'px;top:'+(D/2-cl(my*b*z,D/2,b*z-D/2))+'px'}
+$('inspect').onpointermove=$('inspect').onpointerdown=e=>{let r=$('inspect').getBoundingClientRect();lens((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)}
+$('inspect').onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();lens(mx+({ArrowLeft:-.06,ArrowRight:.06}[e.key]||0),my+({ArrowUp:-.06,ArrowDown:.06}[e.key]||0))}}
+$('sw').innerHTML=mats.map((m,i)=>`<button><img src="${path(m.img)}" alt="">0${i+1}　${m.k} <small>${['YARN','GLASS','BRICK'][i]}　→</small></button>`).join('')
+function mat(i){const m=mats[i];$('matText').textContent=m.t;$('matCap').textContent=m.c+'　 /　 AI 生成影像';$('detail').src=$('zoom').src=path(m.img);$('detail').alt=m.c;[...$('sw').children].forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.onclick=()=>mat(j)});lens();revealPic($('detail'))}
+mat(0);addEventListener('resize',()=>{lens();if(!universe.hidden)measure()})
+const stories=[['ELARA','MIA｜我把春天帶著走','e_group','#elara-music'],['創作','懸浮的棲居','cloudtown','#dwelling'],['教學','我的美好人生','cloudface','https://tseng27.github.io/#teaching'],['創作','幸福樂園','elephant','#material'],['創作','沉睡的巨貓','cat','cat'],['ELARA','You Are the Light','e_group','#elara-story'],['教學','從畫到歌','leafhall','https://tseng27.github.io/painting-to-song/']]
+$('featured').onclick=()=>openView(idx.owl,null)
+$('filter').innerHTML=['全部','教學','創作','ELARA'].map(t=>'<button>'+t+'</button>').join('')
+function filterNews(k){[...$('filter').children].forEach(b=>{b.setAttribute('aria-pressed',b.textContent===k);b.onclick=()=>filterNews(b.textContent)})
+$('stories').replaceChildren();for(const [cat,title,key,url] of stories){if(k!=='全部'&&cat!==k)continue;const a=document.createElement(url==='cat'?'button':'a');a.className='story';if(url==='cat')a.onclick=()=>openView(idx.cat,null);else a.href=url;if(url==='#dwelling')a.onclick=()=>{document.querySelector('#lab details:last-of-type').open=true};a.innerHTML=`<img loading="lazy" alt="" src="${path(key)}"><span><small>${cat}</small>${title}</span><em>↗</em>`;$('stories').append(a)}
+$('featured').hidden=k!=='全部'&&k!=='創作';$('stories').style.gridColumn=$('featured').hidden?'1/-1':''}
+filterNews('全部')
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open'))menuBtn.click()})
+function showRecord(){if(location.hash==='#dwelling'){$('dwelling').closest('details').open=true;$('dwelling').scrollIntoView()}}
+addEventListener('hashchange',showRecord);showRecord()
+}</script></body></html>
