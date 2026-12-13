@@ -273,10 +273,26 @@ nav{visibility:hidden;background:white}header.open nav{visibility:visible}
 #lab .moment{scroll-margin-top:100px}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:700px){#system{width:92%}.ring{width:99%}#planet{width:78%}.headline h1{font-size:15.8vw}.splash{align-content:space-evenly}.headline p{font-size:16px}.strip{letter-spacing:0}.strip button:first-child,#pause{font-size:12px}}
+
+#curation{scroll-margin-top:60px}
+#curation .origin{max-width:40em;margin:14px 0 28px;line-height:1.9;color:#515966}
+#curation article,.selectors{display:grid;grid-template-columns:12fr 30fr 40fr 14fr;gap:2%;align-items:baseline;padding:24px 0;border-top:1px solid #d9dde4}
+#curation article[hidden]{display:none}
+#curation h3{font-size:clamp(20px,1.8vw,27px);line-height:1.4;margin-bottom:6px}
+#curation small{font:14px/1.8 Arial,sans-serif;color:#59616f}
+#curation article p{line-height:1.75;margin-bottom:6px;font-size:16px}
+#curation article>div:last-child{text-align:right}
+#curation a,#curation button,#curCount,#curation article>small{color:var(--blue);font-size:14px}
+#curation a{display:inline-block;white-space:nowrap;padding:6px 0}
+#curation a:hover{text-decoration:underline}
+#curation .selectors{grid-template-columns:repeat(3,1fr) auto;align-items:end;font-size:14px;font-weight:bold}
+#curation select{display:block;background:white;color:#111;width:100%;font:16px Arial,sans-serif;padding:10px 4px;border:0;border-bottom:1px solid #777;margin-top:6px;border-radius:0}
+#curation button{min-height:44px}#curCount{margin-bottom:12px}
+@media(max-width:800px){#curation article,#curation .selectors{grid-template-columns:1fr 1fr;gap:12px}#curation article>div:not(:last-child){grid-column:1/-1}#curation article>div:last-child{grid-row:1;grid-column:2}#curation .selectors label{min-width:0}}
 </style></head><body class="ready">
 <header class="band" id="hd"><div class="in"><a class="logo" href="#top"><i></i>LIVING ART<small>曾國正　 /　 TSENG KUO-CHENG</small></a>
 <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mnav"><i></i>選單</button>
-<nav aria-label="主選單" id="mnav"><a href="#doors">入口</a><a href="#gallery">創作</a><a href="#material">材質</a><a href="#lab">年表</a><a href="#elara">ELARA</a><a href="#news">近期</a></nav></div></header>
+<nav aria-label="主選單" id="mnav"><a href="#doors">入口</a><a href="#gallery">創作</a><a href="#material">材質</a><a href="#curation">策展</a><a href="#lab">年表</a><a href="#elara">ELARA</a><a href="#news">近期</a></nav></div></header>
 
 <main>
 <section class="band" id="top"><div class="in">
@@ -312,6 +328,27 @@ body:has(dialog[open]){overflow:hidden}
 <section class="band sec" id="material"><div class="in split"><div><div class="tag">04　/　MATERIAL STUDIES</div><h2>材質，能不能<br>說出情感？</h2>
 <p id="matText" aria-live="polite"></p><div id="sw" role="group" aria-label="材質"></div></div>
 <div><div class="display" id="inspect" tabindex="0" aria-label="移動指標或觸碰圖片放大細節，也可使用方向鍵"><img id="detail" src="img/elephant.jpg" alt="毛線大象"><div id="glass"><img id="zoom" alt=""></div></div><div id="matCap" class="credit"></div></div></div></section>
+<section class="band sec" id="curation"><div class="in">
+<div class="tag">05　/　EXHIBITION STUDIES　　 2023</div>
+<h2>AI 模擬策展</h2>
+<p>如果房子長出鞋子，家會走去哪裡？</p>
+<p class="origin">2023 年 4 月，曾國正開始用 AI 把過去未能實現的構想放進想像中的展場。從《鳥與家》到《夢歸何處》，沿著作品的形式、材質與議題，走進這些展覽提案。</p>
+<div class="selectors"><label>依形式<select data-key="f" aria-label="依形式分類"><option value="">全部形式</option></select></label><label>依材質<select data-key="m" aria-label="依材質分類"><option value="">全部材質</option></select></label><label>依議題<select data-key="q" aria-label="依議題分類"><option value="">全部議題</option></select></label><button type="button">清除篩選 ↺</button></div>
+<div role="status" id="curCount">14 / 14 組</div><article data-f="裝置 雕塑" data-m="未指定" data-q="居所與記憶 群體與身分"><small>2023.04.04</small><div><h3>鳥與家</h3><small>裝置 · 雕塑　／　材質未指定</small></div><div><p>鳥聚成群，房子長出鞋子。當家也能移動，安定感來自哪裡？</p><small>居所與記憶　群體與身分</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid02ywtzFi5LeTRtzUtFY76Eo8okT1cPNE84KZBkRxxV6o4DubrtTethZBhZn5JzcRW6l" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></article>
+<article data-f="平面" data-m="木炭與紙" data-q="時間與變化"><small>2023.04.05</small><div><h3>墨‧黑</h3><small>平面　／　木炭與紙</small></div><div><p>木炭在紙上留下濃淡不同的黑，讓人想起木頭曾經生長、燃燒的時間。</p><small>時間與變化</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid02jipBjKQvyNsKpLhXWth8JKWZ7qFp14ZQUpnTwacJZKNjTjocAATaUmjquDCCJDabl" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></article>
+<article data-f="裝置" data-m="水與冰" data-q="時間與變化 身體與存在"><small>2023.04.05</small><div><h3>凝形</h3><small>裝置　／　水與冰</small></div><div><p>水凝成冰，有了獨立的輪廓。當冰融化，個體的邊界也隨之移動。</p><small>時間與變化　身體與存在</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid02NsXjwBEV8ycceGJmqvd5Qd8hyeBHQ1MsJAar2d6UaQVo4YBvMkz4r9rUh3LUXb8Ul" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></article>
+<article data-f="裝置 雕塑 攝影" data-m="水與冰" data-q="自然與環境 時間與變化"><small>2023.04.05</small><div><h3>凝形─自然系列</h3><small>裝置 · 雕塑 · 攝影　／　水與冰</small></div><div><p>把山、樹與花的形態凝在冰裡，想像一座會隨氣溫改變的展場。</p><small>自然與環境　時間與變化</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid0281RhWYzgRiwKF5tmC6XXbkQy5ztUbqj3eo9PdtyzijBgcG8tenuHFTb3RKMxeSSLl" target="_blank" rel="noopener noreferrer">原文 ↗</a>　<a href="https://www.canva.com/design/DAFffdPc9cY/Qiu_8y2ek_IsVH_jmuWkKQ/view" target="_blank" rel="noopener noreferrer">作品集 ↗</a></div></article>
+<article data-f="裝置" data-m="玻璃與壓克力 織物" data-q="居所與記憶 身體與存在"><small>2023.04.07</small><div><h3>既近又遠</h3><small>裝置　／　玻璃與壓克力 織物</small></div><div><p>延續大學時期的創作。透明屋裡的狗近在眼前，觀眾卻始終站在屋外。</p><small>居所與記憶　身體與存在</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid02z7j4hx14CRfwbH6yjjBUR1ULw1h4328FEY6mrWJdM43hR46bghpjG9rfZdh86hdcl" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></article>
+<article data-f="裝置" data-m="未指定" data-q="自然與環境 空間與感知"><small>2023.04.07</small><div><h3>流動的羽翼</h3><small>裝置　／　材質未指定</small></div><div><p>放大昆蟲翅膀的紋理，讓觀眾走入平時只能俯身細看的結構。</p><small>自然與環境　空間與感知</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid0VoCxo3gpxBbavz56rTj8S4yuJyNKMyRWgEu4D7kMoNgJnT2L6Ncru5vjyuvKGSeAl" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></article>
+<article data-f="懸吊裝置 裝置" data-m="玻璃與壓克力 金屬 PVC" data-q="空間與感知 自然與環境"><small>2023.04.07–08</small><div><h3>空間中的羽翼</h3><small>懸吊裝置 · 裝置　／　玻璃與壓克力 金屬 PVC</small></div><div><p>玻璃、金屬與 PVC 薄片懸在空中。人一移動，薄片間的光與空隙也跟著變化。</p><small>空間與感知　自然與環境</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid02Z763UgDapwQHqsti4HqY8QahTg78q3cQovcuVbxJhNhGqFSLBnvYKimJb6QwQXiZl" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></article>
+<article data-f="公共藝術 雕塑" data-m="未指定" data-q="群體與身分 自然與環境"><small>2023.04.07–08</small><div><h3>鳥群</h3><small>公共藝術 · 雕塑　／　材質未指定</small></div><div><p>一隻鳥如何決定方向？當雕塑聚成鳥群，飛行的秩序也讓人聯想到群體中的盲從。</p><small>群體與身分　自然與環境</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid0NmrXEoSmev386zZXTSQH2S1aEy6Hhi4GYHcRkt5mUuQVagBnUe8q5aSnxB7XjWa7l" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></article>
+<article data-f="裝置" data-m="未指定" data-q="夢境與意識 空間與感知"><small>2023.04.09</small><div><h3>意識之色</h3><small>裝置　／　材質未指定</small></div><div><p>以色彩區分夢境與身心的展區，讓情緒的變化成為走過空間的經驗。</p><small>夢境與意識　空間與感知</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid0gaYZbzaYUY4Aj886WNEtmWPdNuRs84DX2uiKzUPkgj7ejM8kvowshjhpESsnj6fCl" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></article>
+<article data-f="裝置" data-m="未指定" data-q="居所與記憶 身體與存在"><small>2023.04.16</small><div><h3>模糊的記憶‧居所</h3><small>裝置　／　材質未指定</small></div><div><p>高腳屋和紙紮屋的輪廓疊合，讓人從曾經住過的地方，想到身體與靈魂的關係。</p><small>居所與記憶　身體與存在</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid0ZDXqy6HYsVosn1bj6Vhc8eCpTuJA46sGVLJrd4WnTWV94Troieet3RDjNy6vRwt7l" target="_blank" rel="noopener noreferrer">原文 1 ↗</a>　<a href="https://www.facebook.com/kuojean.tseng/posts/pfbid0cKBagUpp3BJBeSoQcJBJcC7pTBe8eGp2kgB8Y4XiJRhpN9AJCLfP6LcmJjnk1m9yl" target="_blank" rel="noopener noreferrer">原文 2 ↗</a></div></article>
+<article data-f="裝置" data-m="透光材質" data-q="居所與記憶 空間與感知"><small>2023.04.16</small><div><h3>居所的記憶</h3><small>裝置　／　透光材質</small></div><div><p>從傳統建築與花燈借來造形，讓目光穿過屋身，看見內部的影像。</p><small>居所與記憶　空間與感知</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid0268SA348W5HXxNQvgvaHv9M3V3XREUpQoPY8Gr99it6krSfV71SXd9vdoTVtK5ibAl" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></article>
+<article data-f="影像" data-m="未指定" data-q="夢境與意識 空間與感知"><small>2023.12.23</small><div><h3>靜謐的對話</h3><small>影像　／　材質未指定</small></div><div><p>眼睛閉上以後，還能看見什麼？微光在眼瞼下浮現，視線轉向內在。</p><small>夢境與意識　空間與感知</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid02yFAQmpUht82qnuhGz54d8av4fYUcZx2Vd2Y9kiKvcEAAcbdAUco2QZE2fRhVgT3Al" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></article>
+<article data-f="裝置 雕塑" data-m="未指定" data-q="夢境與意識 身體與存在"><small>2023.12.24</small><div><h3>夢歸何處</h3><small>裝置 · 雕塑　／　材質未指定</small></div><div><p>巨大的女性頭像閉著雙眼，觀眾在她的沉睡面前，思索生命的去向。</p><small>夢境與意識　身體與存在</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid0L9HfTg5ciq4h9396F1fBosMWbXRYyiZaDyfG729S8uLwAgeG1FKJC1QPiAbezyFDl" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></article>
+<article data-f="雕塑" data-m="大理石" data-q="信仰與精神 身體與存在"><small>2023.12.28</small><div><h3>信仰之容：瑰麗與荒蕪的輪廓</h3><small>雕塑　／　大理石</small></div><div><p>人的面容與教堂建築共用一道大理石輪廓，信仰在臉上有了尺度。</p><small>信仰與精神　身體與存在</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid0rY3uvM6Ua7KdRPtmHGAKkTkkm5qcsN5naFEy8UqfC1Qr6SUN57A7oNX7BqwYX2zdl" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></article>
+<p class="origin">日期依展覽目錄整理。材質為 AI 模擬的創作構想，未載明者標為未指定。<br><a href="https://art.tut.edu.tw/p/404-1073-40636.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">台南應用科技大學美術系訪談 ↗</a></p></div></section>
 <section class="band sec el" id="lab"><div class="in">
 <div class="ey">AI ART INNOVATION LAB　 /　 FACEBOOK　 2024 — 2026</div>
 <div class="mast"><h2 style="font-size:clamp(26px,5vw,76px)">AI 藝術創新實驗室</h2><a href="https://www.facebook.com/tsengkuocheng/" target="_blank" rel="noopener">前往粉絲專頁 ↗</a></div>
@@ -358,7 +395,7 @@ body:has(dialog[open]){overflow:hidden}
 <div class="moment"><time datetime="2026-06-07">2026.06.07</time><h4>尋找永恆的寧靜</h4><p>從「尋找」這個動作出發，回望早期水墨作品中的靜謐。</p></div>
 <div class="moment" id="dwelling"><time datetime="2026-12-05">2026.12.05</time><h4>懸浮的棲居</h4><p>影像作品 Suspended Dwelling。當居所離開地面，人還能在哪裡安頓？</p></div></details></div></section>
 <section class="band sec el" id="elara"><div class="in">
-<div class="ey">05　 /　 VIRTUAL ARTISTS</div>
+<div class="ey">06　 /　 VIRTUAL ARTISTS</div>
 <div class="mast"><h2>ELARA</h2><div><p>五位虛擬成員，五種看藝術的方式。</p><a href="#elara-music">音樂作品 ↓</a><a href="#elara-story">粉專記事 ↓</a></div></div>
 <div class="ph" id="ph"><img src="img/e_group.jpg" alt="ELARA 官方團體照，由左至右為 MIA、HANA、LENA、CHLOE、ZOE"><div id="spot"></div></div>
 <div class="dots" id="dots" role="group" aria-label="選擇成員"></div>
@@ -392,13 +429,13 @@ body:has(dialog[open]){overflow:hidden}
 <div class="moment"><time datetime="2025-12-15">2025.12.15</time><h4>五道光芒，初次相遇</h4><p>粉專公開星系共鳴的標誌設計與團體介紹。五位成員從星光中相遇，第一首原創單曲是〈You Are the Light〉。</p></div>
 <p class="note">選錄自 ELARA 粉絲專頁，日期依貼文刊登時間。影片連結來自 ELARA Official 與 iMusicLab。</p></div></section>
 
-<section class="band sec" id="news"><div class="in"><div class="tag">06　/　JOURNAL</div><div class="newshead"><h2>近期亮點</h2><div id="filter" role="group" aria-label="亮點分類"></div></div>
+<section class="band sec" id="news"><div class="in"><div class="tag">07　/　JOURNAL</div><div class="newshead"><h2>近期亮點</h2><div id="filter" role="group" aria-label="亮點分類"></div></div>
 <div class="journal"><button id="featured"><div class="poster"><img src="img/owl.jpg" alt="共生系列貓頭鷹"></div><span>共生系列 — 貓頭鷹</span> <em>↗</em></button><div id="stories"></div></div></div></section></main>
 <footer class="band" id="contact"><div class="in"><a href="#top" class="up">LIVING ART　↑</a>
 <div class="fcols"><div><h3>曾國正　/　Tseng Kuo-Cheng</h3>高中美術教師、AI 藝術創作者。主持「AI 藝術創新實驗室」，以生成影像探索雕塑與裝置的可能。</div>
 <div><h3>媒體報導</h3>Art People Gallery　2024.03.05<br>“Where fantasy intertwines with reality”</div>
 <div><h3>更多作品與教學</h3><a href="https://www.facebook.com/tsengkuocheng/">AI 藝術創新實驗室 ↗</a><br><a href="https://www.facebook.com/educationforfuture/">AI 教學觀察所 ↗</a><br><a href="https://www.instagram.com/tseng27tw/">Instagram ↗</a>　<a href="https://www.instagram.com/art27tw/">art27tw ↗</a>　<a href="https://thehug.xyz/artists/tseng27">HUG ↗</a></div></div>
-<div class="strip">© 曾國正　 LIVING ART <span>作品圖像由 AI 生成，部分作品名稱為暫名。</span> v0.8</div></div></footer>
+<div class="strip">© 曾國正　 LIVING ART <span>作品圖像由 AI 生成，部分作品名稱為暫名。</span> v0.9</div></div></footer>
 <dialog class="view" id="view" aria-label="作品檢視"><canvas class="vc" id="vc" aria-hidden="true"></canvas><button class="pb vx" id="vx">關閉</button>
 <div class="vw"><div class="pic"><img id="vimg" alt=""></div>
 <div class="info"><h3 id="vt"></h3><div class="meta" id="vm"></div>
@@ -595,7 +632,7 @@ const links=[...document.querySelectorAll('nav a')];
 const menuBtn=$('mb');menuBtn.onclick=()=>{const o=!hd.classList.contains('open');hd.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o)};
 links.forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');menuBtn.setAttribute('aria-expanded',false)}));
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['doors','gallery','material','lab','elara','news'].forEach(id=>spy.observe($(id)));
+['doors','gallery','material','curation','lab','elara','news'].forEach(id=>spy.observe($(id)));
 
 /* viewer with a shared-element zoom from the card */
 const view=$('view'),vimg=$('vimg');let vi=0;
@@ -696,4 +733,12 @@ filterNews('全部')
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open'))menuBtn.click()})
 function showRecord(){if(location.hash==='#dwelling'){$('dwelling').closest('details').open=true;$('dwelling').scrollIntoView()}}
 addEventListener('hashchange',showRecord);showRecord()
+
+{const area=$('curation'),cards=[...area.querySelectorAll('article')],menus=[...area.querySelectorAll('select')];
+function curate(){let total=0;for(const card of cards){
+card.hidden=menus.some(m=>m.value&&!card.dataset[m.dataset.key].split(' ').includes(m.value));
+if(!card.hidden){total++;if(!reduce)card.animate([{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'none'}],260)}}
+$('curCount').textContent=total?total+' / '+cards.length+' 組':'沒有符合的作品，請調整或清除篩選。'}
+for(const menu of menus){for(const v of new Set(cards.flatMap(c=>c.dataset[menu.dataset.key].split(' '))))menu.add(new Option(v,v));menu.onchange=curate}
+area.querySelector('button').onclick=()=>{menus.forEach(m=>m.value='');curate()}}
 }</script></body></html>
