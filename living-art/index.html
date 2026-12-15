@@ -306,6 +306,20 @@ body:has(dialog[open]){overflow:hidden}
 #lab summary{cursor:pointer;padding:16px 0;color:var(--blue);font-size:15px}
 @media(max-width:1050px){#lab .yearpics{grid-template-columns:repeat(3,minmax(0,1fr))}#lab .videoYear{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#lab .yearpics{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}#lab .yearhead{gap:8px}#lab .yearhead small{width:100%}#lab .yearpics>*{font-size:13px}}
+</style><style>
+#curation .exGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 1.6vw;margin:20px 0 48px;align-items:start}
+#curation .exGrid article{display:block;padding:0;border:0}
+#curation .exGrid article[hidden]{display:none}
+#curation .exGrid button{display:block;width:100%;padding:0;text-align:left;background:white;color:#626262;font:12px/2 Arial;cursor:zoom-in}
+.exGrid span{display:block;overflow:hidden;margin-bottom:5px}
+.exGrid img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+@media(prefers-reduced-motion:no-preference){.exGrid img{transition:transform .8s}.exGrid button:hover img{transform:scale(1.04)}}
+#curation .exGrid h3{font-size:clamp(18px,1.6vw,24px);margin:8px 0}
+#curation .exGrid article>div{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#curation .exGrid article>div small{margin-right:auto;font-size:13px}
+.exGrid summary{cursor:pointer;font-size:14px;padding:9px 0;border-top:1px solid #ddd}
+@media(max-width:950px){#curation .exGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}}
+@media(max-width:540px){#curation .exGrid{grid-template-columns:100%}}
 </style></head><body class="ready">
 <header class="band" id="hd"><div class="in"><a class="logo" href="#top"><i></i>LIVING ART<small>曾國正　 /　 TSENG KUO-CHENG</small></a>
 <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mnav"><i></i>選單</button>
@@ -341,8 +355,7 @@ body:has(dialog[open]){overflow:hidden}
 <section class="band sec" id="curation"><div class="in">
 <div class="tag">05　/　EXHIBITION STUDIES　　 2023</div>
 <h2>AI 模擬策展</h2>
-<p>如果房子長出鞋子，家會走去哪裡？</p>
-<p class="origin">2023 年 4 月，曾國正開始用 AI 把過去未能實現的構想放進想像中的展場。從《鳥與家》到《夢歸何處》，沿著作品的形式、材質與議題，走進這些展覽提案。</p>
+<p class="origin">以官網作品對照 2023 年的策展構想。點圖放大對照作品，點「原文」查看當年發表內容。</p>
 <div class="selectors"><label>依形式<select data-key="f" aria-label="依形式分類"><option value="">全部形式</option></select></label><label>依材質<select data-key="m" aria-label="依材質分類"><option value="">全部材質</option></select></label><label>依議題<select data-key="q" aria-label="依議題分類"><option value="">全部議題</option></select></label><button type="button">清除篩選 ↺</button></div>
 <div role="status" id="curCount">14 / 14 組</div><article data-f="裝置 雕塑" data-m="未指定" data-q="居所與記憶 群體與身分"><small>2023.04.04</small><div><h3>鳥與家</h3><small>裝置 · 雕塑　／　材質未指定</small></div><div><p>鳥聚成群，房子長出鞋子。當家也能移動，安定感來自哪裡？</p><small>居所與記憶　群體與身分</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid02ywtzFi5LeTRtzUtFY76Eo8okT1cPNE84KZBkRxxV6o4DubrtTethZBhZn5JzcRW6l" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></article>
 <article data-f="平面" data-m="木炭與紙" data-q="時間與變化"><small>2023.04.05</small><div><h3>墨‧黑</h3><small>平面　／　木炭與紙</small></div><div><p>木炭在紙上留下濃淡不同的黑，讓人想起木頭曾經生長、燃燒的時間。</p><small>時間與變化</small></div><div><a href="https://www.facebook.com/kuojean.tseng/posts/pfbid02jipBjKQvyNsKpLhXWth8JKWZ7qFp14ZQUpnTwacJZKNjTjocAATaUmjquDCCJDabl" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></article>
@@ -758,6 +771,17 @@ function showRecord(){if(location.hash==='#dwelling'){$('dwelling').closest('det
 addEventListener('hashchange',showRecord);showRecord()
 
 {const area=$('curation'),cards=[...area.querySelectorAll('article')],menus=[...area.querySelectorAll('select')];
+const grid=document.createElement('div');grid.className='exGrid';cards[0].before(grid);
+const covers='silenthouse wolf glasswhale lotus transhouse leafhall faces owl memory faceless screenhouse splitfaces cloudface cathedral'.split(' ').map(k=>idx[k]);
+cards.forEach((c,i)=>{
+ const [date,name,body,links]=c.children,j=covers[i],w=all[j];
+ const btn=document.createElement('button'),pic=new Image(),frame=document.createElement('span');
+ pic.alt='';pic.src='img/'+w[0]+'.jpg';pic.loading='lazy';frame.append(pic);btn.append(frame,'對照作品　'+w[1]);
+ btn.onclick=()=>openView(j,pic,covers.filter((_,n)=>!cards[n].hidden));
+ const info=document.createElement('details'),summary=document.createElement('summary');
+ summary.textContent='策展說明';info.append(summary,body.querySelector('p'),name.querySelector('small'),document.createElement('br'),body.querySelector('small'));
+ links.prepend(date);c.replaceChildren(btn,name.querySelector('h3'),links,info);grid.append(c)
+});
 function curate(){let total=0;for(const card of cards){
 card.hidden=menus.some(m=>m.value&&!card.dataset[m.dataset.key].split(' ').includes(m.value));
 if(!card.hidden){total++;if(!reduce)card.animate([{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'none'}],260)}}
