@@ -289,6 +289,23 @@ body:has(dialog[open]){overflow:hidden}
 #curation select{display:block;background:white;color:#111;width:100%;font:16px Arial,sans-serif;padding:10px 4px;border:0;border-bottom:1px solid #777;margin-top:6px;border-radius:0}
 #curation button{min-height:44px}#curCount{margin-bottom:12px}
 @media(max-width:800px){#curation article,#curation .selectors{grid-template-columns:1fr 1fr;gap:12px}#curation article>div:not(:last-child){grid-column:1/-1}#curation article>div:last-child{grid-row:1;grid-column:2}#curation .selectors label{min-width:0}}
+</style><style>
+#lab .yearhead{display:flex;align-items:baseline;gap:1em;margin:2.3rem 0 1rem;flex-wrap:wrap}
+#lab .yearhead b{font:normal clamp(38px,4vw,64px)/1 Georgia;letter-spacing:-.05em}
+#lab .yearhead span{font-size:clamp(14px,1.3vw,21px)}
+#lab .yearhead small{margin-left:auto;font-size:12px;color:#515664}
+#lab .yearpics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 16px}
+#lab .videoYear{grid-template-columns:repeat(4,minmax(0,1fr))}
+#lab .yearpics>*{display:block;text-align:left;font:400 14px/1.5 Arial,sans-serif;color:#171717;overflow-wrap:anywhere;min-width:0;padding:0;border:0;background:white}
+#lab .yearpics figure{margin:0;overflow:hidden;aspect-ratio:1.18;background:#f1f3f5;position:relative;margin-bottom:8px}
+#lab .videoYear figure{aspect-ratio:16/9}
+#lab .videoYear figure:after{content:'▶';position:absolute;bottom:8px;left:9px;padding:4px 9px;background:#0009;color:white;border-radius:30px;font-size:12px}
+#lab .yearpics img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+#lab .yearpics>*:is(:hover,:focus-visible) img{transform:scale(1.05)}
+#lab details{border-bottom:1px solid #ccd0d6;margin-top:12px}
+#lab summary{cursor:pointer;padding:16px 0;color:var(--blue);font-size:15px}
+@media(max-width:1050px){#lab .yearpics{grid-template-columns:repeat(3,minmax(0,1fr))}#lab .videoYear{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#lab .yearpics{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}#lab .yearhead{gap:8px}#lab .yearhead small{width:100%}#lab .yearpics>*{font-size:13px}}
 </style></head><body class="ready">
 <header class="band" id="hd"><div class="in"><a class="logo" href="#top"><i></i>LIVING ART<small>曾國正　 /　 TSENG KUO-CHENG</small></a>
 <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mnav"><i></i>選單</button>
@@ -709,6 +726,34 @@ $('stories').replaceChildren();for(const [cat,title,key,url] of stories){if(k!==
 $('featured').hidden=k!=='全部'&&k!=='創作';$('stories').style.gridColumn=$('featured').hidden?'1/-1':''}
 filterNews('全部')
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open'))menuBtn.click()})
+{
+ const years=[...document.querySelectorAll('#lab details')];
+ years.forEach((detail,i)=>{
+ const yr=2024+i,summary=detail.querySelector('summary'),theme=summary.textContent.slice(4).trim();
+ const head=document.createElement('div'),grid=document.createElement('div');
+ head.className='yearhead';grid.className='yearpics';
+ const chosen=all.map((w,j)=>j).filter(j=>all[j][2].includes(String(yr))).sort((a,b)=>Number((all[b][2].match(/20\d\d\.(\d+)/)||[])[1]||0)-Number((all[a][2].match(/20\d\d\.(\d+)/)||[])[1]||0));
+ head.innerHTML='<b>'+yr+'</b><span>'+theme+'</span><small>'+(i===2?'同年跨媒體創作 · ELARA 音樂影像':chosen.length+' 件作品 · 點圖放大')+'</small>';
+ if(i===2){
+ grid.classList.add('videoYear');
+ const covers=document.querySelectorAll('#elara-music + .tracks .cover, #elara .tracks .cover');
+ for(const k of [0,1,3,5]){
+ const original=covers[k];if(!original)continue;
+ const link=document.createElement('a');link.href=original.href;link.target='_blank';link.rel='noopener noreferrer';
+ const label=original.closest('article').querySelector('h4').textContent;
+ link.innerHTML='<figure></figure>'+label+' ↗';
+ const im=new Image();im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>{im.onerror=null;im.src='img/e_group.jpg';im.alt='ELARA 團體照'};
+ im.src=original.querySelector('img').src;link.firstChild.append(im);grid.append(link);
+ }
+ }else for(const j of chosen){
+ const [key,title]=all[j],btn=document.createElement('button');
+ btn.type='button';btn.innerHTML='<figure><img loading="lazy" decoding="async" alt="" src="img/'+key+'.jpg"></figure>'+title.replace('（暫名）','');
+ btn.onclick=()=>openView(j,btn.querySelector('img'),chosen);grid.append(btn);
+ }
+ detail.before(head,grid);
+ summary.removeAttribute('style');summary.textContent=yr+' 年粉專記事（'+detail.querySelectorAll('.moment').length+' 則）';
+ });
+}
 function showRecord(){if(location.hash==='#dwelling'){$('dwelling').closest('details').open=true;$('dwelling').scrollIntoView()}}
 addEventListener('hashchange',showRecord);showRecord()
 
