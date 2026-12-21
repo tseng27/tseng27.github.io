@@ -117,8 +117,13 @@ ol.how{padding-left:1.3em;margin:0}ol.how li{margin-bottom:.45em}
 .fix{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:16px}
 .fix div{background:var(--deep);color:#f1f6f8;border-radius:12px;padding:12px 14px;font-size:15px}
 .fix b{color:#ffb38a}
+.dev{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));margin-top:18px}
+.dev .card{display:grid;gap:10px}
+.dev svg{width:100%;height:auto;display:block}
+.dev ol{padding-left:1.4em;margin:0}.dev li{margin-bottom:.35em;font-size:15px}
+.dev .use{font-size:13px;font-weight:700;color:var(--accink)}
 /* A4 portfolio */
-.a4wrap{overflow-x:auto;background:var(--paper);padding:16px;border-radius:14px}
+.a4wrap{overflow:hidden;background:var(--paper);padding:16px;border-radius:14px}
 .a4{width:794px;min-height:1123px;background:#fff;color:#1b1b1b;margin:0 auto 16px;padding:54px 58px;font-size:14px;line-height:1.7;box-shadow:0 2px 12px rgba(0,0,0,.15);position:relative}
 .a4 .hd{display:flex;justify-content:space-between;border-bottom:3px solid #0f3d4c;padding-bottom:6px;margin-bottom:22px;font-size:13px;color:#0f3d4c;font-weight:700}
 .a4 h4{font-size:19px;color:#0f3d4c;margin:18px 0 8px;font-weight:900}
@@ -145,7 +150,7 @@ footer{background:var(--deep);color:#bcd3db;font-size:14px}
 <body>
 <nav class="top" aria-label="章節">
 <b>閃燈人像工作室</b>
-<a href="#recipes">參數配方</a><a href="#light">光與氣質</a><a href="#plan">兩節課流程</a><a href="#gemini">Gemini 光線實驗室</a><a href="#gear">器材</a><a href="#trigger">觸發器</a><a href="#tasks">拍攝任務</a><a href="#retouch">AI 修圖教練</a><a href="#portfolio">學習歷程</a>
+<a href="#recipes">參數配方</a><a href="#light">光與氣質</a><a href="#plan">兩節課流程</a><a href="#gemini">Gemini 光線實驗室</a><a href="#gear">器材</a><a href="#trigger">觸發器</a><a href="#panels">操作圖</a><a href="#tasks">拍攝任務</a><a href="#retouch">AI 修圖教練</a><a href="#portfolio">學習歷程</a>
 </nav>
 
 <header class="band hero">
@@ -313,9 +318,18 @@ footer{background:var(--deep);color:#bcd3db;font-size:14px}
 <p class="lead">X1T-S 或 X2T-S 插在相機熱靴上，用 2.4G 無線電叫燈閃。燈與引閃器的「頻道」相同才會聽話，「組別」讓你分開控制每支燈的亮度。</p>
 <div class="grid">
 <div class="card"><h3>1. 接上與開機</h3><ol class="how"><li>相機關機，把 X2T-S（或 X1T-S）推進熱靴、鎖緊。</li><li>先開引閃器，再開相機。</li><li>DS300、AD200Pro、LF308 開機。</li></ol></div>
-<div class="card"><h3>2. 對頻道與組別</h3><ol class="how"><li>引閃器與每支燈設成<b>同一個頻道</b>（例如 CH 05），兩組不要用同一頻道，免得互相干擾。</li><li>分組：主燈 <b>A 組</b>、補光燈 <b>B 組</b>、LF308 <b>C 組</b>。</li><li>燈背沒有頻道／組別設定的舊款 DS300，改用光觸發（S1）：另一支燈一閃它就跟著閃。</li></ol></div>
+<div class="card"><h3>2. 對頻道與組別</h3><ol class="how"><li>引閃器與每支燈設成<b>同一個頻道</b>（例如 CH 05），兩組不要用同一頻道，免得互相干擾。</li><li>分組：主燈 <b>A 組</b>、補光燈 <b>B 組</b>、LF308 <b>C 組</b>。</li><li>DS300II 是二代，內建 2.4G 接收，直接設頻道與組別即可，不需要光觸發。</li></ol></div>
 <div class="card"><h3>3. 用 M 模式調功率</h3><ol class="how"><li>每組設 <b>M</b>，從 <b>1/8</b> 開始試拍。</li><li>功率 1/4 → 1/8 是暗一級（光量減半），1/8 → 1/4 是亮一級。</li><li>太亮先降功率或縮小光圈，太暗就加功率或把燈靠近。</li><li>戶外要 HSS 時，在引閃器開啟高速同步（閃電符號旁的 H）。</li></ol></div>
 </div>
+</div>
+</section>
+
+<section class="band" id="panels" style="background:var(--paper);padding-top:0">
+<div class="in">
+<h2>按鍵在哪裡：引閃器與閃燈操作圖</h2>
+<p class="lead">圖上的圓形數字對應下面的步驟。按鍵位置是依說明書簡化的示意圖，實際請對照機身上印的字。</p>
+<div class="dev" id="devList"></div>
+<p class="note" style="margin-top:10px">建議分工：室內組用 X1T-S 控制兩支 DS300II（不需要 HSS）；戶外組用 X2T-S 控制 AD200Pro（HSS 設定最清楚）。兩組頻道要不同，例如室內 CH 05、戶外 CH 12。</p>
 </div>
 </section>
 
@@ -366,11 +380,14 @@ footer{background:var(--deep);color:#bcd3db;font-size:14px}
 <label for="pUnit">單元名稱</label><input id="pUnit" value="光影說故事：閃燈人像攝影">
 <p></p>
 <label for="pSum">二、成果概述（3–5 句：我拍了什麼、用了哪些燈、想表現什麼氣質）</label>
-<textarea id="pSum" placeholder="例：這兩節課我們用 DS300 棚燈與 AD200Pro 口袋燈練習人像打光……"></textarea>
+<textarea id="pSum" placeholder="例：這兩節課我們用 DS300II 棚燈與 AD200Pro 口袋燈練習人像打光……"></textarea>
 <label for="pRef">四、心得與省思（我學到什麼、遇到什麼困難、怎麼解決、下次想試什麼）</label>
 <textarea id="pRef" style="min-height:150px"></textarea>
-<label for="pCover">封面主視覺</label>
-<select id="pCover"></select>
+<label for="pCover">二、成果概述的封面照片</label>
+<div class="row" style="align-items:flex-start;margin:6px 0 8px">
+<div class="ph" id="covBox" style="width:140px;flex:none"></div>
+<div style="flex:1 1 200px"><p class="note" style="margin:0 0 6px">直接放一張最滿意的作品當封面，或從任務照片中選一張。</p><select id="pCover"></select></div>
+</div>
 <div class="row" style="margin-top:14px">
 <button class="pri" id="mkPages">產生 A4 頁面圖片</button>
 <button id="mkPdf" hidden>下載 PDF</button>
@@ -381,7 +398,7 @@ footer{background:var(--deep);color:#bcd3db;font-size:14px}
 <div class="out" id="out"></div>
 </div>
 <div>
-<p class="k">即時預覽（可左右捲動）</p>
+<p class="k">即時預覽（縮小顯示，產生的圖片是 A4 原尺寸）</p>
 <div class="a4wrap"><div id="a4s"></div></div>
 </div>
 </div>
@@ -436,7 +453,7 @@ $('feelMap').innerHTML=FEEL.map(f=>`<div class="step"><div class="t">${f[0]}</di
 /* ---------- 器材 ---------- */
 const GEAR=[
 ['Sony A7 III（×2）','全片幅無反相機。閃燈同步最快 <b>1/250 秒</b>，支援眼部對焦。用 M 模式控制曝光。'],
-['神牛 DS300（×2）','300W 棚燈，插電使用，有對焦燈可預覽光影。一支加<b>柔光罩</b>（柔、方向明確，當主燈），一支加<b>反射傘</b>（光散得廣，當補光或背景燈）。'],
+['神牛 DS300II（×2）','二代 300W 棚燈，插電使用，內建 2.4G 無線接收，有對焦燈可預覽光影。一支加<b>柔光罩</b>（柔、方向明確，當主燈），一支加<b>反射傘</b>（光散得廣，當補光或背景燈）。'],
 ['神牛 AD200Pro','200W 口袋燈，鋰電池、可帶到戶外。內建 2.4G 接收、支援 <b>TTL 與 HSS 高速同步</b>，功率 1/1 到 1/256。'],
 ['神牛 LF308','小型 LED 補光燈，可持續亮也可閃光同步。適合當眼神光、頭髮光或背景點綴，亮度比閃燈小很多。'],
 ['X1T-S / X2T-S 引閃器','裝在相機熱靴上，用 2.4G 無線控制各組燈的開關與功率。X2T 有大螢幕與快速切組按鍵。'],
@@ -537,6 +554,41 @@ function imgP(){const bg=$('gBg').value;$('imgPrompt').textContent=`請以我上
 只改變光線方向、陰影、明暗與背景亮度。請保留人物的臉型、五官、髮型、服裝與身材，不要美化、不要換臉、不要加入新的人或物件。`}
 ['gPos','gQ','gFill','gMood','gBg'].forEach(id=>$(id).addEventListener('change',imgP));imgP();
 document.addEventListener('click',async e=>{const b=e.target.closest('button[data-copy]');if(!b)return;const el=$(b.dataset.copy);try{await navigator.clipboard.writeText(el.textContent);b.textContent='已複製';b.classList.add('ok');setTimeout(()=>{b.textContent='一鍵複製';b.classList.remove('ok')},2000);toast('已複製，貼到 '+(b.dataset.copy==='aiPrompt'?'ChatGPT 或 Gemini':'Gemini'))}catch(err){const r=document.createRange();r.selectNodeContents(el);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast('已選取文字，請按複製')}});
+
+/* ---------- 面板圖 ---------- */
+const DEV=[
+{name:'X2T-S 引閃器（插在相機上）',use:'戶外組：控制 AD200Pro，可開 HSS',
+ lcd:['CH 12','A  M  1/4','B  --','H  HSS'],
+ btn:[[1,'電源',290,188,58,22],[2,'A',22,128,30,26],[2,'B',58,128,30,26],[2,'C',94,128,30,26],[2,'D',130,128,30,26],[2,'E',166,128,30,26],[3,'MODE',22,174,64,26],[4,'MENU',96,174,64,26]],
+ dial:[278,92,46,'SET',5,6],
+ steps:['① 先關相機，把 X2T-S 推進熱靴鎖緊；撥 ① 電源開關到 ON，再開相機。','設頻道：按 ④ MENU → 選 CH → 轉 ⑤ 轉盤選 12 → 按 ⑥ SET。','設 A 組：按 ② 的 A → 按 ③ MODE 直到顯示 M → 轉 ⑤ 調功率（先 1/4）→ 按 ⑥ SET。','沒用到的組（B–E）按 ③ MODE 到「--」，避免誤閃。','開 HSS：按 ④ MENU → 選 SYNC → 選高速同步圖示，螢幕出現 H → 按 ⑥ SET。']},
+{name:'X1T-S 引閃器（插在相機上）',use:'室內組：控制兩支 DS300II',
+ lcd:['CH 05','A  M  1/8','B  M  1/32'],
+ btn:[[1,'TEST',22,128,70,30],[2,'MODE',102,128,64,26],[3,'GR',176,128,50,26],[4,'CH/OK',102,170,70,26],[6,'電源',290,188,58,22]],
+ dial:[278,92,44,'',5,0],
+ steps:['開電源 ⑥，按一下 ① TEST 確認兩支燈都會閃。','設頻道：短按 ④ CH/OK，頻道數字閃爍 → 轉 ⑤ 轉盤選 05 → 再按 ④ CH/OK。','選組：按 ③ GR 切到 A 組 → 按 ② MODE 切到 M → 轉 ⑤ 調功率 1/8 → 按 ④ CH/OK。','再按 ③ GR 切到 B 組，同樣設 M、功率 1/32（比主燈低 2 級）。','室內快門保持 1/160–1/200，不用 HSS。']},
+{name:'AD200Pro 口袋燈（燈身背面）',use:'戶外組：接收 X2T-S 的指令',
+ lcd:['M  1/4','CH 12   GR A','(·)  H'],
+ btn:[[1,'MODE',22,128,56,26],[2,'MENU',86,128,56,26],[3,'模擬燈',150,128,62,26],[4,'TEST',22,170,56,26],[5,'GR/CH',86,170,62,26],[8,'無線/HSS',156,170,70,26]],
+ dial:[280,96,44,'SET',6,7],
+ steps:['開機後短按 ⑧ 無線鍵，螢幕出現無線圖示（2.4G 接收模式）。','設頻道：長按 ⑤ GR/CH 2 秒 → 轉 ⑥ 轉盤選 12（和 X2T-S 相同）→ 按 ⑦ SET。','設組別：短按 ⑤ GR/CH 選 A 組。','功率可以直接在 X2T-S 上調，燈身會跟著改；單獨使用時按 ① MODE 到 M → 按 ⑦ SET → 轉 ⑥ → 再按 ⑦。','HSS：在 M 模式長按 ⑧ 2 秒到出現 H（用引閃器開 HSS 也可以）。連續 HSS 約 20 次會過熱保護，記得讓燈休息。']},
+{name:'DS300II 棚燈（燈身背面）',use:'室內組：主燈（柔光罩）＋補光（反射傘）',
+ lcd:['1/8','CH 05   GR A','PROP'],
+ btn:[[1,'電源',290,188,58,22],[2,'TEST',22,128,56,26],[3,'MOD/OFF',86,128,72,26],[4,'S1/S2',166,128,58,26],[5,'GR/CH',86,170,62,26],[6,'BUZZ',156,170,58,26]],
+ dial:[280,96,44,'SET',7,8],
+ steps:['插電、開 ① 電源。按 ③ MOD/OFF 切到 PROP，對焦燈會亮，可以先看陰影位置。','設頻道：長按 ⑤ GR/CH 2 秒，頻道閃爍 → 轉 ⑦ 選 05 → 按 ⑧ SET。','設組別：按 ⑤ GR/CH 到組別閃爍 → 轉 ⑦：柔光罩那支選 A、反射傘那支選 B → 按 ⑧ SET。','④ S1/S2 光觸發關掉（不顯示 S1、S2），全部交給 X1T-S 控制。','⑥ BUZZ 開啟後，回電完成會「嗶」一聲，方便知道可以拍下一張。']}
+];
+const badge=(n,x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="#ff6a13"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#1a0b00">${n}</text>`;
+const nums='①②③④⑤⑥⑦⑧';
+function devSvg(d){
+ let g=`<rect x="4" y="4" width="352" height="212" rx="18" fill="#22272b" stroke="#3a4248"/>`;
+ g+=`<rect x="18" y="16" width="196" height="96" rx="6" fill="#bfe3c9"/>`+d.lcd.map((t,i)=>`<text x="28" y="${40+i*22}" font-size="16" font-family="Consolas,monospace" font-weight="700" fill="#14321f">${esc(t)}</text>`).join('');
+ g+=d.btn.map(([n,l,x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#3b4349" stroke="#596369"/><text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="${l.length>4?11:13}" fill="#eef">${esc(l)}</text>`+(/^[B-E]$/.test(l)?'':badge(nums[n-1],x+w-2,y-2))).join('');
+ const [cx,cy,r,lab,nd,ns]=d.dial;
+ g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#30373c" stroke="#6b767c" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${r-18}" fill="#3b4349" stroke="#596369"/>${lab?`<text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="13" fill="#eef">${lab}</text>`:''}<text x="${cx}" y="${cy+r+16}" text-anchor="middle" font-size="11" fill="#aab">轉盤</text>`+badge(nums[nd-1],cx+r-6,cy-r+6)+(ns?badge(nums[ns-1],cx+14,cy-14):'');
+ return `<svg viewBox="0 0 360 220" role="img" aria-label="${esc(d.name)}面板示意圖">${g}</svg>`;
+}
+$('devList').innerHTML=DEV.map(d=>`<div class="card"><span class="use">${d.use}</span><h3 style="margin:0">${d.name}</h3>${devSvg(d)}<ol>${d.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('');
 
 /* ---------- 參數配方 ---------- */
 const RC=[
@@ -665,8 +717,9 @@ $('copyPrompt').addEventListener('click',async()=>{try{await navigator.clipboard
 /* ---------- 學習歷程 ---------- */
 const PF=['pName','pClass','pTeacher','pTime','pUnit','pSum','pRef','pCover'];
 function allPhotos(){const a=[];TASKS.forEach(k=>T(k.id).photos.forEach((p,i)=>{if(p)a.push({k:k.id+':'+i,src:p,lab:`${k.n} ${k.name} 照片 ${i+1}`})}));return a}
-function coverOpts(){const v=S.p.pCover;$('pCover').innerHTML=`<option value="">自動（任務 6 第一張）</option>`+allPhotos().map(p=>`<option value="${p.k}">${esc(p.lab)}</option>`).join('');$('pCover').value=v||''}
-const get=key=>{if(!key)return null;const[a,b]=key.split(':');return T(a).photos[+b]||null};
+function covBox(){const c=S.p.coverImg;$('covBox').innerHTML=c?`<img src="${c}" alt="封面照片"><button class="x" id="covDel" aria-label="移除封面照片">移除</button>`:`<label>＋ 上傳封面照片<input type="file" accept="image/jpeg,image/png,image/webp" id="covUp"></label>`}
+function coverOpts(){covBox();const v=S.p.pCover;$('pCover').innerHTML=(S.p.coverImg?`<option value="up">我上傳的封面照片</option>`:'')+`<option value="">自動（任務 6 第一張）</option>`+allPhotos().map(p=>`<option value="${p.k}">${esc(p.lab)}</option>`).join('');$('pCover').value=v||''}
+const get=key=>{if(!key)return null;if(key==='up')return S.p.coverImg||null;const[a,b]=key.split(':');return T(a).photos[+b]||null};
 const firstOf=(...ids)=>{for(const id of ids){const p=T(id).photos.find(Boolean);if(p)return p}return null};
 const setLine=t=>{const s=t.set;return ['快門 '+(s.shutter||'—'),'光圈 '+(s.ap||'—'),'ISO '+(s.iso||'—'),s.lens||'',s.power?'閃燈 '+s.power:'',s.dist||''].filter(Boolean).join('｜')};
 const imgOr=(src,cls)=>src?`<img class="${cls||''}" src="${src}" alt="">`:`<div class="${cls||''}" style="display:flex;align-items:center;justify-content:center;color:#8a9296;background:#e9ecee">尚未放入照片</div>`;
@@ -692,21 +745,26 @@ function render(){
  <h4>四、心得與省思</h4><p>${nl(p.pRef||'（尚未填寫）')}</p>
  <h4>五、佐證資料說明</h4>${ev.length?`<div class="ev">${ev.map(e=>`<div><img src="${e.src}" alt=""><div class="sett">${esc(e.lab)}</div></div>`).join('')}</div>`:'<p>（尚未放入照片）</p>'}
  <p class="sett" style="margin-top:8px">任務 6 含修圖前後對照；修圖以 Snapseed／Lightroom 親自操作，AI 僅提供建議。</p>${ft(3)}</div>`;
+ requestAnimationFrame(()=>typeof fitA4==='function'&&fitA4());
 }
 PF.forEach(id=>{const el=$(id);if(S.p[id]!==undefined&&id!=='pCover')el.value=S.p[id];else if(id!=='pCover')S.p[id]=el.value;el.addEventListener('input',()=>{S.p[id]=el.value;save();render()});el.addEventListener('change',()=>{S.p[id]=el.value;save();render()})});
 
 /* 輸出 */
 const load=src=>new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+$('covBox').addEventListener('change',async e=>{if(e.target.id!=='covUp')return;const f=e.target.files[0];if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>15*1024*1024){toast('請選 15MB 以內的 JPG／PNG');return}try{S.p.coverImg=await shrink(f,1600);S.p.pCover='up';save();coverOpts();render();toast('封面已放入')}catch(err){toast('這張照片讀不到，請換一張')}});
+$('covBox').addEventListener('click',e=>{if(e.target.id!=='covDel')return;delete S.p.coverImg;if(S.p.pCover==='up')S.p.pCover='';save();coverOpts();render()});
 let pageImgs=[];
+function fitA4(){const w=document.querySelector('.a4wrap'),a=$('a4s');if(!w)return;a.style.transform='';const sc=Math.min(1,(w.clientWidth-32)/794);a.style.transformOrigin='top left';a.style.transform=`scale(${sc})`;a.style.width='794px';w.style.height=(a.scrollHeight*sc+32)+'px'}
+const roA4=new ResizeObserver(fitA4);roA4.observe(document.querySelector('.a4wrap'));
 $('mkPages').addEventListener('click',async()=>{
  if(!S.p.pName){toast('請先填學生姓名');$('pName').focus();return}
  $('outMsg').textContent='產生中，約需 5–15 秒……';$('out').innerHTML='';
  try{await load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
-  pageImgs=[];const pages=[...document.querySelectorAll('#a4s .a4')];
+  const keepT=$('a4s').style.transform;$('a4s').style.transform='';pageImgs=[];const pages=[...document.querySelectorAll('#a4s .a4')];
   for(let i=0;i<pages.length;i++){$('outMsg').textContent=`產生第 ${i+1} / ${pages.length} 頁……`;const c=await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',useCORS:true});pageImgs.push(c.toDataURL('image/jpeg',.9))}
-  $('out').innerHTML=pageImgs.map((s,i)=>`<p class="note" style="margin:12px 0 0">第 ${i+1} 頁（長按或右鍵儲存）</p><img src="${s}" alt="學習歷程第 ${i+1} 頁">`).join('');
+  $('a4s').style.transform=keepT;$('out').innerHTML=pageImgs.map((s,i)=>`<p class="note" style="margin:12px 0 0">第 ${i+1} 頁（長按或右鍵儲存）</p><img src="${s}" alt="學習歷程第 ${i+1} 頁">`).join('');
   $('outMsg').textContent='完成！請儲存下面每一頁圖片後繳交。';
- }catch(e){$('outMsg').textContent='產生失敗（可能是網路擋住了外部程式庫）。可改用「複製文字版」，或對右側預覽截圖。'}
+ }catch(e){fitA4();$('outMsg').textContent='產生失敗（可能是網路擋住了外部程式庫）。可改用「複製文字版」，或對右側預覽截圖。'}
 });
 let dl=null;
 const standalone=!window.claude;
