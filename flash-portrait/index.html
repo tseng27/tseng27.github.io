@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>閃燈人像自學工作室</title>
+<meta name="claude:search" content="高中生自學閃光燈人像攝影的互動網站，兩節課分室內棚燈組與戶外口袋燈組操作。學生先用光位與曝光模擬器理解正面光、林布蘭光、側光、背光與柔光硬光，再完成拍攝任務、記錄相機設定、放入作品照片，最後用 Gemini 光線實驗室生成打光示意圖，由 AI 修圖教練引導修圖並產出 A4 學習歷程頁面。像一本攝影棚工作手冊。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101315);--ink:light-dark(#15181b,#eceff1);--mute:light-dark(#5b6268,#a3abb1);
+--paper:light-dark(#ecebe7,#1b2023);--line:light-dark(#d7d6d1,#2e353a);
+--deep:#0f3d4c;--deep2:light-dark(#0f3d4c,#14495a);--acc:#ff6a13;--accink:light-dark(#b84300,#ff8a45);
+--card:light-dark(#ffffff,#161a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+img{max-width:100%}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:900}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:900}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em}
+a{color:var(--accink)}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;max-width:68ch;color:var(--mute)}
+nav.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;display:flex;gap:4px;align-items:center;padding:6px max(5vw,16px);overflow-x:auto}
+nav.top b,nav.top a{flex:none}nav.top b{margin-right:12px;white-space:nowrap;font-weight:900}
+nav.top a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:15px}
+nav.top a:hover,nav.top a:focus-visible{background:rgba(255,255,255,.14)}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--deep2);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#1a0b00;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+label{font-weight:500;font-size:15px;display:block}
+.hero{background:var(--paper)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.sim{background:#0c0f11;color:#eef;border-radius:18px;overflow:hidden}
+.sim svg{display:block;width:100%;height:auto}
+.simctl{padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px;background:#151a1d}
+.simctl label{color:#cfd8dc;font-size:14px}
+.simctl select,.simctl input{background:#0c0f11;color:#fff;border-color:#33404a;padding:8px}
+.readout{padding:12px 14px;background:#151a1d;border-top:1px solid #26313a;display:grid;gap:6px;font-size:15px}
+.meter{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5em;gap:8px;align-items:center}
+.meter .bar{height:10px;background:#26313a;border-radius:6px;position:relative}
+.meter .bar i{position:absolute;top:-3px;width:4px;height:16px;background:var(--acc);border-radius:2px}
+.meter .bar:after{content:"";position:absolute;left:50%;top:-4px;height:18px;border-left:1px dashed #8aa}
+.warn{color:#ffb38a}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin-bottom:.3em}
+.k{font-size:14px;color:var(--mute)}
+.deep{background:var(--deep);color:#f1f6f8}
+.deep .lead,.deep .k{color:#bcd3db}
+.deep .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#f1f6f8}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:stretch}
+.step .t{font-weight:700;padding-top:6px}
+.step .b{display:flex;flex-wrap:wrap;gap:6px}
+.seg{border-radius:10px;padding:8px 12px;font-size:15px;flex:1 1 140px}
+.sA{background:#ffe1cc;color:#4a1a00}.sB{background:#cfe8ef;color:#0b2e39}.sC{background:#e6e6e2;color:#222}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr)}}
+.moods{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.mood svg{width:100%;height:auto;border-radius:10px;display:block;background:#1d2327}
+.mood p{font-size:15px;margin:.4em 0 0}
+.hs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:640px){.hs{grid-template-columns:minmax(0,1fr)}}
+.gear{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.gear .card b{color:var(--accink)}
+ol.how{padding-left:1.3em;margin:0}ol.how li{margin-bottom:.45em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.tabs button{flex:none}}
+.tabs button[aria-selected=true]{background:var(--deep2);color:#fff}
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,28px)}
+.task .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tag{font-size:13px;border-radius:6px;padding:2px 8px;background:var(--paper)}
+.tag.a{background:#ffe1cc;color:#4a1a00}.tag.b{background:#cfe8ef;color:#0b2e39}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:10px 0}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0}
+.ph{position:relative;border-radius:10px;overflow:hidden;background:var(--paper);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .x{position:absolute;right:6px;top:6px;min-height:36px;padding:2px 10px;font-size:14px;background:rgba(0,0,0,.65);color:#fff;border:0}
+.ph label{cursor:pointer;padding:12px;text-align:center;color:var(--mute);font-size:14px;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.ph input{position:absolute;opacity:0;width:1px;height:1px}
+.check label{font-weight:400;display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.check input{width:22px;height:22px;flex:none;margin-top:2px}
+.fb{border-left:4px solid var(--acc);padding:10px 14px;background:var(--paper);border-radius:0 10px 10px 0;margin-top:12px;font-size:15px}
+.prog{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 18px}
+.prog span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.prog span.done{background:var(--deep2);color:#fff;border-color:var(--deep2)}
+.code{background:#0d1418;border-radius:12px;margin:10px 0;overflow:hidden;border:1px solid #26343c}
+.code .bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;background:#16222a;color:#9fb6c1;font-size:13px}
+.code .bar button{min-height:40px;padding:6px 14px;background:var(--acc);border-color:var(--acc);color:#1a0b00;font-weight:700;font-size:15px}
+.code .bar button.ok{background:#2fb36b;border-color:#2fb36b;color:#04170c}
+.prompt{white-space:pre-wrap;margin:0;padding:14px;font:14px/1.7 ui-monospace,"Cascadia Mono",Consolas,"Noto Sans TC",monospace;color:#e6eef2;background:#0d1418;max-height:340px;overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:10px;z-index:50;display:none}
+.rc{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.rc .card{display:flex;flex-direction:column;gap:8px}
+.rc .where{font-size:13px;font-weight:700;color:var(--accink)}
+.pv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.pv div{background:var(--paper);border-radius:8px;padding:6px 2px}
+.pv small{display:block;font-size:13px;color:var(--mute)}
+.pv b{font-size:18px}
+.rc dl{margin:0;font-size:15px;display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:2px 8px}
+.rc dt{color:var(--mute)}.rc dd{margin:0}
+.rc button{margin-top:auto}
+.fix{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:16px}
+.fix div{background:var(--deep);color:#f1f6f8;border-radius:12px;padding:12px 14px;font-size:15px}
+.fix b{color:#ffb38a}
+/* A4 portfolio */
+.a4wrap{overflow-x:auto;background:var(--paper);padding:16px;border-radius:14px}
+.a4{width:794px;min-height:1123px;background:#fff;color:#1b1b1b;margin:0 auto 16px;padding:54px 58px;font-size:14px;line-height:1.7;box-shadow:0 2px 12px rgba(0,0,0,.15);position:relative}
+.a4 .hd{display:flex;justify-content:space-between;border-bottom:3px solid #0f3d4c;padding-bottom:6px;margin-bottom:22px;font-size:13px;color:#0f3d4c;font-weight:700}
+.a4 h4{font-size:19px;color:#0f3d4c;margin:18px 0 8px;font-weight:900}
+.a4 .ttl{font-size:34px;font-weight:900;line-height:1.15;margin:4px 0}
+.a4 .en{letter-spacing:.06em;color:#ff6a13;font-weight:700;font-size:13px}
+.a4 table{width:100%;border-collapse:collapse;font-size:14px}
+.a4 td,.a4 th{border:1px solid #c9ced1;padding:6px 10px;text-align:left;vertical-align:top}
+.a4 th{background:#eef3f5;width:7em;font-weight:700}
+.a4 .cover{width:100%;height:360px;object-fit:cover;border-radius:6px;background:#e9ecee;display:block}
+.a4 .blk{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;margin-bottom:16px}
+.a4 .blk img{width:230px;height:172px;object-fit:cover;border-radius:4px;background:#e9ecee}
+.a4 .num{color:#ff6a13;font-weight:900}
+.a4 .sett{font-size:12px;color:#4a5358}
+.a4 .key{background:#fff4ec;border-left:4px solid #ff6a13;padding:8px 12px;margin-top:10px}
+.a4 .ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.a4 .ev img{width:100%;height:150px;object-fit:cover;border-radius:4px}
+.a4 .ft{position:absolute;bottom:22px;left:58px;right:58px;font-size:11px;color:#8a9296;display:flex;justify-content:space-between}
+.out img{width:100%;max-width:420px;border:1px solid var(--line);margin:6px 0;display:block}
+.safety li{margin-bottom:.3em}
+footer{background:var(--deep);color:#bcd3db;font-size:14px}
+@media(prefers-reduced-motion:no-preference){.sim svg *{transition:fill .25s,opacity .25s}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="章節">
+<b>閃燈人像工作室</b>
+<a href="#recipes">參數配方</a><a href="#light">光與氣質</a><a href="#plan">兩節課流程</a><a href="#gemini">Gemini 光線實驗室</a><a href="#gear">器材</a><a href="#trigger">觸發器</a><a href="#tasks">拍攝任務</a><a href="#retouch">AI 修圖教練</a><a href="#portfolio">學習歷程</a>
+</nav>
+
+<header class="band hero">
+<div class="in">
+<div>
+<p class="k">高三攝影自學｜兩節課｜室內棚燈組＋戶外口袋燈組</p>
+<h1>用閃光燈，拍出你想要的人像氣質</h1>
+<p class="lead">光從哪裡來、光是柔還是硬，決定照片裡的人看起來是自信、專業、溫暖還是神祕。先在右邊的模擬器動手調，再拿起 A7 III 實拍，最後把作品整理成你的學習歷程。</p>
+<div class="chips"><span class="chip">Sony A7 III ×2</span><span class="chip">神牛 DS300 ×2</span><span class="chip">AD200Pro</span><span class="chip">LF308</span><span class="chip">X1T-S / X2T-S</span><span class="chip">85mm F1.8</span><span class="chip">24-105mm F4</span></div>
+<div class="row"><a class="btn" href="#tasks" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--acc);border-color:var(--acc);color:#1a0b00;font-weight:700">開始任務</a><span class="note" id="heroProg">進度：0 / 6 個任務</span></div>
+<p class="note" style="margin-top:14px">你的回答與照片只存在這台裝置的瀏覽器，老師看不到，換電腦也不會跟著走。完成後請產生 A4 學習歷程，上傳到班級 Padlet。</p>
+</div>
+
+<div class="sim" id="sim">
+<svg id="simsvg" viewBox="0 0 640 400" role="img" aria-label="閃燈人像模擬器畫面">
+<defs>
+<radialGradient id="faceG" cx="50%" cy="45%" r="60%"><stop offset="0" id="fg0"/><stop offset="1" id="fg1"/></radialGradient>
+<linearGradient id="shadeG" x1="0" x2="1"><stop offset="0" id="sg0" stop-color="#000"/><stop offset="1" id="sg1" stop-color="#000"/></linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+<clipPath id="headClip"><ellipse cx="320" cy="170" rx="62" ry="78"/></clipPath>
+<clipPath id="bodyClip"><path d="M200 400 C205 320 250 290 320 285 C390 290 435 320 440 400Z"/></clipPath>
+</defs>
+<rect id="bgR" width="640" height="400" fill="#555"/>
+<g id="outdoorBg" opacity="0">
+<rect id="skyR" width="640" height="250" fill="#8fb4c9"/>
+<ellipse id="tree1" cx="80" cy="230" rx="110" ry="90" fill="#3f5a3a"/>
+<ellipse id="tree2" cx="580" cy="220" rx="120" ry="100" fill="#3f5a3a"/>
+<rect id="groundR" y="250" width="640" height="150" fill="#6d6a5f"/>
+</g>
+<rect id="band" x="0" y="0" width="640" height="0" fill="#000"/>
+<g id="person">
+<path id="body" d="M200 400 C205 320 250 290 320 285 C390 290 435 320 440 400Z" fill="#2f4a5a"/>
+<rect id="neck" x="298" y="230" width="44" height="62" rx="16" fill="#c99273"/>
+<ellipse id="head" cx="320" cy="170" rx="62" ry="78" fill="url(#faceG)"/>
+<path id="hair" d="M256 160 C252 95 300 78 330 82 C380 86 392 130 386 165 C372 128 330 112 300 118 C276 124 262 140 256 160Z" fill="#1d1714"/>
+<g clip-path="url(#headClip)"><rect id="shadeFace" x="250" y="80" width="140" height="180" fill="url(#shadeG)"/></g>
+<g clip-path="url(#bodyClip)"><rect id="shadeBody" x="190" y="280" width="260" height="130" fill="url(#shadeG)"/></g>
+<ellipse id="rimL" cx="258" cy="170" rx="5" ry="64" fill="#fff" opacity="0" filter="url(#soft)"/>
+<ellipse id="rimR" cx="382" cy="170" rx="5" ry="64" fill="#fff" opacity="0" filter="url(#soft)"/>
+<circle id="eyeL" cx="297" cy="172" r="5" fill="#1b1b1b"/><circle id="eyeR" cx="343" cy="172" r="5" fill="#1b1b1b"/>
+<circle id="catL" cx="299" cy="170" r="1.6" fill="#fff"/><circle id="catR" cx="345" cy="170" r="1.6" fill="#fff"/>
+<path d="M305 212 Q320 220 335 212" stroke="#7a4a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+<g id="lampIcon"><circle id="lampDot" cx="120" cy="80" r="14" fill="#ffd9a8"/><text id="lampTxt" x="120" y="112" fill="#fff" font-size="15" text-anchor="middle">主燈</text></g>
+<text id="simLabel" x="16" y="388" fill="#fff" font-size="15" opacity=".85"></text>
+</svg>
+<div class="simctl">
+<div><label for="sScene">場景</label><select id="sScene"><option value="7">室內教室</option><option value="12">戶外陰天（今天）</option><option value="15">戶外晴天</option></select></div>
+<div><label for="sPos">主燈位置</label><select id="sPos"><option value="front">正面高位（蝴蝶光）</option><option value="45" selected>45° 斜上（林布蘭光）</option><option value="90">90° 側光</option><option value="back">背後（輪廓光）</option><option value="off">不開閃燈</option></select></div>
+<div><label for="sMod">光質</label><select id="sMod"><option value="soft">柔光罩（柔光）</option><option value="umb">反射傘（柔光）</option><option value="bare">裸燈（硬光）</option></select></div>
+<div><label for="sFill">補光</label><select id="sFill"><option value="0">沒有補光</option><option value="1">反光板</option><option value="2">第二支燈（低 2 級）</option></select></div>
+<div><label for="sT">快門</label><select id="sT"></select></div>
+<div><label for="sN">光圈</label><select id="sN"></select></div>
+<div><label for="sIso">ISO</label><select id="sIso"><option>100</option><option>200</option><option>400</option><option>800</option><option>1600</option><option>3200</option></select></div>
+<div><label for="sP">閃燈功率</label><select id="sP"></select></div>
+<div><label for="sD">燈距（公尺）</label><select id="sD"><option>1</option><option selected>1.5</option><option>2</option><option>3</option></select></div>
+<div><label for="sHss">高速同步 HSS</label><select id="sHss"><option value="0">關</option><option value="1">開</option></select></div>
+</div>
+<div class="readout" aria-live="polite">
+<div class="meter"><span>背景亮度</span><div class="bar"><i id="mBg"></i></div><span id="tBg"></span></div>
+<div class="meter"><span>人物亮度</span><div class="bar"><i id="mSub"></i></div><span id="tSub"></span></div>
+<div id="simMsg"></div>
+</div>
+</div>
+</div>
+</header>
+
+<section class="band" id="recipes">
+<div class="in">
+<h2>想要什麼感覺？照著配方設，馬上拍出來</h2>
+<p class="lead">每張卡片先寫「氣質」，再給光的方向與專業人像攝影師常用的起始參數。挑一種你想要的感覺，相機一律用 M 模式、白平衡設「閃光燈」。先照配方拍一張，再看下面的「微調口訣」修正。按「在模擬器試試」可以先在上方模擬器看效果。</p>
+<div class="rc" id="rcList"></div>
+<div class="fix">
+<div><b>人物太亮／太暗</b><br>調閃燈功率：每差一格（1/8→1/16）就是一級。或把燈拉遠／靠近。</div>
+<div><b>背景太亮／太暗</b><br>調快門（最快 1/250）：快門越快背景越暗，人物亮度幾乎不變。</div>
+<div><b>整張都太亮／太暗</b><br>調光圈或 ISO：f/5.6→f/8 整張暗一級；ISO 100→200 整張亮一級。</div>
+<div><b>需要快門超過 1/250</b><br>引閃器開 HSS，燈要靠近、功率加大 2–3 格。</div>
+</div>
+<p class="note" style="margin-top:10px">配方是起點不是答案：燈距、柔光罩大小與天氣都會改變結果，每次拍完都放大看臉部亮度。</p>
+</div>
+</section>
+
+<section class="band" id="light">
+<div class="in">
+<h2>光的位置，決定人物的氣質</h2>
+<p class="lead">人像的「感覺」大多來自陰影：陰影在哪、多大、邊緣是銳利還是柔和。以下五種是最常用的光位，第一節課前先看熟，拍攝時就知道燈要往哪放。</p>
+<div class="moods" id="moods"></div>
+
+<div class="hs" style="margin-top:28px">
+<div class="card"><h3>柔光：光源大、離人近</h3><p>陰影邊緣慢慢過渡，皮膚看起來平滑，氣質溫和、親切、專業。<b>柔光罩、反射傘、陰天的天空</b>都是大光源。今天陰天，整片雲就像一個巨大的柔光罩。</p><p class="k">燈越靠近人，光源相對越大、越柔；拉遠就變硬。</p></div>
+<div class="card"><h3>硬光：光源小、離人遠</h3><p>陰影邊緣清楚銳利，皮膚紋理與輪廓明顯，氣質強烈、有個性、戲劇感。<b>裸燈、AD200Pro 不加罩、晴天正午的太陽</b>都是硬光。</p><p class="k">想要運動感、街頭感、冷酷感，可以故意用硬光。</p></div>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h3>想要的感覺 → 怎麼打光</h3>
+<div class="steps" id="feelMap"></div>
+</div>
+</div>
+</section>
+
+<section class="band deep" id="plan">
+<div class="in">
+<h2>兩節課怎麼走：分兩組，第二節換場</h2>
+<p class="lead">全班分成 A、B 兩組，每組一台 A7 III。A 組先在教室用 DS300 棚燈，B 組先到戶外用 AD200Pro 與反光板；第二節交換。每人至少要當一次攝影師、一次模特兒、一次燈光助理。</p>
+<div class="steps" style="margin-top:20px">
+<div class="step"><div class="t">第一節 0–10 分</div><div class="b"><span class="seg sC">全班：看「光與氣質」＋用模擬器完成任務 1</span></div></div>
+<div class="step"><div class="t">10–20 分</div><div class="b"><span class="seg sA">A 組：架 DS300、設定 X 引閃器</span><span class="seg sB">B 組：到戶外、架 AD200Pro、試反光板</span></div></div>
+<div class="step"><div class="t">20–50 分</div><div class="b"><span class="seg sA">A 組：任務 2 單燈光位、任務 3 主燈＋補光</span><span class="seg sB">B 組：任務 4 壓暗環境、任務 5 反光板與 HSS</span></div></div>
+<div class="step"><div class="t">第二節 0–30 分</div><div class="b"><span class="seg sB">A 組換到戶外：任務 4、5</span><span class="seg sA">B 組換到室內：任務 2、3</span></div></div>
+<div class="step"><div class="t">30–40 分</div><div class="b"><span class="seg sC">各組任選室內或戶外：任務 6「拍出我想要的人像」</span></div></div>
+<div class="step"><div class="t">40–50 分</div><div class="b"><span class="seg sC">選出最佳照片 → AI 修圖教練 → 產生 A4 學習歷程並繳交</span></div></div>
+</div>
+<p class="k" style="margin-top:14px">組內分工：攝影師（設定相機、構圖）、燈光助理（移燈、調功率、扶燈架）、模特兒（擺姿勢、表情）、記錄員（記下每張設定）。每拍完一組就輪換。</p>
+</div>
+</section>
+
+<section class="band" id="gemini" style="background:var(--paper)">
+<div class="in">
+<h2>Gemini 光線實驗室：先讓 AI 畫給你看</h2>
+<p class="lead">兩種用法。先用一般光線拍一張自己的人像，上傳後讓 AI 模擬不同燈位與氣質的樣子，再決定要怎麼架燈。A：用 Gemini Canvas 做一個可上傳照片的打光模擬器。B：直接在 Gemini 對話框上傳照片＋提示詞。看完 AI 模擬，再用真的燈拍，比較哪裡一樣、哪裡不一樣。</p>
+<div class="hs">
+<div class="card">
+<div class="row" style="justify-content:space-between"><h3 style="margin:0">A｜Gemini Canvas 打光模擬器</h3><button class="pri" data-copy="cvPrompt">複製</button></div>
+<ol class="how" style="margin-top:8px"><li>開啟 Gemini，在輸入框下方的「工具」選「Canvas」。</li><li>貼上提示詞送出，等右邊出現小工具。</li><li>在工具裡上傳自己的照片，選光位、光質、補光、氣質，按「AI 模擬打光」。</li><li>如果工具不能直接改圖，按它的「複製提示詞」，連同照片貼回 Gemini 對話框。</li></ol>
+<pre class="prompt" id="cvPrompt"></pre>
+</div>
+<div class="card">
+<div class="row" style="justify-content:space-between"><h3 style="margin:0">B｜上傳自己的照片，請 Gemini 重新打光</h3><button class="pri" data-copy="imgPrompt">複製</button></div>
+<div class="set" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+<div><label for="gPos">光的方向</label><select id="gPos"><option>正前方高位的蝴蝶光</option><option selected>45 度斜上方的林布蘭光</option><option>90 度正側面的分割光</option><option>人物後方的輪廓光</option><option>相機旁的平光</option></select></div>
+<div><label for="gQ">光質</label><select id="gQ"><option selected>大型柔光罩的柔光，陰影邊緣柔和</option><option>反射傘的大面積柔光</option><option>裸燈硬光，陰影邊緣銳利</option><option>陰天天空的自然柔光</option></select></div>
+<div><label for="gFill">補光</label><select id="gFill"><option>沒有補光，暗部很深</option><option selected>白色反光板輕微補光</option><option>第二支燈補光，暗部很淡</option></select></div>
+<div><label for="gMood">想要的氣質</label><select id="gMood"><option>自信</option><option selected>專業</option><option>溫柔親切</option><option>堅毅</option><option>神祕</option><option>青春夢幻</option></select></div>
+<div><label for="gBg">背景</label><select id="gBg"><option selected>保持原本背景</option><option>換成深灰攝影棚背景</option><option>把背景壓暗一到兩級</option><option>戶外陰天校園</option></select></div>
+</div>
+<p class="note" style="margin:10px 0 0">做法：在 Gemini 對話框按「＋」上傳自己拍的人像照片，再貼上下面的提示詞送出。</p><pre class="prompt" id="imgPrompt"></pre>
+<div class="row"><a href="https://gemini.google.com/" target="_blank" rel="noopener">開啟 Gemini</a><span class="note">網址：gemini.google.com</span></div>
+</div>
+</div>
+<p class="note" style="margin-top:10px">只上傳自己的照片，或已經得到同學同意的照片。AI 模擬圖是「打光預覽」，放進學習歷程時要標示「AI 模擬」，主要作品仍要用你真的用閃燈拍出來的照片。</p>
+</div>
+</section>
+
+<section class="band" id="gear">
+<div class="in">
+<h2>教室裡的器材，各自負責什麼</h2>
+<div class="gear" id="gearList"></div>
+<div class="card" style="margin-top:16px">
+<h3>A7 III 拍閃燈的基本設定</h3>
+<ol class="how">
+<li>模式轉盤轉到 <b>M（手動）</b>，曝光由你決定，不讓相機自己猜。</li>
+<li>快門先設 <b>1/160～1/200</b>。A7 III 的閃燈同步極限是 <b>1/250</b>，更快會出現黑色帶狀，除非開高速同步（HSS）。</li>
+<li>ISO 設 <b>100</b>，畫質最乾淨。光圈用來控制景深與閃燈亮度，<b>f/5.6～f/8</b> 是室內起點。</li>
+<li>選單裡的 <b>Live View 顯示 → 設定效果顯示 改為「關」</b>，否則室內螢幕會一片黑（因為閃燈要按下快門才亮）。</li>
+<li>白平衡設 <b>閃光燈（約 5500K）</b>，對焦用 <b>AF-S＋眼部對焦</b>。</li>
+<li>拍完放大檢查：眼睛有沒有對到焦、臉亮度剛好、背景是不是你要的亮度。</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="trigger" style="background:var(--paper)">
+<div class="in">
+<h2>引閃器：讓相機遠端叫燈亮</h2>
+<p class="lead">X1T-S 或 X2T-S 插在相機熱靴上，用 2.4G 無線電叫燈閃。燈與引閃器的「頻道」相同才會聽話，「組別」讓你分開控制每支燈的亮度。</p>
+<div class="grid">
+<div class="card"><h3>1. 接上與開機</h3><ol class="how"><li>相機關機，把 X2T-S（或 X1T-S）推進熱靴、鎖緊。</li><li>先開引閃器，再開相機。</li><li>DS300、AD200Pro、LF308 開機。</li></ol></div>
+<div class="card"><h3>2. 對頻道與組別</h3><ol class="how"><li>引閃器與每支燈設成<b>同一個頻道</b>（例如 CH 05），兩組不要用同一頻道，免得互相干擾。</li><li>分組：主燈 <b>A 組</b>、補光燈 <b>B 組</b>、LF308 <b>C 組</b>。</li><li>燈背沒有頻道／組別設定的舊款 DS300，改用光觸發（S1）：另一支燈一閃它就跟著閃。</li></ol></div>
+<div class="card"><h3>3. 用 M 模式調功率</h3><ol class="how"><li>每組設 <b>M</b>，從 <b>1/8</b> 開始試拍。</li><li>功率 1/4 → 1/8 是暗一級（光量減半），1/8 → 1/4 是亮一級。</li><li>太亮先降功率或縮小光圈，太暗就加功率或把燈靠近。</li><li>戶外要 HSS 時，在引閃器開啟高速同步（閃電符號旁的 H）。</li></ol></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="tasks">
+<div class="in">
+<h2>拍攝任務</h2>
+<p class="lead">每個任務都要記下設定、放入照片、回答問題並勾選自我檢核。這些內容會自動帶進你的學習歷程。</p>
+<div class="prog" id="prog"></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="taskBox"></div>
+</div>
+</section>
+
+<section class="band deep" id="retouch">
+<div class="in">
+<h2>AI 修圖教練：讓 AI 教你修，不是幫你修</h2>
+<p class="lead">課堂沒有教修圖，所以請 AI 當你的教練。用手機的 Snapseed、Lightroom Mobile 或電腦的 Lightroom 修圖，AI 只告訴你看到什麼問題、該動哪個滑桿、為什麼。</p>
+<div class="grid" style="margin-top:12px">
+<div class="card"><h3>1. 先自己看</h3><p>選一張最好的照片。先寫下你覺得哪裡不夠好：太暗？太黃？背景太亂？</p></div>
+<div class="card"><h3>2. 問 AI 教練</h3><p>複製下方提示詞，開啟 ChatGPT 或 Gemini，自己上傳照片（不要上傳別人不同意公開的臉）。</p></div>
+<div class="card"><h3>3. 親手修、再比較</h3><p>照著建議一步步調，每步只動一個滑桿。修完把修圖前後兩張放進任務 6，並寫下你採用與不採用的建議。</p></div>
+</div>
+<div class="card" style="margin-top:16px">
+<div class="row" style="justify-content:space-between"><h3 style="margin:0">提示詞（會帶入你的任務 6 主題）</h3><button class="pri" id="copyPrompt">複製提示詞</button></div>
+<pre class="prompt" id="aiPrompt"></pre>
+<div class="row"><a href="https://chatgpt.com/" target="_blank" rel="noopener" style="color:#ffb38a">開啟 ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener" style="color:#ffb38a">開啟 Gemini</a><span class="k">網址：chatgpt.com、gemini.google.com</span></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>修圖順序小抄</h3>
+<div class="steps" id="retouchSteps"></div>
+<p class="k" style="margin-top:10px">修圖守則：不改變臉型與身材、不磨到看不出皮膚紋理、不用 AI 生成不存在的東西。學習歷程要誠實標示哪些是修圖後的照片。</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="portfolio">
+<div class="in">
+<h2>我的學習歷程</h2>
+<p class="lead">依屏北高中課程學習成果格式：一、基本資料　二、成果概述　三、學習內容　四、心得與省思　五、佐證資料說明。任務內容會自動帶入，你只要補上下面幾欄。</p>
+<div class="cols">
+<div>
+<div class="set">
+<div><label for="pName">學生姓名</label><input id="pName" autocomplete="off"></div>
+<div><label for="pClass">班級座號（可不填）</label><input id="pClass" autocomplete="off"></div>
+<div><label for="pTeacher">指導教師</label><input id="pTeacher" autocomplete="off"></div>
+<div><label for="pTime">課程時間</label><input id="pTime" value="115學年度第一學期"></div>
+</div>
+<label for="pUnit">單元名稱</label><input id="pUnit" value="光影說故事：閃燈人像攝影">
+<p></p>
+<label for="pSum">二、成果概述（3–5 句：我拍了什麼、用了哪些燈、想表現什麼氣質）</label>
+<textarea id="pSum" placeholder="例：這兩節課我們用 DS300 棚燈與 AD200Pro 口袋燈練習人像打光……"></textarea>
+<label for="pRef">四、心得與省思（我學到什麼、遇到什麼困難、怎麼解決、下次想試什麼）</label>
+<textarea id="pRef" style="min-height:150px"></textarea>
+<label for="pCover">封面主視覺</label>
+<select id="pCover"></select>
+<div class="row" style="margin-top:14px">
+<button class="pri" id="mkPages">產生 A4 頁面圖片</button>
+<button id="mkPdf" hidden>下載 PDF</button>
+<button id="copyText">複製文字版</button>
+</div>
+<p class="note" id="outMsg"></p>
+<div class="fb"><b>繳交方式：</b>按「產生 A4 頁面圖片」後，按「下載 PDF」；若沒有下載按鈕，就在每張圖上長按（手機）或按右鍵（電腦）選「儲存圖片」，再連同 2–3 張原始照片上傳到班級 Padlet。網站不會自動幫你交件。<div class="row" style="margin-top:10px"><a class="btn" href="https://padlet.com/tseng27/l5-s0265o02ldubr0pjhuy8" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--acc);border-color:var(--acc);color:#1a0b00;font-weight:700">到班級 Padlet 繳交</a><span class="note">padlet.com/tseng27/l5-s0265o02ldubr0pjhuy8</span></div><p class="note" style="margin:8px 0 0">貼文標題寫「班級座號＋姓名」，內文寫你選的氣質與相機設定。</p></div>
+<div class="out" id="out"></div>
+</div>
+<div>
+<p class="k">即時預覽（可左右捲動）</p>
+<div class="a4wrap"><div id="a4s"></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--paper)">
+<div class="in">
+<h2>安全守則</h2>
+<ul class="safety">
+<li>不要在近距離對著眼睛閃燈；模特兒眨眼了就等幾秒再拍。</li>
+<li>燈架腳要張開，戶外一定要有人扶燈架或壓沙袋，反射傘遇風容易翻倒，風大時改用柔光罩或裸燈。</li>
+<li>DS300 用插電，電線貼牆走，不要橫過走道。用完先關燈再拔插頭。</li>
+<li>AD200Pro、LF308 的燈頭會發熱，連拍後不要直接摸燈管。</li>
+<li>拍攝與上傳他人照片前，先問過對方同意。</li>
+<li>器材歸位：電池拔下、引閃器關機、鏡頭蓋蓋回。</li>
+</ul>
+<div class="row" style="margin-top:12px"><button id="clearAll">清除這台裝置上的所有回答與照片</button><span class="note" id="storeMsg"></span></div>
+</div>
+</section>
+
+<footer class="band"><div class="in">國立屏北高級中學 美術課｜閃燈人像自學工作室。設備數值以原廠規格為準，模擬器是簡化模型，實拍結果請以相機螢幕與直方圖為準。</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
+
+/* ---------- 光位與氣質 ---------- */
+const MOODS=[
+{k:'蝴蝶光',p:'燈在正前方、比頭高 30–45°',f:'鼻子下方有小小蝴蝶形陰影，臉部明亮對稱。',m:'自信、明亮、美妝與證件形象。',lx:.5,ly:.05,side:0},
+{k:'林布蘭光',p:'燈在 45° 斜前方、比頭高',f:'暗側臉頰出現一個倒三角形亮區。',m:'穩重、專業、有故事感，最常用的人像光。',lx:.15,ly:.15,side:.55},
+{k:'側光（分割光）',p:'燈在人物正側面 90°',f:'臉一半亮一半暗，對比強烈。',m:'神祕、堅毅、個性、戲劇感。',lx:0,ly:.4,side:.95},
+{k:'輪廓光',p:'燈在人物後方斜側，打向頭髮與肩膀',f:'頭髮與肩膀邊緣發亮，人物從背景跳出來。',m:'夢幻、青春、有層次；常加正面反光板。',lx:.95,ly:.1,side:0,rim:1},
+{k:'平光＋補光',p:'主燈柔光在相機旁，另一側用反光板或第二支燈',f:'陰影很淡，膚色均勻。',m:'親切、溫暖、清新，畢業照與形象照常用。',lx:.4,ly:.2,side:.15}
+];
+const face=(m,i)=>{const sx=m.side;return `<svg viewBox="0 0 200 150" aria-label="${esc(m.k)}示意"><defs><linearGradient id="mg${i}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="${1-sx*0.6}" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${sx*0.85}"/></linearGradient><clipPath id="mc${i}"><ellipse cx="100" cy="72" rx="34" ry="44"/></clipPath></defs><rect width="200" height="150" fill="${m.rim?'#20282d':'#3a4248'}"/><path d="M50 150 C55 112 78 104 100 103 C122 104 145 112 150 150Z" fill="#2f4a5a"/><ellipse cx="100" cy="72" rx="34" ry="44" fill="${m.rim?'#8a6656':'#d9a582'}"/><g clip-path="url(#mc${i})"><rect x="60" y="20" width="80" height="110" fill="url(#mg${i})"/>${m.k==='林布蘭光'?'<path d="M108 80 L126 80 L116 98Z" fill="#d9a582"/>':''}${m.k==='蝴蝶光'?'<path d="M93 92 Q100 98 107 92 Q100 95 93 92Z" fill="#7d5040" opacity=".7"/>':''}</g>${m.rim?'<ellipse cx="100" cy="72" rx="35" ry="45" fill="none" stroke="#fff3df" stroke-width="3" opacity=".9"/><path d="M52 150 C57 113 80 105 100 104 C120 105 143 113 148 150" fill="none" stroke="#fff3df" stroke-width="3"/>':''}<path d="M68 62 C66 30 92 24 104 26 C128 28 136 50 132 66 C124 48 104 42 90 46 C78 50 71 56 68 62Z" fill="#1d1714"/><circle cx="${18+m.lx*164}" cy="${10+m.ly*60}" r="8" fill="#ffd27a"/></svg>`};
+$('moods').innerHTML=MOODS.map((m,i)=>`<div class="card mood">${face(m,i)}<h3 style="margin-top:10px">${m.k}</h3><p><b>燈位：</b>${m.p}</p><p><b>看得到：</b>${m.f}</p><p><b>氣質：</b>${m.m}</p></div>`).join('');
+
+const FEEL=[
+['自信','蝴蝶光或林布蘭光＋柔光罩，相機略低於眼睛往上拍，人物抬頭、肩膀打開。'],
+['專業','林布蘭光、柔光罩、補光低 1–2 級，背景乾淨偏暗，85mm 拍胸上半身。'],
+['溫暖親切','大面積柔光（反射傘）、補光足、陰影淡；白平衡可稍微偏暖。'],
+['神祕強烈','側光或硬光（裸燈），不補光，背景壓到很暗。'],
+['青春夢幻','戶外陰天或背光，AD200Pro 打輪廓光，正面用反光板，85mm f/1.8 背景虛化。']
+];
+$('feelMap').innerHTML=FEEL.map(f=>`<div class="step"><div class="t">${f[0]}</div><div>${f[1]}</div></div>`).join('');
+
+/* ---------- 器材 ---------- */
+const GEAR=[
+['Sony A7 III（×2）','全片幅無反相機。閃燈同步最快 <b>1/250 秒</b>，支援眼部對焦。用 M 模式控制曝光。'],
+['神牛 DS300（×2）','300W 棚燈，插電使用，有對焦燈可預覽光影。一支加<b>柔光罩</b>（柔、方向明確，當主燈），一支加<b>反射傘</b>（光散得廣，當補光或背景燈）。'],
+['神牛 AD200Pro','200W 口袋燈，鋰電池、可帶到戶外。內建 2.4G 接收、支援 <b>TTL 與 HSS 高速同步</b>，功率 1/1 到 1/256。'],
+['神牛 LF308','小型 LED 補光燈，可持續亮也可閃光同步。適合當眼神光、頭髮光或背景點綴，亮度比閃燈小很多。'],
+['X1T-S / X2T-S 引閃器','裝在相機熱靴上，用 2.4G 無線控制各組燈的開關與功率。X2T 有大螢幕與快速切組按鍵。'],
+['FE 85mm F1.8','人像定焦鏡。不會讓臉變形，f/1.8 可以把背景虛化。適合胸上半身與大頭照。'],
+['FE 24-105mm F4 G','恆定 F4 變焦鏡，最小光圈 f/22。24mm 拍環境人像、105mm 拍特寫，室內換構圖最方便。'],
+['反光板','把現有的光反射回陰影面。銀色亮而硬、白色柔而自然、金色偏暖。不用電，是最簡單的補光。']
+];
+$('gearList').innerHTML=GEAR.map(g=>`<div class="card"><h3>${g[0]}</h3><p>${g[1]}</p></div>`).join('');
+
+/* ---------- 模擬器 ---------- */
+const TS=[[1/30,'1/30'],[1/60,'1/60'],[1/125,'1/125'],[1/160,'1/160'],[1/200,'1/200'],[1/250,'1/250'],[1/500,'1/500'],[1/1000,'1/1000'],[1/2000,'1/2000'],[1/4000,'1/4000'],[1/8000,'1/8000']];
+const NS=[1.8,2.8,4,5.6,8,11,16,22];
+const PS=[[1,'1/1'],[.5,'1/2'],[.25,'1/4'],[.125,'1/8'],[1/16,'1/16'],[1/32,'1/32'],[1/64,'1/64'],[1/128,'1/128']];
+$('sT').innerHTML=TS.map((t,i)=>`<option value="${i}"${i==3?' selected':''}>${t[1]}</option>`).join('');
+$('sN').innerHTML=NS.map((n,i)=>`<option value="${i}"${n==5.6?' selected':''}>f/${n}</option>`).join('');
+$('sP').innerHTML=PS.map((p,i)=>`<option value="${i}"${i==3?' selected':''}>${p[1]}</option>`).join('');
+const GN={soft:22,umb:24,bare:40};
+const lerp=(a,b,t)=>Math.round(a+(b-a)*t);
+const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const k=Math.max(0,f);const c=v=>Math.min(255,Math.round(k<=1?v*k:v+(255-v)*Math.min(1,(k-1)*1.2)));return `rgb(${c(r)},${c(g)},${c(b)})`};
+const lvl=o=>Math.pow(2,Math.max(-5,Math.min(3,o))*0.55);
+const txt=o=>o<-2.5?'太暗':o<-0.7?'偏暗':o<=0.7?'剛好':o<=2?'偏亮':'過曝';
+function sim(){
+ const scene=+$('sScene').value,pos=$('sPos').value,mod=$('sMod').value,fill=+$('sFill').value;
+ const t=TS[$('sT').value][0],N=NS[$('sN').value],iso=+$('sIso').value,P=PS[$('sP').value][0],d=+$('sD').value,hss=$('sHss').value==='1';
+ const camEV=Math.log2(N*N/t)-Math.log2(iso/100);
+ const amb=scene-camEV-(scene>10?0:0);
+ let fl=-9,msg=[];
+ const over=t<1/250-1e-9;
+ if(pos!=='off'){
+  let g=GN[mod]*Math.sqrt(P)*Math.sqrt(iso/100);
+  if(over&&hss){g/=Math.sqrt(2**(2+Math.log2((1/250)/t)));}
+  const nf=g/d; fl=2*Math.log2(nf/N);
+  if(scene>10&&mod!=='bare'&&d>1.5) msg.push('戶外光源離人越遠，柔光罩效果越弱，可把燈靠近一點。');
+ }
+ const subFront=pos==='back'?amb+(fill?-.3:-1):Math.log2(2**amb+(pos==='off'?0:2**fl));
+ let band=0;
+ if(over&&!hss&&pos!=='off'){band=Math.min(.7,(Math.log2((1/250)/t)+1)*.18);msg.push('快門超過 1/250 又沒開 HSS：照片下方會出現黑色帶狀。');}
+ if(over&&hss&&pos!=='off')msg.push('HSS 開啟：可用更快快門壓暗背景或開大光圈，但閃燈會損失不少亮度，記得把燈靠近或加功率。');
+ const bgO=amb, subO=subFront;
+ /* 畫面 */
+ const out=scene>10;
+ $('outdoorBg').setAttribute('opacity',out?1:0);
+ $('bgR').setAttribute('fill',shade('#6b6f73',lvl(bgO)));
+ $('skyR').setAttribute('fill',shade(scene>13?'#7fb2d6':'#a9b8c2',lvl(bgO)));
+ $('tree1').setAttribute('fill',shade('#3f5a3a',lvl(bgO)));$('tree2').setAttribute('fill',shade('#3f5a3a',lvl(bgO)));
+ $('groundR').setAttribute('fill',shade('#6d6a5f',lvl(bgO)));
+ const fk=lvl(subO);
+ $('fg0').setAttribute('stop-color',shade('#e2ad8a',fk));$('fg1').setAttribute('stop-color',shade('#c98f6c',fk));
+ $('neck').setAttribute('fill',shade('#c38a6a',fk*.9));$('body').setAttribute('fill',shade('#2f4a5a',fk));
+ $('hair').setAttribute('fill',shade('#2a201b',fk));
+ const flashDom=pos!=='off'&&pos!=='back'&&fl>amb-1;
+ let side={front:.05,'45':.55,'90':.95,back:0,off:0}[pos]; if(!flashDom)side=scene===12?.12:side*.4;
+ const fillCut=[1,.45,.3][fill]; const dark=Math.min(.92,side*fillCut*(mod==='bare'?1.15:1));
+ const edge=mod==='bare'?.06:mod==='umb'?.45:.32;
+ const mid=1-side*.7;
+ $('sg0').setAttribute('offset',Math.max(0,mid-edge/2));$('sg0').setAttribute('stop-opacity',0);
+ $('sg1').setAttribute('offset',Math.min(1,mid+edge/2));$('sg1').setAttribute('stop-opacity',dark);
+ const rim=pos==='back'&&fl>-3;
+ $('rimL').setAttribute('opacity',rim?Math.min(1,.4+fl*.2):0);$('rimR').setAttribute('opacity',rim?Math.min(1,.4+fl*.2):0);
+ const catOn=pos!=='off'&&pos!=='back'||fill>0;$('catL').setAttribute('opacity',catOn?1:.15);$('catR').setAttribute('opacity',catOn?1:.15);
+ $('band').setAttribute('y',400-400*band);$('band').setAttribute('height',400*band);
+ const lp={front:[320,40],'45':[120,70],'90':[40,190],back:[560,90],off:[-99,-99]}[pos];
+ $('lampDot').setAttribute('cx',lp[0]);$('lampDot').setAttribute('cy',lp[1]);$('lampTxt').setAttribute('x',lp[0]);$('lampTxt').setAttribute('y',lp[1]+32);
+ $('lampDot').setAttribute('r',mod==='bare'?8:mod==='umb'?20:16);
+ $('simLabel').textContent=`${TS[$('sT').value][1]}　f/${N}　ISO ${iso}　${pos==='off'?'無閃燈':'功率 '+PS[$('sP').value][1]}`;
+ const pc=o=>Math.max(0,Math.min(100,50+o*12))+'%';
+ $('mBg').style.left=pc(bgO);$('mSub').style.left=pc(subO);
+ $('tBg').textContent=txt(bgO);$('tSub').textContent=txt(subO);
+ if(bgO<-0.7&&subO>-0.7&&subO<=0.7)msg.unshift('很好！背景暗、人物亮，這就是閃燈「讓主角跳出來」的效果。');
+ if(pos==='off'&&scene===7&&subO<-1)msg.unshift('室內不開閃燈太暗：要嘛提高 ISO、放慢快門（會手震），要嘛打開閃燈。');
+ if(subO>2)msg.push('人物過曝：降低閃燈功率、縮小光圈，或把燈拉遠。');
+ $('simMsg').innerHTML=msg.map(m=>`<div class="${m.includes('黑色')||m.includes('過曝')||m.includes('太暗')?'warn':''}">${esc(m)}</div>`).join('');
+ S.sim={scene,pos,mod,fill,t:$('sT').value,n:$('sN').value,iso,p:$('sP').value,d,hss:hss?1:0};
+}
+for(const id of['sScene','sPos','sMod','sFill','sT','sN','sIso','sP','sD','sHss'])$(id).addEventListener('change',()=>{sim();save()});
+
+/* ---------- Gemini ---------- */
+$('cvPrompt').textContent=`請用 Canvas 幫我做一個給高中生用的「我的人像打光模擬器」互動網頁，全部用繁體中文，手機也能用。
+功能：
+1. 上傳照片：讓我上傳一張自己用一般光線拍的人像照片（JPG/PNG），顯示在左邊當「原圖」。
+2. 打光選項（下拉選單或大按鈕）：
+   ・光的方向：蝴蝶光（正前方高位）、林布蘭光（45° 斜上）、側光（90°）、輪廓光（人物後方）、平光
+   ・光質：柔光罩柔光、反射傘柔光、裸燈硬光、陰天自然光
+   ・補光：無、白色反光板、第二支燈
+   ・想要的氣質：自信、專業、溫柔親切、堅毅、神祕、青春夢幻
+   ・背景：保持原樣、深灰攝影棚、壓暗背景、戶外陰天
+3. 「AI 模擬打光」按鈕：用 Gemini 的圖片編輯功能，以我上傳的照片為底，只改變光線方向、陰影、明暗與背景亮度，表現所選的氣質。必須保留人物的臉型、五官、髮型、服裝與身材，不要美化或換臉，不要加入新的人或物件。結果顯示在右邊，和原圖並排比較。
+4. 「AI 修圖建議」按鈕：用 Gemini 看原圖，列出最多 3 個可以改善的地方（曝光、白平衡、構圖、背景），並說明在 Snapseed 或 Lightroom Mobile 要調哪個滑桿、往哪個方向調。
+5. 拍攝設定卡：依照選項顯示真的去拍時的建議，相機是 Sony A7 III、M 模式。室內用神牛 DS300 棚燈，約 ISO 100、f/5.6、1/160、功率 1/8；戶外陰天用 AD200Pro，約 ISO 100、f/8、1/250、功率 1/4；85mm f/1.8 大光圈要開 HSS、快門 1/2000。再畫一張簡單俯視圖，標出相機、人物、主燈與補光的位置。
+6. 比較區：可以保存最多 4 張模擬結果和它們的設定，方便比較不同光位。每張模擬圖都加上「AI 模擬」小標籤。
+7. 如果這個網頁不能直接呼叫 Gemini 編輯圖片，就改成顯示一段完整的修圖提示詞和「複製提示詞」按鈕，讓我把照片和提示詞一起貼回 Gemini 對話框。`;
+function imgP(){const bg=$('gBg').value;$('imgPrompt').textContent=`請以我上傳的這張照片為底，模擬重新打光：
+・主燈：${$('gPos').value}
+・光質：${$('gQ').value}
+・補光：${$('gFill').value}
+・背景：${bg}
+・要表現的氣質：「${$('gMood').value}」
+只改變光線方向、陰影、明暗與背景亮度。請保留人物的臉型、五官、髮型、服裝與身材，不要美化、不要換臉、不要加入新的人或物件。`}
+['gPos','gQ','gFill','gMood','gBg'].forEach(id=>$(id).addEventListener('change',imgP));imgP();
+document.addEventListener('click',async e=>{const b=e.target.closest('button[data-copy]');if(!b)return;const el=$(b.dataset.copy);try{await navigator.clipboard.writeText(el.textContent);b.textContent='已複製';b.classList.add('ok');setTimeout(()=>{b.textContent='一鍵複製';b.classList.remove('ok')},2000);toast('已複製，貼到 '+(b.dataset.copy==='aiPrompt'?'ChatGPT 或 Gemini':'Gemini'))}catch(err){const r=document.createRange();r.selectNodeContents(el);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast('已選取文字，請按複製')}});
+
+/* ---------- 參數配方 ---------- */
+const RC=[
+{w:'室內｜DS300 柔光罩',n:'專業｜林布蘭光',lens:'85mm F1.8',t:'1/160',a:'f/5.6',i:'100',p:'1/8',light:'柔光罩主燈放 45° 斜前方、比眼睛高約 30°，距離 1.5 公尺',feel:'穩重、專業，最萬用',sim:{scene:7,pos:'45',mod:'soft',fill:0,t:3,n:3,iso:100,p:3,d:1.5,hss:0}},
+{w:'室內｜DS300 柔光罩＋反射傘',n:'溫柔親切｜主燈＋補光',lens:'85mm F1.8',t:'1/160',a:'f/5.6',i:'100',p:'主 1/8、補 1/32',light:'主燈同上；反射傘放相機另一側，功率比主燈低 2 格（引閃器分 A、B 組）',feel:'陰影淡、親切，適合畢業照與形象照',sim:{scene:7,pos:'45',mod:'soft',fill:2,t:3,n:3,iso:100,p:3,d:1.5,hss:0}},
+{w:'室內｜DS300 柔光罩＋反光板',n:'自信｜蝴蝶光',lens:'85mm F1.8',t:'1/160',a:'f/5.6',i:'100',p:'1/8',light:'柔光罩在相機正上方、高於頭部往下 45°；胸前下方放白色反光板往上補',feel:'明亮、自信、臉部對稱',sim:{scene:7,pos:'front',mod:'soft',fill:1,t:3,n:3,iso:100,p:3,d:1.5,hss:0}},
+{w:'室內｜DS300 裸燈',n:'堅毅神祕｜側光（分割光）',lens:'85mm F1.8',t:'1/200',a:'f/8',i:'100',p:'1/8',light:'拿掉柔光罩，燈放人物正側面 90°、距離 1.5 公尺，不補光',feel:'半邊臉暗、對比強，戲劇感',sim:{scene:7,pos:'90',mod:'bare',fill:0,t:4,n:4,iso:100,p:3,d:1.5,hss:0}},
+{w:'室內｜DS300 反射傘',n:'沉穩大方｜環境人像',lens:'24-105mm 用 35–50mm',t:'1/160',a:'f/8',i:'200',p:'1/4',light:'反射傘放 45°、距離 2 公尺，照亮範圍較大',feel:'交代環境、景深較深，全身都清楚',sim:{scene:7,pos:'45',mod:'umb',fill:0,t:3,n:4,iso:200,p:2,d:2,hss:0}},
+{w:'戶外陰天｜只用反光板',n:'柔和清新｜陰天＋反光板',lens:'85mm F1.8',t:'1/500',a:'f/2.8',i:'100',p:'不開',light:'陰天的天空就是大柔光罩；白色反光板放臉部下前方約 1 公尺補亮眼睛',feel:'清新自然、背景微虛',sim:{scene:12,pos:'off',mod:'soft',fill:1,t:6,n:1,iso:100,p:3,d:1.5,hss:0}},
+{w:'戶外陰天｜AD200Pro',n:'帥氣有力｜壓暗背景',lens:'24-105mm F4',t:'1/250',a:'f/8',i:'100',p:'1/4',light:'AD200Pro 加柔光罩放 45° 斜前方、距離約 1.5 公尺，有人扶燈架',feel:'天空有層次、人物明亮，雜誌感',sim:{scene:12,pos:'45',mod:'soft',fill:0,t:5,n:4,iso:100,p:2,d:1.5,hss:0}},
+{w:'戶外陰天｜AD200Pro＋HSS',n:'溫柔夢幻｜大光圈 HSS',lens:'85mm F1.8',t:'1/2000',a:'f/1.8',i:'100',p:'1/8（HSS 開）',light:'引閃器開 HSS；燈靠近到約 1 公尺、45° 斜前方',feel:'背景化開、人物柔亮',sim:{scene:12,pos:'45',mod:'soft',fill:0,t:8,n:0,iso:100,p:3,d:1,hss:1}},
+{w:'戶外陰天｜AD200Pro 背光',n:'青春亮眼｜輪廓光',lens:'85mm F1.8',t:'1/250',a:'f/4',i:'100',p:'1/8',light:'AD200Pro 裸燈放人物斜後方、瞄準頭髮與肩膀，正面用白色反光板補臉',feel:'青春、有層次，人物與背景分開',sim:{scene:12,pos:'back',mod:'bare',fill:1,t:5,n:2,iso:100,p:3,d:1,hss:0}}
+];
+$('rcList').innerHTML=RC.map((r,i)=>`<div class="card"><span class="where">${r.w}</span><h3 style="margin:0">${r.n}</h3>
+<div class="pv"><div><small>ISO</small><b>${r.i}</b></div><div><small>光圈</small><b>${r.a}</b></div><div><small>快門</small><b>${r.t}</b></div><div><small>功率</small><b style="font-size:${r.p.length>5?14:18}px">${r.p}</b></div></div>
+<dl><dt>鏡頭</dt><dd>${r.lens}</dd><dt>燈位</dt><dd>${r.light}</dd><dt>感覺</dt><dd>${r.feel}</dd></dl>
+<button data-rc="${i}">在模擬器試試</button></div>`).join('');
+$('rcList').addEventListener('click',e=>{const b=e.target.closest('button[data-rc]');if(!b)return;const s=RC[+b.dataset.rc].sim;
+ $('sScene').value=s.scene;$('sPos').value=s.pos;$('sMod').value=s.mod;$('sFill').value=s.fill;$('sT').value=s.t;$('sN').value=s.n;$('sIso').value=s.iso;$('sP').value=s.p;$('sD').value=s.d;$('sHss').value=s.hss;
+ sim();save();$('sim').scrollIntoView({block:'center'});toast('已套用「'+RC[+b.dataset.rc].n+'」')});
+
+/* ---------- 任務 ---------- */
+const TASKS=[
+{id:'t1',n:'任務 1',name:'模擬器暖身',grp:'全班',cls:'',lens:'—',
+ goal:'在模擬器裡找出「背景暗、人物亮」與「柔光 vs 硬光」的差別。',
+ how:['場景選「室內教室」，主燈 45°、柔光罩，快門 1/160、f/5.6、ISO 100，調功率讓人物「剛好」。','把光質換成「裸燈」，觀察陰影邊緣怎麼變。','場景換成「戶外陰天」，不開閃燈先讓背景偏暗 1 級，再開閃燈讓人物剛好。','把快門調到 1/1000 看看會發生什麼，再打開 HSS。'],
+ q:'戶外時，為什麼要先把背景拍暗，再用閃燈打亮人物？快門超過 1/250 時發生了什麼？',
+ chk:['我能說出快門主要控制背景（環境光）亮度','我能說出閃燈功率與光圈控制人物亮度','我知道 1/250 是 A7 III 的閃燈同步極限'],photos:0},
+{id:'t2',n:'任務 2',name:'單燈光位比較',grp:'室內',cls:'a',lens:'85mm F1.8 或 24-105mm 用 70–105mm',
+ goal:'只用一支 DS300＋柔光罩，拍出蝴蝶光、林布蘭光、側光三種氣質。',
+ how:['相機 M 模式：1/160、f/5.6、ISO 100、白平衡閃光燈。','DS300 裝柔光罩，距離模特兒約 1–1.5 公尺，燈比頭高一點，從 1/8 功率試拍。','依序把燈移到正前方高位、45°、90°，每個位置拍一張，構圖與表情保持一樣。','每次移燈後放大檢查：陰影位置對嗎？臉的亮度剛好嗎？'],
+ q:'三張照片中，哪一張最符合「專業」？哪一張最神祕？請用陰影的位置與大小說明。',
+ chk:['三張照片只改變燈位，其他設定相同','林布蘭光那張看得到暗側臉頰的三角形亮區','我有記錄每張的功率與燈距'],photos:3},
+{id:'t3',n:'任務 3',name:'主燈＋補光',grp:'室內',cls:'a',lens:'85mm F1.8',
+ goal:'加入第二支 DS300（反射傘）或反光板，控制陰影深淺。',
+ how:['主燈維持任務 2 的林布蘭光位置與功率。','把反射傘燈放在相機另一側，功率比主燈低 2 級（例如主燈 1/4、補光 1/16），拍一張。','補光改成只低 1 級，再拍一張；最後關掉補光改用白色反光板，再拍一張。','引閃器分組：主燈 A 組、補光 B 組，分開調功率。'],
+ q:'補光越強，人物的感覺怎麼變？你最喜歡哪一種陰影深淺，為什麼？',
+ chk:['我會用引閃器分組分開調兩支燈','三張照片的陰影深淺看得出差別','我能說明反光板和第二支燈的不同'],photos:3},
+{id:'t4',n:'任務 4',name:'壓暗環境，讓主角跳出來',grp:'戶外',cls:'b',lens:'24-105mm F4',
+ goal:'先用相機把陰天的環境拍暗，再用 AD200Pro 打亮人物。',
+ how:['不開閃燈，M 模式從 1/250、f/8、ISO 100 開始，拍一張只有環境光的照片。','調整光圈讓背景比正常暗 1–2 級（天空有層次、人物偏暗）。','開 AD200Pro，裝在燈架上放 45° 斜前方，約 1.5 公尺，引閃器設 M、從 1/4 開始，調到人物剛好。','用 24mm 拍一張帶環境的人像，再用 105mm 拍一張特寫。'],
+ q:'比較「沒開閃燈」與「開閃燈」兩張照片，天空、背景、人物各有什麼變化？',
+ chk:['有一張無閃燈、一張有閃燈的對照','背景比人物暗，人物從背景中跳出來','燈架有人扶或壓穩'],photos:3},
+{id:'t5',n:'任務 5',name:'反光板 vs 閃燈 vs 高速同步',grp:'戶外',cls:'b',lens:'85mm F1.8',
+ goal:'比較三種戶外補光方式，並用 HSS 拍出大光圈淺景深。',
+ how:['只用反光板（白面或銀面）從下前方補光，拍一張。','換成 AD200Pro 裝柔光罩補光，1/250、f/8，拍一張。','引閃器開啟 HSS，相機改成 f/1.8、ISO 100，快門加到 1/2000–1/4000 讓背景不過曝，AD200Pro 靠近到約 1 公尺、功率加大，拍一張背景虛化的人像。','可試試把燈放到人物後方打輪廓光，正面用反光板。'],
+ q:'三種方式拍出的人物感覺有什麼不同？HSS 讓你多了什麼拍法，代價是什麼？',
+ chk:['三張照片的補光方式不同','HSS 那張背景明顯虛化、沒有黑色帶狀','我能說出 HSS 會讓閃燈變弱'],photos:3},
+{id:'t6',n:'任務 6',name:'拍出我想要的人像',grp:'室內或戶外',cls:'',lens:'自選',
+ goal:'先決定人物要給人的感覺，再自己設計燈位、光質與設定，拍出作品並修圖。',
+ how:['寫下想表現的氣質（例：自信、專業、溫暖、神秘、青春）。','參考「想要的感覺 → 怎麼打光」選燈位、柔光或硬光、補光方式。','拍至少 10 張，選出最好的一張。','用 AI 修圖教練修圖，把修圖前、修圖後都放進來。'],
+ q:'你想表現什麼感覺？你的燈位、光質、構圖與表情怎麼幫助表現這個感覺？修圖時你採用或拒絕了 AI 哪些建議？',
+ chk:['我先決定氣質，再決定打光','作品的光線看得出我想要的氣質','放入修圖前後對照，並說明修了什麼'],photos:3,theme:1}
+];
+let S={cur:'t1',t:{},p:{},sim:null};
+const KEY='flashPortrait.v1';
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$('storeMsg').textContent=''}catch(e){$('storeMsg').textContent='這台裝置空間不足，照片可能沒存到；請先產生學習歷程圖片保存。'}}
+const T=id=>S.t[id]||(S.t[id]={set:{},photos:[],ans:'',chk:[],theme:''});
+const isDone=k=>{const t=T(k.id);return t.ans.trim().length>=20&&t.chk.filter(Boolean).length===k.chk.length&&(k.photos===0||t.photos.filter(Boolean).length>=1)};
+function prog(){const n=TASKS.filter(isDone).length;$('prog').innerHTML=TASKS.map(k=>`<span class="${isDone(k)?'done':''}">${k.n} ${isDone(k)?'完成':''}</span>`).join('');$('heroProg').textContent=`進度：${n} / 6 個任務`}
+function tabs(){$('tabs').innerHTML=TASKS.map(k=>`<button role="tab" aria-selected="${S.cur===k.id}" data-t="${k.id}">${k.n}｜${k.name}</button>`).join('')}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cur=b.dataset.t;save();tabs();task()});
+const SETF=[['shutter','快門'],['ap','光圈'],['iso','ISO'],['lens','鏡頭／焦距'],['power','閃燈功率／模式'],['dist','燈位與燈距']];
+function feedback(k,t){
+ const a=t.ans.trim(),f=[];
+ if(a.length<20)f.push('回答再具體一點（至少 20 字），用照片裡看得到的陰影、亮度、背景來說明。');
+ const kw={t1:['背景','快門','同步|黑'],t2:['陰影','三角|專業','側|神'],t3:['補光|陰影','深|淡|柔'],t4:['背景','天空|環境','暗'],t5:['反光板','HSS|高速','虛化|光圈'],t6:['感覺|氣質','燈|光','修']}[k.id];
+ const miss=kw.filter(w=>!new RegExp(w).test(a));
+ if(a.length>=20&&miss.length)f.push('提示：你的回答還可以提到「'+miss.map(w=>w.split('|')[0]).join('、')+'」。');
+ if(k.photos&&!t.photos.filter(Boolean).length)f.push('還沒有放入照片。');
+ const s=Object.values(t.set).filter(v=>v&&v.trim()).length;if(k.photos&&s<4)f.push('相機設定記錄不完整，之後就看不出這張是怎麼拍的。');
+ if(!f.length)return '做得好！這個任務已完成，內容會帶入學習歷程。可以挑戰在回答中比較兩張照片的差異。';
+ return f.join(' ');
+}
+function task(){
+ const k=TASKS.find(x=>x.id===S.cur),t=T(k.id);
+ const ph=k.photos?Array.from({length:k.photos},(_,i)=>{const src=t.photos[i];return `<div class="ph">${src?`<img src="${src}" alt="${k.n} 照片 ${i+1}"><button class="x" data-del="${i}" aria-label="移除照片 ${i+1}">移除</button>`:`<label>＋ 放入照片 ${i+1}<br>（JPG / PNG）<input type="file" accept="image/jpeg,image/png,image/webp" data-up="${i}"></label>`}</div>`}).join(''):'';
+ $('taskBox').innerHTML=`<article class="task"><div class="meta"><span class="tag ${k.cls}">${k.grp}</span><span class="tag">建議鏡頭：${k.lens}</span></div>
+ <h3 style="font-size:24px">${k.n}｜${k.name}</h3><p>${k.goal}</p>
+ <div class="cols"><div><h3>步驟</h3><ol class="how">${k.how.map(h=>`<li>${h}</li>`).join('')}</ol>
+ ${k.theme?`<label for="theme">我想表現的氣質</label><input id="theme" value="${esc(t.theme)}" placeholder="例：自信、專業">`:''}
+ ${k.id==='t1'?`<p class="fb">請到頁面最上方的模擬器操作。完成後，把你找到「背景暗、人物亮」的設定記在右邊。</p>`:''}
+ </div><div>
+ <h3>${k.id==='t1'?'我找到的設定':'這組照片的設定'}</h3>
+ <div class="set">${SETF.map(([f,l])=>`<div><label for="s_${f}">${l}</label><input id="s_${f}" data-set="${f}" value="${esc(t.set[f])}"></div>`).join('')}</div>
+ ${k.id==='t1'?`<button id="fromSim">帶入模擬器目前設定</button>`:''}
+ ${k.photos?`<h3 style="margin-top:12px">作品照片</h3><div class="photos">${ph}</div><p class="note">照片會壓縮後只存在這台裝置。檔案上限 15MB。</p>`:''}
+ </div></div>
+ <label for="ans" style="margin-top:12px">${esc(k.q)}</label><textarea id="ans">${esc(t.ans)}</textarea>
+ <div class="check" style="margin-top:10px"><b>自我檢核</b>${k.chk.map((c,i)=>`<label><input type="checkbox" data-chk="${i}" ${t.chk[i]?'checked':''}>${c}</label>`).join('')}</div>
+ <div class="fb" id="fb"></div>
+ <div class="row" style="margin-top:14px;justify-content:space-between">${k.id!=='t1'?`<button data-go="-1">上一個任務</button>`:'<span></span>'}${k.id!=='t6'?`<button class="pri" data-go="1">下一個任務</button>`:`<a class="btn" href="#retouch" style="text-decoration:none;display:inline-flex;align-items:center">前往 AI 修圖教練</a>`}</div>
+ </article>`;
+ $('fb').textContent=feedback(k,t);
+}
+const box=$('taskBox');
+box.addEventListener('input',e=>{const k=TASKS.find(x=>x.id===S.cur),t=T(k.id),el=e.target;
+ if(el.dataset.set)t.set[el.dataset.set]=el.value;else if(el.id==='ans')t.ans=el.value;else if(el.id==='theme'){t.theme=el.value;aiPrompt()}
+ save();$('fb').textContent=feedback(k,t);prog();render()});
+box.addEventListener('change',async e=>{const k=TASKS.find(x=>x.id===S.cur),t=T(k.id),el=e.target;
+ if(el.dataset.chk){t.chk[+el.dataset.chk]=el.checked;save();$('fb').textContent=feedback(k,t);prog();return}
+ if(el.dataset.up){const f=el.files[0];if(!f)return;
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)){toast('只能放 JPG、PNG 或 WebP 照片');el.value='';return}
+  if(f.size>15*1024*1024){toast('照片超過 15MB，請先縮小');el.value='';return}
+  try{t.photos[+el.dataset.up]=await shrink(f,1280);save();task();prog();render();coverOpts();toast('照片已放入')}catch(err){toast('這張照片讀不到，請換一張')}}});
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=T(S.cur);
+ if(b.dataset.del){t.photos[+b.dataset.del]=null;save();task();prog();render();coverOpts()}
+ if(b.dataset.go){const i=TASKS.findIndex(x=>x.id===S.cur)+ +b.dataset.go;S.cur=TASKS[i].id;save();tabs();task();$('tasks').scrollIntoView()}
+ if(b.id==='fromSim'){const s=S.sim;if(!s)return;Object.assign(t.set,{shutter:TS[s.t][1],ap:'f/'+NS[s.n],iso:String(s.iso),lens:'模擬器',power:(s.pos==='off'?'不開閃燈':PS[s.p][1]+(s.hss?'＋HSS':''))+'／'+$('sMod').selectedOptions[0].text,dist:$('sPos').selectedOptions[0].text+'，'+s.d+' 公尺'});save();task();render()}});
+function shrink(file,max){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const sc=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)})}
+
+/* ---------- AI 修圖教練 ---------- */
+const RS=[['1 裁切與水平','先決定構圖，眼睛放在畫面上方三分之一附近，地平線拉正。'],['2 曝光','整體亮度、亮部（救回天空）、陰影（拉一點暗部細節）。'],['3 白平衡','色溫讓膚色自然，不要太黃或太青。'],['4 對比與清晰度','對比加一點讓光影更立體；人像的清晰度不要拉太多。'],['5 局部調整','用筆刷或遮罩提亮眼睛、壓暗背景，引導視線到臉上。'],['6 輕修瑕疵','只修暫時性的痘痘或雜物，保留皮膚紋理與真實特徵。']];
+$('retouchSteps').innerHTML=RS.map(r=>`<div class="step"><div class="t">${r[0]}</div><div>${r[1]}</div></div>`).join('');
+function aiPrompt(){const th=(T('t6').theme||'').trim()||'（填入你想表現的氣質）';const s=T('t6').set;
+ $('aiPrompt').textContent=`你是高中攝影課的修圖教練。我上傳的是我用閃光燈拍的人像，我想表現的氣質是「${th}」。拍攝設定：快門 ${s.shutter||'?'}、光圈 ${s.ap||'?'}、ISO ${s.iso||'?'}、燈位 ${s.dist||'?'}。
+請你：
+1. 只根據照片裡看得到的地方，指出 3 個最值得改善的問題（曝光、白平衡、構圖、背景、光影），說明你看到的證據。
+2. 針對每個問題，教我在 Snapseed 或 Lightroom Mobile 裡要用哪個工具、往哪個方向調、大約調多少，並說明為什麼這樣能讓「${th}」更明顯。
+3. 不要替我產生修好的圖片，也不要改變人物的臉型或身材。
+4. 如果看不清楚或不確定，請直接說不確定。
+5. 最後問我最多 3 個問題，幫我想清楚這張照片還想加強什麼。`}
+$('copyPrompt').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('aiPrompt').textContent);toast('已複製，貼到 ChatGPT 或 Gemini')}catch(e){const r=document.createRange();r.selectNodeContents($('aiPrompt'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast('已選取文字，請按複製')}});
+
+/* ---------- 學習歷程 ---------- */
+const PF=['pName','pClass','pTeacher','pTime','pUnit','pSum','pRef','pCover'];
+function allPhotos(){const a=[];TASKS.forEach(k=>T(k.id).photos.forEach((p,i)=>{if(p)a.push({k:k.id+':'+i,src:p,lab:`${k.n} ${k.name} 照片 ${i+1}`})}));return a}
+function coverOpts(){const v=S.p.pCover;$('pCover').innerHTML=`<option value="">自動（任務 6 第一張）</option>`+allPhotos().map(p=>`<option value="${p.k}">${esc(p.lab)}</option>`).join('');$('pCover').value=v||''}
+const get=key=>{if(!key)return null;const[a,b]=key.split(':');return T(a).photos[+b]||null};
+const firstOf=(...ids)=>{for(const id of ids){const p=T(id).photos.find(Boolean);if(p)return p}return null};
+const setLine=t=>{const s=t.set;return ['快門 '+(s.shutter||'—'),'光圈 '+(s.ap||'—'),'ISO '+(s.iso||'—'),s.lens||'',s.power?'閃燈 '+s.power:'',s.dist||''].filter(Boolean).join('｜')};
+const imgOr=(src,cls)=>src?`<img class="${cls||''}" src="${src}" alt="">`:`<div class="${cls||''}" style="display:flex;align-items:center;justify-content:center;color:#8a9296;background:#e9ecee">尚未放入照片</div>`;
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+function render(){
+ const p=S.p,cover=get(p.pCover)||firstOf('t6','t2','t3','t4','t5');
+ const hd=`<div class="hd"><span>國立屏北高級中學｜美術課程學習成果</span><span>閃燈人像攝影</span></div>`;
+ const ft=n=>`<div class="ft"><span>${esc(p.pName||'')}　${esc(p.pClass||'')}</span><span>第 ${n} 頁</span></div>`;
+ const blocks=[
+  ['01','室內單燈光位',T('t2'),firstOf('t2'),'認識蝴蝶光、林布蘭光、側光對人物氣質的影響。'],
+  ['02','主燈與補光',T('t3'),firstOf('t3'),'用引閃器分組與反光板控制陰影深淺。'],
+  ['03','戶外壓暗環境與 HSS',T('t4').ans?T('t4'):T('t5'),firstOf('t4','t5'),'用快門與光圈控制環境光，閃燈控制人物亮度。']
+ ];
+ const t6=T('t6'),t6p=t6.photos.filter(Boolean);
+ const ev=allPhotos().slice(0,9);
+ $('a4s').innerHTML=`
+ <div class="a4">${hd}<div class="en">LIGHT TELLS THE STORY</div><div class="ttl">${esc(p.pUnit||'閃燈人像攝影')}</div>
+ <h4>一、基本資料</h4><table><tr><th>科目名稱</th><td>美術（攝影）</td></tr><tr><th>單元名稱</th><td>${esc(p.pUnit)}</td></tr><tr><th>課程時間</th><td>${esc(p.pTime)}</td></tr><tr><th>指導教師</th><td>${esc(p.pTeacher)}</td></tr><tr><th>學生姓名</th><td>${esc(p.pName)}　${esc(p.pClass)}</td></tr></table>
+ <h4>二、成果概述</h4>${imgOr(cover,'cover')}<p style="margin-top:12px">${nl(p.pSum||'（尚未填寫成果概述）')}</p>${ft(1)}</div>
+ <div class="a4">${hd}<h4>三、學習內容</h4>${blocks.map(b=>`<div class="blk">${imgOr(b[3])}<div><div><span class="num">${b[0]}</span>｜<b>${b[1]}</b></div><p class="sett">${esc(setLine(b[2]))}</p><p>${nl(b[2].ans||'（尚未作答）')}</p></div></div>`).join('')}
+ <div class="key"><b>學習重點</b><br>・光源大小與距離決定柔光或硬光；陰影位置決定人物氣質。<br>・M 模式下，快門控制環境光、閃燈功率與光圈控制人物亮度；A7 III 同步極限 1/250。<br>・用 X 引閃器分組控制主燈與補光，戶外以 HSS 搭配大光圈。<br>・先決定想表現的感覺，再設計燈位、光質與構圖。</div>${ft(2)}</div>
+ <div class="a4">${hd}<h4>三、學習內容（續）｜我的創作：${esc(t6.theme||'')}</h4><div class="ev" style="grid-template-columns:repeat(${Math.max(1,Math.min(3,t6p.length))},minmax(0,1fr))">${t6p.length?t6p.map(s=>`<img src="${s}" alt="" style="height:220px">`).join(''):imgOr(null)}</div><p class="sett" style="margin-top:8px">${esc(setLine(t6))}</p><p>${nl(t6.ans||'（尚未作答）')}</p>
+ <h4>四、心得與省思</h4><p>${nl(p.pRef||'（尚未填寫）')}</p>
+ <h4>五、佐證資料說明</h4>${ev.length?`<div class="ev">${ev.map(e=>`<div><img src="${e.src}" alt=""><div class="sett">${esc(e.lab)}</div></div>`).join('')}</div>`:'<p>（尚未放入照片）</p>'}
+ <p class="sett" style="margin-top:8px">任務 6 含修圖前後對照；修圖以 Snapseed／Lightroom 親自操作，AI 僅提供建議。</p>${ft(3)}</div>`;
+}
+PF.forEach(id=>{const el=$(id);if(S.p[id]!==undefined&&id!=='pCover')el.value=S.p[id];else if(id!=='pCover')S.p[id]=el.value;el.addEventListener('input',()=>{S.p[id]=el.value;save();render()});el.addEventListener('change',()=>{S.p[id]=el.value;save();render()})});
+
+/* 輸出 */
+const load=src=>new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+let pageImgs=[];
+$('mkPages').addEventListener('click',async()=>{
+ if(!S.p.pName){toast('請先填學生姓名');$('pName').focus();return}
+ $('outMsg').textContent='產生中，約需 5–15 秒……';$('out').innerHTML='';
+ try{await load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+  pageImgs=[];const pages=[...document.querySelectorAll('#a4s .a4')];
+  for(let i=0;i<pages.length;i++){$('outMsg').textContent=`產生第 ${i+1} / ${pages.length} 頁……`;const c=await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',useCORS:true});pageImgs.push(c.toDataURL('image/jpeg',.9))}
+  $('out').innerHTML=pageImgs.map((s,i)=>`<p class="note" style="margin:12px 0 0">第 ${i+1} 頁（長按或右鍵儲存）</p><img src="${s}" alt="學習歷程第 ${i+1} 頁">`).join('');
+  $('outMsg').textContent='完成！請儲存下面每一頁圖片後繳交。';
+ }catch(e){$('outMsg').textContent='產生失敗（可能是網路擋住了外部程式庫）。可改用「複製文字版」，或對右側預覽截圖。'}
+});
+let dl=null;
+const standalone=!window.claude;
+if(standalone)$('mkPdf').hidden=false;
+else (async()=>{try{dl=await window.claude?.use?.('downloads');if(dl)$('mkPdf').hidden=false}catch(e){}})();
+$('mkPdf').addEventListener('click',async()=>{
+ if(!pageImgs.length){toast('請先按「產生 A4 頁面圖片」');return}
+ try{await load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+  for(let i=0;i<pageImgs.length;i++){const im=new Image();im.src=pageImgs[i];await im.decode();const h=210*im.height/im.width;let y=0,first=true;
+   if(h<=297.5){if(i)pdf.addPage();pdf.addImage(pageImgs[i],'JPEG',0,0,210,h)}
+   else{const c=document.createElement('canvas'),pxPer=im.width/210,ph=Math.floor(297*pxPer);while(y<im.height){c.width=im.width;c.height=Math.min(ph,im.height-y);c.getContext('2d').drawImage(im,0,-y);if(i||!first)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,210,c.height/pxPer);y+=ph;first=false}}}
+  const fn=`閃燈人像學習歷程_${(S.p.pName||'').trim()||'學生'}.pdf`,blob=pdf.output('blob');if(dl)await dl.save({filename:fn,data:blob});else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}toast('已下載 PDF')
+ }catch(e){toast(e&&e.code==='declined'?'已取消下載':'這裡無法下載 PDF，請改存頁面圖片')}
+});
+$('copyText').addEventListener('click',async()=>{const p=S.p;const txt=`國立屏北高級中學｜美術課程學習成果\n${p.pUnit}\n\n一、基本資料\n科目名稱：美術（攝影）\n單元名稱：${p.pUnit}\n課程時間：${p.pTime}\n指導教師：${p.pTeacher||''}\n學生姓名：${p.pName||''} ${p.pClass||''}\n\n二、成果概述\n${p.pSum||''}\n\n三、學習內容\n`+TASKS.map(k=>`${k.n} ${k.name}\n設定：${setLine(T(k.id))}\n${T(k.id).ans||''}`).join('\n\n')+`\n\n四、心得與省思\n${p.pRef||''}\n\n五、佐證資料說明\n`+allPhotos().map(e=>e.lab).join('\n');
+ try{await navigator.clipboard.writeText(txt);toast('已複製文字版')}catch(e){toast('無法複製，請手動選取右側預覽文字')}});
+$('clearAll').addEventListener('click',()=>{const b=$('clearAll');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='確定要清除？再按一次';setTimeout(()=>{b.dataset.c='';b.textContent='清除這台裝置上的所有回答與照片'},4000);return}
+ try{localStorage.removeItem(KEY)}catch(e){}S={cur:'t1',t:{},p:{},sim:null};PF.forEach(id=>{const el=$(id);el.value=el.defaultValue||'';if(id!=='pCover')S.p[id]=el.value});b.dataset.c='';b.textContent='清除這台裝置上的所有回答與照片';tabs();task();prog();coverOpts();render();aiPrompt();toast('已清除')});
+
+/* 開機 */
+if(S.sim){const s=S.sim;$('sScene').value=s.scene;$('sPos').value=s.pos;$('sMod').value=s.mod;$('sFill').value=s.fill;$('sT').value=s.t;$('sN').value=s.n;$('sIso').value=s.iso;$('sP').value=s.p;$('sD').value=s.d;$('sHss').value=s.hss}
+sim();tabs();task();prog();coverOpts();render();aiPrompt();
+document.querySelectorAll('pre.prompt').forEach(p=>{const w=document.createElement('div');w.className='code';w.innerHTML=`<div class="bar"><span>提示詞</span><button type="button" data-copy="${p.id}">一鍵複製</button></div>`;p.before(w);w.appendChild(p)});
+document.querySelectorAll('.card > .row > button[data-copy], #copyPrompt').forEach(b=>b.remove());
+const h=window.claude?.hot;h?.snapshot?.(()=>({cur:S.cur}));
+}
+</script>
+</body>
+</html>
