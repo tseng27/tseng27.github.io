@@ -381,13 +381,13 @@ footer{background:var(--deep);color:#bcd3db;font-size:14px}
 <p></p>
 <label for="pSum">二、成果概述（3–5 句：我拍了什麼、用了哪些燈、想表現什麼氣質）</label>
 <textarea id="pSum" placeholder="例：這兩節課我們用 DS300II 棚燈與 AD200Pro 口袋燈練習人像打光……"></textarea>
+<label for="pCover">二、成果概述的封面照片（從佐證資料選一張）</label>
+<select id="pCover" hidden></select>
+<div class="photos" id="covPick" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))"></div>
+<style>#covPick button{padding:0;border:3px solid transparent;border-radius:10px;overflow:hidden;aspect-ratio:1/1;min-height:0;background:var(--paper);position:relative}#covPick button img{width:100%;height:100%;object-fit:cover;display:block}#covPick button[aria-pressed=true]{border-color:var(--acc)}#covPick button[aria-pressed=true]::after{content:"封面";position:absolute;left:4px;top:4px;background:var(--acc);color:#1a0b00;font-size:12px;font-weight:700;padding:1px 6px;border-radius:6px}#covPick .auto{font-size:13px;color:var(--ink)}</style>
 <label for="pRef">四、心得與省思（我學到什麼、遇到什麼困難、怎麼解決、下次想試什麼）</label>
 <textarea id="pRef" style="min-height:150px"></textarea>
-<label for="pCover">二、成果概述的封面照片</label>
-<div class="row" style="align-items:flex-start;margin:6px 0 8px">
-<div class="ph" id="covBox" style="width:140px;flex:none"></div>
-<div style="flex:1 1 200px"><p class="note" style="margin:0 0 6px">直接放一張最滿意的作品當封面，或從任務照片中選一張。</p><select id="pCover"></select></div>
-</div>
+
 <div class="row" style="margin-top:14px">
 <button class="pri" id="mkPages">產生 A4 頁面圖片</button>
 <button id="mkPdf" hidden>下載 PDF</button>
@@ -717,9 +717,10 @@ $('copyPrompt').addEventListener('click',async()=>{try{await navigator.clipboard
 /* ---------- 學習歷程 ---------- */
 const PF=['pName','pClass','pTeacher','pTime','pUnit','pSum','pRef','pCover'];
 function allPhotos(){const a=[];TASKS.forEach(k=>T(k.id).photos.forEach((p,i)=>{if(p)a.push({k:k.id+':'+i,src:p,lab:`${k.n} ${k.name} 照片 ${i+1}`})}));return a}
-function covBox(){const c=S.p.coverImg;$('covBox').innerHTML=c?`<img src="${c}" alt="封面照片"><button class="x" id="covDel" aria-label="移除封面照片">移除</button>`:`<label>＋ 上傳封面照片<input type="file" accept="image/jpeg,image/png,image/webp" id="covUp"></label>`}
-function coverOpts(){covBox();const v=S.p.pCover;$('pCover').innerHTML=(S.p.coverImg?`<option value="up">我上傳的封面照片</option>`:'')+`<option value="">自動（任務 6 第一張）</option>`+allPhotos().map(p=>`<option value="${p.k}">${esc(p.lab)}</option>`).join('');$('pCover').value=v||''}
-const get=key=>{if(!key)return null;if(key==='up')return S.p.coverImg||null;const[a,b]=key.split(':');return T(a).photos[+b]||null};
+function coverOpts(){if(S.p.pCover==='up')S.p.pCover='';delete S.p.coverImg;const v=S.p.pCover||'';const ph=allPhotos();
+ $('pCover').innerHTML=`<option value="">自動</option>`+ph.map(p=>`<option value="${p.k}">${esc(p.lab)}</option>`).join('');$('pCover').value=v;
+ $('covPick').innerHTML=`<button type="button" class="auto" data-cov="" aria-pressed="${!v}">自動<br>任務 6 第一張</button>`+ph.map(p=>`<button type="button" data-cov="${p.k}" aria-pressed="${v===p.k}" title="${esc(p.lab)}"><img src="${p.src}" alt="${esc(p.lab)}"></button>`).join('')+(ph.length?'':'<p class="note" style="grid-column:1/-1;margin:0">在拍攝任務放入照片後，這裡就能選封面。</p>')}
+const get=key=>{if(!key)return null;const[a,b]=key.split(':');return T(a).photos[+b]||null};
 const firstOf=(...ids)=>{for(const id of ids){const p=T(id).photos.find(Boolean);if(p)return p}return null};
 const setLine=t=>{const s=t.set;return ['快門 '+(s.shutter||'—'),'光圈 '+(s.ap||'—'),'ISO '+(s.iso||'—'),s.lens||'',s.power?'閃燈 '+s.power:'',s.dist||''].filter(Boolean).join('｜')};
 const imgOr=(src,cls)=>src?`<img class="${cls||''}" src="${src}" alt="">`:`<div class="${cls||''}" style="display:flex;align-items:center;justify-content:center;color:#8a9296;background:#e9ecee">尚未放入照片</div>`;
@@ -751,8 +752,7 @@ PF.forEach(id=>{const el=$(id);if(S.p[id]!==undefined&&id!=='pCover')el.value=S.
 
 /* 輸出 */
 const load=src=>new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
-$('covBox').addEventListener('change',async e=>{if(e.target.id!=='covUp')return;const f=e.target.files[0];if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>15*1024*1024){toast('請選 15MB 以內的 JPG／PNG');return}try{S.p.coverImg=await shrink(f,1600);S.p.pCover='up';save();coverOpts();render();toast('封面已放入')}catch(err){toast('這張照片讀不到，請換一張')}});
-$('covBox').addEventListener('click',e=>{if(e.target.id!=='covDel')return;delete S.p.coverImg;if(S.p.pCover==='up')S.p.pCover='';save();coverOpts();render()});
+$('covPick').addEventListener('click',e=>{const b=e.target.closest('button[data-cov]');if(!b)return;S.p.pCover=b.dataset.cov;save();coverOpts();render()});
 let pageImgs=[];
 function fitA4(){const w=document.querySelector('.a4wrap'),a=$('a4s');if(!w)return;a.style.transform='';const sc=Math.min(1,(w.clientWidth-32)/794);a.style.transformOrigin='top left';a.style.transform=`scale(${sc})`;a.style.width='794px';w.style.height=(a.scrollHeight*sc+32)+'px'}
 const roA4=new ResizeObserver(fitA4);roA4.observe(document.querySelector('.a4wrap'));
