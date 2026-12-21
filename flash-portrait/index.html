@@ -122,6 +122,7 @@ ol.how{padding-left:1.3em;margin:0}ol.how li{margin-bottom:.45em}
 .dev svg{width:100%;height:auto;display:block}
 .dev ol{padding-left:1.4em;margin:0}.dev li{margin-bottom:.35em;font-size:15px}
 .dev .use{font-size:13px;font-weight:700;color:var(--accink)}
+#gate[hidden]{display:none!important}
 /* A4 portfolio */
 .a4wrap{overflow:hidden;background:var(--paper);padding:16px;border-radius:14px}
 .a4{width:794px;min-height:1123px;background:#fff;color:#1b1b1b;margin:0 auto 16px;padding:54px 58px;font-size:14px;line-height:1.7;box-shadow:0 2px 12px rgba(0,0,0,.15);position:relative}
@@ -148,9 +149,23 @@ footer{background:var(--deep);color:#bcd3db;font-size:14px}
 </style>
 </head>
 <body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gT" style="position:fixed;inset:0;z-index:100;background:rgba(10,20,25,.88);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto">
+<form id="gForm" class="card" style="max-width:420px;width:100%;display:grid;gap:12px" autocomplete="off">
+<h2 id="gT" style="margin:0;font-size:28px">閃燈人像工作室</h2>
+<p class="note" style="margin:0">用「班級座號＋自己設的數字密碼」登入。每個人的回答和照片會加密存在這台平板，沒有你的密碼，別人打不開。</p>
+<div><label for="gSeat">班級座號</label><input id="gSeat" inputmode="numeric" placeholder="例：31005"></div>
+<div><label for="gPin">密碼（4–6 位數字）</label><input id="gPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+<div id="gPin2w" hidden><label for="gPin2">再輸入一次密碼</label><input id="gPin2" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+<p id="gMsg" class="note" style="margin:0;color:var(--accink)" aria-live="polite"></p>
+<button class="pri" id="gGo" type="submit">登入</button>
+<button type="button" id="gGuest">只看教材（不儲存）</button>
+<p class="note" style="margin:0">忘記密碼就打不開原本的紀錄，請記好。用完記得按右上角「換人／登出」。</p>
+</form>
+</div>
 <nav class="top" aria-label="章節">
 <b>閃燈人像工作室</b>
 <a href="#recipes">參數配方</a><a href="#light">光與氣質</a><a href="#plan">兩節課流程</a><a href="#gemini">Gemini 光線實驗室</a><a href="#gear">器材</a><a href="#trigger">觸發器</a><a href="#panels">操作圖</a><a href="#tasks">拍攝任務</a><a href="#retouch">AI 修圖教練</a><a href="#portfolio">學習歷程</a>
+<span id="who" style="margin-left:auto;padding-left:16px;white-space:nowrap;flex:none;font-size:14px;color:#cfe3ea"></span><button id="whoBtn" type="button" style="flex:none;margin-left:8px;min-height:38px;padding:4px 12px;background:transparent;color:#fff;border-color:#fff"></button>
 </nav>
 
 <header class="band hero">
@@ -161,7 +176,7 @@ footer{background:var(--deep);color:#bcd3db;font-size:14px}
 <p class="lead">光從哪裡來、光是柔還是硬，決定照片裡的人看起來是自信、專業、溫暖還是神祕。先在右邊的模擬器動手調，再拿起 A7 III 實拍，最後把作品整理成你的學習歷程。</p>
 <div class="chips"><span class="chip">Sony A7 III ×2</span><span class="chip">神牛 DS300 ×2</span><span class="chip">AD200Pro</span><span class="chip">LF308</span><span class="chip">X1T-S / X2T-S</span><span class="chip">85mm F1.8</span><span class="chip">24-105mm F4</span></div>
 <div class="row"><a class="btn" href="#tasks" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--acc);border-color:var(--acc);color:#1a0b00;font-weight:700">開始任務</a><span class="note" id="heroProg">進度：0 / 6 個任務</span></div>
-<p class="note" style="margin-top:14px">你的回答與照片只存在這台裝置的瀏覽器，老師看不到，換電腦也不會跟著走。完成後請產生 A4 學習歷程，上傳到班級 Padlet。</p>
+<p class="note" style="margin-top:14px">用班級座號和密碼登入後，你的回答與照片會加密存在這台平板，只有你打得開；老師看不到，換平板也不會跟著走。完成後請產生 A4 學習歷程，上傳到班級 Padlet。</p>
 </div>
 
 <div class="sim" id="sim">
@@ -421,7 +436,7 @@ footer{background:var(--deep);color:#bcd3db;font-size:14px}
 <li>拍攝與上傳他人照片前，先問過對方同意。</li>
 <li>器材歸位：電池拔下、引閃器關機、鏡頭蓋蓋回。</li>
 </ul>
-<div class="row" style="margin-top:12px"><button id="clearAll">清除這台裝置上的所有回答與照片</button><span class="note" id="storeMsg"></span></div>
+<div class="row" style="margin-top:12px"><button id="clearAll">刪除我在這台平板上的資料</button><span class="note" id="storeMsg"></span></div>
 </div>
 </section>
 
@@ -649,9 +664,17 @@ const TASKS=[
  chk:['我先決定氣質，再決定打光','作品的光線看得出我想要的氣質','放入修圖前後對照，並說明修了什麼'],photos:3,theme:1}
 ];
 let S={cur:'t1',t:{},p:{},sim:null};
-const KEY='flashPortrait.v1';
-try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$('storeMsg').textContent=''}catch(e){$('storeMsg').textContent='這台裝置空間不足，照片可能沒存到；請先產生學習歷程圖片保存。'}}
+let U=null,svT=null;
+const UK='flashPortrait.users.v2';
+try{localStorage.removeItem('flashPortrait.v1')}catch(e){}
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>btoa(String.fromCharCode(...u));
+const unb=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const users=()=>{try{return JSON.parse(localStorage.getItem(UK)||'{}')}catch(e){return {}}};
+async function idOf(seat){const h=await crypto.subtle.digest('SHA-256',enc.encode('flash-portrait:'+seat.replace(/\s+/g,'')));return b64(new Uint8Array(h)).slice(0,24)}
+async function derive(pin,salt){const km=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function flush(){if(!U)return;clearTimeout(svT);try{const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},U.key,enc.encode(JSON.stringify(S)));const all=users();all[U.id]={salt:U.salt,iv:b64(iv),ct:b64(new Uint8Array(ct))};localStorage.setItem(UK,JSON.stringify(all));$('storeMsg').textContent=''}catch(e){$('storeMsg').textContent='這台平板空間不足，照片可能沒存到；請先產生學習歷程圖片保存。'}}
+function save(){if(!U)return;clearTimeout(svT);svT=setTimeout(flush,400)}
 const T=id=>S.t[id]||(S.t[id]={set:{},photos:[],ans:'',chk:[],theme:''});
 const isDone=k=>{const t=T(k.id);return t.ans.trim().length>=20&&t.chk.filter(Boolean).length===k.chk.length&&(k.photos===0||t.photos.filter(Boolean).length>=1)};
 function prog(){const n=TASKS.filter(isDone).length;$('prog').innerHTML=TASKS.map(k=>`<span class="${isDone(k)?'done':''}">${k.n} ${isDone(k)?'完成':''}</span>`).join('');$('heroProg').textContent=`進度：${n} / 6 個任務`}
@@ -790,14 +813,40 @@ $('mkPdf').addEventListener('click',async()=>{
 });
 $('copyText').addEventListener('click',async()=>{const p=S.p;const txt=`國立屏北高級中學｜美術課程學習成果\n${p.pUnit}\n\n一、基本資料\n科目名稱：美術（攝影）\n單元名稱：${p.pUnit}\n課程時間：${p.pTime}\n指導教師：${p.pTeacher||''}\n學生姓名：${p.pName||''} ${p.pClass||''}\n\n二、成果概述\n${p.pSum||''}\n\n三、學習內容\n`+TASKS.map(k=>`${k.n} ${k.name}\n設定：${setLine(T(k.id))}\n${T(k.id).ans||''}`).join('\n\n')+`\n\n四、心得與省思\n${p.pRef||''}\n\n五、佐證資料說明\n`+allPhotos().map(e=>e.lab).join('\n');
  try{await navigator.clipboard.writeText(txt);toast('已複製文字版')}catch(e){toast('無法複製，請手動選取右側預覽文字')}});
-$('clearAll').addEventListener('click',()=>{const b=$('clearAll');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='確定要清除？再按一次';setTimeout(()=>{b.dataset.c='';b.textContent='清除這台裝置上的所有回答與照片'},4000);return}
- try{localStorage.removeItem(KEY)}catch(e){}S={cur:'t1',t:{},p:{},sim:null};PF.forEach(id=>{const el=$(id);el.value=el.defaultValue||'';if(id!=='pCover')S.p[id]=el.value});b.dataset.c='';b.textContent='清除這台裝置上的所有回答與照片';tabs();task();prog();coverOpts();render();aiPrompt();toast('已清除')});
+$('clearAll').addEventListener('click',()=>{const b=$('clearAll');if(!U){toast('訪客模式沒有儲存任何資料');return}if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='確定刪除？再按一次';setTimeout(()=>{b.dataset.c='';b.textContent='刪除我在這台平板上的資料'},4000);return}
+ clearTimeout(svT);const all=users();delete all[U.id];try{localStorage.setItem(UK,JSON.stringify(all))}catch(e){}U=null;location.reload()});
 
 /* 開機 */
+function applyState(){PF.forEach(id=>{const el=$(id);if(id==='pCover')return;if(S.p[id]!==undefined)el.value=S.p[id];else S.p[id]=el.value});
 if(S.sim){const s=S.sim;$('sScene').value=s.scene;$('sPos').value=s.pos;$('sMod').value=s.mod;$('sFill').value=s.fill;$('sT').value=s.t;$('sN').value=s.n;$('sIso').value=s.iso;$('sP').value=s.p;$('sD').value=s.d;$('sHss').value=s.hss}
-sim();tabs();task();prog();coverOpts();render();aiPrompt();
+sim();tabs();task();prog();coverOpts();render();aiPrompt();}
+applyState();
 document.querySelectorAll('pre.prompt').forEach(p=>{const w=document.createElement('div');w.className='code';w.innerHTML=`<div class="bar"><span>提示詞</span><button type="button" data-copy="${p.id}">一鍵複製</button></div>`;p.before(w);w.appendChild(p)});
 document.querySelectorAll('.card > .row > button[data-copy], #copyPrompt').forEach(b=>b.remove());
+
+/* 登入 */
+let gNew=false;
+function who(){$('who').textContent=U?('使用者：'+U.seat):'訪客模式（不會儲存）';$('whoBtn').textContent=U?'換人／登出':'登入'}
+async function doLogin(e){e.preventDefault();const seat=$('gSeat').value.trim(),pin=$('gPin').value,m=$('gMsg');
+ if(!/^\S.{1,19}$/.test(seat)){m.textContent='請輸入班級座號，例如 31005';return}
+ if(!/^\d{4,6}$/.test(pin)){m.textContent='密碼請用 4–6 位數字';return}
+ if(!crypto?.subtle){m.textContent='這個瀏覽器不支援加密儲存，請改用 Chrome 或 Safari';return}
+ $('gGo').disabled=true;m.textContent='處理中……';
+ try{const id=await idOf(seat),rec=users()[id];
+  if(rec){const key=await derive(pin,unb(rec.salt));let data;try{data=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(rec.iv)},key,unb(rec.ct))))}catch(err){m.textContent='密碼不對，請再試一次。';$('gGo').disabled=false;return}
+   U={id,key,salt:rec.salt,seat};S=Object.assign({cur:'t1',t:{},p:{},sim:null},data)}
+  else{if(!gNew){gNew=true;$('gPin2w').hidden=false;$('gGo').textContent='建立我的紀錄';m.textContent='這台平板還沒有你的紀錄。請再輸入一次密碼確認，並記住它。';$('gGo').disabled=false;$('gPin2').focus();return}
+   if($('gPin2').value!==pin){m.textContent='兩次密碼不一樣，請重新輸入。';$('gGo').disabled=false;return}
+   const salt=crypto.getRandomValues(new Uint8Array(16));U={id,key:await derive(pin,salt),salt:b64(salt),seat};S={cur:'t1',t:{},p:{},sim:null};await flush()}
+  $('gPin').value='';$('gPin2').value='';$('gMsg').textContent='';$('gate').hidden=true;document.body.style.overflow='';applyState();who();toast('歡迎，'+seat);
+ }catch(err){m.textContent='登入失敗，請重新整理再試一次。'}
+ $('gGo').disabled=false}
+$('gForm').addEventListener('submit',doLogin);
+$('gSeat').addEventListener('input',()=>{gNew=false;$('gPin2w').hidden=true;$('gGo').textContent='登入';$('gMsg').textContent=''});
+$('gGuest').addEventListener('click',()=>{$('gate').hidden=true;document.body.style.overflow='';who()});
+$('whoBtn').addEventListener('click',async()=>{if(U){await flush();U=null;location.reload()}else{$('gate').hidden=false;$('gSeat').focus()}});
+addEventListener('pagehide',()=>{if(U)flush()});
+document.body.style.overflow='hidden';$('gSeat').focus();who();
 const h=window.claude?.hot;h?.snapshot?.(()=>({cur:S.cur}));
 }
 </script>
