@@ -385,8 +385,13 @@ footer{background:var(--deep);color:#bcd3db;font-size:14px}
 <select id="pCover" hidden></select>
 <div class="photos" id="covPick" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))"></div>
 <style>#covPick button{padding:0;border:3px solid transparent;border-radius:10px;overflow:hidden;aspect-ratio:1/1;min-height:0;background:var(--paper);position:relative}#covPick button img{width:100%;height:100%;object-fit:cover;display:block}#covPick button[aria-pressed=true]{border-color:var(--acc)}#covPick button[aria-pressed=true]::after{content:"封面";position:absolute;left:4px;top:4px;background:var(--acc);color:#1a0b00;font-size:12px;font-weight:700;padding:1px 6px;border-radius:6px}#covPick .auto{font-size:13px;color:var(--ink)}</style>
+<label>三、學習內容（自動帶入任務 2–6 的照片、設定與回答）</label>
+<div id="sec3" class="steps" style="margin:6px 0 14px"></div>
 <label for="pRef">四、心得與省思（我學到什麼、遇到什麼困難、怎麼解決、下次想試什麼）</label>
 <textarea id="pRef" style="min-height:150px"></textarea>
+<label for="pEv">五、佐證資料說明（照片會自動放入；在這裡補充每張照片的說明）</label>
+<div class="photos" id="evThumbs" style="grid-template-columns:repeat(auto-fill,minmax(80px,1fr))"></div>
+<textarea id="pEv" placeholder="例：照片 1 是任務 2 林布蘭光，DS300II 柔光罩 1/8；照片 2 是戶外陰天壓光……"></textarea>
 
 <div class="row" style="margin-top:14px">
 <button class="pri" id="mkPages">產生 A4 頁面圖片</button>
@@ -715,7 +720,7 @@ function aiPrompt(){const th=(T('t6').theme||'').trim()||'（填入你想表現�
 $('copyPrompt').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('aiPrompt').textContent);toast('已複製，貼到 ChatGPT 或 Gemini')}catch(e){const r=document.createRange();r.selectNodeContents($('aiPrompt'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast('已選取文字，請按複製')}});
 
 /* ---------- 學習歷程 ---------- */
-const PF=['pName','pClass','pTeacher','pTime','pUnit','pSum','pRef','pCover'];
+const PF=['pName','pClass','pTeacher','pTime','pUnit','pSum','pRef','pEv','pCover'];
 function allPhotos(){const a=[];TASKS.forEach(k=>T(k.id).photos.forEach((p,i)=>{if(p)a.push({k:k.id+':'+i,src:p,lab:`${k.n} ${k.name} 照片 ${i+1}`})}));return a}
 function coverOpts(){if(S.p.pCover==='up')S.p.pCover='';delete S.p.coverImg;const v=S.p.pCover||'';const ph=allPhotos();
  $('pCover').innerHTML=`<option value="">自動</option>`+ph.map(p=>`<option value="${p.k}">${esc(p.lab)}</option>`).join('');$('pCover').value=v;
@@ -744,15 +749,18 @@ function render(){
  <div class="key"><b>學習重點</b><br>・光源大小與距離決定柔光或硬光；陰影位置決定人物氣質。<br>・M 模式下，快門控制環境光、閃燈功率與光圈控制人物亮度；A7 III 同步極限 1/250。<br>・用 X 引閃器分組控制主燈與補光，戶外以 HSS 搭配大光圈。<br>・先決定想表現的感覺，再設計燈位、光質與構圖。</div>${ft(2)}</div>
  <div class="a4">${hd}<h4>三、學習內容（續）｜我的創作：${esc(t6.theme||'')}</h4><div class="ev" style="grid-template-columns:repeat(${Math.max(1,Math.min(3,t6p.length))},minmax(0,1fr))">${t6p.length?t6p.map(s=>`<img src="${s}" alt="" style="height:220px">`).join(''):imgOr(null)}</div><p class="sett" style="margin-top:8px">${esc(setLine(t6))}</p><p>${nl(t6.ans||'（尚未作答）')}</p>
  <h4>四、心得與省思</h4><p>${nl(p.pRef||'（尚未填寫）')}</p>
- <h4>五、佐證資料說明</h4>${ev.length?`<div class="ev">${ev.map(e=>`<div><img src="${e.src}" alt=""><div class="sett">${esc(e.lab)}</div></div>`).join('')}</div>`:'<p>（尚未放入照片）</p>'}
- <p class="sett" style="margin-top:8px">任務 6 含修圖前後對照；修圖以 Snapseed／Lightroom 親自操作，AI 僅提供建議。</p>${ft(3)}</div>`;
+ <h4>五、佐證資料說明</h4>${ev.length?`<div class="ev">${ev.map((e,i)=>`<div><img src="${e.src}" alt=""><div class="sett">${i+1}. ${esc(e.lab)}</div></div>`).join('')}</div>`:'<p>（尚未放入照片）</p>'}
+ ${p.pEv?`<p style="margin-top:8px">${nl(p.pEv)}</p>`:''}<p class="sett" style="margin-top:8px">任務 6 含修圖前後對照；修圖以 Snapseed／Lightroom 親自操作，AI 僅提供建議。</p>${ft(3)}</div>`;
  requestAnimationFrame(()=>typeof fitA4==='function'&&fitA4());
+ $('sec3').innerHTML=TASKS.slice(1).map(k=>{const t=T(k.id),d=isDone(k),n=t.photos.filter(Boolean).length;return `<div class="step"><div class="t">${k.n}</div><div class="row" style="justify-content:space-between;gap:6px"><span>${k.name}｜照片 ${n} 張｜${d?'<b style="color:var(--accink)">已完成</b>':'尚未完成'}</span><button type="button" data-goto="${k.id}" style="min-height:36px;padding:4px 12px">${d?'修改':'去填寫'}</button></div></div>`}).join('');
+ const evs=allPhotos();$('evThumbs').innerHTML=evs.length?evs.slice(0,9).map((e,i)=>`<div class="ph" style="border-style:solid"><img src="${e.src}" alt="${esc(e.lab)}"><span style="position:absolute;left:4px;top:4px;background:#000a;color:#fff;font-size:12px;padding:0 6px;border-radius:6px">${i+1}</span></div>`).join(''):'<p class="note" style="grid-column:1/-1;margin:0">在拍攝任務放入照片後，會自動出現在這裡（最多 9 張）。</p>';
 }
 PF.forEach(id=>{const el=$(id);if(S.p[id]!==undefined&&id!=='pCover')el.value=S.p[id];else if(id!=='pCover')S.p[id]=el.value;el.addEventListener('input',()=>{S.p[id]=el.value;save();render()});el.addEventListener('change',()=>{S.p[id]=el.value;save();render()})});
 
 /* 輸出 */
 const load=src=>new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
 $('covPick').addEventListener('click',e=>{const b=e.target.closest('button[data-cov]');if(!b)return;S.p.pCover=b.dataset.cov;save();coverOpts();render()});
+$('sec3').addEventListener('click',e=>{const b=e.target.closest('button[data-goto]');if(!b)return;S.cur=b.dataset.goto;save();tabs();task();$('tasks').scrollIntoView()});
 let pageImgs=[];
 function fitA4(){const w=document.querySelector('.a4wrap'),a=$('a4s');if(!w)return;a.style.transform='';const sc=Math.min(1,(w.clientWidth-32)/794);a.style.transformOrigin='top left';a.style.transform=`scale(${sc})`;a.style.width='794px';w.style.height=(a.scrollHeight*sc+32)+'px'}
 const roA4=new ResizeObserver(fitA4);roA4.observe(document.querySelector('.a4wrap'));
