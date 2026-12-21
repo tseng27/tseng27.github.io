@@ -272,7 +272,7 @@ footer{background:var(--deep);color:#bcd3db;font-size:14px}
 <p class="lead">全班分成 A、B 兩組，每組一台 A7 III。A 組先在教室用 DS300 棚燈，B 組先到戶外用 AD200Pro 與反光板；第二節交換。每人至少要當一次攝影師、一次模特兒、一次燈光助理。</p>
 <div class="steps" style="margin-top:20px">
 <div class="step"><div class="t">第一節 0–10 分</div><div class="b"><span class="seg sC">全班：看「光與氣質」＋用模擬器完成任務 1</span></div></div>
-<div class="step"><div class="t">10–20 分</div><div class="b"><span class="seg sA">A 組：架 DS300、設定 X 引閃器</span><span class="seg sB">B 組：到戶外、架 AD200Pro、試反光板</span></div></div>
+<div class="step"><div class="t">10–20 分</div><div class="b"><span class="seg sA">A 組：到攝影棚，確認老師設好的相機與 DS300II，先試拍一張</span><span class="seg sB">B 組：帶相機與 AD200Pro 到戶外，試反光板、試拍一張</span></div></div>
 <div class="step"><div class="t">20–50 分</div><div class="b"><span class="seg sA">A 組：任務 2 單燈光位、任務 3 主燈＋補光</span><span class="seg sB">B 組：任務 4 壓暗環境、任務 5 反光板與 HSS</span></div></div>
 <div class="step"><div class="t">第二節 0–30 分</div><div class="b"><span class="seg sB">A 組換到戶外：任務 4、5</span><span class="seg sA">B 組換到室內：任務 2、3</span></div></div>
 <div class="step"><div class="t">30–40 分</div><div class="b"><span class="seg sC">各組任選室內或戶外：任務 6「拍出我想要的人像」</span></div></div>
@@ -329,7 +329,8 @@ footer{background:var(--deep);color:#bcd3db;font-size:14px}
 
 <section class="band" id="trigger" style="background:var(--paper)">
 <div class="in">
-<h2>引閃器：讓相機遠端叫燈亮</h2>
+<h2>引閃器：讓相機遠端叫燈亮（選讀）</h2>
+<p class="fb" style="margin-top:0">今天老師已經把攝影棚、相機與引閃器設定好：<b>不要改頻道和組別</b>。這一區和下面的操作圖是讓你看懂設定，拍攝時只需要調燈位、功率與光圈。</p>
 <p class="lead">X1T-S 或 X2T-S 插在相機熱靴上，用 2.4G 無線電叫燈閃。燈與引閃器的「頻道」相同才會聽話，「組別」讓你分開控制每支燈的亮度。</p>
 <div class="grid">
 <div class="card"><h3>1. 接上與開機</h3><ol class="how"><li>相機關機，把 X2T-S（或 X1T-S）推進熱靴、鎖緊。</li><li>先開引閃器，再開相機。</li><li>DS300、AD200Pro、LF308 開機。</li></ol></div>
@@ -341,7 +342,7 @@ footer{background:var(--deep);color:#bcd3db;font-size:14px}
 
 <section class="band" id="panels" style="background:var(--paper);padding-top:0">
 <div class="in">
-<h2>按鍵在哪裡：引閃器與閃燈操作圖</h2>
+<h2>按鍵在哪裡：引閃器與閃燈操作圖（選讀）</h2>
 <p class="lead">圖上的圓形數字對應下面的步驟。按鍵位置是依說明書簡化的示意圖，實際請對照機身上印的字。</p>
 <div class="dev" id="devList"></div>
 <p class="note" style="margin-top:10px">建議分工：室內組用 X1T-S 控制兩支 DS300II（不需要 HSS）；戶外組用 X2T-S 控制 AD200Pro（HSS 設定最清楚）。兩組頻道要不同，例如室內 CH 05、戶外 CH 12。</p>
@@ -352,6 +353,7 @@ footer{background:var(--deep);color:#bcd3db;font-size:14px}
 <div class="in">
 <h2>拍攝任務</h2>
 <p class="lead">每個任務都要記下設定、放入照片、回答問題並勾選自我檢核。這些內容會自動帶進你的學習歷程。</p>
+<div class="fb" style="margin:0 0 14px"><b>今天的攝影棚與相機已經設定好。</b>你可以調：燈的位置與距離、閃燈功率（引閃器上該組的數字）、光圈、構圖。請不要改：頻道、組別、相機選單。拍出問題時先看「參數配方」的微調口訣，再問老師。</div>
 <div class="prog" id="prog"></div>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div id="taskBox"></div>
@@ -639,17 +641,17 @@ const TASKS=[
  chk:['我能說出快門主要控制背景（環境光）亮度','我能說出閃燈功率與光圈控制人物亮度','我知道 1/250 是 A7 III 的閃燈同步極限'],photos:0},
 {id:'t2',n:'任務 2',name:'單燈光位比較',grp:'室內',cls:'a',lens:'85mm F1.8 或 24-105mm 用 70–105mm',
  goal:'只用一支 DS300＋柔光罩，拍出蝴蝶光、林布蘭光、側光三種氣質。',
- how:['相機 M 模式：1/160、f/5.6、ISO 100、白平衡閃光燈。','DS300 裝柔光罩，距離模特兒約 1–1.5 公尺，燈比頭高一點，從 1/8 功率試拍。','依序把燈移到正前方高位、45°、90°，每個位置拍一張，構圖與表情保持一樣。','每次移燈後放大檢查：陰影位置對嗎？臉的亮度剛好嗎？'],
+ how:['確認相機螢幕：M 模式、1/160、f/5.6、ISO 100（老師已設好）。','柔光罩那支 DS300II 放在離模特兒約 1–1.5 公尺、比頭高一點，功率先用 1/8 試拍。','依序把燈移到正前方高位、45°、90°，每個位置拍一張，構圖與表情保持一樣。','每次移燈後放大檢查：陰影位置對嗎？臉的亮度剛好嗎？'],
  q:'三張照片中，哪一張最符合「專業」？哪一張最神祕？請用陰影的位置與大小說明。',
  chk:['三張照片只改變燈位，其他設定相同','林布蘭光那張看得到暗側臉頰的三角形亮區','我有記錄每張的功率與燈距'],photos:3},
 {id:'t3',n:'任務 3',name:'主燈＋補光',grp:'室內',cls:'a',lens:'85mm F1.8',
  goal:'加入第二支 DS300（反射傘）或反光板，控制陰影深淺。',
- how:['主燈維持任務 2 的林布蘭光位置與功率。','把反射傘燈放在相機另一側，功率比主燈低 2 級（例如主燈 1/4、補光 1/16），拍一張。','補光改成只低 1 級，再拍一張；最後關掉補光改用白色反光板，再拍一張。','引閃器分組：主燈 A 組、補光 B 組，分開調功率。'],
+ how:['主燈維持任務 2 的林布蘭光位置與功率。','把反射傘燈放在相機另一側，功率比主燈低 2 級（例如主燈 1/4、補光 1/16），拍一張。','補光改成只低 1 級，再拍一張；最後關掉補光改用白色反光板，再拍一張。','在引閃器上，主燈是 A 組、補光是 B 組，只調各組功率，不改頻道。'],
  q:'補光越強，人物的感覺怎麼變？你最喜歡哪一種陰影深淺，為什麼？',
- chk:['我會用引閃器分組分開調兩支燈','三張照片的陰影深淺看得出差別','我能說明反光板和第二支燈的不同'],photos:3},
+ chk:['我會在引閃器上分開調 A、B 兩組的功率','三張照片的陰影深淺看得出差別','我能說明反光板和第二支燈的不同'],photos:3},
 {id:'t4',n:'任務 4',name:'壓暗環境，讓主角跳出來',grp:'戶外',cls:'b',lens:'24-105mm F4',
  goal:'先用相機把陰天的環境拍暗，再用 AD200Pro 打亮人物。',
- how:['不開閃燈，M 模式從 1/250、f/8、ISO 100 開始，拍一張只有環境光的照片。','調整光圈讓背景比正常暗 1–2 級（天空有層次、人物偏暗）。','開 AD200Pro，裝在燈架上放 45° 斜前方，約 1.5 公尺，引閃器設 M、從 1/4 開始，調到人物剛好。','用 24mm 拍一張帶環境的人像，再用 105mm 拍一張特寫。'],
+ how:['不開閃燈，M 模式從 1/250、f/8、ISO 100 開始，拍一張只有環境光的照片。','調整光圈讓背景比正常暗 1–2 級（天空有層次、人物偏暗）。','開 AD200Pro（老師已設好頻道），放 45° 斜前方約 1.5 公尺，引閃器功率從 1/4 開始，調到人物剛好。','用 24mm 拍一張帶環境的人像，再用 105mm 拍一張特寫。'],
  q:'比較「沒開閃燈」與「開閃燈」兩張照片，天空、背景、人物各有什麼變化？',
  chk:['有一張無閃燈、一張有閃燈的對照','背景比人物暗，人物從背景中跳出來','燈架有人扶或壓穩'],photos:3},
 {id:'t5',n:'任務 5',name:'反光板 vs 閃燈 vs 高速同步',grp:'戶外',cls:'b',lens:'85mm F1.8',
