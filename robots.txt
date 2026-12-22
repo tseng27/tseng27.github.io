@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tseng27.github.io/living-art/sitemap.xml
