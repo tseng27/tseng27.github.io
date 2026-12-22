@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>改造生活：設計的思考與創意</title>
+<meta name="claude:search" content="高中美術「設計的思考與創意」單元的兩節課自主學習網站，共三關。學生先用冰淇淋包裝認識設計思考五步驟，再分辨四種設計思考並替物品做體檢，最後複製提示詞和 AI 對話，想出自己的設計產品，整理成 A4 學習歷程。亮黃底、藍色與紅色的海報風格，主圖是一張會隨設計思考改變的椅子。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#14151a);--ink:light-dark(#111318,#f1f1ee);--mute:light-dark(#575b66,#a9adb8);
+--soft:light-dark(#f1f1ee,#1f2128);--line:light-dark(#d5d5d0,#383b46);--card:light-dark(#fff,#1a1c22);
+--yel:#ffd21f;--blue:#1d3fd0;--link:light-dark(#1d3fd0,#9db0ff);--red:#e8391f;--ok:light-dark(#0b6b3a,#7fdca6);--no:light-dark(#b3240d,#ff9c8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em;font-weight:900;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.1}h2{font-size:clamp(25px,3.2vw,34px)}h3{font-size:20px}
+p{margin:0 0 .8em}a{color:var(--link)}img,svg{max-width:100%}
+.band{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.note{font-size:14px;color:var(--mute)}
+button,.btn{font:inherit;font-weight:500;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+button:disabled{opacity:.55;cursor:default}button:disabled[aria-pressed=true]{opacity:1}
+:is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1.5px solid var(--mute);border-radius:8px;background:var(--card);color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--blue);height:44px;border:0;background:none}
+textarea{min-height:104px;resize:vertical}
+label{font-weight:700;display:block;margin:14px 0 4px}
+nav{position:sticky;top:0;z-index:20;background:#111318;color:#fff;display:flex;gap:2px;align-items:center;padding:6px max(5vw,16px);overflow-x:auto}
+nav a,nav span,nav button{flex:none;white-space:nowrap}
+nav a{color:#fff;text-decoration:none;padding:9px 12px;border-radius:6px;font-size:15px}
+nav a[aria-current=page]{background:var(--yel);color:#111318;font-weight:700}
+nav a.d::after{content:" ✓"}
+nav #who{margin-left:auto;padding-left:14px;font-size:14px;color:#d5d8e2}
+nav button{background:none;color:#fff;border:1.5px solid #fff;min-height:38px;padding:3px 12px;margin-left:8px;font-size:14px}
+.hero{background:var(--yel);color:#111318}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .lead{font-size:18px;max-width:34em}
+.hero button,.hero .btn{background:#fff;color:#111318;border-color:#111318}
+.hero .pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.modes button{padding:6px 2px;font-size:15px}
+.modes button[aria-pressed=true]{background:#111318;color:#fff}
+#chair{display:block;width:100%;height:auto}
+#chairT{min-height:3.4em;margin:8px 0 10px;font-weight:500}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.mi{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;background:var(--soft);color:var(--ink);border-radius:12px;padding:14px;text-decoration:none}
+.mi svg{display:block;border-radius:8px}
+.mi b{font-size:19px;line-height:1.3;display:block}
+.mi:hover b{text-decoration:underline}
+.blue{background:var(--blue);color:#fff}.blue a{color:#fff}.blue .note{color:#d9e0ff}
+.head .in{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:24px;align-items:center}
+.head svg{border-radius:12px}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 36px;margin:0;padding-left:1.2em}
+.pts li{margin-bottom:.35em}.pts li::marker{color:var(--red)}
+.bk{display:inline-block;background:var(--yel);color:#111318;font-weight:700;border-radius:6px;padding:3px 10px;margin:0 6px 8px 0;font-size:15px}
+.alt{background:var(--soft)}
+.talk{margin:0 0 16px;padding-left:1.3em;font-size:18px}.talk li{margin-bottom:8px}.talk b{color:var(--yel)}
+.blue pre{max-height:260px;border:1.5px solid #8fa3ff}.blue a.wh{background:#fff;color:#111318;border-color:#fff}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+.sort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
+.it{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.it .bs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.it .bs button{padding:4px 10px;font-size:15px;border-width:1.5px;flex:1 1 auto}.it .bs button:first-child:nth-last-child(6),.it .bs button:first-child:nth-last-child(6)~button{flex:1 1 30%}
+.it.y{border-color:var(--ok)}.it.y .r{color:var(--ok)}.it.n .r{color:var(--no)}
+.r{font-size:15px;margin:0}
+.bs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ord{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.ord button{justify-content:flex-start;text-align:left;font-weight:500;align-items:flex-start;gap:10px;line-height:1.5}
+.ord button b{color:var(--red);flex:none}
+.ord button.y{background:var(--blue);border-color:var(--blue);color:#fff;opacity:1}.ord button.y b{color:var(--yel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3.4vw,44px);align-items:start}
+.fb{background:var(--yel);color:#111318;border-radius:8px;padding:10px 14px;margin:14px 0;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0}
+.ph{position:relative;aspect-ratio:4/3;border:2px dashed var(--mute);border-radius:10px;overflow:hidden;background:var(--card)}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ph label{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:500;cursor:pointer;font-size:15px;padding:8px}
+.ph input{position:absolute;opacity:0;width:1px;height:1px}
+.ph:focus-within{outline:3px solid var(--red)}
+.ph .x{position:absolute;right:6px;top:6px;padding:2px 12px;background:#111318;color:#fff;border-color:#fff;font-size:14px}
+.ck label{display:flex;gap:10px;font-weight:400;margin:0;padding:7px 0;align-items:flex-start}
+.ck input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--blue)}
+.shop{display:grid;gap:0}
+.shop>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.shop .bs{display:flex;gap:4px}.shop button{padding:4px 10px;font-size:15px;border-width:1.5px}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;background:var(--line);font-size:14px;font-weight:700}
+.bar i{font-style:normal;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#111318;color:#f4f4f0;padding:16px;border-radius:10px;font:15px/1.7 "Noto Sans TC",sans-serif;margin:0 0 10px;max-height:330px;overflow:auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111318;color:#fff;border:2px solid #fff;padding:10px 18px;border-radius:8px;z-index:150;width:max-content;max-width:92vw}
+#gate{position:fixed;inset:0;z-index:100;background:var(--yel);display:flex;align-items:safe center;justify-content:center;padding:16px;overflow:auto}
+#gate form{background:var(--card);border-radius:14px;padding:24px;max-width:430px;width:100%;display:grid;gap:12px}
+#gate label{margin-top:0}
+#gMsg{color:var(--no);margin:0;font-weight:500}
+.wrap4{overflow:hidden;background:var(--soft);padding:12px;border-radius:12px}
+.a4{width:794px;height:1123px;background:#fff;color:#16181d;margin:0 0 16px;padding:50px 56px 60px;font-size:15px;line-height:1.75;position:relative;overflow:hidden}
+.a4 .hd{display:flex;justify-content:space-between;border-bottom:4px solid #1d3fd0;padding-bottom:6px;margin-bottom:18px;font-size:13px;font-weight:700;color:#1d3fd0}
+.a4 h4{font-size:20px;margin:16px 0 8px;font-weight:900;color:#1d3fd0}
+.a4 h5{font-size:16px;margin:12px 0 4px;font-weight:700}
+.a4 p{margin:0 0 6px;overflow-wrap:anywhere}
+.a4 .ttl{font-size:36px;font-weight:900;line-height:1.25;background:#ffd21f;padding:22px 24px;margin-bottom:6px}
+.a4 table{width:100%;border-collapse:collapse}.a4 td,.a4 th{border:1px solid #c5c8d0;padding:6px 10px;text-align:left}.a4 th{width:7em;background:#f1f1ee}
+.a4 .im{display:flex;gap:12px;align-items:flex-start;margin:8px 0}
+.a4 .im img{display:block;max-height:250px}
+.a4 .key{background:#f1f1ee;padding:10px 14px;margin-top:8px}
+.a4 .sm{font-size:13px;color:#575b66}
+.a4 .ft{position:absolute;left:56px;right:56px;bottom:22px;display:flex;justify-content:space-between;font-size:12px;color:#575b66}
+.a4 .demo{position:absolute;right:56px;top:84px;border:3px solid #e8391f;color:#e8391f;font-weight:900;padding:4px 14px;font-size:20px;background:#fff}
+#out img{display:block;width:100%;max-width:460px;border:1px solid var(--line);margin:4px 0 16px}
+footer{background:#111318;color:#d5d8e2;font-size:14px}
+@media(max-width:820px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.head .in{grid-template-columns:minmax(0,1fr) 92px;gap:14px}#chair{max-height:46vh}}
+@media(max-width:480px){.shop>div{grid-template-columns:minmax(0,1fr)}.modes button{font-size:14px}}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gT">
+<form id="gForm" autocomplete="off">
+<h2 id="gT" style="margin:0">改造生活<br>設計的思考與創意</h2>
+<p class="note" style="margin:0">用「班級座號＋自己設的數字密碼」登入。你的回答和照片會加密存在這台裝置的瀏覽器，換一台裝置就看不到，老師也看不到。</p>
+<div><label for="gSeat">班級座號</label><input id="gSeat" inputmode="numeric" placeholder="例：10105"></div>
+<div><label for="gPin">密碼（4–6 位數字）</label><input id="gPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+<div id="gPin2w" hidden><label for="gPin2">再輸入一次密碼</label><input id="gPin2" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+<p id="gMsg" aria-live="polite"></p>
+<button class="pri" id="gGo" type="submit">登入</button>
+<button type="button" id="gGuest">先看看（不儲存）</button>
+<p class="note" style="margin:0">忘記密碼就無法救回紀錄，請記好。共用平板用完，記得按選單最右邊的「登出」。</p>
+</form>
+</div>
+<nav id="nav" aria-label="關卡"></nav>
+<main id="main"></main>
+<footer class="band"><div class="in">國立屏北高級中學 美術課自主學習。內容依據《高中美術（上）》第五課（課本 110–145 頁）重點改寫。頁面插圖皆為示意重繪，作品原圖請看課本。<p id="storeMsg" style="margin:8px 0 0;color:#ffd21f"></p></div></footer>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+let tT;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('toast').hidden=true,2600)};
+
+/* ---------- 插圖 ---------- */
+const Y='#ffd21f',B='#1d3fd0',R='#e8391f',K='#111318',W='#fff';
+const call=(x,y,tx,ty,t,a='start')=>`<path d="M${x} ${y}L${tx} ${ty}" stroke="${K}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="${K}"/><text x="${tx+(a==='start'?6:-6)}" y="${ty+6}" text-anchor="${a}" font-size="17" font-weight="700" fill="${K}">${t}</text>`;
+function mosaic(x,y,w,h,s=20){const c=[B,R,W,'#8a5a34','#2c8f7a','#d99a5b',K];let o='',n=0;for(let j=0;j<h/s;j++)for(let i=0;i<w/s;i++){o+=`<rect x="${x+i*s}" y="${y+j*s}" width="${s}" height="${s}" fill="${c[(i*3+j*5+(i*j)%4+n++%2)%7]}" stroke="${Y}" stroke-width="1.5"/>`}return o}
+const CH={
+o:['原本','一張普通的椅子。按上面的按鈕，看看設計師從不同的「人」和「環境」出發，會怎麼改造它。',`<path d="M190 70h16v300h-16zM334 70h16v300h-16z" fill="${B}"/><rect x="190" y="84" width="160" height="26" fill="${B}"/><rect x="190" y="136" width="160" height="26" fill="${B}"/><rect x="176" y="232" width="188" height="24" fill="${B}"/>`],
+u:['通用','通用設計：不必特別改良，誰都能輕鬆使用。加扶手方便長輩撐起身，椅背開把手方便移動。',`<path d="M180 80h18v290h-18zM342 80h18v290h-18z" fill="${B}"/><rect x="180" y="80" width="180" height="92" rx="14" fill="${B}"/><rect x="232" y="94" width="76" height="24" rx="12" fill="${Y}"/><rect x="150" y="248" width="240" height="30" rx="8" fill="${R}"/><path d="M150 186h26v66h-26zM364 186h26v66h-26z" fill="${B}"/><rect x="138" y="178" width="52" height="18" rx="9" fill="${K}"/><rect x="350" y="178" width="52" height="18" rx="9" fill="${K}"/><path d="M160 276h18v94h-18zM362 276h18v94h-18z" fill="${B}"/>${call(270,106,400,60,'把手好搬')}${call(164,186,120,140,'扶手好撐','end')}${call(200,264,120,300,'座面加寬','end')}`],
+g:['綠色','綠色設計：從材料到丟棄都要想。用回收的廢木塊拼起來，少砍新的樹，每一張都長得不一樣。',`${mosaic(190,70,20,300)}${mosaic(330,70,20,300)}${mosaic(210,90,120,60)}${mosaic(170,230,200,40)}${call(230,120,130,90,'廢木再利用','end')}${call(360,250,410,210,'獨一無二')}`],
+e:['情感','情感設計：滿足心理的需求。圓圓的笑臉椅背和搖搖腳，讓人看了開心、坐了放鬆。',`<circle cx="270" cy="130" r="74" fill="${R}"/><circle cx="246" cy="116" r="8" fill="${W}"/><circle cx="294" cy="116" r="8" fill="${W}"/><path d="M236 144q34 36 68 0" stroke="${W}" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="180" y="222" width="180" height="42" rx="21" fill="${B}"/><path d="M212 256l-16 92M328 256l16 92M262 200h16v30h-16z" stroke="${B}" stroke-width="14" fill="${B}"/><path d="M150 340q120 66 240 0" stroke="${K}" stroke-width="14" fill="none" stroke-linecap="round"/>${call(338,120,404,90,'看了會笑')}${call(170,352,124,318,'可以搖','end')}`],
+x:['使用者經驗','使用者經驗設計：觀察人真正怎麼用。上課要掛書包、放課本、調高度，每一步都順手，才會想一直用。',`<path d="M190 70h16v170h-16zM334 70h16v170h-16z" fill="${B}"/><rect x="190" y="80" width="160" height="60" rx="8" fill="${B}"/><rect x="176" y="222" width="188" height="22" rx="6" fill="${R}"/><rect x="190" y="250" width="160" height="34" fill="${W}" stroke="${K}" stroke-width="4"/><rect x="204" y="258" width="90" height="8" fill="${B}"/><rect x="204" y="269" width="112" height="8" fill="${R}"/><rect x="260" y="284" width="20" height="60" fill="${K}"/><path d="M196 370l74-34 74 34" stroke="${K}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M350 156h20v14" stroke="${K}" stroke-width="6" fill="none"/><path d="M356 172h36v44h-36z" fill="${K}"/>${call(380,190,420,150,'掛書包')}${call(196,268,130,290,'放課本','end')}${call(262,316,150,346,'調高度','end')}`]};
+const chairSvg=m=>`<rect x="0" y="370" width="540" height="6" fill="${K}"/>${CH[m][2]}`;
+const IC={
+m1:`<rect width="120" height="90" fill="${B}"/><rect x="14" y="52" width="22" height="24" fill="${W}"/><rect x="44" y="38" width="22" height="38" fill="${Y}"/><rect x="74" y="22" width="32" height="54" fill="${R}"/>`,
+m2:`<rect width="120" height="90" fill="${B}"/><path d="M44 44h32L60 84z" fill="#d99a5b"/><circle cx="60" cy="32" r="19" fill="${R}"/><path d="M45 40v14q4 6 8 0V44" fill="${R}"/>`,
+m3:`<rect width="120" height="90" fill="${R}"/><path d="M40 14h7v64h-7zM74 44h7v34h-7z" fill="${W}"/><rect x="36" y="42" width="49" height="9" fill="${Y}"/><rect x="40" y="14" width="7" height="30" fill="${Y}"/>`,
+m4:`<rect width="120" height="90" fill="${K}"/><path d="M60 0v24" stroke="${W}" stroke-width="3"/><path d="M48 24h24l20 28H28z" fill="${Y}"/><path d="M41 34h38l5 7H36z" fill="${R}"/><circle cx="60" cy="56" r="8" fill="${W}"/>`,
+m5:`<rect width="120" height="90" fill="#0b6b3a"/><path d="M88 34a32 26 0 1 0 2 20" fill="none" stroke="${W}" stroke-width="9"/><path d="M98 20v24H74z" fill="${Y}"/>`,
+m6:`<rect width="120" height="90" fill="${B}"/><path d="M34 46h52l-9 34H43z" fill="#c9ccd4"/><path d="M60 46l17 0-4 34H60z" fill="#a4a8b4"/><path d="M60 46q-22-6-20-28 20 2 20 28q0-26 22-32 2 26-22 32" fill="#3fae6a"/>`};
+IC.strap=`<rect width="120" height="90" fill="${B}"/><circle cx="60" cy="15" r="9" fill="${W}"/><path d="M46 28h28l5 34H41z" fill="${W}"/><path d="M49 62h9v22h-9zM62 62h9v22h-9z" fill="${W}"/><path d="M32 54L54 27h12l22 27" fill="none" stroke="${Y}" stroke-width="7"/><path d="M20 54h22v24H20zM78 54h22v24H78z" fill="${R}"/>`;
+const ic=(k,w=120)=>`<svg viewBox="0 0 120 90" width="${w}" aria-hidden="true">${IC[k]}</svg>`;
+
+/* ---------- 課程資料 ---------- */
+const M=[
+{id:'s1',ic:'m2',n:'關卡 1',t:'像設計師一樣思考',p:'112–117',time:20,goal:'知道設計是為人解決問題，並能說出設計思考的五個步驟。',
+ pts:['設計是有目的的行為：先有想法，再計畫、執行，解決生活中的問題與需求。','設計思考以人為本，五個步驟是同理、定義、發想、實作、測試。','測試後發現問題，就回到「定義」再改進，好設計是一次次修出來的。'],
+ ord:{h:'冰淇淋公司的難題',d:'一家公司想開發新的冰淇淋。把設計思考的步驟，依順序點出來。',items:['同理：訪問顧客，瞭解他們的想法與需求','定義：歸納出問題，冰淇淋容易融化、弄髒手','發想：腦力激盪、畫心智圖和草圖，找各種解法','實作：做出可以試用的包裝模型','測試：請消費者試用三款包裝，看哪一款最不髒手']}},
+{id:'s2',ic:'m3',n:'關卡 2',t:'四種設計思考',p:'118–125',time:25,goal:'能分辨通用、綠色、情感、使用者經驗四種設計思考，並用它們替身邊的物品做體檢。',
+ pts:['通用設計：不必改良，所有人都能輕鬆使用。','綠色設計：從生產、使用到丟棄都要想，減少耗損、容易回收、可以再使用。','情感設計：用起來愉快、看了喜歡，滿足心理需求。','使用者經驗設計（UX）：貼近人的使用習慣，讓人願意一直用。'],
+ sort:{h:'這個案例主要用了哪一種思考？',d:'打開課本找到圖片再作答。好的設計常常同時符合好幾種，這裡選課本歸類的那一種。',bs:['通用','綠色','情感','UX'],items:[['像開易開罐一樣的拉環式酒塞（圖5-13）',0,'力氣小的人也打得開。'],['鞋盒結合提袋，少用 65% 紙材（圖5-16）',1,'減少紙材與運輸能源，提袋還能重複使用。'],['會顯示當地美景照的氣象 App（圖5-19）',2,'查天氣時心情也變好。'],['用圖像和直覺手勢操作的手機介面（圖5-22）',3,'貼近人的使用習慣，容易上手。'],['捷運站名加上英文代碼與數字（圖5-15）',0,'看不懂中文的外地旅客也能認出車站。'],['老三合院改建成民宿（圖5-21）',2,'喚起人們對古早生活的回憶。']]}},
+{id:'s3',ic:'strap',n:'關卡 3',t:'和 AI 一起想出產品',p:'116–125',time:40,goal:'從一個真實的生活困擾出發，和 AI 對話，想出一件屬於你的設計產品。',
+ chk:['我的產品是為了一個真實的人和困擾','我說得出它用到哪一種設計思考','我自己做過決定，沒有全部照 AI 說的']}
+];
+const by=id=>M.find(m=>m.id===id);
+const IDEAS=['雨天走進教室，雨傘不知道放哪裡，地板濕成一片','書包太重，走到三樓肩膀很痠','午餐後便當盒的湯汁漏在袋子裡','耳機線、充電線總是纏在一起','阿嬤看不清楚藥袋上的字，常常忘記吃藥','騎腳踏車回家，天黑後別人看不到你','美術課的水彩筆和顏料散得滿桌都是','下課只有 10 分鐘，飲水機前面總是大排長龍'];
+
+/* ---------- 狀態與加密儲存 ---------- */
+const blank=()=>({q:{},a:{},ph:{},ck:{},o:{pack:0,heat:4},sl:{},p:{pUnit:'改造生活：設計的思考與創意',pTime:'',pTeacher:'',pName:'',pClass:'',pSum:'',pRef:'',pEv:''}});
+let S=blank(),U=null,svT=null,demo=false;
+const UK='design5.users.v1',enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+const unb=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const users=()=>{try{return JSON.parse(localStorage.getItem(UK)||'{}')}catch(e){return{}}};
+const idOf=async s=>b64(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('design5:'+s.replace(/\s+/g,''))))).slice(0,24);
+async function derive(pin,salt){const k=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+let chain=Promise.resolve();
+function flush(){clearTimeout(svT);const u=U;if(!u)return chain;const json=JSON.stringify(S);
+ return chain=chain.then(async()=>{try{const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},u.key,enc.encode(json));const all=users();all[u.id]={salt:u.salt,iv:b64(iv),ct:b64(new Uint8Array(ct))};localStorage.setItem(UK,JSON.stringify(all));$('storeMsg').textContent=''}
+ catch(e){$('storeMsg').textContent='這台裝置的儲存空間不足，最近的修改沒有存到。請先移除幾張照片，或馬上產生學習歷程保存。';toast('儲存空間不足，請看頁面最下方說明')}})}
+const save=()=>{if(U){clearTimeout(svT);svT=setTimeout(flush,400)}};
+addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+const A=k=>S.a[k]||'';
+const len=k=>A(k).trim().length;
+const oDone=m=>!m.ord||(S.q[m.id+'o']||0)>=m.ord.items.length;
+const sDone=m=>!m.sort||m.sort.items.every((x,i)=>(S.q[m.id+'s']||{})[i]===x[1]);
+const need={s1:[['why1','寫出你選的包裝與理由',15]],s2:[['obj','寫出物品名稱'],['m3w','寫出體檢結果與改法',20]],s3:[['who','寫出你想幫助誰',2],['pain','寫出他的困擾',10],['title','幫產品取名字'],['use','寫出怎麼使用',10],['mat','寫出外形與材料',5],['dt','寫出設計思考',2],['judge','寫出你對 AI 建議的判斷',20]]};
+function todo(m){const t=[];if(!oDone(m))t.push('完成排序');if(!sDone(m))t.push('完成分類');need[m.id].forEach(([k,l,n=1])=>{if(len(k)<n)t.push(l+(n>5?`（至少 ${n} 字）`:''))});
+ if(m.chk){if(!(S.ph.m6||[]).some(Boolean))t.push('放入產品圖');if(m.chk.some((c,i)=>!(S.ck.s3||[])[i]))t.push('完成自我檢核')}return t}
+const done=m=>!todo(m).length;
+
+/* ---------- 元件 ---------- */
+const orderHtml=m=>{const n=S.q[m.id+'o']||0,it=m.ord.items,sh=it.map((x,i)=>i).sort((a,b)=>(a*7+3)%it.length-(b*7+3)%it.length);if(it.length===4)sh.splice(0,4,2,0,3,1);
+ return `<h2>${m.ord.h}</h2><p>${m.ord.d}</p><div class="ord" data-ord="${m.id}">${sh.map(i=>`<button data-i="${i}" class="${i<n?'y':''}" ${i<n?'disabled':''}><b>${i<n?i+1:'？'}</b><span>${it[i]}</span></button>`).join('')}</div><p class="r" id="oMsg" aria-live="polite" style="margin-top:10px">${n>=it.length?'順序正確！':`已排好 ${n} / ${it.length}`}</p>${n?`<button data-redo="${m.id}o">重新排</button>`:''}`};
+const sortHtml=m=>{const q=S.q[m.id+'s']||{},s=m.sort;return `<h2>${s.h}</h2><p>${s.d}</p><div class="sort">${s.items.map((x,i)=>{const v=q[i],y=v===x[1],n=v!==undefined&&!y;return `<div class="it ${y?'y':n?'n':''}"><b>${x[0]}</b><div class="bs" data-sort="${m.id}" data-i="${i}">${s.bs.map((b,j)=>`<button aria-pressed="${v===j}" data-v="${j}" ${y?'disabled':''}>${b}</button>`).join('')}</div><p class="r" aria-live="polite">${y?'答對了。'+x[2]:n?'再看看課本的說明，換一個試試。':''}</p></div>`}).join('')}</div>`};
+const ta=(k,l,ph='',one)=>`<label for="f_${k}">${l}</label>${one?`<input id="f_${k}" data-a="${k}" value="${esc(A(k))}" placeholder="${ph}">`:`<textarea id="f_${k}" data-a="${k}" placeholder="${ph}">${esc(A(k))}</textarea>`}`;
+const photos=(k,n)=>`<div class="photos">${Array.from({length:n},(_,i)=>{const s=(S.ph[k]||[])[i];return `<div class="ph">${s?`<img src="${s}" alt="已放入的照片 ${i+1}"><button class="x" data-del="${k}" data-i="${i}">移除</button>`:`<label>＋ 放入照片 ${i+1}<input type="file" accept="image/jpeg,image/png,image/webp" data-up="${k}" data-i="${i}"></label>`}</div>`}).join('')}</div><p class="note">照片會縮小後存在這台裝置。請拍作品或物品，不要拍到別人的臉。</p>`;
+const picks=(k,opts)=>`<div class="bs row" role="group">${opts.map(o=>`<button data-pick="${k}" data-v="${esc(o[0])}" aria-pressed="${A(k)===o[0]}">${o[1]}</button>`).join('')}</div>`;
+
+/* 冰淇淋實驗 */
+const PK=[['只有餅乾筒',0,'餅乾筒擋不住融化的冰，很快就流到手上。'],['加寬的紙盤套',.62,'紙盤接住大部分冰，拿久了還是會滿出來。'],['有蓋子的杯裝',.95,'幾乎不髒手，可是多了蓋子和湯匙，會不會製造更多垃圾？']];
+function melt(){const p=S.o.pack,t=S.o.heat,m=t/10,d=Math.round(100*m*(1-PK[p][1])),r=58-22*m,dr=m*90*(1-PK[p][1]*.8);
+ return `<svg viewBox="0 0 420 300" role="img" aria-label="冰淇淋融化 ${t} 分鐘，手沾到 ${d}%"><rect width="420" height="300" fill="${Y}"/><circle cx="350" cy="62" r="30" fill="${R}"/>${p===2?`<path d="M150 110h120l-16 130h-88z" fill="${W}" stroke="${K}" stroke-width="4"/><path d="M${158+8*m} ${128+40*m}h${104-16*m}l-10 ${100-40*m}h-${84-16*m}z" fill="${R}"/><path d="M146 110q64-${70} 128 0z" fill="${W}" fill-opacity=".6" stroke="${K}" stroke-width="4"/>`:`<path d="M168 128h84l-42 130z" fill="#d99a5b" stroke="${K}" stroke-width="3"/><path d="M182 128l40 90M238 128l-40 90" stroke="#a8692f" stroke-width="3"/><ellipse cx="210" cy="${122-r*.6}" rx="${r}" ry="${r*(1-.25*m)}" fill="${R}"/><path d="M168 118h84v${10+dr*.5}q-8 12-16 0v-${dr*.2}q-12 16-22 0v${dr*.45}q-9 14-18 0v-${dr*.4}q-14 12-28 0z" fill="${R}"/>${p===1?`<path d="M128 158h164l-22 26H150z" fill="${W}" stroke="${K}" stroke-width="4"/>`:''}`}<g><rect x="150" y="224" width="120" height="50" rx="22" fill="#e9b48e" stroke="${K}" stroke-width="3"/><path d="M180 226v46M210 226v46M240 226v46" stroke="${K}" stroke-width="2"/>${d>5?`<path d="M${200-d*.45} 224h${d*.9}v${6+d*.32}q-${d*.45} 12-${d*.9} 0z" fill="${R}"/>`:''}</g><text x="20" y="40" font-size="22" font-weight="900" fill="${K}">放了 ${t} 分鐘</text><text x="20" y="70" font-size="18" font-weight="700" fill="${K}">手髒程度 ${d}%</text></svg>`}
+/* 雷達圖 */
+const AX=['通用','綠色','情感','UX'];const slv=i=>S.sl[i]??3;
+function radar(){const c=150,pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI/2;return[(c+Math.cos(a)*v*22).toFixed(1),(c+Math.sin(a)*v*22).toFixed(1)]};
+ return `<svg viewBox="0 0 300 300" role="img" aria-label="設計體檢圖：${AX.map((a,i)=>a+slv(i)+'分').join('、')}" style="display:block;max-width:340px;margin:auto;color:var(--ink)">${[1,2,3,4,5].map(v=>`<polygon points="${AX.map((_,i)=>pt(i,v)).join(' ')}" fill="none" stroke="currentColor" stroke-opacity=".3"/>`).join('')}<polygon points="${AX.map((_,i)=>pt(i,slv(i))).join(' ')}" fill="${B}" fill-opacity=".75" stroke="${R}" stroke-width="4"/><g font-size="17" font-weight="700" fill="currentColor"><text x="150" y="26" text-anchor="middle">通用</text><text x="264" y="156">綠色</text><text x="150" y="286" text-anchor="middle">情感</text><text x="36" y="156" text-anchor="end">UX</text></g></svg>`}
+/* AI 對話 */
+const coach=()=>`你是高中美術課的設計夥伴，要用對話陪我想出一件設計產品。請用繁體中文，語氣像親切的學長姊，每次回覆不超過 120 字。
+
+我想幫助的人：${A('who')||'（請先問我）'}
+他遇到的困擾：${A('pain')||'（請先問我）'}
+
+請照下面的順序進行，一次只問我一個問題，等我回答再繼續：
+第 1 輪【同理】問我一個關於這個人和使用情境的問題。
+第 2 輪【定義】幫我把困擾整理成「誰需要什麼，因為什麼」，問我對不對。
+第 3 輪【發想】給我 3 個差別很大的產品方向，每個一句話，分別偏向通用、綠色、情感、使用者經驗其中一種設計思考。問我想選哪一個，或怎麼混合。
+第 4 輪【實作】問我外形、材料或使用方式的想法。我說不出來時，給我兩個選項讓我挑。
+第 5 輪【測試】扮演那位使用者，說一個用起來不方便的地方，問我要怎麼改。
+
+這一課學到的四種設計思考，請在對話中用上：
+・通用：不必改良，所有人都能輕鬆使用
+・綠色：減少耗損、容易回收、可以再使用
+・情感：用起來愉快、看了喜歡
+・使用者經驗：順著人的使用習慣，讓人想一直用
+
+規則：
+・重要的決定都要由我來做，不要跳過問題直接給答案。
+・我只回「都可以」或「不知道」時，請換一個更簡單的問法。
+・不要問我的姓名、學校等個人資料。
+
+五輪結束後，根據我的回答，用下面的格式整理成產品卡，每一項不超過 50 字：
+【產品名稱】
+【解決的問題】
+【怎麼使用】
+【外形與材料】
+【設計思考】`;
+const sketch=()=>`請畫一張產品設計示意圖。如果我有附上草圖，請保留草圖的外形和比例。
+產品名稱：${A('title')||'（還沒填）'}
+使用的人：${A('who')||'（還沒填）'}
+怎麼使用：${A('use')||'（還沒填）'}
+外形與材料：${A('mat')||'（還沒填）'}
+要求：單一產品、乾淨背景、柔和光線，看得清楚材質和使用方式；不要出現品牌商標、文字或真實人物的臉。`;
+const CARD=[['產品名稱','title'],['解決的問題','sol'],['怎麼使用','use'],['外形與材料','mat'],['設計思考','dt']];
+function parseCard(t){const o={},p=t.replace(/[*#`]/g,'').split(/【\s*([^】]+?)\s*】/);for(let i=1;i<p.length;i+=2){const c=CARD.find(x=>p[i]===x[0]),v=p[i+1].replace(/^[\s:：\-・]+|[\s\-・]+$/g,'');if(c&&v)o[c[1]]=v}return o}
+
+/* ---------- 關卡專屬區塊 ---------- */
+const X={
+s1:()=>`<section class="band"><div class="in two"><div id="melt">${melt()}</div><div><h2>測試：哪一款包裝最不髒手？</h2><p>換包裝、拉時間，觀察結果。這是示意模型，數字不是真實實驗。</p><div class="bs row" id="pk">${PK.map((p,i)=>`<button data-pk="${i}" aria-pressed="${S.o.pack===i}">${p[0]}</button>`).join('')}</div><label for="heat">放在太陽下幾分鐘</label><input type="range" id="heat" min="0" max="10" value="${S.o.heat}"><p class="fb" id="pkT">${PK[S.o.pack][2]}</p>${ta('why1','如果你是設計師，會選哪一款？還要改進什麼？','我選……，因為測試時……；但它還有……的問題，我想改成……')}</div></div></section>`,
+s2:()=>`<section class="band"><div class="in"><h2>物品體檢：它的設計好在哪裡？</h2><p>拿起身邊的一件物品（水壺、剪刀、書包都可以），實際用用看，再打分數。</p><div class="two"><div>${ta('obj','我體檢的物品','例：學校的飲水機',1)}${AX.map((a,i)=>`<label for="sl${i}">${['通用：每個人都能輕鬆用','綠色：材料環保、耐用、好回收','情感：看了、用了心情好','UX：操作順手，會想一直用'][i]}　<output id="so${i}">${slv(i)}</output> 分</label><input type="range" id="sl${i}" data-sl="${i}" min="1" max="5" value="${slv(i)}">`).join('')}</div><div><div id="radar">${radar()}</div></div></div>${ta('m3w','它最強和最弱的地方是什麼？你會怎麼改？','最強的是……，因為我使用時……；最弱的是……，我想改成……')}</div></section>`,
+s3:()=>`<section class="band"><div class="in"><h2>一、先找一個真實的困擾（5 分鐘）</h2><p>想一個你認識的人，他在生活裡有什麼不方便？</p><div class="two"><div>${ta('who','我想幫助誰？（不用寫真實姓名）','例：每天搬講義的小老師',1)}${ta('pain','他遇到什麼困擾？','他在……的時候，總是……')}</div><div><h3>想不到？抽一個來聯想</h3><p class="fb" id="ideaT" aria-live="polite">雨天走進教室，雨傘不知道放哪裡，地板濕成一片</p><button id="idea">再抽一個</button></div></div></div></section>
+<section class="band blue"><div class="in"><h2>二、和 AI 對話，想出產品（20 分鐘）</h2><div class="two"><div><ol class="talk"><li><b>同理</b>　AI 問你使用的人和情境</li><li><b>定義</b>　確認「誰需要什麼，因為什麼」</li><li><b>發想</b>　AI 給三個方向，你來選或混合</li><li><b>實作</b>　決定外形、材料和用法</li><li><b>測試</b>　AI 扮演使用者挑毛病，你來改</li></ol><p>AI 一次問一題，你用自己的話回答。覺得它的建議不好，就直接說「我不喜歡，因為……」。</p></div><div><p><b>1. 複製提示詞</b>（已經帶入你上面寫的內容）</p><pre id="pc">${esc(coach())}</pre><div class="row"><button data-copy="pc">複製對話提示詞</button></div><p style="margin-top:16px"><b>2. 打開 AI，貼上後開始聊</b></p><div class="row"><a class="btn wh" href="https://gemini.google.com/app" target="_blank" rel="noopener">開啟 Gemini</a><a class="btn wh" href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT</a></div><p class="note" style="margin-top:10px">不要輸入姓名、學校、電話或照片裡的人臉。</p></div></div></div></section>
+<section class="band"><div class="in"><h2>三、把產品帶回來（10 分鐘）</h2><label for="card">把 AI 最後整理的產品卡貼在這裡</label><textarea id="card" placeholder="【產品名稱】……【解決的問題】……"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="fill">填入下面的欄位</button><span class="note">會取代欄位裡原本的內容。也可以不貼，直接自己寫。</span></div>
+<div class="two"><div>${ta('title','產品名稱','',1)}${ta('sol','解決的問題','誰需要什麼，因為什麼')}${ta('use','怎麼使用','先……，再……')}</div><div>${ta('mat','外形與材料','形狀像……，用……做成')}${ta('dt','用到哪一種設計思考？','例：通用設計，因為……')}</div></div>
+${ta('judge','我採用了 AI 的哪個建議？改掉或拒絕了哪個？為什麼？','我採用……，因為……；我沒有用……，因為……')}</div></section>
+<section class="band alt"><div class="in"><h2>四、用 AI 生成產品圖（5 分鐘）</h2><div class="two"><div><p><b>1. 複製畫圖提示詞</b>，貼到剛才的 AI 對話。先在紙上畫草圖、拍照一起附上，會更像你想的樣子。</p><pre id="ps">${esc(sketch())}</pre><button data-copy="ps">複製畫圖提示詞</button></div><div><p><b>2. 把圖存下來，放到這裡</b>（草圖或 AI 圖，至少一張）</p>${photos('m6',2)}<p>跟你想的不一樣？告訴 AI 要改哪裡，例如：「把手再大一點，材質改成回收布料」。</p></div></div>
+<div class="ck" style="margin-top:20px"><h3>自我檢核</h3>${by('s3').chk.map((c,i)=>`<label><input type="checkbox" data-ck="s3" data-i="${i}" ${(S.ck.s3||[])[i]?'checked':''}><span>${c}</span></label>`).join('')}</div></div></section>`
+};
+
+/* ---------- 頁面 ---------- */
+let cur='home';
+const VIEWS=['home',...M.map(m=>m.id),'portfolio'];
+function nav(){$('nav').innerHTML=`<a href="#home" ${cur==='home'?'aria-current="page"':''}>首頁</a>`+M.map(m=>`<a href="#${m.id}" class="${done(m)?'d':''}" ${cur===m.id?'aria-current="page"':''}>${m.n}</a>`).join('')+`<a href="#portfolio" ${cur==='portfolio'?'aria-current="page"':''}>學習歷程</a><span id="who">${U?esc(U.seat):'訪客（不儲存）'}</span><button id="whoB">${U?'登出':'登入'}</button>`;}
+const nTodo=m=>{const t=todo(m);return t.length?`還差：${t.join('、')}。`:'這一關完成了，內容會自動帶入學習歷程。'};
+let mode='o';const row=m=>`<a class="mi" href="#${m.id}">${ic(m.ic,92)}<span><b>${m.t}</b><span class="note">${m.n}｜課本 ${m.p} 頁｜約 ${m.time} 分鐘${done(m)?'｜<b style="display:inline;font-size:14px;color:var(--ok)">已完成</b>':''}</span></span></a>`;
+function home(){const n=M.filter(done).length,nx=M.find(m=>!done(m));return `<header class="band hero"><div class="in"><div><h1>改造生活：<br>設計的思考與創意</h1><p class="lead">設計不只是把東西變漂亮，而是替人解決問題。先學會設計師怎麼想，再和 AI 對話，設計出一件你自己的產品。</p><div class="row">${nx?`<a class="btn pri" href="#${nx.id}">${n||nx.id!=='s1'?'繼續':'開始'}${nx.n}</a>`:'<a class="btn pri" href="#portfolio">整理學習歷程</a>'}<b>已完成 ${n} / 3 關</b></div><p style="margin-top:16px;font-size:15px">請準備《高中美術（上）》課本第五課。兩節課完成。</p></div>
+<div><div class="modes" role="group" aria-label="設計思考">${Object.keys(CH).map(k=>`<button data-mode="${k}" aria-pressed="${mode===k}">${k==='x'?'UX':CH[k][0]}</button>`).join('')}</div><svg id="chair" viewBox="0 30 540 350" role="img" aria-label="會隨設計思考改變的椅子">${chairSvg(mode)}</svg><p id="chairT" aria-live="polite">${CH[mode][1]}</p></div></div></header>
+<section class="band"><div class="in two">${[['第一節：認識設計',M.slice(0,2).map(row).join('')],['第二節：設計產品',row(M[2])+`<a class="mi" href="#portfolio">${ic('m1',92)}<span><b>整理學習歷程</b><span class="note">約 10 分鐘</span></span></a>`]].map(c=>`<div><h2>${c[0]}</h2><div class="list">${c[1]}</div></div>`).join('')}</div></section>
+<section class="band blue"><div class="in two"><div><h2>怎麼學？</h2><p>每一關先看課本，再玩小互動，最後寫下自己的想法。小互動可以一直試到對；開放題沒有標準答案，請寫自己看到的、想到的。</p></div><div><h2>資料存在哪裡？</h2><p>登入後，回答和照片加密存在這台裝置的瀏覽器。換裝置、清除瀏覽紀錄或忘記密碼都會看不到，所以完成後請盡快產生學習歷程並交給老師。</p></div></div></section>`}
+function mission(m){const i=M.indexOf(m);return `<header class="band hero head"><div class="in"><div><h1>${m.t}</h1><p class="lead" style="margin:0">${m.goal}</p></div>${ic(m.ic,170)}</div></header>
+${m.pts?`<section class="band"><div class="in"><h2>先讀課本</h2><span class="bk">課本 ${m.p} 頁</span><span class="note">約 ${m.time} 分鐘</span><ul class="pts" style="margin-top:8px">${m.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div></section>`:''}
+${m.ord?`<section class="band alt"><div class="in" id="ordB">${orderHtml(m)}</div></section>`:''}${m.sort?`<section class="band alt"><div class="in" id="sortB">${sortHtml(m)}</div></section>`:''}${X[m.id]()}
+<section class="band alt" style="padding-block:26px"><div class="in"><p class="fb" id="todo" style="margin-top:0" aria-live="polite">${nTodo(m)}</p><div class="row" style="justify-content:space-between"><a class="btn" href="#${i?M[i-1].id:'home'}">${i?'上一關':'回首頁'}</a><a class="btn pri" href="#${i<M.length-1?M[i+1].id:'portfolio'}">${i<M.length-1?'下一關：'+M[i+1].t:'整理學習歷程'}</a></div></div></section>`}
+
+/* ---------- 學習歷程 ---------- */
+const svgUri=(k)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 120 90">${IC[k]}</svg>`);
+function demoState(){const d=blank();Object.assign(d.p,{pName:'王小設（示範）',pClass:'一年○班 00 號',pTeacher:'○○○ 老師',pTime:'○○ 學年度第 ○ 學期，共 2 節',pSum:'這個單元讓我認識到，設計是從人的需求出發來解決問題。我學了設計思考的五個步驟和四種設計思考，並從同學提書上樓的困擾出發，和 AI 討論五輪，設計出可以分攤重量的「上樓書背帶」。',pRef:'以前我覺得設計就是把東西畫漂亮。這次我先花時間觀察同學，才發現他們不是討厭書包，而是討厭手被袋子勒痛。\n和 AI 對話時，它給的點子很多，可是有些根本不能用在樓梯上。最後要用哪一個，還是得靠我自己觀察和判斷。\n下次我想做出真的模型請同學試背，看看和 AI 說的一不一樣。',pEv:'照片 1 為產品設計圖。產品發想使用 AI 對話協助，決定與修改由我完成。示範圖片以插圖代替，請放自己的作品。'});
+ d.a={why1:'我選加寬的紙盤套，測試 8 分鐘手只有一點髒，又比杯裝少用塑膠。但拿久了還是會滿出來，我想在紙盤加一圈摺起來的邊。',obj:'學校的飲水機',m3w:'最強的是使用者經驗，按鈕有顏色分冷熱，不用說明就會用。最弱的是通用，出水口太高，坐輪椅的同學很難接水。我想在旁邊加一個較低的出水口。',who:'每天搬講義上樓的小老師',pain:'他一次要拿兩袋講義，走到三樓就要停下來甩手，說手指被袋子勒得很痛。',title:'上樓書背帶',sol:'小老師需要不勒手地把講義帶上三樓，因為他每天要來回搬兩次。',use:'把背帶掛在肩上，兩端的扣環各夾住一個袋子，重量就會移到肩膀。',mat:'6 公分寬的背帶，用舊書包的帶子改成，肩膀處有止滑布。',dt:'使用者經驗設計，因為是照著搬講義的動作設計的；用舊背帶也符合綠色設計。',judge:'我採用 AI 扮演使用者時說的「帶子會滑下來」，所以加了止滑布。我拒絕它建議的電動輪子，因為樓梯不能用，也太貴。'};
+ d.sl={0:2,1:3,2:3,3:5};d.ph={m6:[svgUri('strap')]};return d}
+function blocks(D){const p=D.p,a=k=>(D.a[k]||'').trim(),no='<span class="sm">（尚未填寫）</span>',o=[];
+ const para=(t,pre='')=>{t=(t||'').trim();if(!t){o.push(`<p>${pre}${no}</p>`);return}t.split(/\n+/).forEach((l,i)=>{const s=l.match(/[^。！？]{0,160}[。！？]?/g).filter(Boolean);let b='',f=1;const put=()=>{if(b){o.push(`<p>${i===0&&f?pre:''}${esc(b)}</p>`);b='';f=0}};s.forEach(x=>{if((b+x).length>200)put();b+=x});put()})};
+ const imgs=(k,w)=>{const s=(D.ph[k]||[]).filter(Boolean);for(let i=0;i<s.length;i+=2)o.push(`<div class="im">${s.slice(i,i+2).map(x=>`<img src="${x}" style="max-width:${w||330}px">`).join('')}</div>`)};
+ o.push(`<div class="ttl">${esc(p.pUnit||'改造生活：設計的思考與創意')}</div>`);
+ o.push(`<h4>一、基本資料</h4><table>${[['科目名稱','美術'],['單元名稱',p.pUnit],['課程時間',p.pTime],['指導教師',p.pTeacher],['學生姓名',`${p.pName||''}　${p.pClass||''}`]].map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>`);
+ o.push('<h4>二、成果概述</h4>');para(p.pSum);
+ const h=(t,first)=>o.push((first?'<h4>三、學習內容</h4>':'')+`<h5>${t}</h5>`);
+ h('01　設計思考：冰淇淋包裝測試',1);para(a('why1'));
+ o.push(`<h5>02　物品體檢：${esc(a('obj')||'（未填）')}</h5><p class="sm">評分（滿分 5）：${AX.map((x,i)=>`${x} ${D.sl[i]??3}`).join('、')}</p>`);para(a('m3w'));
+ h(`03　我的設計產品：${esc(a('title')||'（未命名）')}`);imgs('m6');[['為誰設計','who'],['觀察到的困擾','pain'],['解決的問題','sol'],['怎麼使用','use'],['外形與材料','mat'],['設計思考','dt'],['我對 AI 建議的判斷','judge']].forEach(x=>para(a(x[1]),`<b>${x[0]}：</b>`));
+ o.push('<div class="key"><b>學習重點</b><br>・設計是有目的的行為，為了解決人的問題與需求。<br>・設計思考五步驟：同理、定義、發想、實作、測試，並反覆修正。<br>・從通用、綠色、情感、使用者經驗四個角度評估設計。<br>・和 AI 對話能得到更多點子，但要自己判斷和決定。</div>');
+ o.push('<h4>四、心得與省思</h4>');para(p.pRef);
+ o.push('<h4>五、佐證資料說明</h4>');o.push(`<p>本檔案收錄產品圖 ${(D.ph.m6||[]).filter(Boolean).length} 張。</p>`);para(p.pEv);return o}
+function draw(){const box=$('a4s');if(!box)return;const D=demo?demoState():S,p=D.p;box.style.transform='';box.innerHTML='';let pg,body,n=0;
+ const add=()=>{n++;pg=document.createElement('div');pg.className='a4';pg.innerHTML=`<div class="hd"><span>國立屏北高級中學｜美術課程學習成果</span><span>設計的思考與創意</span></div><div class="bd"></div><div class="ft"><span>${esc(p.pName)}　${esc(p.pClass)}</span><span>第 ${n} 頁</span></div>${demo&&n===1?'<div class="demo">示範</div>':''}`;box.append(pg);body=pg.querySelector('.bd')};
+ add();const max=930;let prev=null;
+ blocks(D).forEach(b=>{const t=document.createElement('div');t.style.display='flow-root';t.innerHTML=b;const im=[...t.querySelectorAll('img')];im.forEach(x=>{x.style.height='250px';x.style.width='auto';x.style.objectFit='contain'});body.append(t);
+  im.forEach(x=>{if(x.naturalWidth)fitI(x)});
+  if(body.offsetHeight>max&&body.children.length>1){const hd=prev&&/^<h[45]/.test(prev.b)&&!/<table/.test(prev.b)&&body.children.length>2?prev.t:null;add();if(hd)body.append(hd);body.append(t)}prev={b,t}});
+ fit()}
+function fitI(x){const mw=parseFloat(x.style.maxWidth)||330,s=Math.min(mw/x.naturalWidth,250/x.naturalHeight);x.style.width=Math.round(x.naturalWidth*s)+'px';x.style.height=Math.round(x.naturalHeight*s)+'px'}
+function fit(){const w=document.querySelector('.wrap4'),a=$('a4s');if(!w||!a)return;const k=Math.min(1,(w.clientWidth-24)/794);a.style.cssText=`width:794px;transform-origin:0 0;transform:scale(${k})`;w.style.height=a.offsetHeight*k+24+'px'}
+async function redraw(){draw();const im=[...document.querySelectorAll('#a4s img')];await Promise.all(im.map(x=>x.decode().catch(()=>{})));im.forEach(x=>x.naturalWidth&&fitI(x));fit()}
+const roW=new ResizeObserver(fit);
+const PF=[['pName','學生姓名'],['pClass','班級座號'],['pTeacher','指導教師'],['pTime','課程時間','例：115 學年度第 1 學期，共 2 節'],['pUnit','單元名稱']];
+function portfolio(){const miss=M.filter(m=>!done(m));return `<header class="band hero head"><div class="in"><div><h1>整理我的學習歷程</h1><p class="lead" style="margin:0">三關的回答和產品圖已經放進右邊的 A4 頁面，補上基本資料、概述與省思就完成了。</p></div>${ic('m1',170)}</div></header>
+<section class="band"><div class="in two"><div>${miss.length?`<p class="fb" style="margin-top:0">還沒完成：${miss.map(m=>`<a href="#${m.id}" style="color:#111318;font-weight:700">${m.n}</a>`).join('、')}</p>`:''}<h2>補上這些內容</h2>${PF.map(f=>`<label for="${f[0]}">${f[1]}</label><input id="${f[0]}" data-p="${f[0]}" value="${esc(S.p[f[0]])}" placeholder="${f[2]||''}">`).join('')}
+<label for="pSum">成果概述（100–150 字）</label><textarea id="pSum" data-p="pSum" placeholder="這個單元我學到……，我完成了……">${esc(S.p.pSum)}</textarea>
+<label for="pRef">心得與省思</label><textarea id="pRef" data-p="pRef" style="min-height:170px" placeholder="1. 我對設計的想法，上課前是……，現在是……&#10;2. 最困難的是……，我用……解決&#10;3. 如果再做一次，我會……">${esc(S.p.pRef)}</textarea>
+<label for="pEv">佐證資料說明</label><textarea id="pEv" data-p="pEv" placeholder="照片 1 是……。產品發想用了哪個 AI？哪些是自己決定的？">${esc(S.p.pEv)}</textarea>
+<h2 style="margin-top:28px">輸出與繳交</h2><div class="row"><button class="pri" id="mk">產生 A4 頁面圖片</button><button id="pdf" hidden>下載 PDF</button><button id="txt">複製文字版</button></div><p id="outM" aria-live="polite"></p><p>產生後，按「下載 PDF」；如果沒有這個按鈕，就在圖片上長按（手機）或按右鍵（電腦）儲存。再把檔案交到老師指定的地方。網站不會自動幫你繳交。</p><div id="out"></div>
+<p style="margin-top:24px"><button id="wipe">刪除我在這台裝置上的資料</button></p></div>
+<div><div class="bs row" style="margin-bottom:10px"><button data-demo="0" aria-pressed="${!demo}">我的成果</button><button data-demo="1" aria-pressed="${demo}">看完整示範</button></div><p class="note">示範是虛構的學生作業，請看它怎麼寫得具體，不要照抄。</p><div class="wrap4"><div id="a4s"></div></div></div></div></section>`}
+const load=src=>new Promise((y,n)=>{if(document.querySelector(`script[src="${src}"]`))return y();const s=document.createElement('script');s.src=src;s.onload=y;s.onerror=()=>{s.remove();n(Error('load'))};document.head.append(s)});
+let pages=[],dl=null;
+const canPdf=()=>!window.claude||dl;
+(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){}if($('pdf')&&pages.length&&canPdf())$('pdf').hidden=false})();
+async function make(){if(demo){demo=false;view();toast('已切回你的成果，請再按一次');return}if(!S.p.pName.trim()){toast('請先填學生姓名');$('pName').focus();return}
+ $('mk').disabled=true;$('outM').textContent='產生中，請稍候……';$('out').innerHTML='';pages=[];
+ try{await load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await document.fonts.ready;await redraw();const a=$('a4s');a.style.transform='none';
+  for(const x of a.querySelectorAll('.a4')){const c=await html2canvas(x,{scale:2,backgroundColor:'#ffffff'});pages.push(c.toDataURL('image/jpeg',.9))}
+  $('out').innerHTML=pages.map((s,i)=>`<p class="note" style="margin:0">第 ${i+1} 頁，共 ${pages.length} 頁</p><img src="${s}" alt="學習歷程第 ${i+1} 頁">`).join('');$('outM').textContent=`完成，共 ${pages.length} 頁。`;$('pdf').hidden=!canPdf()}
+ catch(e){$('outM').textContent='產生失敗，可能是網路擋住了需要的程式。請換個網路再試，或先用「複製文字版」。'}
+ fit();if($('mk'))$('mk').disabled=false}
+async function pdf(){try{await load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');const d=new jspdf.jsPDF({unit:'mm',format:'a4'});pages.forEach((s,i)=>{if(i)d.addPage();d.addImage(s,'JPEG',0,0,210,297)});const fn=`設計單元學習歷程_${S.p.pName.trim()||'學生'}.pdf`,b=d.output('blob');
+ if(dl)await dl.save({filename:fn,data:b});else{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}toast('PDF 已準備好')}catch(e){toast('這裡無法下載 PDF，請改存頁面圖片')}}
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){toast('無法自動複製，請長按文字選取')}}
+function plain(){const d=document.createElement('div');return ['國立屏北高級中學｜美術課程學習成果',...blocks(S).map(b=>{d.innerHTML=b.replace(/<br>|<\/tr>|<\/h[45]>/g,'\n').replace(/<\/th>/g,'：');return d.textContent.trim()})].filter(Boolean).join('\n')}
+function shrink(f,max){return new Promise((y,n)=>{const u=URL.createObjectURL(f),im=new Image();im.onerror=()=>{URL.revokeObjectURL(u);n()};im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,im.width*k|0);c.height=Math.max(1,im.height*k|0);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);y(c.toDataURL('image/jpeg',.78))};im.src=u})}
+
+/* ---------- 路由與事件 ---------- */
+function view(){const y=scrollY,m=by(cur);$('main').innerHTML=cur==='home'?home():cur==='portfolio'?portfolio():mission(m);nav();if(cur==='portfolio'){roW.disconnect();roW.observe(document.querySelector('.wrap4'));redraw()}scrollTo(0,y)}
+function go(){const h=location.hash.slice(1);cur=VIEWS.includes(h)?h:'home';if(cur!=='portfolio')demo=false;pages=[];view();scrollTo(0,0);const c=$('nav').querySelector('[aria-current]');if(c)$('nav').scrollLeft=c.offsetLeft-60}
+addEventListener('hashchange',go);
+const tick=()=>{save();const m=by(cur);if(m&&$('todo')){const t=nTodo(m);if($('todo').textContent!==t){$('todo').textContent=t;nav()}}};
+const press=(b)=>b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+let rT;const main=$('main');
+main.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(d.a){S.a[d.a]=t.value;if($('pc'))$('pc').textContent=coach();if($('ps'))$('ps').textContent=sketch();tick()}
+ else if(d.p){S.p[d.p]=t.value;save();pages=[];if($('pdf'))$('pdf').hidden=true;clearTimeout(rT);rT=setTimeout(()=>{if(!demo)redraw()},350)}
+ else if(d.sl){S.sl[d.sl]=+t.value;$('so'+d.sl).textContent=t.value;$('radar').innerHTML=radar();tick()}
+ else if(t.id==='heat'){S.o.heat=+t.value;$('melt').innerHTML=melt();save()}
+});
+main.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
+ if(d.ck){(S.ck[d.ck]??=[])[+d.i]=t.checked;tick()}
+ if(d.up){const f=t.files[0];if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)){toast('只能放 JPG、PNG 或 WebP 照片');t.value='';return}if(f.size>20e6){toast('照片超過 20MB，請換一張');t.value='';return}
+  try{const o=S,s=await shrink(f,1100);if(o!==S)return;(S.ph[d.up]??=[])[+d.i]=s;view();tick();toast('照片已放入')}catch(x){toast('這張照片讀不到，請換一張')}}});
+main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,m=by(cur);
+ if(d.mode){mode=d.mode;press(b);$('chair').innerHTML=chairSvg(mode);$('chairT').textContent=CH[mode][1]}
+ else if(b.closest('[data-ord]')){const k=m.id+'o',n=S.q[k]||0;if(+d.i===n){S.q[k]=n+1;$('ordB').innerHTML=orderHtml(m);tick()}else $('oMsg').textContent=n?'還不是它，想想前一步之後會發生什麼。':'還不是它，哪一個應該最先發生？'}
+ else if(d.redo){S.q[d.redo]=0;$('ordB').innerHTML=orderHtml(m);tick()}
+ else if(b.closest('[data-sort]')){const w=b.closest('[data-sort]'),q=S.q[m.id+'s']??={};q[w.dataset.i]=+d.v;const i=[...document.querySelectorAll('#sortB [data-sort]')].indexOf(w);$('sortB').innerHTML=sortHtml(m);const nw=document.querySelectorAll('#sortB [data-sort]')[i];(nw.querySelector(`button[data-v="${d.v}"]:not(:disabled)`)||document.querySelectorAll('#sortB [data-sort]')[i+1]?.querySelector('button:not(:disabled)'))?.focus({preventScroll:true});tick()}
+ else if(d.pick){S.a[d.pick]=d.v;press(b);tick()}
+ else if(d.pk){S.o.pack=+d.pk;press(b);$('melt').innerHTML=melt();$('pkT').textContent=PK[+d.pk][2];save()}
+ else if(b.id==='idea'){const n=IDEAS.filter(x=>x!==$('ideaT').textContent);$('ideaT').textContent=n[Math.random()*n.length|0]}
+ else if(b.id==='fill'){const o=parseCard($('card').value),k=Object.keys(o);if(!k.length){toast('找不到產品卡格式，請確認有貼到【產品名稱】這些標題');return}k.forEach(x=>{S.a[x]=o[x];$('f_'+x).value=o[x]});$('ps').textContent=sketch();tick();toast(`已填入 ${k.length} 欄，請讀一遍，改成自己的話`)}
+ else if(d.del){S.ph[d.del][+d.i]=null;view();tick()}
+ else if(d.copy)copy($(d.copy).textContent,'已複製，貼到 AI 工具就可以用')
+ else if(d.demo){demo=d.demo==='1';press(b);redraw()}
+ else if(b.id==='mk')make();else if(b.id==='pdf')pdf();else if(b.id==='txt')copy(plain(),'已複製文字版');
+ else if(b.id==='wipe'){if(!U){toast('訪客模式沒有儲存任何資料');return}if(!d.c){d.c=1;b.textContent='確定刪除？再按一次';setTimeout(()=>{delete d.c;b.textContent='刪除我在這台裝置上的資料'},4000);return}
+  clearTimeout(svT);const id=U.id;U=null;chain.then(()=>{const all=users();delete all[id];try{localStorage.setItem(UK,JSON.stringify(all))}catch(e){}logout()})}});
+/* 登入 */
+let isNew=false;const inert=v=>{for(const x of [$('nav'),$('main'),document.querySelector('footer')])x.inert=v;document.body.style.overflow=v?'hidden':''};
+const reset=()=>{isNew=false;$('gPin2w').hidden=true;$('gGo').textContent='登入';$('gMsg').textContent=''};
+function logout(){U=null;S=blank();demo=false;$('gForm').reset();reset();$('gate').hidden=false;inert(true);if(location.hash&&location.hash!=='#home')location.hash='home';else go();$('gSeat').focus()}
+function enter(){$('gForm').reset();reset();$('gate').hidden=true;inert(false);go()}
+$('nav').addEventListener('click',async e=>{if(e.target.id==='whoB'){await flush();logout()}});
+$('gSeat').addEventListener('input',reset);$('gGuest').addEventListener('click',()=>{S=blank();U=null;enter()});
+$('gForm').addEventListener('submit',async e=>{e.preventDefault();const seat=$('gSeat').value.trim(),pin=$('gPin').value,say=t=>$('gMsg').textContent=t;
+ if(!/^\S.{1,19}$/.test(seat))return say('請輸入班級座號，例如 10105');if(!/^\d{4,6}$/.test(pin))return say('密碼請用 4–6 位數字');if(!self.crypto?.subtle)return say('這個瀏覽器不支援加密儲存，請改用 Chrome 或 Safari');
+ $('gGo').disabled=true;
+ try{const id=await idOf(seat),r=users()[id];
+  if(r){const key=await derive(pin,unb(r.salt));let d;try{d=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(r.iv)},key,unb(r.ct))))}catch(x){say('密碼不對，請再試一次');return}const n=blank();S={...n,...d,p:{...n.p,...d.p},o:{...n.o,...d.o}};U={id,key,salt:r.salt,seat}}
+  else{if(!isNew){isNew=true;$('gPin2w').hidden=false;$('gGo').textContent='建立我的紀錄';say('這台裝置還沒有你的紀錄。請再輸入一次密碼。');$('gPin2').focus();return}if($('gPin2').value!==pin)return say('兩次密碼不一樣');const salt=crypto.getRandomValues(new Uint8Array(16));S=blank();S.p.pClass=seat;U={id,key:await derive(pin,salt),salt:b64(salt),seat};await flush()}
+  enter();toast('歡迎，'+seat)}catch(x){say('登入失敗，請重新整理再試')}finally{$('gGo').disabled=false}});
+/* 發布新版時，保留訪客正在寫的內容（不含照片） */
+window.claude?.hot?.snapshot(()=>U?{}:{g:$('gate').hidden,s:{...S,ph:{}}});
+const boot=d=>{inert(true);if(d?.g){S={...blank(),...d.s};enter()}else go()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot({});
+}
+</script>
+</body>
+</html>
