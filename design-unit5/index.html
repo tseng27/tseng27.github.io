@@ -62,6 +62,10 @@ nav button{background:none;color:#fff;border:1.5px solid #fff;min-height:38px;pa
 .alt{background:var(--soft)}
 .talk{margin:0 0 16px;padding-left:1.3em;font-size:18px}.talk li{margin-bottom:8px}.talk b{color:var(--yel)}
 .blue pre{max-height:260px;border:1.5px solid #8fa3ff}.blue a.wh{background:#fff;color:#111318;border-color:#fff}
+.got{background:var(--yel);color:#111318;border-radius:8px;padding:12px 16px;margin-bottom:20px;display:grid;gap:2px;overflow-wrap:anywhere}
+.rail{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.rail button{width:100%;height:100%;gap:8px;line-height:1.3}.rail li.y button{background:var(--blue);border-color:var(--blue);color:#fff}.rail li.y b{color:var(--yel)}
+@media(max-width:600px){.rail{gap:5px}.rail button{flex-direction:column;gap:2px;padding:8px 2px;font-size:14px}}
+mark{background:var(--yel);color:#111318;padding:1px 4px;border-radius:3px}
 summary{cursor:pointer;font-weight:700;padding:10px 0}
 .sort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
 .it{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -250,9 +254,20 @@ const coach=()=>`你是高中美術課的設計夥伴，要用對話陪我想出
 const sketch=()=>`請畫一張產品設計示意圖。如果我有附上草圖，請保留草圖的外形和比例。
 產品名稱：${A('title')||'（還沒填）'}
 使用的人：${A('who')||'（還沒填）'}
+解決的問題：${A('sol')||A('pain')||'（還沒填）'}
 怎麼使用：${A('use')||'（還沒填）'}
 外形與材料：${A('mat')||'（還沒填）'}
+設計思考：${A('dt')||'（還沒填）'}
 要求：單一產品、乾淨背景、柔和光線，看得清楚材質和使用方式；不要出現品牌商標、文字或真實人物的臉。`;
+const hl=(t,L)=>L.reduce((h,[l,k])=>{const v=esc(A(k));return v.trim()?h.replace(l+v,()=>l+'<mark>'+v+'</mark>'):h},esc(t));
+const coachH=()=>hl(coach(),[['我想幫助的人：','who'],['他遇到的困擾：','pain']]);
+const sketchH=()=>hl(sketch(),[['產品名稱：','title'],['使用的人：','who'],['解決的問題：','sol'],['怎麼使用：','use'],['外形與材料：','mat'],['設計思考：','dt']]);
+const strip=(on,off,L)=>{const ok=L.every(x=>len(x[1]));return `<b>${ok?on:off}</b>`+L.map(([l,k])=>`<span>${l}：${len(k)?nl(A(k).trim()):'（還沒填）'}</span>`).join('')};
+const GOT={got:()=>strip('第一項已帶入下面的提示詞','第一項還沒填完，填好會自動帶入這裡',[['想幫助誰','who'],['遇到的困擾','pain']]),
+got3:()=>strip('延續第一項：你的產品要解決這件事','延續第一項（還沒填完）',[['想幫助誰','who'],['遇到的困擾','pain']]),
+got4:()=>strip('第三項的產品已帶入下面的畫圖提示詞','第三項還沒填完，填好會自動帶入這裡',[['產品名稱','title'],['怎麼使用','use'],['外形與材料','mat']])};
+const PJ=[['p1','找困擾',()=>len('who')>=2&&len('pain')>=10],['p2','和 AI 對話',()=>S.o.cp||len('title')>0],['p3','完成產品',()=>need.s3.slice(2).every(([k,,n=1])=>len(k)>=n)],['p4','生成產品圖',()=>(S.ph.m6||[]).some(Boolean)]];
+const rail=()=>PJ.map((x,i)=>`<li class="${x[2]()?'y':''}"><button data-to="${x[0]}"><b>${x[2]()?'✓':i+1}</b>${x[1]}</button></li>`).join('');
 const CARD=[['產品名稱','title'],['解決的問題','sol'],['怎麼使用','use'],['外形與材料','mat'],['設計思考','dt']];
 function parseCard(t){const o={},p=t.replace(/[*#`]/g,'').split(/【\s*([^】]+?)\s*】/);for(let i=1;i<p.length;i+=2){const c=CARD.find(x=>p[i]===x[0]),v=p[i+1].replace(/^[\s:：\-・]+|[\s\-・]+$/g,'');if(c&&v)o[c[1]]=v}return o}
 
@@ -260,12 +275,12 @@ function parseCard(t){const o={},p=t.replace(/[*#`]/g,'').split(/【\s*([^】]+?
 const X={
 s1:()=>`<section class="band"><div class="in two"><div id="melt">${melt()}</div><div><h2>測試：哪一款包裝最不髒手？</h2><p>換包裝、拉時間，觀察結果。這是示意模型，數字不是真實實驗。</p><div class="bs row" id="pk">${PK.map((p,i)=>`<button data-pk="${i}" aria-pressed="${S.o.pack===i}">${p[0]}</button>`).join('')}</div><label for="heat">放在太陽下幾分鐘</label><input type="range" id="heat" min="0" max="10" value="${S.o.heat}"><p class="fb" id="pkT">${PK[S.o.pack][2]}</p>${ta('why1','如果你是設計師，會選哪一款？還要改進什麼？','我選……，因為測試時……；但它還有……的問題，我想改成……')}</div></div></section>`,
 s2:()=>`<section class="band"><div class="in"><h2>物品體檢：它的設計好在哪裡？</h2><p>拿起身邊的一件物品（水壺、剪刀、書包都可以），實際用用看，再打分數。</p><div class="two"><div>${ta('obj','我體檢的物品','例：學校的飲水機',1)}${AX.map((a,i)=>`<label for="sl${i}">${['通用：每個人都能輕鬆用','綠色：材料環保、耐用、好回收','情感：看了、用了心情好','UX：操作順手，會想一直用'][i]}　<output id="so${i}">${slv(i)}</output> 分</label><input type="range" id="sl${i}" data-sl="${i}" min="1" max="5" value="${slv(i)}">`).join('')}</div><div><div id="radar">${radar()}</div></div></div>${ta('m3w','它最強和最弱的地方是什麼？你會怎麼改？','最強的是……，因為我使用時……；最弱的是……，我想改成……')}</div></section>`,
-s3:()=>`<section class="band"><div class="in"><h2>一、先找一個真實的困擾（5 分鐘）</h2><p>想一個你認識的人，他在生活裡有什麼不方便？</p><div class="two"><div>${ta('who','我想幫助誰？（不用寫真實姓名）','例：每天搬講義的小老師',1)}${ta('pain','他遇到什麼困擾？','他在……的時候，總是……')}</div><div><h3>想不到？抽一個來聯想</h3><p class="fb" id="ideaT" aria-live="polite">雨天走進教室，雨傘不知道放哪裡，地板濕成一片</p><button id="idea">再抽一個</button></div></div></div></section>
-<section class="band blue"><div class="in"><h2>二、和 AI 對話，想出產品（20 分鐘）</h2><div class="two"><div><ol class="talk"><li><b>同理</b>　AI 問你使用的人和情境</li><li><b>定義</b>　確認「誰需要什麼，因為什麼」</li><li><b>發想</b>　AI 給三個方向，你來選或混合</li><li><b>實作</b>　決定外形、材料和用法</li><li><b>測試</b>　AI 扮演使用者挑毛病，你來改</li></ol><p>AI 一次問一題，你用自己的話回答。覺得它的建議不好，就直接說「我不喜歡，因為……」。</p></div><div><p><b>1. 複製提示詞</b>（已經帶入你上面寫的內容）</p><pre id="pc">${esc(coach())}</pre><div class="row"><button data-copy="pc">複製對話提示詞</button></div><p style="margin-top:16px"><b>2. 打開 AI，貼上後開始聊</b></p><div class="row"><a class="btn wh" href="https://gemini.google.com/app" target="_blank" rel="noopener">開啟 Gemini</a><a class="btn wh" href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT</a></div><p class="note" style="margin-top:10px">不要輸入姓名、學校、電話或照片裡的人臉。</p></div></div></div></section>
-<section class="band"><div class="in"><h2>三、把產品帶回來（10 分鐘）</h2><label for="card">把 AI 最後整理的產品卡貼在這裡</label><textarea id="card" placeholder="【產品名稱】……【解決的問題】……"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="fill">填入下面的欄位</button><span class="note">會取代欄位裡原本的內容。也可以不貼，直接自己寫。</span></div>
+s3:()=>`<section class="band" id="p1"><div class="in"><p style="font-size:18px">這一關是<b>一個連續的專題</b>：前一項寫的內容，會自動接到下一項。</p><ol class="rail" id="rail">${rail()}</ol><h2>一、先找一個真實的困擾（5 分鐘）</h2><p>想一個你認識的人，他在生活裡有什麼不方便？</p><div class="two"><div>${ta('who','我想幫助誰？（不用寫真實姓名）','例：每天搬講義的小老師',1)}${ta('pain','他遇到什麼困擾？','他在……的時候，總是……')}</div><div><h3>想不到？抽一個來聯想</h3><p class="fb" id="ideaT" aria-live="polite">雨天走進教室，雨傘不知道放哪裡，地板濕成一片</p><div class="row"><button class="pri" id="useI">用這個題目</button><button id="idea">再抽一個</button></div></div></div></div></section>
+<section class="band blue" id="p2"><div class="in"><h2>二、和 AI 對話，想出產品（20 分鐘）</h2><div class="got" id="got" aria-live="polite">${GOT.got()}</div><div class="two"><div><ol class="talk"><li><b>同理</b>　AI 問你使用的人和情境</li><li><b>定義</b>　確認「誰需要什麼，因為什麼」</li><li><b>發想</b>　AI 給三個方向，你來選或混合</li><li><b>實作</b>　決定外形、材料和用法</li><li><b>測試</b>　AI 扮演使用者挑毛病，你來改</li></ol><p>AI 一次問一題，你用自己的話回答。覺得它的建議不好，就直接說「我不喜歡，因為……」。</p></div><div><p><b>1. 複製提示詞</b>（黃色是你在第一項寫的）</p><pre id="pc">${coachH()}</pre><div class="row"><button data-copy="pc">複製對話提示詞</button></div><p style="margin-top:16px"><b>2. 打開 AI，貼上後開始聊</b></p><div class="row"><a class="btn wh" href="https://gemini.google.com/app" target="_blank" rel="noopener">開啟 Gemini</a><a class="btn wh" href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT</a></div><p class="note" style="margin-top:10px">不要輸入姓名、學校、電話或照片裡的人臉。</p></div></div></div></section>
+<section class="band" id="p3"><div class="in"><h2>三、完成你的產品（10 分鐘）</h2><div class="got" id="got3">${GOT.got3()}</div><label for="card">把 AI 最後整理的產品卡貼在這裡</label><textarea id="card" placeholder="【產品名稱】……【解決的問題】……"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="fill">填入下面的欄位</button><span class="note">會取代欄位裡原本的內容。也可以不貼，直接自己寫。</span></div>
 <div class="two"><div>${ta('title','產品名稱','',1)}${ta('sol','解決的問題','誰需要什麼，因為什麼')}${ta('use','怎麼使用','先……，再……')}</div><div>${ta('mat','外形與材料','形狀像……，用……做成')}${ta('dt','用到哪一種設計思考？','例：通用設計，因為……')}</div></div>
 ${ta('judge','我採用了 AI 的哪個建議？改掉或拒絕了哪個？為什麼？','我採用……，因為……；我沒有用……，因為……')}</div></section>
-<section class="band alt"><div class="in"><h2>四、用 AI 生成產品圖（5 分鐘）</h2><div class="two"><div><p><b>1. 複製畫圖提示詞</b>，貼到剛才的 AI 對話。先在紙上畫草圖、拍照一起附上，會更像你想的樣子。</p><pre id="ps">${esc(sketch())}</pre><button data-copy="ps">複製畫圖提示詞</button></div><div><p><b>2. 把圖存下來，放到這裡</b>（草圖或 AI 圖，至少一張）</p>${photos('m6',2)}<p>跟你想的不一樣？告訴 AI 要改哪裡，例如：「把手再大一點，材質改成回收布料」。</p></div></div>
+<section class="band alt" id="p4"><div class="in"><h2>四、用 AI 生成產品圖（5 分鐘）</h2><div class="got" id="got4">${GOT.got4()}</div><div class="two"><div><p><b>1. 複製畫圖提示詞</b>，貼到剛才的 AI 對話。先在紙上畫草圖、拍照一起附上，會更像你想的樣子。</p><pre id="ps">${sketchH()}</pre><button data-copy="ps">複製畫圖提示詞</button></div><div><p><b>2. 把圖存下來，放到這裡</b>（草圖或 AI 圖，至少一張）</p>${photos('m6',2)}<p>跟你想的不一樣？告訴 AI 要改哪裡，例如：「把手再大一點，材質改成回收布料」。</p></div></div>
 <div class="ck" style="margin-top:20px"><h3>自我檢核</h3>${by('s3').chk.map((c,i)=>`<label><input type="checkbox" data-ck="s3" data-i="${i}" ${(S.ck.s3||[])[i]?'checked':''}><span>${c}</span></label>`).join('')}</div></div></section>`
 };
 
@@ -343,11 +358,12 @@ function shrink(f,max){return new Promise((y,n)=>{const u=URL.createObjectURL(f)
 function view(){const y=scrollY,m=by(cur);$('main').innerHTML=cur==='home'?home():cur==='portfolio'?portfolio():mission(m);nav();if(cur==='portfolio'){roW.disconnect();roW.observe(document.querySelector('.wrap4'));redraw()}scrollTo(0,y)}
 function go(){const h=location.hash.slice(1);cur=VIEWS.includes(h)?h:'home';if(cur!=='portfolio')demo=false;pages=[];view();scrollTo(0,0);const c=$('nav').querySelector('[aria-current]');if(c)$('nav').scrollLeft=c.offsetLeft-60}
 addEventListener('hashchange',go);
-const tick=()=>{save();const m=by(cur);if(m&&$('todo')){const t=nTodo(m);if($('todo').textContent!==t){$('todo').textContent=t;nav()}}};
+const tick=()=>{save();if($('rail'))$('rail').innerHTML=rail();const m=by(cur);if(m&&$('todo')){const t=nTodo(m);if($('todo').textContent!==t){$('todo').textContent=t;nav()}}};
 const press=(b)=>b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const carry=()=>{$('pc').innerHTML=coachH();$('ps').innerHTML=sketchH();$('pc').scrollTop=$('ps').scrollTop=0;for(const k in GOT)$(k).innerHTML=GOT[k]()};
 let rT;const main=$('main');
 main.addEventListener('input',e=>{const t=e.target,d=t.dataset;
- if(d.a){S.a[d.a]=t.value;if($('pc'))$('pc').textContent=coach();if($('ps'))$('ps').textContent=sketch();tick()}
+ if(d.a){S.a[d.a]=t.value;if($('pc'))carry();tick()}
  else if(d.p){S.p[d.p]=t.value;save();pages=[];if($('pdf'))$('pdf').hidden=true;clearTimeout(rT);rT=setTimeout(()=>{if(!demo)redraw()},350)}
  else if(d.sl){S.sl[d.sl]=+t.value;$('so'+d.sl).textContent=t.value;$('radar').innerHTML=radar();tick()}
  else if(t.id==='heat'){S.o.heat=+t.value;$('melt').innerHTML=melt();save()}
@@ -364,9 +380,11 @@ main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
  else if(d.pick){S.a[d.pick]=d.v;press(b);tick()}
  else if(d.pk){S.o.pack=+d.pk;press(b);$('melt').innerHTML=melt();$('pkT').textContent=PK[+d.pk][2];save()}
  else if(b.id==='idea'){const n=IDEAS.filter(x=>x!==$('ideaT').textContent);$('ideaT').textContent=n[Math.random()*n.length|0]}
- else if(b.id==='fill'){const o=parseCard($('card').value),k=Object.keys(o);if(!k.length){toast('找不到產品卡格式，請確認有貼到【產品名稱】這些標題');return}k.forEach(x=>{S.a[x]=o[x];$('f_'+x).value=o[x]});$('ps').textContent=sketch();tick();toast(`已填入 ${k.length} 欄，請讀一遍，改成自己的話`)}
+ else if(b.id==='useI'){const v=$('ideaT').textContent,o=A('pain').trim();S.a.pain=!o||IDEAS.includes(o)?v:o.includes(v)?o:o+'\n'+v;$('f_pain').value=S.a.pain;carry();tick();if(!len('who')){$('f_who').focus();toast('困擾已填入，再寫下是誰遇到的')}else toast('已填入，並帶入第二項的提示詞')}
+ else if(b.id==='fill'){const o=parseCard($('card').value),k=Object.keys(o);if(!k.length){toast('找不到產品卡格式，請確認有貼到【產品名稱】這些標題');return}k.forEach(x=>{S.a[x]=o[x];$('f_'+x).value=o[x]});carry();tick();toast(`已填入 ${k.length} 欄，請讀一遍，改成自己的話`)}
  else if(d.del){S.ph[d.del][+d.i]=null;view();tick()}
- else if(d.copy)copy($(d.copy).textContent,'已複製，貼到 AI 工具就可以用')
+ else if(d.to)$(d.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ else if(d.copy){if(d.copy==='pc'){S.o.cp=1;tick()}copy($(d.copy).textContent,d.copy==='pc'&&!(len('who')&&len('pain'))?'已複製，但第一項還沒填完，AI 會先問你':d.copy==='ps'&&!(len('title')&&len('mat'))?'已複製，但第三項還沒填完，圖可能不像你的產品':'已複製，貼到 AI 工具就可以用')}
  else if(d.demo){demo=d.demo==='1';press(b);redraw()}
  else if(b.id==='mk')make();else if(b.id==='pdf')pdf();else if(b.id==='txt')copy(plain(),'已複製文字版');
  else if(b.id==='wipe'){if(!U){toast('訪客模式沒有儲存任何資料');return}if(!d.c){d.c=1;b.textContent='確定刪除？再按一次';setTimeout(()=>{delete d.c;b.textContent='刪除我在這台裝置上的資料'},4000);return}
