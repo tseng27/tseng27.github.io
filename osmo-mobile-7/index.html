@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Osmo Mobile 7 短片自學</title>
-<meta name="claude:search" content="高中美術課的手機穩定器自學網頁。學生用可以實際按的 DJI Osmo Mobile 7 模擬器練習按鍵與跟隨模式，再學運鏡、填分鏡表、依步驟用 DJI Mimo 內建剪輯完成 30 到 45 秒短片，最後把作答帶到課程學習成果檔案網頁產生 PDF，到 Google Classroom 繳交。黃色大色塊、黑字版面。也可稱為手機雲台教學、線上學習單。">
+<meta name="claude:search" content="高中美術課的手機穩定器自學網頁。學生用可以實際按的 DJI Osmo Mobile 7 模擬器練習按鍵與跟隨模式，再學運鏡、填分鏡表、看八個剪輯技巧示範，用 DJI Mimo 內建剪輯完成 30 到 45 秒短片，最後把作答帶到課程學習成果檔案網頁產生 PDF，到 Google Classroom 繳交。黃色大色塊、黑字版面。也可稱為手機雲台教學、線上學習單。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,13 @@
 @media(max-width:760px){.ai .cols{grid-template-columns:minmax(0,1fr)}}
 .go3{padding-left:1.4em;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 44px;margin:18px 0 24px}.go3 li::marker{font-weight:900;font-size:22px}.go3 b{font-size:18px}.go3 .btn{margin-top:10px}#parts pre{background:#fff;color:#17150f;margin-block:6px 8px}
 @media(max-width:760px){.go3{grid-template-columns:minmax(0,1fr)}}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(24px,4vw,48px)}.tips h4{font-size:20px;margin:0;line-height:1.3}.tips p{font-size:15px;margin-top:6px}
+.tv{position:relative;aspect-ratio:16/9;background:#17150f;border-radius:8px;overflow:hidden;margin-bottom:8px}.tv svg{position:absolute;inset:0;width:100%;height:100%}.tv button{position:absolute;left:10px;bottom:10px;min-height:44px;padding:6px 16px;border:0;border-radius:6px;background:#fff;color:#17150f;font-weight:700;cursor:pointer}
+.trk{position:relative;display:grid;gap:3px;margin-bottom:12px}.trk>div{display:flex;gap:2px;height:46px}.trk>div+div{height:28px;position:relative}.trk .c{position:relative;overflow:hidden;border-radius:3px;background:#17150f;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.trk .a{position:absolute;top:0;bottom:0;border-radius:3px;background:#fff;color:#17150f;font-size:13px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}.trk .a.b2{background:#8fd0e4}.trk .bt{position:absolute;top:4px;bottom:4px;width:3px;background:#d9261c}
+.trk .ph{position:absolute;top:-3px;bottom:-3px;width:3px;background:#d9261c;left:0}
+.fix td:first-child{width:38%;font-weight:700}
+@media(max-width:760px){.tips{grid-template-columns:minmax(0,1fr)}}
 [hidden]{display:none!important}
 html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
@@ -254,6 +261,13 @@ footer{font-size:15px}
   <div class="g"><div><label class="l" for="ta">起點 <small id="ta-v"></small></label><input id="ta" type="range" min="0" max="11" step="1"></div><div><label class="l" for="tb">終點 <small id="tb-v"></small></label><input id="tb" type="range" min="1" max="12" step="1"></div></div>
   <p class="msg" id="trm" role="status"></p>
  </div>
+ <div class="yel band"><div class="in"><h3 style="font-size:28px">八個剪輯技巧</h3><p style="margin:6px 0 22px;max-width:42em">按「播放示範」，看畫面怎麼接。下方的時間軸，寬度就是鏡頭長度。整支短片用一到兩個技巧就夠了。</p><div class="tips" id="tips"></div></div></div>
+ <div class="in band"><div class="g">
+   <div><label class="l" for="k1">我們要用的技巧</label><select id="k1" data-f="edit.tip"></select></div>
+   <div><label class="l" for="k2">用在哪兩個鏡頭之間？想讓觀眾感覺到什麼？</label><textarea id="k2" data-f="edit.tipw" placeholder="例如：鏡頭 3 接鏡頭 4。伸手時切到球的特寫，讓觀眾注意那顆球"></textarea></div></div>
+  <h3 style="margin:30px 0 8px">看完第一版，覺得怪怪的？</h3>
+  <table class="fix"><tbody id="fix"></tbody></table>
+ </div>
  <div class="fill band"><div class="in two">
   <div><h3>在 DJI Mimo 裡照著做</h3><div id="ck-edit"></div></div>
   <div class="stack">
@@ -438,12 +452,42 @@ moves:{n:'試拍不滿意？和 AI 一起找原因',d:'先寫好上面的「試�
 plan:{n:'開拍前，請 AI 檢查分鏡',d:'提示詞會自動帶入整份分鏡表，不會帶入你的姓名和班級。',ask:'AI 指出的問題，我們改了哪個鏡頭？',
  p:()=>`你是短片課的分鏡顧問。這是我們小組的分鏡表：\n\n${planText()}\n\n請只根據上面的內容回答：\n1. 觀眾看完，可能會怎麼理解這個故事？\n2. 哪兩個鏡頭之間最難接在一起？為什麼？\n3. 哪一個運鏡和故事沒有關係？\n\n指出問題就好，不要直接改寫分鏡。最後問我想先調整哪一個鏡頭。\n\n${RULE}`},
 edit:{n:'剪完第一版，請 AI 當觀眾',d:'可以附上 3 到 5 張成片截圖。截圖不要有看得清楚的臉、姓名或學號。',ask:'我採用或拒絕了哪個建議？為什麼？',
- p:()=>`你是短片課的剪輯顧問。我用 DJI Mimo 剪完第一版短片。\n\n片名與故事：${v(S.plan.title)}，${v(S.plan.line)}\n預計長度：${total()} 秒，共 ${S.plan.shots.length} 個鏡頭\n我剪掉的內容和原因：${v(S.edit.cut)}\n聲音的安排：${v(S.edit.sound)}\n\n如果我有附上截圖，請先說出你在畫面中看到的證據，再談節奏、順序、文字和聲音。沒有附圖時，請不要假裝看過影片。最多給兩個建議，每個建議都說明理由，由我決定要不要採用。\n\n${RULE}`},
+ p:()=>`你是短片課的剪輯顧問。我用 DJI Mimo 剪完第一版短片。\n\n片名與故事：${v(S.plan.title)}，${v(S.plan.line)}\n預計長度：${total()} 秒，共 ${S.plan.shots.length} 個鏡頭\n我剪掉的內容和原因：${v(S.edit.cut)}\n聲音的安排：${v(S.edit.sound)}\n使用的剪輯技巧：${v(S.edit.tip)}\n用在哪裡和想要的感覺：${v(S.edit.tipw)}\n\n如果我有附上截圖，請先說出你在畫面中看到的證據，再談節奏、順序、文字和聲音。沒有附圖時，請不要假裝看過影片。最多給兩個建議，每個建議都說明理由，由我決定要不要採用。\n\n${RULE}`},
 submit:{n:'心得寫不深？讓 AI 追問你',d:'先在下面寫好心得初稿，再複製提示詞。回答問題後，自己把想到的內容補回去。',ask:'被追問後，我補寫了什麼？',
  p:()=>`你是美術課的省思引導員。這是我寫的短片心得初稿：\n\n最成功的鏡頭：${v(S.ref.a)}\n困難與解決方法：${v(S.ref.b)}\n如果重拍一次：${v(S.ref.c)}\n\n請找出寫得太籠統的地方，問我三個具體問題，讓我想起當時的畫面、動作和決定。不要改寫我的心得，也不要替我寫句子。\n\n${RULE}`}};
 const USE=['採用','採用一部分','沒有採用'];
 const drawAI=()=>{for(const k in AI){const a=AI[k],x=S.ai[k]||{};$('ai-'+k).innerHTML=`<h3>${a.n}</h3><p style="color:var(--soft);margin-top:4px">${a.d}</p><div class="cols"><div class="stack"><details><summary>先看提示詞內容</summary><pre id="aip-${k}"></pre></details><div class="row"><button class="btn p" type="button" data-ai="${k}">複製提示詞</button><span class="msg" id="aim-${k}" role="status"></span></div><p>貼到老師同意使用的 AI：<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>、<a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>、<a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></p></div><div class="stack"><div><label class="l" for="aiu-${k}">我的決定</label><select id="aiu-${k}" data-aif="${k},u">${opt(USE,x.u)}</select></div><div><label class="l" for="ait-${k}">${a.ask}</label><textarea id="ait-${k}" data-aif="${k},t">${esc(x.t)}</textarea></div></div></div>`}drawPrompts()};
 const drawPrompts=()=>{for(const k in AI)$('aip-'+k).textContent=AI[k].p()};
+
+/* ---------- 剪輯技巧 ---------- */
+const GR='<rect width="160" height="90" fill="#7cc7ea"/><rect y="58" width="160" height="32" fill="#c9674c"/>',
+ P=(x,y,k,arm='')=>`<g transform="translate(${x} ${y}) scale(${k})">${person(0,0,'#e0b400')}${arm}</g>`,
+ ball=(x,y,q)=>`<g transform="translate(${x} ${y}) scale(${q/20})"><circle r="20" fill="#e8762c"/><path d="M-20 0H20M0-20V20M-14-14Q0 0-14 14M14-14Q0 0 14 14" stroke="#5a2a10" stroke-width="2" fill="none"/></g>`,
+ grass='<rect width="160" height="90" fill="#5fa866"/><path d="M0 64H160V90H0z" fill="#4a8f52"/>',
+ hand=(x,y)=>`<path d="M${x+60} ${y-60}L${x+8} ${y-6}" stroke="#e0b400" stroke-width="24" stroke-linecap="round"/><circle cx="${x+3}" cy="${y-1}" r="13" fill="#e9b48e"/><path d="M${x-10} ${y+1}l-12 7M${x-7} ${y+7}l-8 11" stroke="#e9b48e" stroke-width="6" stroke-linecap="round"/>`;
+const FR={wide:GR+'<path d="M12 22H70V58H12z" fill="#f4ead6"/><path d="M8 17H74v6H8z" fill="#a9452f"/>'+P(108,58,.3)+ball(122,72,2.5),
+ full:GR+P(70,52,.72)+ball(112,76,6),bend:GR+`<g transform="rotate(38 72 70)">${P(66,46,.72)}</g>`+ball(114,76,6),mid:GR+P(80,72,1.35),mid2:GR+P(52,72,1.35),face:GR+P(80,146,2.8),
+ ball:grass+ball(80,54,17),grab:grass+ball(72,56,17)+hand(88,46),
+ circle:grass+ball(80,45,24),sun:'<rect width="160" height="90" fill="#f29a52"/><path d="M0 70Q40 58 80 68T160 62V90H0z" fill="#6b3a4e"/><circle cx="80" cy="45" r="24" fill="#fff0b5"/>',
+ run1:GR+'<path d="M8 20H56V58H8z" fill="#f4ead6"/>'+P(34,58,.62),run2:GR+'<path d="M-30 20H18V58H-30z" fill="#f4ead6"/>'+P(80,58,.62),run3:GR+P(128,58,.62),
+ door:'<rect width="160" height="90" fill="#d9c7a2"/><path d="M50 8H110V90H50z" fill="#6d4630"/><circle cx="101" cy="52" r="4" fill="#f0d070"/>',gym:'<rect width="160" height="90" fill="#e5b878"/><path d="M0 60H160V90H0z" fill="#b87a3c"/>'+P(50,60,.6)+P(104,60,.6)+ball(78,34,6)};
+// c：[畫面, 秒數, 標示]　a：[聲音, 起點, 長度, 是否換色]　b：節拍位置
+const TIP=[
+['在動作中間剪','人物彎腰伸手時，切到手碰到球的特寫。觀眾跟著動作走，不會注意到剪接。','兩個鏡頭都要拍到同一個動作。前一段剪在手伸到一半，後一段從同一個位置開始。',[['full',1,'站著'],['bend',1,'彎腰'],['grab',1.6,'碰到球']],[['現場聲音',0,3.6]]],
+['換景別再接','遠景接中景，再接特寫，每次都讓畫面有明顯改變。','兩個鏡頭大小太像，畫面會像跳了一下。至少差一級景別，或換一個拍攝角度。',[['wide',1.4,'遠景'],['mid',1.4,'中景'],['face',1.4,'特寫']],[['現場聲音',0,4.2]]],
+['插入細節鏡頭','在人物畫面中間放一個球的特寫，可以剪掉中間拖太久或說錯的部分。','先分割人物片段，刪掉不要的部分，再把特寫放進中間。',[['mid',1.4,'人物'],['ball',1.1,'細節'],['mid2',1.4,'人物']],[['人物的聲音',0,3.9]]],
+['跟著節拍剪','鏡頭換在音樂的重拍上，畫面會更有力量。','先放音樂，聽出重拍，再把片段結尾拖到重拍的位置。不必每一拍都換。',[['run1',1,'1'],['run2',1,'2'],['ball',1,'3'],['face',1,'4']],[['音樂',0,1],['',1,3]],[0,1,2,3]],
+['聲音先進來','畫面還在門外，就先聽到球場的聲音，再切到球場。','另外錄一段現場聲音，放在音軌上，比畫面早一秒開始。App 不能加入錄音時，可以改用音效。',[['door',2,'門外'],['gym',2,'球場']],[['腳步聲',0,1.1],['球場聲音',1.1,2.9,1]]],
+['用長短做出節奏','鏡頭越來越短，感覺越來越急。最後留一個長鏡頭，讓觀眾停下來。','緊張或熱鬧用短鏡頭，安靜或結尾用長鏡頭。每個鏡頭至少讓人看清楚主角。',[['wide',1.4,'長'],['run1',.9,'中'],['run2',.6,'短'],['run3',.4,'短'],['ball',.4,'短'],['face',1.7,'最長']],[['音樂',0,5.4]]],
+['改變速度','走路加快，撿到球時放慢，讓觀眾知道哪裡重要。','用變速工具。加速用在過程，放慢用在關鍵動作。慢動作最好用高格率拍，否則會不順。',[['run1',.5,'2 倍速'],['run3',.5,'2 倍速'],['bend',1,'原速'],['grab',2,'慢動作']],[['音樂',0,4]]],
+['用相似形狀轉場','球和夕陽都是圓的，放在畫面同一個位置，直接接就像變過去。','拍攝前就要想好。讓兩個形狀的大小和位置差不多，再直接剪接，不用加特效。',[['circle',1.7,'球'],['sun',1.9,'夕陽']],[['音樂',0,3.6]]]];
+const FIX=[['畫面像跳了一下','換一個景別不同的鏡頭，或插入細節鏡頭。'],['看到一半覺得無聊','把每個鏡頭的頭尾再剪掉半秒，刪掉重複的內容。'],['看不懂在哪裡','開頭加一個遠景，交代地點。'],['音樂突然停掉','讓音樂在結尾淡出，或把最後一個鏡頭延長到樂句結束。'],['字來不及看','停留時間要能默念兩次，一次不要超過兩行。'],['轉場特效太搶眼','刪掉特效，直接接。時間或地點改變時才留一個。']];
+const drawTips=()=>{$('tips').innerHTML=TIP.map(([n,w,h,c,a,b],i)=>{const L=c.reduce((x,y)=>x+y[1],0);return`<div><div class="tv" id="tv${i}"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${FR[c[0][0]]}</svg><button type="button" data-tip="${i}" aria-label="播放示範：${n}">播放示範</button></div><div class="trk" aria-hidden="true"><div>${c.map(x=>`<span class="c" style="flex:${x[1]} 1 0">${x[1]/L<.1?'':x[2]}</span>`).join('')}</div><div>${a.map(x=>`<span class="a${x[3]?' b2':''}" style="left:${x[1]/L*100}%;width:${x[2]/L*100}%">${x[0]}</span>`).join('')}${(b||[]).map(x=>`<span class="bt" style="left:${x/L*100}%"></span>`).join('')}</div><i class="ph" id="ph${i}"></i></div><h4>${n}</h4><p>${w}</p><p><b>怎麼做：</b>${h}</p></div>`}).join('');
+ $('fix').innerHTML=FIX.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');$('k1').innerHTML=opt(TIP.map(t=>t[0]))};
+let tipRun=0;
+const playTip=i=>{const me=++tipRun,c=TIP[i][3],L=c.reduce((x,y)=>x+y[1],0),svg=$('tv'+i).querySelector('svg'),ph=$('ph'+i);TIP.forEach((_,j)=>{$('ph'+j).style.left=0;$('tv'+j).querySelector('svg').innerHTML=FR[TIP[j][3][0][0]];$('tv'+j).querySelector('button').textContent='播放示範'});
+ const b=$('tv'+i).querySelector('button');b.textContent='播放中';let t0=performance.now(),cur=0;
+ const step=now=>{if(me!==tipRun)return;const t=Math.max(0,now-t0)/1000;if(t>=L){ph.style.left='calc(100% - 3px)';b.textContent='再看一次';return}let k=0,x=t;while(k<c.length-1&&x>=c[k][1])x-=c[k++][1];if(k!==cur){cur=k;svg.innerHTML=FR[c[k][0]]}ph.style.left=t/L*100+'%';requestAnimationFrame(step)};requestAnimationFrame(step)};
 
 /* ---------- 進度與導覽 ---------- */
 const full=(o,k)=>k.every(x=>String(o[x]??'').trim());
@@ -471,7 +515,7 @@ const PART=()=>{const P=S.plan,t=has(P.title),li=[];
  if(has(S.try.move)||has(S.try.a)||has(S.try.b))li.push(`練習運鏡${has(S.try.move)?`「${S.try.move}」`:''}${has(S.try.mode)?`，使用${S.try.mode}`:''}。${has(S.try.a)?`第一次拍：${has(S.try.a)}。`:''}${has(S.try.b)?`第二次修改：${has(S.try.b)}。`:''}`);
  if(P.shots.some(x=>has(x.text))){const m=[...new Set(P.shots.map(x=>x.move).filter(Boolean))].join('、');li.push(`寫分鏡表：共 ${P.shots.length} 個鏡頭，預計 ${total()} 秒${m?`，使用${m}`:''}。`)}
  if(has(S.me.role))li.push(`小組分工：${has(S.me.role)}。`);
- if(has(S.edit.cut)||has(S.edit.sound))li.push(`用 DJI Mimo 剪輯。${has(S.edit.cut)?`剪掉的內容：${has(S.edit.cut)}。`:''}${has(S.edit.sound)?`聲音安排：${has(S.edit.sound)}。`:''}`);
+ if(has(S.edit.cut)||has(S.edit.sound)||has(S.edit.tip))li.push(`用 DJI Mimo 剪輯。${has(S.edit.cut)?`剪掉的內容：${has(S.edit.cut)}。`:''}${has(S.edit.sound)?`聲音安排：${has(S.edit.sound)}。`:''}${has(S.edit.tip)?`剪輯技巧：${has(S.edit.tip)}${has(S.edit.tipw)?`，${has(S.edit.tipw)}`:''}。`:''}`);
  const al=Object.keys(AI).filter(k=>has(S.ai[k]?.t));if(al.length)li.push('AI 輔助：'+al.map(k=>`${AIN[k]}${S.ai[k].u?`（${S.ai[k].u}）`:''}，${has(S.ai[k].t)}`).join('；')+'。');
  const dot=x=>x.replace(/([。！？!?])。/g,'$1');
  return{overview:dot([t||has(P.line)?`在「用 Osmo Mobile 7 拍校園短片」單元，我們小組${t?`完成短片《${t}》`:'拍了一支短片'}。`:'',has(P.line)].join('')),learning:li.map((x,i)=>`${i+1}. ${dot(x)}`).join('\n'),reflection:['a','b','c'].map(k=>has(S.ref[k])).filter(Boolean).join('\n')}};
@@ -504,7 +548,7 @@ const copy=async(t,id)=>{try{await navigator.clipboard.writeText(t);say(id,'已�
 /* ---------- 畫面與事件 ---------- */
 const drawAll=()=>{
  for(const k in CK)$('ck-'+k).innerHTML=CK[k].map(([a,b],i)=>`<label class="ck"><input type="checkbox" id="${k}${i}" data-ck="${k}${i}"${S.ck[k+i]?' checked':''}><span><b>${a}</b><span>${b}</span></span></label>`).join('');
- $('tm').innerHTML=opt(MV.map(m=>m[0]));$('tf').innerHTML=opt(MODES.map(m=>m[0]));
+ drawTips();$('tm').innerHTML=opt(MV.map(m=>m[0]));$('tf').innerHTML=opt(MODES.map(m=>m[0]));
  $$('[data-f]').forEach(e=>{const[a,b]=e.dataset.f.split('.');e.value=S[a][b]??''});
  $('rub').innerHTML=RUB.map((r,i)=>`<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;padding:0">${r[0]}</legend><div class="o">${r[1].map((t,j)=>`<div><label><input type="radio" name="rub${i}" id="rub${i}${j}" data-rub="${i},${j}"${S.rub[i]===j?' checked':''}> <b>${LV[j]}</b><br>${t}</label></div>`).join('')}</div></fieldset>`).join('');
  drawAI();drawShots();drawMq();drawTrim();drawPics();drawMis();phone();say('sv','');say('mm','')};
@@ -529,6 +573,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.act){const[k,p]=d.act.split(',');sim.act(k,isNaN(p)?p:+p);if(p==='h')setTimeout(()=>sim.release(k),1500);sim.el.scrollIntoView({block:'nearest',behavior:'smooth'})}
  else if(d.do==='reset-mis'){S.mis=0;save();drawMis();say('mm','');newSim();prog()}
  else if(d.do==='add'){S.plan.shots.push(shot('補充鏡頭',4));save();drawShots();prog();drawPrompts();$(`s${S.plan.shots.length-1}t`).focus()}
+ else if(d.tip)playTip(+d.tip);
  else if(d.ai)copy(AI[d.ai].p(),'aim-'+d.ai);
  else if(d.do==='copy-plan')copy(planText(),'cpm');
  else if(d.do==='copy-fn')copy(fnBase().join('_')+'.mp4','fnm');
