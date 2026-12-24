@@ -2730,7 +2730,7 @@ const hosted = !!self.claude?.use;
 const saver = hosted ? self.claude.use('downloads').catch(()=>null) : null;
 const UA = navigator.userAgent;
 const APPLE = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
-const INAPP = /\bLine\/|FBAN|FBAV|Instagram/i.test(UA);
+const INAPP = /\bLine\/|FBAN|FBAV|Instagram|\bGSA\//i.test(UA);
 if (/\bLine\//i.test(UA) && !hosted) $('inapp').hidden = false;
 // iPhone／iPad：直接叫出系統的分享選單，讓學生自己選存放位置
 const canShare = f => { try { return APPLE && !hosted && !!navigator.canShare?.({files:[f]}); } catch { return false; } };
