@@ -55,6 +55,7 @@ textarea{resize:vertical;min-height:88px;field-sizing:content;max-height:340px}
 .meter i::before{content:"";display:block;height:100%;width:var(--w,0%);background:var(--link)}.meter.bad i::before{background:var(--red)}.meter.bad{color:var(--red);font-weight:700}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .bar{display:none}
+.line{background:#ffe08a;color:#1b2225;padding:12px 20px;text-align:center;font-weight:700}.line a{color:inherit}.line[hidden]{display:none}
 dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:22px;border:0;border-radius:8px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#04141acc}
 dialog h2{margin-bottom:8px}dialog .sheet{margin-block:16px 4px;max-width:560px}
@@ -66,6 +67,7 @@ dialog ul{margin:6px 0;padding-left:1.3em}
 </style>
 </head>
 <body>
+<div class="line" id="inapp" hidden>你正在 LINE 裡開啟，成果可能無法儲存。<a id="ext" href="?openExternalBrowser=1">改用手機瀏覽器開啟</a>，再開始填寫。</div>
 <header><div>
 <div><p>國立屏北高中｜102 美術</p><h1><span>漫遊台灣藝術史</span> <span>× AI 再創作</span></h1><p>填寫文字、放入圖片、貼上網址，系統會自動排成一張 A4，完成後下載 PDF。</p></div>
 <button class="btn p" type="button" data-do="make">產生 A4 PDF</button>
@@ -2726,7 +2728,18 @@ const pdf = async (cv, links, title) => {
 /* ---------- 存檔與對話框 ---------- */
 const hosted = !!self.claude?.use;
 const saver = hosted ? self.claude.use('downloads').catch(()=>null) : null;
+const UA = navigator.userAgent;
+const APPLE = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const INAPP = /\bLine\/|FBAN|FBAV|Instagram/i.test(UA);
+if (/\bLine\//i.test(UA) && !hosted) $('inapp').hidden = false;
+// iPhone／iPad：直接叫出系統的分享選單，讓學生自己選存放位置
+const canShare = f => { try { return APPLE && !hosted && !!navigator.canShare?.({files:[f]}); } catch { return false; } };
 const give = async (blob, name, msg) => {
+  const file = new File([blob], name, {type:blob.type});
+  if (canShare(file)) {
+    try { await navigator.share({files:[file]}); return say(msg, blob.type==='image/jpeg' ? '選了「儲存影像」的話，圖片會在「照片」App 裡。' : '選了「儲存到檔案」的話，請到「檔案」App，打開你剛才選的資料夾。'); }
+    catch (e) { if (e.name === 'AbortError') return say(msg, '還沒有儲存。請再按一次，並在選單中選擇儲存位置。', true); }
+  }
   if (hosted) {
     const d = await Promise.race([saver, new Promise(r=>setTimeout(()=>r(null),8000))]);
     if (!d) return say(msg, '這個預覽畫面不能下載檔案。可以在圖片上按右鍵或長按另存。', true);
@@ -2735,7 +2748,7 @@ const give = async (blob, name, msg) => {
   }
   const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(u), 60000);
-  say(msg, /Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent) ? '如果沒有開始下載，請改用 Safari 或 Chrome 開啟這個網頁。' : `已送出下載：${name}`);
+  say(msg, INAPP ? '如果沒有開始下載，請長按上面的圖片儲存，或改用 Safari、Chrome 開啟這個網頁。' : APPLE ? '檔案會存到「檔案」App 的「下載項目」。找不到時，也可以長按上面的圖片，加入「照片」。' : `已送出下載：${name}。請到「下載」資料夾查看。`);
 };
 const base = () => [S.f.seat, S.f.song, 'A4成果單'].map(s=>s.trim().replace(/[\\/:*?"<>|\s]+/g,'')).filter(Boolean).join('_');
 const dlg = $('dlg'); let shot = '';
@@ -2751,11 +2764,14 @@ const make = async () => {
     await fonts(); const cv = document.createElement('canvas'), o = draw(cv, 300/25.4), name = base();
     const out = await pdf(cv, o.links, name); cv.width = 0;
     const im = new Image(); im.className = 'sheet'; im.alt = 'A4 成果單完成圖'; URL.revokeObjectURL(shot); im.src = shot = URL.createObjectURL(out.jpg);
+    if (INAPP) im.src = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(out.jpg); });   // App 內建瀏覽器長按才存得到
     const miss = [...FIELDS.filter(k => /Url$/.test(k) ? !urlOf(S.f[k]) : !S.f[k].trim()), ...SLOTS.filter(k=>!S.img[k])];
     const over = [...o.song.over, ...o.info.over, ...o.notes.over], info = [];
     if (over.length) { const p = para(`文字太長，下面幾格在 PDF 上被截短了：${over.map(k=>NAMES[k]).join('、')}。`); p.className = 'msg bad'; info.push(p); }
     if (miss.length || !over.length) info.push(para(miss.length ? `還有 ${miss.length} 格空白：${miss.map(k=>NAMES[k]).join('、')}。空白處會保留，可以列印後手寫。` : '每一格都完成了。下載後列印 A4 繳交，並上傳到班級 Padlet。'));
-    open('A4 成果單', [...info, im], [['下載 PDF',()=>give(out.pdf,name+'.pdf','dlg-m'),1],['下載圖片（JPG）',()=>give(out.jpg,name+'.jpg','dlg-m')],['回去修改',()=>dlg.close()]]);
+    const ap = APPLE && !hosted;
+    if (ap) info.push(para('存成圖片：按「存到照片」，再選「儲存影像」。存成 PDF：按「儲存 PDF」，再選「儲存到檔案」。'));
+    open('A4 成果單', [...info, im], [[ap?'儲存 PDF':'下載 PDF',()=>give(out.pdf,name+'.pdf','dlg-m'),1],[ap?'存到照片':'下載圖片（JPG）',()=>give(out.jpg,name+'.jpg','dlg-m')],['回去修改',()=>dlg.close()]]);
     const pad = document.querySelector('a[href*="padlet.com"]').cloneNode(true); $('dlg-r').lastElementChild.before(pad);
   } catch (e) { console.error(e); open('沒有成功產生 PDF', [para('請重新整理頁面後再試一次，填寫的內容會保留。')], [['關閉',()=>dlg.close()]]); }
   finally { btns.forEach(b=>b.disabled=false); }
