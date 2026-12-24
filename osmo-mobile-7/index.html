@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Osmo Mobile 7 短片自學</title>
-<meta name="claude:search" content="高中美術課的手機穩定器自學網頁。學生用可以實際按的 DJI Osmo Mobile 7 模擬器練習按鍵與跟隨模式，再學運鏡、填分鏡表、依步驟用 DJI Mimo 內建剪輯完成 30 到 45 秒短片，最後產生 A4 學習紀錄並到 Google Classroom 繳交。黃色大色塊、黑字版面。也可稱為手機雲台教學、線上學習單。">
+<meta name="claude:search" content="高中美術課的手機穩定器自學網頁。學生用可以實際按的 DJI Osmo Mobile 7 模擬器練習按鍵與跟隨模式，再學運鏡、填分鏡表、依步驟用 DJI Mimo 內建剪輯完成 30 到 45 秒短片，最後把作答帶到課程學習成果檔案網頁產生 PDF，到 Google Classroom 繳交。黃色大色塊、黑字版面。也可稱為手機雲台教學、線上學習單。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +14,11 @@
 *{box-sizing:border-box;min-width:0}
 .vh{position:absolute;width:1px;height:1px;opacity:0}.vh:focus-visible+.btn{outline:3px solid #2166d6;outline-offset:2px}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 20px}.vids h3,.vids .note{grid-column:1/-1}.vid{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;max-width:420px;text-decoration:none}.vid b{display:block;text-decoration:underline;text-underline-offset:3px}.vid span span{color:var(--soft);font-size:15px}
+.ai{background:#17150f;color:#fff;--soft:#cfcab8;--line:#8b8674;--field:#26241d;--ink:#fff;--bg:#17150f;--ok:#7fd6a6;--red:#ff9c90;padding-block:clamp(26px,4vw,44px)}
+.ai h3{font-size:24px}.ai .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(24px,5vw,56px);margin-top:16px}.ai .btn.p{background:#ffd21f;color:#17150f;border-color:#ffd21f}.ai pre{background:#26241d;max-height:300px;overflow:auto;font-size:15px}.ai :focus-visible{outline-color:#ffd21f}.ai ol{padding-left:1.3em}
+@media(max-width:760px){.ai .cols{grid-template-columns:minmax(0,1fr)}}
+.go3{padding-left:1.4em;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 44px;margin:18px 0 24px}.go3 li::marker{font-weight:900;font-size:22px}.go3 b{font-size:18px}.go3 .btn{margin-top:10px}#parts pre{background:#fff;color:#17150f;margin-block:6px 8px}
+@media(max-width:760px){.go3{grid-template-columns:minmax(0,1fr)}}
 [hidden]{display:none!important}
 html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
@@ -135,6 +140,8 @@ footer{font-size:15px}
   <dl class="spec" style="margin-block:24px">
    <div><dt>影片長度</dt><dd>30–45 秒</dd></div><div><dt>鏡頭數</dt><dd>至少 5 個</dd></div><div><dt>畫面</dt><dd>橫式 16:9</dd></div><div><dt>輸出</dt><dd>1080p</dd></div>
   </dl>
+  <h3>可以問 AI，但決定由你做</h3>
+  <p style="max-width:42em;margin:6px 0 28px">黑色區塊是 AI 引導。複製提示詞，貼到 AI 工具，再回來寫下你採用或不採用哪些建議。這個網頁不會把資料傳給 AI。提問時不要提供姓名、學號和看得到臉的照片。AI 會出錯，器材操作以官方說明為準。</p>
   <h3 style="margin-bottom:10px">七個任務，兩節課</h3>
   <ol class="tasks" id="tasks"></ol>
  </div>
@@ -166,6 +173,7 @@ footer{font-size:15px}
    <p>這一課使用 Osmo Mobile 7。它沒有內建延長桿，側邊是變焦滑桿。網路上很多影片示範的是 7P，看到延長桿或側面轉盤時，請不要在手上這支找。</p>
   </div>
  </div>
+ <div class="ai"><div class="in" id="ai-setup"></div></div>
 </section>
 
 <section data-v="buttons" hidden>
@@ -202,10 +210,12 @@ footer{font-size:15px}
   <div><label class="l" for="t1">第一次拍，我看到的問題</label><textarea id="t1" data-f="try.a" placeholder="例如：起步時畫面往右甩了一下"></textarea></div>
   <div><label class="l" for="t2">第二次我改了什麼，結果如何</label><textarea id="t2" data-f="try.b" placeholder="例如：先站穩兩秒再走，開頭就不晃了"></textarea></div></div>
  </div>
+ <div class="ai"><div class="in" id="ai-moves"></div></div>
 </section>
 
 <section data-v="plan" hidden>
  <div class="yel band"><div class="in"><h2>拍之前，先把五個鏡頭想好</h2><p class="lead">拍攝時手機裝在雲台上，看不到這個網頁。寫完後複製到小組群組，請一位組員拿著分鏡表提醒。</p></div></div>
+ <div class="ai"><div class="in" id="ai-idea"></div></div>
  <div class="in band">
   <div class="g">
    <div><label class="l" for="ti">片名</label><input id="ti" type="text" maxlength="30" data-f="plan.title"></div>
@@ -217,6 +227,7 @@ footer{font-size:15px}
  </div>
  <div class="fill band"><div class="in"><h3>成片長度預覽</h3><div class="tl" id="tl"></div><ul class="tests" id="pt-l"></ul></div></div>
  <div class="in band"><details><summary>看一份完整示範：〈最後一顆球〉</summary><div class="stack" style="padding-block:10px"><p class="note">這是示範，請用你們自己觀察到的校園故事。</p><p>放學後，一位同學留下來收球，發現最後一顆滾到球場外。</p><div class="scroll"><table style="min-width:560px"><thead><tr><th>鏡頭</th><th>內容</th><th>景別</th><th>運鏡</th><th>秒數</th></tr></thead><tbody id="ex"></tbody></table></div><p>為什麼這樣排：先用遠景交代地點，再靠近人物。特寫讓觀眾看到球，最後拉遠，留下安靜的感覺。</p></div></details></div>
+ <div class="ai"><div class="in" id="ai-plan"></div></div>
 </section>
 
 <section data-v="shoot" hidden>
@@ -256,22 +267,32 @@ footer{font-size:15px}
    <div><label class="l" for="e2">音樂或現場聲音，怎麼幫助故事？</label><textarea id="e2" data-f="edit.sound"></textarea></div>
   </div>
  </div></div>
+ <div class="ai"><div class="in" id="ai-edit"></div></div>
 </section>
 
 <section data-v="submit" hidden>
- <div class="yel band"><div class="in"><h2>檢查作品，交到 Google Classroom</h2><p class="lead">要交兩個檔案：小組短片，以及每個人自己的 A4 學習紀錄。這個網頁不會自動繳交，要自己到 Classroom 上傳。</p></div></div>
+ <div class="yel band"><div class="in"><h2>檢查作品，交到 Google Classroom</h2><p class="lead">要交兩個檔案：小組短片，以及每個人自己的「課程學習成果檔案」PDF。這個網頁不會自動繳交，要自己到 Classroom 上傳。</p></div></div>
  <div class="in band rub"><h3 style="margin-bottom:12px">看著成片自評</h3><div id="rub"></div></div>
- <div class="fill band"><div class="in stack"><h3>學習紀錄</h3>
+ <div class="ai"><div class="in" id="ai-submit"></div></div>
+ <div class="fill band"><div class="in stack"><h3>整理學習紀錄</h3><p>先在這裡寫好，再帶到「課程學習成果檔案」產生要繳交的 PDF。</p>
   <div class="g">
-   <div><label class="l" for="i1">班級座號</label><input id="i1" type="text" maxlength="20" data-f="me.seat"></div><div><label class="l" for="i2">姓名</label><input id="i2" type="text" maxlength="20" data-f="me.name"></div>
-   <div><label class="l" for="i3">組別與我的分工</label><input id="i3" type="text" maxlength="40" data-f="me.role" placeholder="例如：第 3 組，掌鏡"></div><div><label class="l" for="i4">指導教師</label><input id="i4" type="text" maxlength="20" data-f="me.teacher"></div>
+   <div><label class="l" for="i0">年級</label><select id="i0" data-f="me.grade"><option value="">請選擇</option><option>一年級</option><option>二年級</option><option>三年級</option></select></div><div><label class="l" for="i5">課程時間</label><input id="i5" type="text" maxlength="20" data-f="me.time" placeholder="例如：115學年度第1學期"></div>
+   <div><label class="l" for="i1">班級</label><input id="i1" type="text" maxlength="8" data-f="me.cls" placeholder="例如：101班"></div><div><label class="l" for="i6">座號</label><input id="i6" type="text" inputmode="numeric" maxlength="4" data-f="me.no"></div>
+   <div><label class="l" for="i2">姓名</label><input id="i2" type="text" maxlength="12" data-f="me.name"></div><div><label class="l" for="i4">指導教師</label><input id="i4" type="text" maxlength="12" data-f="me.teacher"></div>
+   <div class="w"><label class="l" for="i3">組別與我的分工</label><input id="i3" type="text" maxlength="40" data-f="me.role" placeholder="例如：第 3 組，掌鏡"></div>
    <div class="w"><label class="l" for="r1">哪一個鏡頭最成功？用了什麼運鏡，讓觀眾感覺到什麼？</label><textarea id="r1" data-f="ref.a"></textarea></div>
    <div class="w"><label class="l" for="r2">拍攝或剪輯時遇到什麼困難？我們怎麼解決？</label><textarea id="r2" data-f="ref.b"></textarea></div>
    <div class="w"><label class="l" for="r3">如果重拍一次，我會改哪一個地方？</label><textarea id="r3" data-f="ref.c"></textarea></div>
   </div>
   <div class="pics" id="pics"></div><p class="msg" id="picm" role="status"></p>
-  <div class="row"><button class="btn p" type="button" data-do="make">產生 A4 學習紀錄</button><span class="msg" id="mk" role="status"></span></div>
-  <div id="out" hidden class="stack"><div id="pages"></div><div class="row"><button class="btn p" type="button" data-do="save">下載 PDF</button><span class="msg" id="sv" role="status"></span></div><p class="note">看不到下載的檔案時，可以長按上面的圖片儲存，改交圖片。</p></div>
+ </div></div>
+ <div class="yel band" style="--ok:#0d4f2e;--red:#8e120c;--line:#17150f"><div class="in"><h3 style="font-size:26px">帶到「課程學習成果檔案」</h3>
+  <ol class="go3">
+   <li><b>下載作答檔</b><p>裡面有基本資料、三段文字、照片和分鏡表。</p><button class="btn p" type="button" data-do="save">下載作答檔</button><p class="msg" id="sv" role="status"></p></li>
+   <li><b>打開學習成果檔案，載入作答檔</b><p>在那個網頁按「載入進度檔」，選剛才下載的檔案。那裡原本的內容會被換掉，如果有其他科目的資料，請先在那裡按「下載進度檔」備份。</p><a class="btn" href="https://tseng27.github.io/ai-teaching-observatory/portfolio-worksheet/?school=%E5%9C%8B%E7%AB%8B%E5%B1%8F%E5%8C%97%E9%AB%98%E7%B4%9A%E4%B8%AD%E5%AD%B8" target="_blank" rel="noopener">打開學習成果檔案</a></li>
+   <li><b>修改後下載 PDF</b><p>帶過去的是你在各任務寫的原句。請整理成通順的段落，再按「預覽並下載 PDF」。</p></li>
+  </ol>
+  <details style="border-color:#17150f"><summary>檔案載入不了？改用複製貼上</summary><div class="stack" id="parts" style="padding-block:8px"></div></details>
  </div></div>
  <div class="in band two">
   <div class="stack"><h3>到 Classroom 繳交</h3><div id="ck-submit"></div><p class="note">手機版和電腦版的按鈕名稱略有不同。電腦版在「您的作業」下方按「新增或建立」，再選檔案。交錯檔案時，可以取消繳交，換好後再交一次。</p></div>
@@ -291,9 +312,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const say=(id,t,c='')=>{const e=$(id);e.textContent=t;e.className='msg '+c};
 const KEY='osmo7.v1';   // 學生開始使用後，請不要更改 KEY 與欄位名稱
 const shot=(role,sec)=>({role,text:'',size:'',move:'',sec});
-const fresh=()=>({ck:{},phone:{},mis:0,mq:{},try:{},plan:{shots:[shot('開場：這是哪裡',6),shot('主角登場',6),shot('主角在做什麼',8),shot('重要的細節',5),shot('結尾：最後的畫面',7)]},take:{},trim:[0,12],edit:{},rub:{},me:{teacher:'曾國正'},ref:{},pic:{}});
+const fresh=()=>({ck:{},phone:{},mis:0,mq:{},try:{},plan:{shots:[shot('開場：這是哪裡',6),shot('主角登場',6),shot('主角在做什麼',8),shot('重要的細節',5),shot('結尾：最後的畫面',7)]},take:{},trim:[0,12],edit:{},rub:{},me:{teacher:'曾國正'},ref:{},pic:{},ai:{}});
 let S=fresh(),canSave=true;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(canSave||e.name==='QuotaExceededError'){canSave=false;$('where').textContent='這個瀏覽器目前無法保存作答。請不要關閉頁面，並在離開前先產生學習紀錄。'}return false}return true};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(canSave||e.name==='QuotaExceededError'){canSave=false;$('where').textContent='這個瀏覽器目前無法保存作答。請不要關閉頁面，並在離開前先下載作答檔。'}return false}return true};
 
 /* ---------- 內容資料 ---------- */
 const T=[['setup','器材','安裝手機，連上 App',10],['buttons','按鍵','按鍵練習',10],['moves','運鏡','跟隨模式與運鏡',15],['plan','分鏡','寫分鏡表',15],['shoot','拍攝','到現場拍攝',20],['edit','剪輯','用 DJI Mimo 剪輯',20],['submit','繳交','自評與繳交',10]];
@@ -302,7 +323,7 @@ const CK={
 setup:[['安裝 DJI Mimo','iPhone 到 App Store 搜尋「DJI Mimo」。Android 到 <a href="https://www.dji.com/mimo" target="_blank" rel="noopener">DJI 官網</a>下載安裝。需要 iOS 15 或 Android 9 以上。'],['檢查電量和空間','手機電量留 50% 以上，儲存空間至少留 5 GB。雲台指示燈是綠色或黃色就可以開始，紅色請先充電。'],['夾上磁吸手機夾','夾在手機正中央，不要壓到側邊按鍵，也不要遮住背面鏡頭。'],['展開雲台','依照上方官方影片的方向展開，不要硬扳。'],['吸上手機','把手機夾吸到雲台上。輕輕放手，確認手機沒有滑動。'],['開機','按一下電源／M 鍵。手機會自己轉正，模式燈亮起。'],['連上藍牙','打開手機藍牙和 DJI Mimo，在 App 裡選擇這支雲台。第一次使用時，依照 App 的說明完成設定。'],['確認畫面','進入相機畫面，左右轉動把手，看手機是不是平穩地跟著轉。']],
 shoot:[['取得同意','畫面中認得出來的同學和老師，都已經同意入鏡。'],['確認場地安全','不在樓梯、車道和積水處倒著走。掌鏡者後退時，由組員在旁邊引導。'],['擦乾淨鏡頭','用柔軟的布擦手機背面鏡頭。'],['轉成橫式','切換鍵連按兩下。整支影片都用橫式拍攝。'],['開啟飛航或勿擾模式','避免來電中斷。開飛航模式後，要重新打開藍牙。'],['分配工作','一人掌鏡，一人看分鏡表和秒數，一人負責表演或場地安全。']],
 edit:[['開新專案','打開 DJI Mimo 的剪輯功能，選手動剪輯的新專案，不要選範本。'],['匯入並排順序','只選每個鏡頭拍得最好的那一次，依照分鏡表排好。'],['剪掉頭尾','點選片段，拖曳前後兩端。中間要刪除時，先分割，再刪掉不要的那一段。'],['從頭播放一次','還沒加音樂時先看。故事看不懂，就調整順序或長度。'],['加轉場','大部分直接接就好。只在時間或地點改變時加轉場，全片最多兩個。'],['放音樂，調音量','音樂和現場聲音要能分清楚。有人說話時，把音樂調小。'],['加文字','開頭放片名，結尾放班級和組別。字不要貼近邊緣，也不要蓋到臉。'],['統一顏色','調整亮度和色溫，讓每個鏡頭看起來在同一天。濾鏡只選一種。'],['匯出影片','選 1080p，存到手機相簿。'],['看完匯出的影片','從頭看到尾，確認長度、聲音和文字都正確。']],
-submit:[['把短片改好檔名','小組由一人上傳短片即可，或依老師在 Classroom 的說明。'],['打開作業','到 Google Classroom 選課程，進入「課堂作業」，打開「校園 30 秒」。'],['附加檔案','上傳短片和自己的 A4 學習紀錄，等進度跑完。'],['按下繳交','確認狀態變成「已繳交」。只上傳檔案、沒有按繳交，不算完成。']]};
+submit:[['把短片改好檔名','小組由一人上傳短片即可，或依老師在 Classroom 的說明。'],['打開作業','到 Google Classroom 選課程，進入「課堂作業」，打開「校園 30 秒」。'],['附加檔案','上傳短片和自己的「課程學習成果檔案」PDF，等進度跑完。'],['按下繳交','確認狀態變成「已繳交」。只上傳檔案、沒有按繳交，不算完成。']]};
 const VID={   // 全部來自 DJI 官網 Osmo Mobile 7 影片頁
 setup:[['第一次使用 Osmo Mobile 7','Osmo Mobile 7 | First Use','889f07ce-b269-4e29-8568-dc59c2cff097'],['磁吸手機夾怎麼裝','Magnetic Quick-Release Mount','43137d59-bbc5-46b4-b5d4-be9ac4fcf1ed'],['更新雲台韌體','Firmware Update','67b39075-cee1-4ed3-a062-c69277fe2e27']],
 buttons:[['每個按鍵的功能','Button Features','8d75f888-681f-491d-8c6a-fb29a437e4ef']],
@@ -404,10 +425,30 @@ const trimOK=()=>S.trim[0]>=3&&S.trim[1]<=9&&S.trim[1]-S.trim[0]>=4;
 const drawTrim=()=>{const[a,b]=S.trim;$('ta').value=a;$('tb').value=b;$('ta-v').textContent=a+' 秒';$('tb-v').textContent=b+' 秒';$$('#strip svg').forEach((e,i)=>e.classList.toggle('cut',i<a||i>=b));
  say('trm',trimOK()?`留下 ${b-a} 秒，頭尾的晃動都剪掉了。`:a<3&&b>9?'頭尾都還在晃。看看人物和地平線歪掉的格子。':a<3?'開頭還在晃，起點往後拉。':b>9?'結尾還在晃，終點往前拉。':`只剩 ${b-a} 秒，動作不完整。請多留一點。`,trimOK()?'ok':'')};
 
+/* ---------- AI 引導：學生自行複製到外部 AI，網頁不會傳送資料 ---------- */
+const RULE='請遵守：用台灣的繁體中文，語氣簡單。一次最多問我三個問題，等我回答後再繼續。不要替我寫答案、分鏡或心得。看不出來或不確定的地方，請直接說不確定。';
+const v=x=>String(x??'').trim()||'（我還沒寫）';
+const AI={
+idea:{n:'還沒有想法？讓 AI 問你問題',d:'AI 會用提問幫你找題材。故事由小組自己決定。',ask:'哪一個問題讓我們決定了故事？',
+ p:()=>`你是高中美術課的短片引導員。我們 2 到 3 人一組，要用手機和 Osmo Mobile 7 拍一支 30 到 45 秒的校園短片，題材可以是一個人、一個角落或一件物品。\n\n目前的題材：${v(S.plan.theme)}\n目前的一句話故事：${v(S.plan.line)}\n\n請先問我在校園裡看過什麼、誰會在那裡、一天中有什麼變化。等我回答後，指出我說的內容裡哪些可以拍成畫面，再問我想選哪一個。\n\n${RULE}`},
+setup:{n:'器材卡住了，請 AI 陪你找原因',d:'先看官方影片和上面的步驟，還是解決不了再問。AI 可能記錯按鍵，請以官方說明為準。',ask:'最後是什麼原因？怎麼解決的？',
+ p:()=>`你是攝影器材助教。我使用 DJI Osmo Mobile 7（不是 7P）和 DJI Mimo App，遇到這個問題：\n（在這裡寫下看到的狀況，例如燈號顏色、手機畫面出現的文字）\n\n我已經做完的步驟：${CK.setup.filter((_,i)=>S.ck['setup'+i]).map(x=>x[0]).join('、')||'還沒有'}\n\n請先問我最需要確認的事，再一次給我一個檢查步驟，等我回報結果。不要叫我拆開器材，或用手硬扳馬達。如果你不確定 7 和 7P 的差別，請提醒我查官方手冊。\n\n${RULE}`},
+moves:{n:'試拍不滿意？和 AI 一起找原因',d:'先寫好上面的「試拍紀錄」，提示詞會自動帶入。',ask:'AI 說的原因，和我實際看到的一樣嗎？',
+ p:()=>`你是攝影課的運鏡教練。我用 Osmo Mobile 7 試拍，請幫我找出畫面問題的可能原因。\n\n運鏡：${v(S.try.move)}\n跟隨模式：${v(S.try.mode)}\n第一次拍看到的問題：${v(S.try.a)}\n第二次的修改和結果：${v(S.try.b)}\n\n請先問我一個問題，確認當時怎麼走路、怎麼拿雲台。之後說出最可能的兩個原因，各給我一個可以馬上試的動作，讓我自己選一個再拍一次。\n\n${RULE}`},
+plan:{n:'開拍前，請 AI 檢查分鏡',d:'提示詞會自動帶入整份分鏡表，不會帶入你的姓名和班級。',ask:'AI 指出的問題，我們改了哪個鏡頭？',
+ p:()=>`你是短片課的分鏡顧問。這是我們小組的分鏡表：\n\n${planText()}\n\n請只根據上面的內容回答：\n1. 觀眾看完，可能會怎麼理解這個故事？\n2. 哪兩個鏡頭之間最難接在一起？為什麼？\n3. 哪一個運鏡和故事沒有關係？\n\n指出問題就好，不要直接改寫分鏡。最後問我想先調整哪一個鏡頭。\n\n${RULE}`},
+edit:{n:'剪完第一版，請 AI 當觀眾',d:'可以附上 3 到 5 張成片截圖。截圖不要有看得清楚的臉、姓名或學號。',ask:'我採用或拒絕了哪個建議？為什麼？',
+ p:()=>`你是短片課的剪輯顧問。我用 DJI Mimo 剪完第一版短片。\n\n片名與故事：${v(S.plan.title)}，${v(S.plan.line)}\n預計長度：${total()} 秒，共 ${S.plan.shots.length} 個鏡頭\n我剪掉的內容和原因：${v(S.edit.cut)}\n聲音的安排：${v(S.edit.sound)}\n\n如果我有附上截圖，請先說出你在畫面中看到的證據，再談節奏、順序、文字和聲音。沒有附圖時，請不要假裝看過影片。最多給兩個建議，每個建議都說明理由，由我決定要不要採用。\n\n${RULE}`},
+submit:{n:'心得寫不深？讓 AI 追問你',d:'先在下面寫好心得初稿，再複製提示詞。回答問題後，自己把想到的內容補回去。',ask:'被追問後，我補寫了什麼？',
+ p:()=>`你是美術課的省思引導員。這是我寫的短片心得初稿：\n\n最成功的鏡頭：${v(S.ref.a)}\n困難與解決方法：${v(S.ref.b)}\n如果重拍一次：${v(S.ref.c)}\n\n請找出寫得太籠統的地方，問我三個具體問題，讓我想起當時的畫面、動作和決定。不要改寫我的心得，也不要替我寫句子。\n\n${RULE}`}};
+const USE=['採用','採用一部分','沒有採用'];
+const drawAI=()=>{for(const k in AI){const a=AI[k],x=S.ai[k]||{};$('ai-'+k).innerHTML=`<h3>${a.n}</h3><p style="color:var(--soft);margin-top:4px">${a.d}</p><div class="cols"><div class="stack"><details><summary>先看提示詞內容</summary><pre id="aip-${k}"></pre></details><div class="row"><button class="btn p" type="button" data-ai="${k}">複製提示詞</button><span class="msg" id="aim-${k}" role="status"></span></div><p>貼到老師同意使用的 AI：<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>、<a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>、<a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></p></div><div class="stack"><div><label class="l" for="aiu-${k}">我的決定</label><select id="aiu-${k}" data-aif="${k},u">${opt(USE,x.u)}</select></div><div><label class="l" for="ait-${k}">${a.ask}</label><textarea id="ait-${k}" data-aif="${k},t">${esc(x.t)}</textarea></div></div></div>`}drawPrompts()};
+const drawPrompts=()=>{for(const k in AI)$('aip-'+k).textContent=AI[k].p()};
+
 /* ---------- 進度與導覽 ---------- */
 const full=(o,k)=>k.every(x=>String(o[x]??'').trim());
 const all=k=>CK[k].every((_,i)=>S.ck[k+i]);
-const DONE={setup:()=>all('setup'),buttons:()=>S.mis>=MIS.length,moves:()=>MQ.every((q,i)=>S.mq[i]===q[1])&&full(S.try,['move','mode','a','b']),plan:()=>planTests().every(t=>t[0]),shoot:()=>all('shoot')&&S.plan.shots.every((_,i)=>S.take[i]),edit:()=>all('edit')&&trimOK()&&full(S.edit,['cut','sound']),submit:()=>RUB.every((_,i)=>S.rub[i]!=null)&&full(S.ref,['a','b','c'])&&full(S.me,['seat','name'])&&all('submit')};
+const DONE={setup:()=>all('setup'),buttons:()=>S.mis>=MIS.length,moves:()=>MQ.every((q,i)=>S.mq[i]===q[1])&&full(S.try,['move','mode','a','b']),plan:()=>planTests().every(t=>t[0]),shoot:()=>all('shoot')&&S.plan.shots.every((_,i)=>S.take[i]),edit:()=>all('edit')&&trimOK()&&full(S.edit,['cut','sound']),submit:()=>RUB.every((_,i)=>S.rub[i]!=null)&&full(S.ref,['a','b','c'])&&full(S.me,['cls','no','name'])&&all('submit')};
 const NEED={setup:'還有步驟沒勾選',buttons:'還有練習沒完成',moves:'還有情境題或試拍紀錄沒完成',plan:'分鏡檢查還有項目沒通過',shoot:'還有鏡頭或準備事項沒勾選',edit:'還有步驟或問題沒完成',submit:'還有自評、心得或繳交步驟沒完成'};
 let view='home';
 const prog=()=>{const d=T.map(t=>DONE[t[0]]());$('nav').querySelectorAll('a').forEach((a,i)=>{if(i)a.querySelector('i').textContent=d[i-1]?'✓':''});
@@ -416,63 +457,47 @@ const prog=()=>{const d=T.map(t=>DONE[t[0]]());$('nav').querySelectorAll('a').fo
  const i=T.findIndex(t=>t[0]===view);$('next').hidden=i<0;if(i>=0){const n=T[i+1];$('next').innerHTML=`<p class="msg ${d[i]?'ok':''}" style="margin-bottom:10px">${d[i]?'這個任務完成了。':NEED[view]+'，可以先往下走，之後再回來。'}</p><a class="btn p" href="#${n?n[0]:'home'}">${n?`下一個任務：${n[2]}`:'回到首頁'}</a>`}};
 const show=()=>{const h=location.hash.slice(1);view=T.some(t=>t[0]===h)?h:'home';$$('[data-v]').forEach(e=>e.hidden=e.dataset.v!==view);
  $$('#nav a').forEach(a=>{const on=a.hash==='#'+view;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)$('nav').scrollLeft=a.offsetLeft-60});
- if(view==='shoot')drawTakes();if(view==='submit')drawFn();prog();scrollTo(0,0)};
-const fnBase=()=>{const c=s=>String(s||'').replace(/\s+/g,'').replace(/[\\/:*?"<>|，,、]+/g,'_');return[c(S.me.seat)||'班級座號',c(S.plan.title)||'片名']};
-const drawFn=()=>{const[a,b]=fnBase();$('fn').textContent=`短片：${a}_${b}.mp4\n學習紀錄：${a}_${b}_學習紀錄.pdf`};
+ if(view==='shoot')drawTakes();if(view==='submit'){drawFn();drawParts()}prog();scrollTo(0,0)};
+const fnBase=()=>{const c=s=>String(s||'').replace(/\s+/g,'').replace(/[\\/:*?"<>|，,、]+/g,'_');return[c((S.me.cls||'')+(S.me.no?S.me.no+'號':''))||'班級座號',c(S.plan.title)||'片名']};
+const drawFn=()=>{const[a,b]=fnBase();$('fn').textContent=`短片：${a}_${b}.mp4\n學習紀錄：使用「課程學習成果檔案」下載的 PDF 原檔名`};
 const drawPics=()=>{$('pics').innerHTML=PIC.map(([k,n,d])=>`<div><b>${n}</b> <span class="note">${d}</span>${S.pic[k]?`<img alt="${n}" src="${S.pic[k]}">`:''}<div class="row"><input class="vh" type="file" id="p-${k}" data-pic="${k}" accept="image/*"><label class="btn" for="p-${k}">${S.pic[k]?'換一張':'選擇照片'}</label>${S.pic[k]?`<button class="mini" type="button" data-unpic="${k}">移除照片</button>`:''}</div></div>`).join('')};
 const load=src=>new Promise((r,j)=>{const m=new Image;m.onload=()=>r(m);m.onerror=j;m.src=src});
 
-/* ---------- A4 學習紀錄 ---------- */
-let out=null;
-const F='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
-const buildPages=async()=>{
- const k=200/25.4,W=210,H=297,M=16,pages=[];let g,y;
- const font=(z,w=400)=>g.font=`${w} ${z}px ${F}`;
- const page=()=>{const c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);g=c.getContext('2d');g.scale(k,k);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.textBaseline='alphabetic';pages.push(c);y=M};
- const need=h=>{if(y+h>H-M-6)page()};
- const wrap=(t,w)=>{const o=[];for(const para of String(t).split('\n')){let l='';for(const c of para.match(/[A-Za-z0-9.,:/_-]{1,24}|./gu)||['']){if(l&&g.measureText(l+c).width>w&&!/^[，。、；：！？」』）]/.test(c)){o.push(l);l=c.trim()}else l+=c}o.push(l)}return o};
- const text=(t,{z=3.7,b=400,x=M,w=W-2*M,c='#17150f',lh=1.55,gap=1.5}={})=>{font(z,b);for(const l of wrap(t,w)){need(z*lh);font(z,b);g.fillStyle=c;g.fillText(l,x,y+z*1.1);y+=z*lh}y+=gap};
- const head=t=>{need(22);y+=2.5;g.fillStyle='#ffd21f';g.fillRect(M,y,W-2*M,8);font(4.4,700);g.fillStyle='#17150f';g.fillText(t,M+3,y+5.7);y+=11};
- const sub=t=>{need(14);text(t,{z:3.9,b:700,gap:.5})};
- const qa=(q,a)=>{need(13);text(q,{b:700,z:3.5,c:'#5b574a',gap:0});text(a?.trim()||'（未填寫）',{gap:2})};
- page();
- font(3.6,700);g.fillStyle='#17150f';g.fillText('國立屏北高級中學｜美術課程學習成果',M,y+3);y+=8;
- text(S.plan.title?.trim()?`《${S.plan.title.trim()}》`:'校園 30 秒',{z:9,b:900,lh:1.25,gap:2});
- head('一、基本資料');
- const cell=[['科目名稱','美術'],['單元名稱','用 Osmo Mobile 7 拍校園短片'],['課程時間','2 節課（100 分鐘）'],['指導教師',S.me.teacher],['班級座號',S.me.seat],['學生姓名',S.me.name],['組別與分工',S.me.role]];
- cell.forEach(([a,b],i)=>{const x=M+(i%2)*90,w=i===cell.length-1?W-2*M-26:62;font(3.5,700);g.fillStyle='#5b574a';g.fillText(a,x,y+4);font(3.7);g.fillStyle='#17150f';wrap(b||'（未填寫）',w).slice(0,2).forEach((l,j)=>g.fillText(l,x+24,y+4+j*5));if(i%2||i===cell.length-1)y+=i===cell.length-1&&wrap(b||'',w).length>1?12:7});y+=1;
- head('二、成果概述');text(S.plan.line?.trim()||'（未填寫）');text(`題材：${S.plan.theme||'（未填寫）'}　　成片長度：${total()} 秒　　鏡頭數：${S.plan.shots.length} 個　　剪輯軟體：DJI Mimo`,{z:3.5,c:'#5b574a'});
- head('三、學習內容');sub('01 跟隨模式與運鏡練習');text(`練習運鏡：${S.try.move||'（未填寫）'}　　跟隨模式：${S.try.mode||'（未填寫）'}`);qa('第一次拍攝看到的問題',S.try.a);qa('第二次的修改與結果',S.try.b);
- sub('02 分鏡表');
- const cols=[[M,'鏡頭'],[M+14,'畫面內容'],[M+112,'景別'],[M+130,'運鏡'],[M+158,'秒數']];
- const th=()=>{font(3.4,700);g.fillStyle='#5b574a';cols.forEach(([x,t])=>g.fillText(t,x,y+3.6));y+=5.5;g.fillStyle='#17150f';g.fillRect(M,y,W-2*M,.35);y+=1};
- need(20);th();
- S.plan.shots.forEach((x,i)=>{font(3.6);const L=wrap(x.text.trim()||'（未填寫）',94),h=L.length*5.4+2;if(y+h>H-M-6){page();th()}font(3.6);g.fillStyle='#17150f';L.forEach((l,j)=>g.fillText(l,cols[1][0],y+4.4+j*5.4));[[0,i+1],[2,x.size||'—'],[3,x.move||'—'],[4,sec(x)]].forEach(([c,v])=>g.fillText(v,cols[c][0],y+4.4));y+=h;g.fillStyle='#b9b4a2';g.fillRect(M,y,W-2*M,.2);y+=.6});y+=3;
- sub('03 剪輯與聲音');qa('我剪掉了什麼，為什麼',S.edit.cut);qa('音樂或現場聲音怎麼幫助故事',S.edit.sound);
- sub('自我評量');RUB.forEach((r,i)=>text(`${r[0]}：${S.rub[i]==null?'（未填寫）':LV[S.rub[i]].split(' ')[0]+'。'+r[1][S.rub[i]]}`,{gap:.3}));y+=2;
- head('四、心得與省思');qa('最成功的鏡頭',S.ref.a);qa('困難與解決方法',S.ref.b);qa('如果重拍一次',S.ref.c);
- head('五、佐證資料說明');
- const im=[];for(const[p,n]of PIC)if(S.pic[p])try{im.push([await load(S.pic[p]),n])}catch{}
- if(im.length){const bw=(W-2*M-6)/2,sz=im.map(([m])=>{const s=Math.min(bw/m.width,72/m.height);return[m.width*s,m.height*s]}),h=Math.max(...sz.map(s=>s[1]));need(h+9);im.forEach(([m,n],i)=>{const x=M+i*(bw+6);g.drawImage(m,x,y,...sz[i]);font(3.4);g.fillStyle='#5b574a';g.fillText(n,x,y+h+5)});y+=h+9}
- text('小組短片檔案另外繳交於 Google Classroom。');
- pages.forEach((c,i)=>{const q=c.getContext('2d');q.font=`400 3.2px ${F}`;q.fillStyle='#5b574a';q.textAlign='right';q.fillText(`${i+1} / ${pages.length}`,W-M,H-9)});
- return pages};
-const toPdf=async(pages,title)=>{
- const enc=new TextEncoder,parts=[],at=[];let n=0;const put=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);n+=b.length};
- const obj=(i,...x)=>{at[i]=n;put(i+' 0 obj\n');x.forEach(put);put('\nendobj\n')};
- const jp=[];for(const c of pages)jp.push(new Uint8Array(await(await new Promise(r=>c.toBlob(r,'image/jpeg',.88))).arrayBuffer()));
- const hex='<FEFF'+[...Array(title.length)].map((_,i)=>title.charCodeAt(i).toString(16).padStart(4,'0')).join('').toUpperCase()+'>',N=pages.length;
- put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R/Lang(zh-TW)>>');obj(2,`<</Type/Pages/Count ${N}/Kids[${jp.map((_,i)=>4+i*3+' 0 R').join(' ')}]>>`);obj(3,`<</Title${hex}>>`);
- jp.forEach((j,i)=>{const p=4+i*3,s='q 595.28 0 0 841.89 0 0 cm /I Do Q';obj(p,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${p+2} 0 R>>>>/Contents ${p+1} 0 R>>`);obj(p+1,`<</Length ${s.length}>>stream\n${s}\nendstream`);obj(p+2,`<</Type/XObject/Subtype/Image/Width ${pages[i].width}/Height ${pages[i].height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`,j,'\nendstream')});
- const x=n,c=4+N*3;put(`xref\n0 ${c}\n0000000000 65535 f \n`+at.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${c}/Root 1 0 R/Info 3 0 R>>\nstartxref\n${x}\n%%EOF`);
- return{pdf:new Blob(parts,{type:'application/pdf'}),jp:jp.map(j=>URL.createObjectURL(new Blob([j],{type:'image/jpeg'})))}};
+/* ---------- 帶到「課程學習成果檔案」 ----------
+   作答檔使用該網頁的「進度檔」格式（app、data、images）。那個網頁若改欄位，這裡也要改。 */
+const has=x=>String(x??'').trim();
+const AIN={idea:'題材發想',setup:'器材問題',moves:'運鏡練習',plan:'分鏡檢查',edit:'剪輯回饋',submit:'心得追問'};
+const PART=()=>{const P=S.plan,t=has(P.title),li=[];
+ if(has(S.try.move)||has(S.try.a)||has(S.try.b))li.push(`練習運鏡${has(S.try.move)?`「${S.try.move}」`:''}${has(S.try.mode)?`，使用${S.try.mode}`:''}。${has(S.try.a)?`第一次拍：${has(S.try.a)}。`:''}${has(S.try.b)?`第二次修改：${has(S.try.b)}。`:''}`);
+ if(P.shots.some(x=>has(x.text))){const m=[...new Set(P.shots.map(x=>x.move).filter(Boolean))].join('、');li.push(`寫分鏡表：共 ${P.shots.length} 個鏡頭，預計 ${total()} 秒${m?`，使用${m}`:''}。`)}
+ if(has(S.me.role))li.push(`小組分工：${has(S.me.role)}。`);
+ if(has(S.edit.cut)||has(S.edit.sound))li.push(`用 DJI Mimo 剪輯。${has(S.edit.cut)?`剪掉的內容：${has(S.edit.cut)}。`:''}${has(S.edit.sound)?`聲音安排：${has(S.edit.sound)}。`:''}`);
+ const al=Object.keys(AI).filter(k=>has(S.ai[k]?.t));if(al.length)li.push('AI 輔助：'+al.map(k=>`${AIN[k]}${S.ai[k].u?`（${S.ai[k].u}）`:''}，${has(S.ai[k].t)}`).join('；')+'。');
+ const dot=x=>x.replace(/([。！？!?])。/g,'$1');
+ return{overview:dot([t||has(P.line)?`在「用 Osmo Mobile 7 拍校園短片」單元，我們小組${t?`完成短片《${t}》`:'拍了一支短片'}。`:'',has(P.line)].join('')),learning:li.map((x,i)=>`${i+1}. ${dot(x)}`).join('\n'),reflection:['a','b','c'].map(k=>has(S.ref[k])).filter(Boolean).join('\n')}};
+// 分鏡表畫成一張圖，放進佐證資料
+const shotImg=()=>{const c=document.createElement('canvas'),g=c.getContext('2d'),W=1400,F='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+ const wrap=(t,w)=>{const o=[];let l='';for(const ch of t){if(l&&g.measureText(l+ch).width>w&&!/[，。、；：！？」』）]/.test(ch)){o.push(l);l=ch}else l+=ch}o.push(l);return o};
+ g.font=`32px ${F}`;const rows=S.plan.shots.map(x=>wrap(has(x.text).replace(/\s+/g,' ')||'（未填寫）',780)),hs=rows.map(l=>Math.max(1,l.length)*46+24);
+ c.width=W;c.height=Math.max(980,170+hs.reduce((a,b)=>a+b,0)+20);g.fillStyle='#fff';g.fillRect(0,0,W,c.height);g.fillStyle='#ffd21f';g.fillRect(0,0,W,96);g.fillStyle='#17150f';g.font=`700 44px ${F}`;g.fillText(`分鏡表《${has(S.plan.title)||'未命名'}》　${total()} 秒`,30,64);
+ const X=[30,110,920,1050,1270];g.font=`700 30px ${F}`;['','畫面內容','景別','運鏡','秒數'].forEach((t,i)=>g.fillText(t,X[i],142));let y=160;
+ S.plan.shots.forEach((x,i)=>{g.fillStyle='#8b8674';g.fillRect(30,y,W-60,2);g.fillStyle='#17150f';g.font=`700 32px ${F}`;g.fillText(i+1,X[0],y+44);g.font=`32px ${F}`;rows[i].forEach((l,j)=>g.fillText(l,X[1],y+44+j*46));[x.size||'—',x.move||'—',String(sec(x))].forEach((t,j)=>g.fillText(t,X[j+2],y+44));y+=hs[i]});
+ return c.toDataURL('image/jpeg',.88)};
+const sheetFile=()=>{const m=S.me,data={school:'國立屏北高級中學',subject:'美術',unit:'用 Osmo Mobile 7 拍校園短片',g1:m.grade==='一年級',g2:m.grade==='二年級',g3:m.grade==='三年級',courseTime:has(m.time),teacher:has(m.teacher),student:has(m.name),cls:has(m.cls),seat:has(m.no),...PART(),photoN:'4',ink_blue:true,ink_black:false},images={};
+ for(let i=1;i<9;i++){images['p'+i]=null;data['cap_p'+i]=''}for(let i=1;i<4;i++)data['vt'+i]=data['vu'+i]='';
+ let n=0;const put=(src,cap)=>{n++;images['p'+n]=src;data['cap_p'+n]=cap};
+ if(S.pic.work)put(S.pic.work,'拍攝工作照：小組操作 Osmo Mobile 7');if(S.pic.still)put(S.pic.still,`短片截圖${has(S.plan.title)?`：《${has(S.plan.title)}》`:''}`);
+ if(S.plan.shots.some(x=>has(x.text)))put(shotImg(),'拍攝前寫的分鏡表');
+ return new Blob([JSON.stringify({app:'pbhs-portfolio-sheet',v:1,savedAt:new Date().toISOString(),data,images})],{type:'application/json'})};
+const PN=[['overview','二、成果概述'],['learning','三、學習內容'],['reflection','四、心得與省思']];
+const drawParts=()=>{const p=PART();$('parts').innerHTML=PN.map(([k,n])=>`<div><b>${n}</b><pre>${esc(p[k]||'（還沒有內容）')}</pre><div class="row"><button class="btn" type="button" data-part="${k}">複製${n.slice(2)}</button><span class="msg" id="pt-${k}" role="status"></span></div></div>`).join('')};
 const hosted=!!self.claude?.use,dl=hosted?self.claude.use('downloads').catch(()=>null):null;
 const APPLE=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 // iPhone／iPad：叫出系統的儲存選單，讓學生自己選位置
 const give=async(blob,name)=>{
  const f=new File([blob],name,{type:blob.type});let can=false;try{can=APPLE&&!hosted&&!!navigator.canShare?.({files:[f]})}catch{}
  if(can)try{await navigator.share({files:[f]});return say('sv','選「儲存到檔案」的話，請到「檔案」App，打開剛才選的資料夾。','ok')}catch(e){if(e.name==='AbortError')return say('sv','還沒有儲存。請再按一次，選「儲存到檔案」。','no')}
- if(hosted){const d=await Promise.race([dl,new Promise(r=>setTimeout(()=>r(null),8000))]);if(!d)return say('sv','這個預覽畫面不能下載，請長按上面的圖片儲存。','no');try{await d.save({filename:name,data:blob});say('sv','已下載 '+name,'ok')}catch{say('sv','沒有完成下載，請再按一次。','no')}return}
+ if(hosted){const d=await Promise.race([dl,new Promise(r=>setTimeout(()=>r(null),8000))]);if(!d)return say('sv','這個預覽畫面不能下載，請改用下方的複製貼上。','no');try{await d.save({filename:name,data:blob});say('sv','已下載 '+name,'ok')}catch{say('sv','沒有完成下載，請再按一次。','no')}return}
  const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('sv',APPLE?'檔案在「檔案」App 的「下載項目」。':'已送出下載，請到「下載」資料夾查看。','ok')};
 const copy=async(t,id)=>{try{await navigator.clipboard.writeText(t);say(id,'已複製','ok')}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const o=document.execCommand('copy');a.remove();say(id,o?'已複製':'無法複製，請手動選取文字',o?'ok':'no')}};
 
@@ -482,34 +507,35 @@ const drawAll=()=>{
  $('tm').innerHTML=opt(MV.map(m=>m[0]));$('tf').innerHTML=opt(MODES.map(m=>m[0]));
  $$('[data-f]').forEach(e=>{const[a,b]=e.dataset.f.split('.');e.value=S[a][b]??''});
  $('rub').innerHTML=RUB.map((r,i)=>`<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;padding:0">${r[0]}</legend><div class="o">${r[1].map((t,j)=>`<div><label><input type="radio" name="rub${i}" id="rub${i}${j}" data-rub="${i},${j}"${S.rub[i]===j?' checked':''}> <b>${LV[j]}</b><br>${t}</label></div>`).join('')}</div></fieldset>`).join('');
- drawShots();drawMq();drawTrim();drawPics();drawMis();phone();out=null;$('out').hidden=true;say('mk','');say('mm','')};
+ drawAI();drawShots();drawMq();drawTrim();drawPics();drawMis();phone();say('sv','');say('mm','')};
 const phone=()=>{const p=S.phone,r=[['w','重量',170,300],['t','厚度',6.9,10],['b','寬度',67,84]];if(!r.some(([k])=>p[k]))return say('pm','建議範圍：170–300 公克、厚 6.9–10 公釐、寬 67–84 公釐。');const bad=r.filter(([k,,a,b])=>p[k]&&(+p[k]<a||+p[k]>b)).map(x=>x[1]),miss=r.filter(([k])=>!p[k]).map(x=>x[1]);
  bad.length?say('pm',`${bad.join('、')}超出建議範圍。先拿掉保護殼再量，仍超出就換一支手機。`,'no'):miss.length?say('pm',`目前符合，還要填${miss.join('、')}。`):say('pm','三項都在建議範圍內，可以使用。','ok')};
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
- if(d.f){const[a,b]=d.f.split('.');S[a][b]=t.value;if(a==='phone')phone();if(a==='plan')drawPlan();if(d.f==='me.seat'||d.f==='plan.title')drawFn()}
+ if(d.f){const[a,b]=d.f.split('.');S[a][b]=t.value;if(a==='phone')phone();if(a==='plan')drawPlan();if(d.f==='me.cls'||d.f==='me.no'||d.f==='plan.title')drawFn()}
  else if(d.s){const[i,k]=d.s.split(',');S.plan.shots[i][k]=t.value;drawPlan()}
+ else if(d.aif){const[k,f]=d.aif.split(',');(S.ai[k]??={})[f]=t.value}
  else if(d.ck)S.ck[d.ck]=t.checked;else if(d.take)S.take[d.take]=t.checked;
  else if(d.rub){const[i,j]=d.rub.split(',');S.rub[i]=+j}
  else if(d.ax){ax[d.ax]=+t.value;return drawDials()}
  else if(t.id==='ta'){S.trim[0]=Math.min(+t.value,S.trim[1]-1);drawTrim()}else if(t.id==='tb'){S.trim[1]=Math.max(+t.value,S.trim[0]+1);drawTrim()}else return;
- save();prog()});
+ save();prog();drawPrompts();if(view==='submit')drawParts()});
 document.addEventListener('change',async e=>{const k=e.target.dataset.pic,f=e.target.files?.[0];if(!k||!f)return;
- try{const u=URL.createObjectURL(f),m=await load(u),s=Math.min(1,1100/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*s;c.height=m.height*s;c.getContext('2d').drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);S.pic[k]=c.toDataURL('image/jpeg',.8);say('picm',save()?'照片已放入學習紀錄。':'照片已放入，但這台裝置存不下。請先產生學習紀錄再離開。','ok');drawPics()}catch{say('picm','這個檔案打不開。請改用 JPG 或 PNG 照片，或先截圖再上傳。','no')}});
+ try{const u=URL.createObjectURL(f),m=await load(u),s=Math.min(1,1100/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*s;c.height=m.height*s;c.getContext('2d').drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);S.pic[k]=c.toDataURL('image/jpeg',.8);say('picm',save()?'照片已放入學習紀錄。':'照片已放入，但這台裝置存不下。請先下載作答檔再離開。','ok');drawPics()}catch{say('picm','這個檔案打不開。請改用 JPG 或 PNG 照片，或先截圖再上傳。','no')}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.mode){mode=+d.mode;drawModes();drawDials();document.querySelector(`[data-mode="${mode}"]`).focus()}
  else if(d.mq){const[i,j]=d.mq.split(',');S.mq[i]=+j;save();drawMq();prog();document.querySelector(`[data-mq="${d.mq}"]`).focus()}
- else if(d.sh){const[a,i]=d.sh.split(','),n=+i,s=S.plan.shots,tk=s.map((_,j)=>!!S.take[j]);if(a==='del'){s.splice(n,1);tk.splice(n,1)}else{[s[n-1],s[n]]=[s[n],s[n-1]];[tk[n-1],tk[n]]=[tk[n],tk[n-1]]}S.take={...tk};save();drawShots();prog()}
+ else if(d.sh){const[a,i]=d.sh.split(','),n=+i,s=S.plan.shots,tk=s.map((_,j)=>!!S.take[j]);if(a==='del'){s.splice(n,1);tk.splice(n,1)}else{[s[n-1],s[n]]=[s[n],s[n-1]];[tk[n-1],tk[n]]=[tk[n],tk[n-1]]}S.take={...tk};save();drawShots();prog();drawPrompts()}
  else if(d.unpic){delete S.pic[d.unpic];save();drawPics();say('picm','照片已移除。')}
  else if(d.act){const[k,p]=d.act.split(',');sim.act(k,isNaN(p)?p:+p);if(p==='h')setTimeout(()=>sim.release(k),1500);sim.el.scrollIntoView({block:'nearest',behavior:'smooth'})}
  else if(d.do==='reset-mis'){S.mis=0;save();drawMis();say('mm','');newSim();prog()}
- else if(d.do==='add'){S.plan.shots.push(shot('補充鏡頭',4));save();drawShots();prog();$(`s${S.plan.shots.length-1}t`).focus()}
+ else if(d.do==='add'){S.plan.shots.push(shot('補充鏡頭',4));save();drawShots();prog();drawPrompts();$(`s${S.plan.shots.length-1}t`).focus()}
+ else if(d.ai)copy(AI[d.ai].p(),'aim-'+d.ai);
  else if(d.do==='copy-plan')copy(planText(),'cpm');
  else if(d.do==='copy-fn')copy(fnBase().join('_')+'.mp4','fnm');
  else if(d.do==='clear')$('dlg').showModal();else if(d.do==='clear-no')$('dlg').close();
  else if(d.do==='clear-yes'){$('dlg').close();try{localStorage.removeItem(KEY)}catch{}S=fresh();drawAll();newSim();location.hash='#home';show()}
- else if(d.do==='make'){b.disabled=true;say('mk','正在排版…');try{const s=JSON.stringify({...S,pic:0})+$('rub').textContent+'國立屏北高級中學美術課程學習成果科目名稱單元時間未填寫佐證資料說明心得與省思一二三四五、';await Promise.race([Promise.all([400,700,900].map(w=>document.fonts.load(`${w} 16px "Noto Sans TC"`,s))),new Promise(r=>setTimeout(r,8000))]);
-   const pg=await buildPages();out=await toPdf(pg,'學習紀錄');out.name=`${fnBase().join('_')}_學習紀錄.pdf`;$('pages').innerHTML=out.jp.map((u,i)=>`<img src="${u}" alt="學習紀錄第 ${i+1} 頁">`).join('');$('out').hidden=false;say('sv','');say('mk',`共 ${pg.length} 頁。檢查內容，再下載。`,'ok')}catch(x){console.error(x);say('mk','沒有產生成功，請再按一次。','no')}b.disabled=false}
- else if(d.do==='save'&&out)give(out.pdf,out.name)});
+ else if(d.part)copy(PART()[d.part],'pt-'+d.part);
+ else if(d.do==='save')give(sheetFile(),`${fnBase().join('_')}_作答檔.json`)});
 addEventListener('hashchange',show);
 
 $('nav').innerHTML=`<a href="#home">首頁</a>`+T.map(t=>`<a href="#${t[0]}">${t[1]}<i></i></a>`).join('');
