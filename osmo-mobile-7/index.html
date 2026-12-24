@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>Osmo Mobile 7 短片自學</title>
+<meta name="claude:search" content="高中美術課的手機穩定器自學網頁。學生用可以實際按的 DJI Osmo Mobile 7 模擬器練習按鍵與跟隨模式，再學運鏡、填分鏡表、依步驟用 DJI Mimo 內建剪輯完成 30 到 45 秒短片，最後產生 A4 學習紀錄並到 Google Classroom 繳交。黃色大色塊、黑字版面。也可稱為手機雲台教學、線上學習單。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191813);--ink:light-dark(#17150f,#f3f0e4);--soft:light-dark(#5b574a,#b9b4a2);--line:light-dark(#8b8674,#6d6857);--fill:light-dark(#f3f1ea,#26241d);--field:light-dark(#fff,#12110d);--yel:#ffd21f;--yink:#17150f;--red:light-dark(#c4201a,#ff8577);--rec:#d9261c;--ok:light-dark(#14683f,#7fd6a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+.vh{position:absolute;width:1px;height:1px;opacity:0}.vh:focus-visible+.btn{outline:3px solid #2166d6;outline-offset:2px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 20px}.vids h3,.vids .note{grid-column:1/-1}.vid{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;max-width:420px;text-decoration:none}.vid b{display:block;text-decoration:underline;text-underline-offset:3px}.vid span span{color:var(--soft);font-size:15px}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+h1,h2{font-weight:900;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4.4vw,38px)}h3{font-size:20px;line-height:1.35;font-weight:700}
+a{color:inherit;text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2166d6;outline-offset:2px}
+.in{max-width:1120px;margin:auto;padding-inline:max(18px,4vw)}
+.yel{background:var(--yel);color:var(--yink)}
+.band{padding-block:clamp(28px,4.5vw,56px)}
+.fill{background:var(--fill)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,64px);align-items:start}
+.lead{font-size:18px;max-width:34em;margin-top:12px}
+.note{color:var(--soft);font-size:15px}
+.yel .note{color:#3f3a26}
+.stack>*+*{margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:2px solid currentColor;border-radius:8px;background:none;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.yel .btn.p{background:#17150f;color:#fff;border-color:#17150f}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;overflow-x:auto;gap:2px;scrollbar-width:none}
+nav a{flex:none;min-height:50px;display:flex;align-items:center;gap:6px;padding:0 12px;text-decoration:none;font-weight:700;font-size:15px;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--rec)}
+nav a i{font-style:normal;color:var(--ok)}
+label.l{display:block;font-weight:700;margin-bottom:4px}
+label.l small{font-weight:400;color:var(--soft);font-size:14px}
+input[type=text],input[type=number],input[type=url],select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);font-size:16px}
+textarea{min-height:92px;resize:vertical;display:block;field-sizing:content}
+.ck{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--rec)}
+.ck b{display:block}.ck span span{color:var(--soft);font-size:15px}
+.msg{min-height:1.65em;font-weight:700}.msg.ok{color:var(--ok)}.msg.no{color:var(--red)}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.g .w{grid-column:1/-1}
+/* 任務清單 */
+.tasks{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.tasks a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.tasks a:hover b{text-decoration:underline}.tasks b{font-size:19px}.tasks span{color:var(--soft)}.tasks em{font-style:normal;font-weight:700;text-align:right}.tasks em.ok{color:var(--ok)}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.spec dt{font-size:15px}.spec dd{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2}
+/* 模擬器 */
+.sim{display:grid;justify-items:center;gap:8px}
+.sim svg{width:100%;max-width:430px;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sim [data-k]{cursor:pointer;outline-offset:3px}
+.sim .cap{fill:transparent}.sim [data-k]:hover .face,.sim [data-k].on .face{stroke:#2166d6;stroke-width:3}
+.sim .body,.sim .scene{transition:transform .45s ease}
+.sim text{font:700 16px "Noto Sans TC","PingFang TC",sans-serif;fill:#17150f}
+.read{background:#17150f;color:#fff;border-radius:8px;padding:10px 14px;width:100%;max-width:430px;font-size:15px;min-height:76px}
+.read b{display:block}
+.keys{display:grid;gap:12px}
+.keys>div{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:8px 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.keys .chips{display:grid;gap:6px}
+.chip{min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--field);text-align:left;cursor:pointer}
+.chip b{display:inline-block;min-width:5em}
+.mis{list-style:none;padding:0}.mis li{display:grid;grid-template-columns:28px minmax(0,1fr);padding:7px 0;color:var(--soft)}
+.mis li.now{color:var(--ink);font-weight:700;font-size:18px}.mis li.done{color:var(--ok)}
+/* 軸 */
+.dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.dials svg{width:100%;max-width:170px;height:auto}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:6px 12px;border:2px solid var(--line);border-radius:6px;background:var(--field);cursor:pointer;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=range]{width:100%;height:44px;accent-color:var(--rec);margin:0}
+.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.moves svg{width:100%;height:auto;background:var(--yel);border-radius:6px;display:block;margin-bottom:10px}
+.moves p{font-size:15px}
+.q{padding:16px 0;border-bottom:1px solid var(--line)}.q p{margin-bottom:8px;font-weight:700}
+/* 分鏡 */
+.shot{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 92px;gap:10px 12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.shot header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+.shot textarea{min-height:70px}
+.mini{min-height:44px;min-width:44px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer}
+.tl{display:flex;gap:3px;height:74px;margin-block:10px}
+.tl i{background:var(--yel);color:#17150f;font-style:normal;font-weight:700;font-size:14px;border-radius:4px;display:grid;place-content:center;text-align:center;overflow:hidden;line-height:1.2}
+.tests{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+.tests .ok{color:var(--ok);font-weight:700}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+.strip svg{width:100%;display:block;height:auto}.strip .cut{opacity:.22}
+.steps{padding:0;list-style:none}
+details{border-block:1px solid var(--line);padding-block:4px}summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}summary::before{content:"＋";margin-right:8px}details[open] summary::before{content:"－"}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+.rub label{display:block;cursor:pointer;padding:8px 10px;border:2px solid var(--line);border-radius:6px;height:100%}
+.rub label:has(:checked){border-color:var(--rec);background:var(--fill)}
+.rub .o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 22px}.rub input{accent-color:var(--rec);width:18px;height:18px;vertical-align:-3px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pics img{width:100%;max-height:260px;object-fit:contain;background:var(--fill);display:block;margin-block:8px}
+#pages img{width:100%;max-width:420px;border:1px solid var(--line);display:block}
+#pages{display:flex;flex-wrap:wrap;gap:16px}
+#pages>*{flex:1 1 280px}
+dialog{border:0;border-radius:10px;padding:24px;max-width:min(92vw,460px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}
+pre{white-space:pre-wrap;font:inherit;background:var(--fill);padding:14px;border-radius:6px;margin:0;overflow-wrap:anywhere}
+footer{font-size:15px}
+.next{margin-top:28px}
+@media(max-width:760px){.mis li:not(.now){display:none}.two:has(.mis){gap:8px}.two,.moves{grid-template-columns:minmax(0,1fr)}.moves{gap:26px}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.shot{grid-template-columns:repeat(2,minmax(0,1fr))}.shot>.w{grid-column:1/-1}.tests,.rub .o,.pics{grid-template-columns:minmax(0,1fr)}.keys>div{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="任務"><div class="in" id="nav"></div></nav>
+<main>
+
+<section data-v="home">
+ <div class="yel band"><div class="in two" style="align-items:center">
+  <div class="stack">
+   <h1>用 <span style="white-space:nowrap">Osmo Mobile 7</span> 拍一支校園短片</h1>
+   <p class="lead">先在網頁上把按鍵練熟，再拿真的穩定器去拍。用 DJI Mimo 內建的剪輯功能完成短片，最後交到 Google Classroom。</p>
+   <div class="row"><a class="btn p" id="go" href="#setup">從任務一開始</a><a class="btn" href="#submit">看作業與繳交</a></div>
+   <p class="note" id="where">作答只存在這台裝置的瀏覽器，老師和其他同學看不到。使用共用平板時，下課前請到最後一頁清空。</p>
+  </div>
+  <div class="sim" data-sim></div>
+ </div></div>
+ <div class="in band">
+  <h2>作業：校園 30 秒</h2>
+  <p class="lead">2 到 3 人一組，選校園裡的一個人、一個角落或一件物品，用鏡頭說一個小故事。</p>
+  <dl class="spec" style="margin-block:24px">
+   <div><dt>影片長度</dt><dd>30–45 秒</dd></div><div><dt>鏡頭數</dt><dd>至少 5 個</dd></div><div><dt>畫面</dt><dd>橫式 16:9</dd></div><div><dt>輸出</dt><dd>1080p</dd></div>
+  </dl>
+  <h3 style="margin-bottom:10px">七個任務，兩節課</h3>
+  <ol class="tasks" id="tasks"></ol>
+ </div>
+</section>
+
+<section data-v="setup" hidden>
+ <div class="yel band"><div class="in"><h2>安裝手機，連上 App</h2><p class="lead">完成後，手機會穩穩停在雲台上，DJI Mimo 也能看到畫面。照順序做，做完一項勾一項。</p></div></div>
+ <div class="in band" style="padding-bottom:0"><div class="vids" id="v-setup"></div></div>
+ <div class="in band two">
+  <div><h3>開始前的八個步驟</h3><div id="ck-setup"></div></div>
+  <div class="stack">
+   <h3>我的手機裝得上去嗎？</h3>
+   <p>查手機規格，再把保護殼一起算進去。輸入後會自動判斷。</p>
+   <div class="g">
+    <div><label class="l" for="pw">重量 <small>公克</small></label><input id="pw" type="number" inputmode="decimal" data-f="phone.w"></div>
+    <div><label class="l" for="pt">厚度 <small>公釐</small></label><input id="pt" type="number" inputmode="decimal" step="0.1" data-f="phone.t"></div>
+    <div><label class="l" for="pb">寬度 <small>公釐</small></label><input id="pb" type="number" inputmode="decimal" step="0.1" data-f="phone.b"></div>
+   </div>
+   <p class="msg" id="pm" role="status">建議範圍：170–300 公克、厚 6.9–10 公釐、寬 67–84 公釐。</p>
+   <h3>保護器材</h3>
+   <ul style="padding-left:1.2em">
+    <li>開機時不要用手硬扳手機或馬達。要改變方向，用搖桿或按鍵。</li>
+    <li>先裝好手機再開機，先關機再拆手機和收折。</li>
+    <li>雲台不防水。下雨、水槽和操場積水旁都不要用。</li>
+    <li>內建三腳架只放在平穩、沒有風的水平面，旁邊要有人看著。</li>
+    <li>磁吸手機夾會影響感應支付和無線充電，拆下後就恢復。</li>
+   </ul>
+   <h3>7 和 7P 不一樣</h3>
+   <p>這一課使用 Osmo Mobile 7。它沒有內建延長桿，側邊是變焦滑桿。網路上很多影片示範的是 7P，看到延長桿或側面轉盤時，請不要在手上這支找。</p>
+  </div>
+ </div>
+</section>
+
+<section data-v="buttons" hidden>
+ <div class="yel band"><div class="in two">
+  <div class="stack"><h2>按鍵練習：完成一次收工前的拍攝</h2>
+   <p>直接在圖上按：點一下、快速連點，或按住不放，和真的雲台一樣。</p>
+   <p class="note" id="mc"></p><ol class="mis" id="mis" style="--soft:#4f4930;--ink:#17150f;--ok:#0d4f2e"></ol>
+   <p class="msg" id="mm" role="status" style="--ok:#0d4f2e;--red:#8e120c"></p>
+   <button class="btn" type="button" data-do="reset-mis">重新練習</button>
+  </div>
+  <div class="sim" data-sim="main"></div>
+ </div></div>
+ <div class="in band stack"><div class="vids" id="v-buttons" style="margin-bottom:32px"></div><h3>每個按鍵做什麼</h3><p class="note">不方便連點時，按下面的項目，上方的模擬器也會做出同樣的動作。</p><div class="keys" id="keys"></div>
+ <p>移動太快、手機跟不上時：扳機鍵先按一下，再按住不放，雲台會換成快速檔，鬆開就恢復。</p></div>
+</section>
+
+<section data-v="moves" hidden>
+ <div class="yel band"><div class="in"><h2>選對跟隨模式，再決定怎麼走</h2><p class="lead">跟隨模式決定「把手轉動時，手機要不要跟著轉」。拉動滑桿，比較把手和手機的角度。</p></div></div>
+ <div class="in band" style="padding-bottom:0"><div class="vids" id="v-moves"></div></div>
+ <div class="in band two">
+  <div class="stack">
+   <div class="seg" id="modes" role="group" aria-label="跟隨模式"></div>
+   <p id="mode-t" style="min-height:3.3em"></p>
+   <div class="dials" id="dials"></div>
+   <p class="note">灰色是把手，紅色是手機。</p>
+  </div>
+  <div><h3>這時候用哪一種？</h3><div id="mq"></div></div>
+ </div>
+ <div class="fill band"><div class="in"><h3 style="font-size:26px;margin-bottom:18px">六種運鏡</h3><div class="moves" id="mv"></div>
+ <p style="margin-top:22px"><b>走路的方法：</b>膝蓋微彎，腳跟先著地，步伐小一點，手肘靠近身體。雲台能穩住角度，但走路的上下起伏還是要靠身體減少。</p></div></div>
+ <div class="in band"><h3 style="margin-bottom:12px">試拍紀錄</h3>
+  <p style="margin-bottom:14px">選一種運鏡拍兩次，每次約 10 秒。看完第一次，改一個地方再拍第二次。</p>
+  <div class="g"><div><label class="l" for="tm">我練習的運鏡</label><select id="tm" data-f="try.move"></select></div><div><label class="l" for="tf">我用的跟隨模式</label><select id="tf" data-f="try.mode"></select></div>
+  <div><label class="l" for="t1">第一次拍，我看到的問題</label><textarea id="t1" data-f="try.a" placeholder="例如：起步時畫面往右甩了一下"></textarea></div>
+  <div><label class="l" for="t2">第二次我改了什麼，結果如何</label><textarea id="t2" data-f="try.b" placeholder="例如：先站穩兩秒再走，開頭就不晃了"></textarea></div></div>
+ </div>
+</section>
+
+<section data-v="plan" hidden>
+ <div class="yel band"><div class="in"><h2>拍之前，先把五個鏡頭想好</h2><p class="lead">拍攝時手機裝在雲台上，看不到這個網頁。寫完後複製到小組群組，請一位組員拿著分鏡表提醒。</p></div></div>
+ <div class="in band">
+  <div class="g">
+   <div><label class="l" for="ti">片名</label><input id="ti" type="text" maxlength="30" data-f="plan.title"></div>
+   <div><label class="l" for="th">題材</label><select id="th" data-f="plan.theme"><option value="">請選擇</option><option>一個人的日常</option><option>一個角落的變化</option><option>一件物品的旅程</option><option>其他校園題材</option></select></div>
+   <div class="w"><label class="l" for="on">一句話說故事 <small>誰，在哪裡，發生了什麼變化</small></label><textarea id="on" data-f="plan.line" style="min-height:64px"></textarea></div>
+  </div>
+  <div id="shots" style="margin-top:14px"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" type="button" data-do="add">加一個鏡頭</button><button class="btn p" type="button" data-do="copy-plan">複製分鏡文字</button><span class="msg" id="cpm" role="status"></span></div>
+ </div>
+ <div class="fill band"><div class="in"><h3>成片長度預覽</h3><div class="tl" id="tl"></div><ul class="tests" id="pt-l"></ul></div></div>
+ <div class="in band"><details><summary>看一份完整示範：〈最後一顆球〉</summary><div class="stack" style="padding-block:10px"><p class="note">這是示範，請用你們自己觀察到的校園故事。</p><p>放學後，一位同學留下來收球，發現最後一顆滾到球場外。</p><div class="scroll"><table style="min-width:560px"><thead><tr><th>鏡頭</th><th>內容</th><th>景別</th><th>運鏡</th><th>秒數</th></tr></thead><tbody id="ex"></tbody></table></div><p>為什麼這樣排：先用遠景交代地點，再靠近人物。特寫讓觀眾看到球，最後拉遠，留下安靜的感覺。</p></div></details></div>
+</section>
+
+<section data-v="shoot" hidden>
+ <div class="yel band"><div class="in"><h2>到現場拍攝</h2><p class="lead">每個鏡頭拍兩次。開始動作前先停 2 秒，結束後再停 2 秒，剪輯時才有地方可以剪。</p></div></div>
+ <div class="in band" style="padding-bottom:0"><div class="vids" id="v-shoot"></div></div>
+ <div class="in band two">
+  <div><h3>開拍前</h3><div id="ck-shoot"></div></div>
+  <div><h3>依分鏡表拍攝</h3><p class="note">拍好兩次就打勾。內容來自任務四。</p><div id="takes"></div>
+  <h3 style="margin-top:24px">遇到問題</h3>
+  <details><summary>手機一直倒下或抖動</summary><p>先關機，重新把手機夾夾在手機正中央，再吸附一次。保護殼太厚時拿掉。</p></details>
+  <details><summary>App 找不到雲台</summary><p>確認手機藍牙已開啟。仍然失敗時，到手機的藍牙設定移除這支雲台，再回 DJI Mimo 重新連線。</p></details>
+  <details><summary>按了扳機鍵，卻沒有跟隨人物</summary><p>Osmo Mobile 7 要在 DJI Mimo 的相機畫面裡使用智慧跟隨。用手機原本的相機時，需要另外購買的追蹤模組。也可以在 Mimo 畫面上用手指框選主角。</p></details>
+  <details><summary>橫拍時，畫面邊緣出現雲台</summary><p>雲台遮到鏡頭了。關機後調整手機夾的位置或手機的方向，讓背面鏡頭離開馬達那一側。</p></details>
+  </div>
+ </div>
+</section>
+
+<section data-v="edit" hidden>
+ <div class="yel band"><div class="in"><h2>用 DJI Mimo 剪成短片</h2><p class="lead">這次作業要手動剪輯。可以先用「一鍵成片」看看 App 怎麼選鏡頭，但交出來的影片必須是你們自己排的。</p></div></div>
+ <div class="in band">
+  <h3>先練習：把晃動的頭尾剪掉</h3>
+  <p>這段素材有 12 秒，開頭在起步，結尾在放下手機。拉動兩個滑桿，只留下穩定的部分。</p>
+  <div class="strip" id="strip" style="margin-block:14px" aria-hidden="true"></div>
+  <div class="g"><div><label class="l" for="ta">起點 <small id="ta-v"></small></label><input id="ta" type="range" min="0" max="11" step="1"></div><div><label class="l" for="tb">終點 <small id="tb-v"></small></label><input id="tb" type="range" min="1" max="12" step="1"></div></div>
+  <p class="msg" id="trm" role="status"></p>
+ </div>
+ <div class="fill band"><div class="in two">
+  <div><h3>在 DJI Mimo 裡照著做</h3><div id="ck-edit"></div></div>
+  <div class="stack">
+   <h3>按鈕名稱可能和這裡不同</h3>
+   <p>DJI Mimo 常常更新，手機系統不同，文字和位置也會有差異。找不到時，先看圖示和功能：剪刀是分割，音符是音樂，T 或 A 是文字。</p>
+   <h3>剪接點怎麼選</h3>
+   <p>在動作進行中剪。例如手碰到門把時，從全景切到手部特寫，觀眾比較不會注意到剪接。</p>
+   <h3>音樂和人像</h3>
+   <p>只使用 App 內建音樂、自己錄的聲音，或有授權的音樂。App 內建音樂若要公開到其他平台，請先查看授權說明。畫面中認得出來的人，都要先同意入鏡。</p>
+   <div><label class="l" for="e1">我剪掉了什麼，為什麼？</label><textarea id="e1" data-f="edit.cut"></textarea></div>
+   <div><label class="l" for="e2">音樂或現場聲音，怎麼幫助故事？</label><textarea id="e2" data-f="edit.sound"></textarea></div>
+  </div>
+ </div></div>
+</section>
+
+<section data-v="submit" hidden>
+ <div class="yel band"><div class="in"><h2>檢查作品，交到 Google Classroom</h2><p class="lead">要交兩個檔案：小組短片，以及每個人自己的 A4 學習紀錄。這個網頁不會自動繳交，要自己到 Classroom 上傳。</p></div></div>
+ <div class="in band rub"><h3 style="margin-bottom:12px">看著成片自評</h3><div id="rub"></div></div>
+ <div class="fill band"><div class="in stack"><h3>學習紀錄</h3>
+  <div class="g">
+   <div><label class="l" for="i1">班級座號</label><input id="i1" type="text" maxlength="20" data-f="me.seat"></div><div><label class="l" for="i2">姓名</label><input id="i2" type="text" maxlength="20" data-f="me.name"></div>
+   <div><label class="l" for="i3">組別與我的分工</label><input id="i3" type="text" maxlength="40" data-f="me.role" placeholder="例如：第 3 組，掌鏡"></div><div><label class="l" for="i4">指導教師</label><input id="i4" type="text" maxlength="20" data-f="me.teacher"></div>
+   <div class="w"><label class="l" for="r1">哪一個鏡頭最成功？用了什麼運鏡，讓觀眾感覺到什麼？</label><textarea id="r1" data-f="ref.a"></textarea></div>
+   <div class="w"><label class="l" for="r2">拍攝或剪輯時遇到什麼困難？我們怎麼解決？</label><textarea id="r2" data-f="ref.b"></textarea></div>
+   <div class="w"><label class="l" for="r3">如果重拍一次，我會改哪一個地方？</label><textarea id="r3" data-f="ref.c"></textarea></div>
+  </div>
+  <div class="pics" id="pics"></div><p class="msg" id="picm" role="status"></p>
+  <div class="row"><button class="btn p" type="button" data-do="make">產生 A4 學習紀錄</button><span class="msg" id="mk" role="status"></span></div>
+  <div id="out" hidden class="stack"><div id="pages"></div><div class="row"><button class="btn p" type="button" data-do="save">下載 PDF</button><span class="msg" id="sv" role="status"></span></div><p class="note">看不到下載的檔案時，可以長按上面的圖片儲存，改交圖片。</p></div>
+ </div></div>
+ <div class="in band two">
+  <div class="stack"><h3>到 Classroom 繳交</h3><div id="ck-submit"></div><p class="note">手機版和電腦版的按鈕名稱略有不同。電腦版在「您的作業」下方按「新增或建立」，再選檔案。交錯檔案時，可以取消繳交，換好後再交一次。</p></div>
+  <div class="stack"><h3>檔案名稱</h3><pre id="fn"></pre><button class="btn" type="button" data-do="copy-fn">複製短片檔名</button><span class="msg" id="fnm" role="status"></span>
+  <h3>共用平板請清空</h3><p>確認檔案都交了，再把這台裝置上的作答刪除，換下一位使用。</p><button class="btn" type="button" data-do="clear">清空，換下一位</button></div>
+ </div>
+</section>
+
+<div class="in next" id="next"></div>
+</main>
+<footer class="in band"><p class="note">雲台資料依據 DJI《<a href="https://dl.djicdn.com/downloads/DJI_Osmo_Mobile_7_Series/UM/Osmo_Mobile_7_Series_User_Manual_v1.0_zh-tw.pdf" target="_blank" rel="noopener">Osmo Mobile 7 系列使用者手冊</a>》、<a href="https://dji.com/osmo-mobile-7-series/specs" target="_blank" rel="noopener">官方規格</a>與<a href="https://www.dji.com/osmo-mobile-7-series/faq" target="_blank" rel="noopener">常見問題</a>，剪輯功能依據 <a href="https://www.dji.com/mimo" target="_blank" rel="noopener">DJI Mimo 產品頁</a>（2026 年 12 月查閱）。運鏡、分鏡與評分內容為課程設計。模擬器是示意圖，按鍵位置請看手上的雲台。</p></footer>
+<dialog id="dlg" aria-labelledby="dt"><h3 id="dt">要刪除這台裝置上的作答嗎？</h3><p style="margin-block:12px 18px">分鏡表、心得和照片都會刪除，無法復原。</p><div class="row"><button class="btn p" type="button" data-do="clear-yes">刪除作答</button><button class="btn" type="button" data-do="clear-no">先不要</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const say=(id,t,c='')=>{const e=$(id);e.textContent=t;e.className='msg '+c};
+const KEY='osmo7.v1';   // 學生開始使用後，請不要更改 KEY 與欄位名稱
+const shot=(role,sec)=>({role,text:'',size:'',move:'',sec});
+const fresh=()=>({ck:{},phone:{},mis:0,mq:{},try:{},plan:{shots:[shot('開場：這是哪裡',6),shot('主角登場',6),shot('主角在做什麼',8),shot('重要的細節',5),shot('結尾：最後的畫面',7)]},take:{},trim:[0,12],edit:{},rub:{},me:{teacher:'曾國正'},ref:{},pic:{}});
+let S=fresh(),canSave=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(canSave||e.name==='QuotaExceededError'){canSave=false;$('where').textContent='這個瀏覽器目前無法保存作答。請不要關閉頁面，並在離開前先產生學習紀錄。'}return false}return true};
+
+/* ---------- 內容資料 ---------- */
+const T=[['setup','器材','安裝手機，連上 App',10],['buttons','按鍵','按鍵練習',10],['moves','運鏡','跟隨模式與運鏡',15],['plan','分鏡','寫分鏡表',15],['shoot','拍攝','到現場拍攝',20],['edit','剪輯','用 DJI Mimo 剪輯',20],['submit','繳交','自評與繳交',10]];
+const NUM='一二三四五六七';
+const CK={
+setup:[['安裝 DJI Mimo','iPhone 到 App Store 搜尋「DJI Mimo」。Android 到 <a href="https://www.dji.com/mimo" target="_blank" rel="noopener">DJI 官網</a>下載安裝。需要 iOS 15 或 Android 9 以上。'],['檢查電量和空間','手機電量留 50% 以上，儲存空間至少留 5 GB。雲台指示燈是綠色或黃色就可以開始，紅色請先充電。'],['夾上磁吸手機夾','夾在手機正中央，不要壓到側邊按鍵，也不要遮住背面鏡頭。'],['展開雲台','依照上方官方影片的方向展開，不要硬扳。'],['吸上手機','把手機夾吸到雲台上。輕輕放手，確認手機沒有滑動。'],['開機','按一下電源／M 鍵。手機會自己轉正，模式燈亮起。'],['連上藍牙','打開手機藍牙和 DJI Mimo，在 App 裡選擇這支雲台。第一次使用時，依照 App 的說明完成設定。'],['確認畫面','進入相機畫面，左右轉動把手，看手機是不是平穩地跟著轉。']],
+shoot:[['取得同意','畫面中認得出來的同學和老師，都已經同意入鏡。'],['確認場地安全','不在樓梯、車道和積水處倒著走。掌鏡者後退時，由組員在旁邊引導。'],['擦乾淨鏡頭','用柔軟的布擦手機背面鏡頭。'],['轉成橫式','切換鍵連按兩下。整支影片都用橫式拍攝。'],['開啟飛航或勿擾模式','避免來電中斷。開飛航模式後，要重新打開藍牙。'],['分配工作','一人掌鏡，一人看分鏡表和秒數，一人負責表演或場地安全。']],
+edit:[['開新專案','打開 DJI Mimo 的剪輯功能，選手動剪輯的新專案，不要選範本。'],['匯入並排順序','只選每個鏡頭拍得最好的那一次，依照分鏡表排好。'],['剪掉頭尾','點選片段，拖曳前後兩端。中間要刪除時，先分割，再刪掉不要的那一段。'],['從頭播放一次','還沒加音樂時先看。故事看不懂，就調整順序或長度。'],['加轉場','大部分直接接就好。只在時間或地點改變時加轉場，全片最多兩個。'],['放音樂，調音量','音樂和現場聲音要能分清楚。有人說話時，把音樂調小。'],['加文字','開頭放片名，結尾放班級和組別。字不要貼近邊緣，也不要蓋到臉。'],['統一顏色','調整亮度和色溫，讓每個鏡頭看起來在同一天。濾鏡只選一種。'],['匯出影片','選 1080p，存到手機相簿。'],['看完匯出的影片','從頭看到尾，確認長度、聲音和文字都正確。']],
+submit:[['把短片改好檔名','小組由一人上傳短片即可，或依老師在 Classroom 的說明。'],['打開作業','到 Google Classroom 選課程，進入「課堂作業」，打開「校園 30 秒」。'],['附加檔案','上傳短片和自己的 A4 學習紀錄，等進度跑完。'],['按下繳交','確認狀態變成「已繳交」。只上傳檔案、沒有按繳交，不算完成。']]};
+const VID={   // 全部來自 DJI 官網 Osmo Mobile 7 影片頁
+setup:[['第一次使用 Osmo Mobile 7','Osmo Mobile 7 | First Use','889f07ce-b269-4e29-8568-dc59c2cff097'],['磁吸手機夾怎麼裝','Magnetic Quick-Release Mount','43137d59-bbc5-46b4-b5d4-be9ac4fcf1ed'],['更新雲台韌體','Firmware Update','67b39075-cee1-4ed3-a062-c69277fe2e27']],
+buttons:[['每個按鍵的功能','Button Features','8d75f888-681f-491d-8c6a-fb29a437e4ef']],
+moves:[['雲台跟隨模式','Gimbal Follow Modes','c136a754-5017-49b8-b349-3776ffc411ae']],
+shoot:[['在 DJI Mimo 使用智慧跟隨','ActiveTrack in DJI Mimo','05254ebb-03b8-4c40-a670-12189d9a34f7']]};
+const PRESS={1:'按一下',2:'連按兩下',3:'連按三下',h:'按住不放'};
+const KEYS={m:['電源／M 鍵',{1:'關機時開機，開機後切換跟隨模式',3:'進入待機，再按任何鍵喚醒',h:'關機'}],sw:['切換鍵',{1:'前後鏡頭互換',2:'橫式和直式互換',3:'拍照和錄影互換'}],sh:['拍攝鍵',{1:'拍照，或開始、停止錄影',2:'錄影中拍一張照片',h:'連拍'}],tr:['扳機鍵',{1:'開始或停止智慧跟隨',2:'雲台回正',3:'水平旋轉 180 度',h:'全鎖定，鬆開後恢復'}],zo:['變焦滑桿',{1:'快速切換焦段',h:'連續變焦'}],jo:['搖桿',{u:'鏡頭往上',d:'鏡頭往下',l:'鏡頭往左',r:'鏡頭往右'}]};
+const MODES=[['雙軸跟隨','手機跟著左右轉，也跟著上下擺，水平保持不變。',[1,1,0]],['平移跟隨','手機只跟著左右轉。把手上下晃動時，鏡頭高度角度不變。',[1,0,0]],['全域跟隨','左右、上下、傾斜全部跟著把手。',[1,1,1]],['旋轉拍攝','全部跟著把手，還能用搖桿左右撥動，讓畫面旋轉。',[1,1,1]],['全鎖定','按住扳機鍵時使用。把手怎麼轉，手機都朝同一個方向。',[0,0,0]]];
+const MQ=[['走在走廊上跟拍同學，不想讓鏡頭忽高忽低。',1,'只跟左右轉，把手上下晃動不會影響鏡頭。'],['從鞋子慢慢往上拍到臉。',0,'需要跟著上下擺，同時保持水平。'],['想讓畫面跟著手腕傾斜，有飛行的感覺。',2,'三個方向都跟著把手，水平線才會傾斜。'],['往前走，畫面像螺旋一樣轉動。',3,'前進時用搖桿控制傾斜，畫面就會旋轉。'],['自己要繞過桌子，鏡頭必須一直朝同一個方向。',4,'按住扳機鍵，手機不會跟著把手轉。']];
+const MV=[['推近','慢慢走向主角。','觀眾會更注意人物的表情或決定。','M150 128V84'],['拉遠','從主角面前往後退。','露出周圍環境，適合結尾。','M150 78V130'],['橫移','和主角保持距離，往旁邊平行走。','像從旁邊陪著主角前進。','M70 118H230'],['跟拍','走在主角後面，保持相同距離。','觀眾像是一起進入現場。','M150 138V100','M150 44V8'],['環繞','以主角為圓心，走半個圓。按扳機鍵讓鏡頭跟住主角。','強調主角，適合重要時刻。','M92 62A60 60 0 0 0 208 62'],['遮擋出場','從牆或樹後面移出來，再看到主角。','先藏住再揭曉，適合開場。','M66 118H190',null,1]];
+const SIZE=['遠景','全景','中景','近景','特寫'];
+const MOVE=['固定不動',...MV.map(m=>m[0]),'上下擺','左右搖'];
+const RUB=[['操作與穩定',['全片平穩，起步和停止都有控制，水平正確','大多平穩，有一兩處晃動','多處晃動或歪斜，影響觀看']],['鏡頭設計',['5 個以上鏡頭，景別有變化，運鏡能幫助故事','鏡頭數足夠，部分運鏡和故事無關','鏡頭不足 5 個，或景別幾乎相同']],['剪輯與聲音',['順序清楚，長短有節奏，聲音和文字恰當','故事看得懂，部分片段太長或聲音不平衡','順序混亂，或沒有剪掉多餘片段']],['企劃與省思',['分鏡完整，能用具體鏡頭說明問題和改進','分鏡大致完整，省思有寫到過程','分鏡或省思不完整']]];
+const LV=['優秀 25 分','達成 20 分','待加強 14 分'];
+const PIC=[['work','拍攝工作照','拍組員操作雲台的樣子'],['still','短片截圖','從成片中選一個最滿意的畫面']];
+
+/* ---------- 模擬器 ---------- */
+const MIS=[['開機','m',1],['改成錄影','sw',3],['畫面轉成直式','sw',2],['再轉回橫式','sw',2],['讓鏡頭跟住主角','tr',1],['開始錄影','sh',1],['停止錄影','sh',1],['雲台歪了，讓它回正','tr',2],['暫時鎖住方向','tr','h'],['換成平移跟隨','m',1],['收工關機','m','h']];
+let uid=0;
+const person=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M-13 48L-8 14H8L14 48" fill="none" stroke="#24354f" stroke-width="8" stroke-linecap="round"/><rect x="-13" y="-22" width="26" height="40" rx="10" fill="${c}"/><path d="M-12 -14L-22 8M12 -14L23 4" stroke="${c}" stroke-width="7" stroke-linecap="round"/><circle cy="-34" r="12" fill="#e9b48e"/><path d="M-12 -36a12 12 0 0 1 24 0q-12-7-24 0z" fill="#2b211c"/></g>`;
+const SCENE=`<rect x="-700" y="-300" width="1500" height="360" fill="#7cc7ea"/><rect x="-700" y="35" width="1500" height="300" fill="#c9674c"/><path d="M-700 64H800M-700 112H800" stroke="#fff" stroke-width="3"/><circle cx="105" cy="-70" r="17" fill="#fff3b0"/>
+<path d="M-190-45H-20V36H-190z" fill="#f4ead6"/><path d="M-20-45h22v81h-22z" fill="#d3c4a5"/><path d="M-196-55H8v11H-196z" fill="#a9452f"/>${[0,1,2,3,4].map(i=>`<path d="M${-180+i*32}-32h20v18h-20zM${-180+i*32}-2h20v18h-20z" fill="#4d87a5"/>`).join('')}
+<g fill="#3d8a4e"><circle cx="62" cy="-5" r="25"/><circle cx="88" cy="8" r="20"/><circle cx="150" cy="-2" r="30"/></g><path d="M62 15v22M150 20v17" stroke="#6b4a2f" stroke-width="7"/>
+<g transform="translate(420 0)"><path d="M-120 36V-60H120V36" fill="#e8d9bd"/><path d="M-50 36V-20a50 40 0 0 1 100 0V36z" fill="#5a4a3a"/><path d="M-130-70h260v14h-260z" fill="#2f6b6b"/>${person(0,30,'#f3f3f3')}</g>${person(0,18,'#e0b400')}`;
+class Sim{
+ constructor(el,main){this.el=el;this.main=main;this.id='c'+(++uid);this.s={on:!main,sleep:0,mode:0,port:0,front:0,video:0,rec:0,zoom:1,track:0,pan:0,tilt:0,back:0,lock:0,photo:0};
+  const b=(k,cx,cy,r,face,lx,ly,an,line)=>`<path d="${line}" stroke="#17150f" stroke-width="1.5" fill="none"/><text x="${lx}" y="${ly}" text-anchor="${an}">${KEYS[k][0]}</text><g data-k="${k}" role="button" tabindex="0" aria-label="${KEYS[k][0]}">${face}<circle class="cap" cx="${cx}" cy="${cy}" r="${r}"/></g>`;
+  el.innerHTML=`<svg viewBox="0 0 400 520" role="group" aria-label="Osmo Mobile 7 按鍵模擬器"><defs><clipPath id="${this.id}"><rect x="-119" y="-55" width="238" height="110" rx="9"/></clipPath><linearGradient id="${this.id}g"><stop stop-color="#f7f7f5"/><stop offset=".6" stop-color="#dcdcd8"/><stop offset="1" stop-color="#aeaeaa"/></linearGradient></defs>
+  <ellipse cx="206" cy="508" rx="70" ry="8" fill="#d9ad00"/>
+  <path d="M200 312V284Q200 272 214 272H318Q342 272 342 248V166Q342 142 318 142H240" fill="none" stroke="#6f706e" stroke-width="28" stroke-linejoin="round"/><path d="M200 312V284Q200 272 214 272H318Q342 272 342 248V166Q342 142 318 142H240" fill="none" stroke="#8d8e8b" stroke-width="16"/>
+  <rect x="178" y="288" width="44" height="26" rx="7" fill="#454643"/><circle cx="342" cy="150" r="20" fill="#454643"/><circle cx="342" cy="150" r="9" fill="#777"/>
+  <g transform="translate(200 142)"><g class="body"><rect x="-128" y="-63" width="256" height="126" rx="17" fill="#17150f"/><rect x="-126" y="-61" width="252" height="122" rx="15" fill="none" stroke="#6a6a66" stroke-width="1.5"/><g clip-path="url(#${this.id})"><rect x="-119" y="-55" width="238" height="110" fill="#26251f"/><g class="lvl body"><g class="scene">${SCENE}</g><g class="self"><rect x="-200" y="-200" width="400" height="400" fill="#9ad0c2"/><g transform="translate(0 30) scale(1.9)"><rect x="-26" y="6" width="52" height="60" rx="18" fill="#3f5f9e"/><circle cy="-14" r="20" fill="#e9b48e"/><path d="M-20-16a20 20 0 0 1 40 0q-20-12-40 0z" fill="#2b211c"/><path d="M-7-10v2M7-10v2M-6 -1q6 5 12 0" stroke="#2b211c" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g><g class="box"><path d="M-32-22v-12h12M32-22v-12h-12M-32 46v12h12M32 46v12h-12" transform="translate(0 -10)" fill="none" stroke="#25e07a" stroke-width="4"/></g><g class="rec"><circle cx="-40" cy="-42" r="6" fill="#ff3b2f"/></g></g><g class="off"><rect x="-119" y="-55" width="238" height="110" fill="#26251f"/></g></g></g></g>
+  <path d="M160 322q0-10 10-10h60q10 0 10 10l6 160q0 22-22 22h-48q-22 0-22-22z" fill="url(#${this.id}g)"/><path d="M160 322q0-10 10-10h60q10 0 10 10l2 24H158z" fill="#fff" opacity=".45"/>
+  <g class="leds">${[0,1,2,3].map(i=>`<circle cx="${185+i*10}" cy="478" r="3.2" fill="#77776f"/>`).join('')}</g>
+  ${b('jo',200,345,22,'<circle class="face" cx="200" cy="345" r="17" fill="#3a3b38"/><circle cx="200" cy="342" r="10" fill="#6d6e6a"/>',92,330,'end','M96 326H182')}
+  ${b('zo',154,382,22,'<rect class="face" x="146" y="362" width="15" height="42" rx="7" fill="#3a3b38"/><path d="M150 378h7M150 383h7M150 388h7" stroke="#aaa" stroke-width="2"/>',92,388,'end','M96 383H146')}
+  ${b('tr',250,372,22,'<path class="face" d="M243 350q20 6 18 24t-14 24z" fill="#3a3b38"/>',292,366,'start','M288 362L260 366')}
+  ${b('sw',184,396,20,'<circle class="face" cx="186" cy="396" r="12" fill="#f8f8f6" stroke="#777" stroke-width="1.5"/><path d="M181 396h10M188 393l3 3-3 3" stroke="#333" stroke-width="1.6" fill="none"/>',92,436,'end','M96 431L176 402')}
+  ${b('sh',220,400,18,'<circle class="face" cx="218" cy="400" r="14" fill="#d9261c" stroke="#fff" stroke-width="2"/>',292,412,'start','M288 408L233 402')}
+  ${b('m',200,446,23,'<circle class="face" cx="200" cy="446" r="15" fill="#f8f8f6" stroke="#777" stroke-width="1.5"/><text x="200" y="451" text-anchor="middle">M</text>',292,460,'start','M288 455L216 448')}
+  </svg><div class="read" role="status"><b></b><span></span></div>`;
+  $$('[data-k]',el).forEach(g=>this.bind(g));this.draw(main?'按 M 鍵開機。':'試著連點兩下切換鍵。')}
+ bind(g){const k=g.dataset.k;let n=0,t,h,held=0;
+  const flush=()=>{const c=n;n=0;this.act(k,c>3?3:c)};
+  const down=e=>{e.preventDefault();g.focus({preventScroll:true});g.classList.add('on');if(e.pointerId!=null)try{g.setPointerCapture(e.pointerId)}catch{}clearTimeout(t);held=0;
+   if(k==='jo'){const r=g.querySelector('.cap').getBoundingClientRect(),x=e.clientX-r.x-r.width/2,y=e.clientY-r.y-r.height/2;return this.act('jo',Math.abs(x)>Math.abs(y)?(x<0?'l':'r'):(y<0?'u':'d'))}
+   h=setTimeout(()=>{held=1;n=0;this.act(k,'h')},550)};
+  const up=()=>{if(!g.classList.contains('on'))return;g.classList.remove('on');if(k==='jo')return;clearTimeout(h);if(held){this.release(k);held=0;return}n++;t=setTimeout(flush,360)};
+  g.addEventListener('pointerdown',down);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',()=>{g.classList.remove('on');clearTimeout(h);if(held)this.release(k);held=0});
+  g.addEventListener('contextmenu',e=>e.preventDefault());
+  g.addEventListener('keydown',e=>{if(k==='jo'){const d={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(d){e.preventDefault();this.act('jo',d)}return}if((e.key===' '||e.key==='Enter')&&!e.repeat)down(e)});
+  g.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();up()}})}
+ release(k){clearInterval(this.zt);if(k==='tr'&&this.s.lock){this.s.lock=0;this.draw('鬆開扳機鍵，離開全鎖定。')}}
+ act(k,p){const s=this.s;let m='';
+  if(!s.on){if(k==='m'&&p===1){s.on=1;Object.assign(s,{sleep:0,pan:0,tilt:0});m='雲台開機，手機轉正。'}else return this.draw('雲台還沒開機。先按一下 M 鍵。')}
+  else if(s.sleep){s.sleep=0;m='雲台醒來了。'}
+  else if(!KEYS[k][1][p])return this.draw(`${KEYS[k][0]}${PRESS[p]}沒有作用。`);
+  else if(k==='m'){if(p===1){s.mode=(s.mode+1)%4;m=`換成${MODES[s.mode][0]}。`}else if(p===3){s.sleep=1;m='進入待機。按任何鍵喚醒。'}else{Object.assign(s,{on:0,rec:0,track:0,lock:0});m='雲台關機。'}}
+  else if(k==='sw'){if(s.rec&&p===3)m='錄影中先不要切換，請先停止錄影。';else if(p===1){s.front^=1;m=s.front?'換成前鏡頭，看到自己。':'換成後鏡頭。'}else if(p===2){s.port^=1;m=s.port?'手機轉成直式。':'手機轉成橫式。'}else{s.video^=1;m=s.video?'換成錄影。':'換成拍照。'}}
+  else if(k==='sh'){if(p===1){if(s.video){s.rec^=1;m=s.rec?'開始錄影。':'停止錄影，影片存好了。'}else{s.photo++;m='拍了一張照片。'}}else if(p===2)m=s.rec?'錄影沒有中斷，同時拍了一張照片。':'錄影中才能這樣拍照。';else m=s.video?'連拍要在拍照模式使用。':'連拍多張照片。'}
+  else if(k==='tr'){if(p===1){s.track^=1;if(s.track)Object.assign(s,{pan:0,tilt:0,front:0});m=s.track?'綠框出現，鏡頭會跟住主角。':'停止智慧跟隨。'}else if(p===2){Object.assign(s,{pan:0,tilt:0,back:0});m='雲台回到正前方。'}else if(p===3){s.back^=1;s.track=0;m='雲台水平旋轉 180 度，拍到後面的校門。'}else{s.lock=1;m='全鎖定。把手怎麼轉，手機都不跟。'}}
+  else if(k==='zo'){if(p===1){s.zoom=s.zoom<1.5?2:1;m=`焦段切換到 ${s.zoom} 倍。`}else{m='持續推動，畫面慢慢放大。';if(s.zoom>=3)s.zoom=1;clearInterval(this.zt);this.zt=setInterval(()=>{s.zoom=Math.min(3,s.zoom+.1);this.draw(m);if(s.zoom>=3)clearInterval(this.zt)},80)}}
+  else{const d={u:[0,1],d:[0,-1],l:[1,0],r:[-1,0]}[p];s.pan=Math.max(-3,Math.min(3,s.pan+d[0]));s.tilt=Math.max(-2,Math.min(2,s.tilt+d[1]));m=KEYS.jo[1][p]+'。'}
+  this.draw(m);if(this.main)mission(k,p)}
+ draw(m){const s=this.s,q=c=>this.el.querySelector(c),live=s.on&&!s.sleep,a=s.port?90:0;
+  $$('.body',this.el)[0].style.transform=`rotate(${live?a:a+16}deg)`;q('.lvl').style.transform=`rotate(${-a}deg)`;
+  q('.scene').style.transform=`translate(${s.pan*22-(s.back?420*s.zoom:0)}px,${s.tilt*20-(s.zoom-1)*8}px) scale(${s.zoom})`;
+  q('.self').style.display=s.front?'':'none';q('.box').style.display=s.track&&!s.front&&!s.back?'':'none';q('.rec').style.display=s.rec?'':'none';q('.off').style.display=live?'none':'';
+  $$('.leds circle',this.el).forEach((c,i)=>c.setAttribute('fill',live&&(!s.lock&&i===s.mode)?'#0c9a4b':'#77776f'));
+  q('.read b').textContent=m;q('.read span').textContent=live?[s.lock?'全鎖定':MODES[s.mode][0],s.port?'直式':'橫式',s.rec?'錄影中':s.video?'錄影':'拍照',s.front?'前鏡頭':'後鏡頭',s.zoom.toFixed(1)+' 倍'].join('、'):s.on?'待機中':'關機中'}
+}
+let sim;
+const drawMis=()=>{$('mc').textContent=S.mis<MIS.length?`第 ${S.mis+1} 步，共 ${MIS.length} 步`:'11 步都完成了';$('mis').innerHTML=MIS.map((x,i)=>`<li class="${i<S.mis?'done':i===S.mis?'now':''}"><span>${i<S.mis?'✓':i+1}</span><span>${x[0]}</span></li>`).join('')};
+const mission=(k,p)=>{const x=MIS[S.mis];if(!x)return;if(x[1]===k&&x[2]===p){S.mis++;save();drawMis();S.mis===MIS.length?(say('mm','全部完成。現在拿真的雲台，照同樣順序做一次。','ok'),prog()):say('mm','做對了。下一步：'+MIS[S.mis][0],'ok')}else say('mm',`這一步要「${x[0]}」。提示：用${KEYS[x[1]][0]}。`,'no')};
+// 重新整理後，把模擬器恢復到練習進度的狀態
+const simTo=()=>{sim.main=false;for(let i=0;i<S.mis;i++){sim.act(MIS[i][1],MIS[i][2]);if(MIS[i][2]==='h')sim.release(MIS[i][1])}sim.main=true;if(!S.mis)sim.draw('按 M 鍵開機。')};
+const newSim=()=>{const el=document.querySelector('[data-sim=main]');el.innerHTML='';sim=new Sim(el,true);simTo()};
+
+/* ---------- 跟隨模式與運鏡 ---------- */
+let mode=0;const ax=[30,20,-15],AX=['左右轉','上下擺','左右傾斜'];
+const drawModes=()=>{$('modes').innerHTML=MODES.map((m,i)=>`<button type="button" data-mode="${i}" aria-pressed="${i===mode}">${m[0]}</button>`).join('');$('mode-t').textContent=MODES[mode][1]};
+const drawDials=()=>AX.forEach((n,i)=>{const f=MODES[mode][2][i];$('dn'+i).setAttribute('transform',`rotate(${ax[i]} 60 60)`);$('dp'+i).setAttribute('transform',`rotate(${f?ax[i]:0} 60 60)`);$('dt'+i).textContent=f?'手機跟著動':'手機不動'});
+const drawMq=()=>{$('mq').innerHTML=MQ.map((q,i)=>`<div class="q"><p>${q[0]}</p><div class="seg">${MODES.map((m,j)=>`<button type="button" data-mq="${i},${j}" aria-pressed="${S.mq[i]===j}">${m[0]}</button>`).join('')}</div>${S.mq[i]==null?'':S.mq[i]===q[1]?`<p class="msg ok" style="margin:8px 0 0">對。${q[2]}</p>`:'<p class="msg no" style="margin:8px 0 0">再試一次。回到左邊，看看哪些方向會跟著動。</p>'}</div>`).join('')};
+
+/* ---------- 分鏡 ---------- */
+const opt=(a,v)=>'<option value="">請選擇</option>'+a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
+const drawShots=()=>{$('shots').innerHTML=S.plan.shots.map((x,i)=>`<div class="shot"><header><h3>鏡頭 ${i+1}　<span style="font-weight:400">${esc(x.role)}</span></h3><span class="row" style="gap:6px">${i?`<button class="mini" type="button" data-sh="up,${i}" aria-label="鏡頭 ${i+1} 往前移">往前移</button>`:''}${S.plan.shots.length>1?`<button class="mini" type="button" data-sh="del,${i}" aria-label="刪除鏡頭 ${i+1}">刪除</button>`:''}</span></header>
+<div class="w"><label class="l" for="s${i}t">畫面內容</label><textarea id="s${i}t" data-s="${i},text">${esc(x.text)}</textarea></div><div><label class="l" for="s${i}z">景別</label><select id="s${i}z" data-s="${i},size">${opt(SIZE,x.size)}</select></div><div><label class="l" for="s${i}m">運鏡</label><select id="s${i}m" data-s="${i},move">${opt(MOVE,x.move)}</select></div><div><label class="l" for="s${i}c">秒數</label><input id="s${i}c" type="number" min="1" max="30" inputmode="numeric" data-s="${i},sec" value="${esc(x.sec)}"></div></div>`).join('');drawPlan()};
+const sec=x=>Math.max(0,+x.sec||0),total=()=>S.plan.shots.reduce((a,x)=>a+sec(x),0);
+const planTests=()=>{const s=S.plan.shots,u=(k,f=()=>1)=>new Set(s.map(x=>x[k]).filter(v=>v&&f(v))).size,t=total();return[[t>=30&&t<=45,`總長 30 到 45 秒，目前 ${t} 秒`],[s.length>=5&&s.every(x=>x.text.trim()),`至少 5 個鏡頭，都寫了內容`],[u('size')>=3,`至少 3 種景別，目前 ${u('size')} 種`],[u('move',v=>v!=='固定不動')>=2,`至少 2 種運鏡，目前 ${u('move',v=>v!=='固定不動')} 種`],[!!(S.plan.title?.trim()&&S.plan.line?.trim()),'寫了片名和一句話故事']]};
+const drawPlan=()=>{const t=total()||1;$('tl').innerHTML=S.plan.shots.map((x,i)=>sec(x)?`<i style="width:${sec(x)/t*100}%">${i+1}<br>${sec(x)} 秒</i>`:'').join('');$('pt-l').innerHTML=planTests().map(([o,x])=>`<li class="${o?'ok':''}">${o?'✓':'○'} ${x}</li>`).join('')};
+const planText=()=>[`《${S.plan.title||'未命名'}》`,S.plan.line||'',`總長 ${total()} 秒`,'',...S.plan.shots.map((x,i)=>`鏡頭 ${i+1}（${sec(x)} 秒）${[x.size,x.move].filter(Boolean).join('、')}\n${x.text||x.role}`)].join('\n');
+const drawTakes=()=>{$('takes').innerHTML=S.plan.shots.map((x,i)=>`<label class="ck"><input type="checkbox" data-take="${i}"${S.take[i]?' checked':''}><span><b>鏡頭 ${i+1}　${esc([x.size,x.move].filter(Boolean).join('、')||'還沒選景別和運鏡')}</b><span>${esc(x.text||x.role)}</span></span></label>`).join('')};
+const EX=[['夕陽下的空球場，遠處一個人在收球','遠景','固定不動',7],['同學推著球車往前走','全景','橫移',6],['他數球，發現少了一顆','中景','推近',7],['球停在場外的草地上','特寫','遮擋出場',5],['他撿起球，看著空球場','全景','拉遠',9]];
+
+/* ---------- 剪輯練習 ---------- */
+const frame=i=>{const sh=[-14,11,-6,0,0,0,0,0,0,5,-12,20][i],dx=-26+i*4.6;return`<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#7cc7ea"/><g transform="rotate(${sh} 30 20) translate(${i===11?0:0} ${i===11?-14:0})"><rect x="-20" y="26" width="100" height="40" fill="#c9674c"/><rect x="4" y="10" width="26" height="17" fill="#f4ead6"/><g transform="translate(${30+dx*.5} 24) scale(.33)">${person(0,0,'#e0b400')}</g></g></svg>`};
+const trimOK=()=>S.trim[0]>=3&&S.trim[1]<=9&&S.trim[1]-S.trim[0]>=4;
+const drawTrim=()=>{const[a,b]=S.trim;$('ta').value=a;$('tb').value=b;$('ta-v').textContent=a+' 秒';$('tb-v').textContent=b+' 秒';$$('#strip svg').forEach((e,i)=>e.classList.toggle('cut',i<a||i>=b));
+ say('trm',trimOK()?`留下 ${b-a} 秒，頭尾的晃動都剪掉了。`:a<3&&b>9?'頭尾都還在晃。看看人物和地平線歪掉的格子。':a<3?'開頭還在晃，起點往後拉。':b>9?'結尾還在晃，終點往前拉。':`只剩 ${b-a} 秒，動作不完整。請多留一點。`,trimOK()?'ok':'')};
+
+/* ---------- 進度與導覽 ---------- */
+const full=(o,k)=>k.every(x=>String(o[x]??'').trim());
+const all=k=>CK[k].every((_,i)=>S.ck[k+i]);
+const DONE={setup:()=>all('setup'),buttons:()=>S.mis>=MIS.length,moves:()=>MQ.every((q,i)=>S.mq[i]===q[1])&&full(S.try,['move','mode','a','b']),plan:()=>planTests().every(t=>t[0]),shoot:()=>all('shoot')&&S.plan.shots.every((_,i)=>S.take[i]),edit:()=>all('edit')&&trimOK()&&full(S.edit,['cut','sound']),submit:()=>RUB.every((_,i)=>S.rub[i]!=null)&&full(S.ref,['a','b','c'])&&full(S.me,['seat','name'])&&all('submit')};
+const NEED={setup:'還有步驟沒勾選',buttons:'還有練習沒完成',moves:'還有情境題或試拍紀錄沒完成',plan:'分鏡檢查還有項目沒通過',shoot:'還有鏡頭或準備事項沒勾選',edit:'還有步驟或問題沒完成',submit:'還有自評、心得或繳交步驟沒完成'};
+let view='home';
+const prog=()=>{const d=T.map(t=>DONE[t[0]]());$('nav').querySelectorAll('a').forEach((a,i)=>{if(i)a.querySelector('i').textContent=d[i-1]?'✓':''});
+ $('tasks').innerHTML=T.map((t,i)=>`<li><a href="#${t[0]}"><b>${NUM[i]}、${t[2]}</b><em class="${d[i]?'ok':''}">${d[i]?'完成':t[3]+' 分鐘'}</em></a></li>`).join('');
+ const f=d.indexOf(false),any=d.some(Boolean)||S.mis;$('go').href='#'+(f<0?'submit':T[f][0]);$('go').textContent=f<0?'全部完成，查看學習紀錄':any?`繼續任務${NUM[f]}`:'從任務一開始';
+ const i=T.findIndex(t=>t[0]===view);$('next').hidden=i<0;if(i>=0){const n=T[i+1];$('next').innerHTML=`<p class="msg ${d[i]?'ok':''}" style="margin-bottom:10px">${d[i]?'這個任務完成了。':NEED[view]+'，可以先往下走，之後再回來。'}</p><a class="btn p" href="#${n?n[0]:'home'}">${n?`下一個任務：${n[2]}`:'回到首頁'}</a>`}};
+const show=()=>{const h=location.hash.slice(1);view=T.some(t=>t[0]===h)?h:'home';$$('[data-v]').forEach(e=>e.hidden=e.dataset.v!==view);
+ $$('#nav a').forEach(a=>{const on=a.hash==='#'+view;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)$('nav').scrollLeft=a.offsetLeft-60});
+ if(view==='shoot')drawTakes();if(view==='submit')drawFn();prog();scrollTo(0,0)};
+const fnBase=()=>{const c=s=>String(s||'').replace(/\s+/g,'').replace(/[\\/:*?"<>|，,、]+/g,'_');return[c(S.me.seat)||'班級座號',c(S.plan.title)||'片名']};
+const drawFn=()=>{const[a,b]=fnBase();$('fn').textContent=`短片：${a}_${b}.mp4\n學習紀錄：${a}_${b}_學習紀錄.pdf`};
+const drawPics=()=>{$('pics').innerHTML=PIC.map(([k,n,d])=>`<div><b>${n}</b> <span class="note">${d}</span>${S.pic[k]?`<img alt="${n}" src="${S.pic[k]}">`:''}<div class="row"><input class="vh" type="file" id="p-${k}" data-pic="${k}" accept="image/*"><label class="btn" for="p-${k}">${S.pic[k]?'換一張':'選擇照片'}</label>${S.pic[k]?`<button class="mini" type="button" data-unpic="${k}">移除照片</button>`:''}</div></div>`).join('')};
+const load=src=>new Promise((r,j)=>{const m=new Image;m.onload=()=>r(m);m.onerror=j;m.src=src});
+
+/* ---------- A4 學習紀錄 ---------- */
+let out=null;
+const F='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+const buildPages=async()=>{
+ const k=200/25.4,W=210,H=297,M=16,pages=[];let g,y;
+ const font=(z,w=400)=>g.font=`${w} ${z}px ${F}`;
+ const page=()=>{const c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);g=c.getContext('2d');g.scale(k,k);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.textBaseline='alphabetic';pages.push(c);y=M};
+ const need=h=>{if(y+h>H-M-6)page()};
+ const wrap=(t,w)=>{const o=[];for(const para of String(t).split('\n')){let l='';for(const c of para.match(/[A-Za-z0-9.,:/_-]{1,24}|./gu)||['']){if(l&&g.measureText(l+c).width>w&&!/^[，。、；：！？」』）]/.test(c)){o.push(l);l=c.trim()}else l+=c}o.push(l)}return o};
+ const text=(t,{z=3.7,b=400,x=M,w=W-2*M,c='#17150f',lh=1.55,gap=1.5}={})=>{font(z,b);for(const l of wrap(t,w)){need(z*lh);font(z,b);g.fillStyle=c;g.fillText(l,x,y+z*1.1);y+=z*lh}y+=gap};
+ const head=t=>{need(22);y+=2.5;g.fillStyle='#ffd21f';g.fillRect(M,y,W-2*M,8);font(4.4,700);g.fillStyle='#17150f';g.fillText(t,M+3,y+5.7);y+=11};
+ const sub=t=>{need(14);text(t,{z:3.9,b:700,gap:.5})};
+ const qa=(q,a)=>{need(13);text(q,{b:700,z:3.5,c:'#5b574a',gap:0});text(a?.trim()||'（未填寫）',{gap:2})};
+ page();
+ font(3.6,700);g.fillStyle='#17150f';g.fillText('國立屏北高級中學｜美術課程學習成果',M,y+3);y+=8;
+ text(S.plan.title?.trim()?`《${S.plan.title.trim()}》`:'校園 30 秒',{z:9,b:900,lh:1.25,gap:2});
+ head('一、基本資料');
+ const cell=[['科目名稱','美術'],['單元名稱','用 Osmo Mobile 7 拍校園短片'],['課程時間','2 節課（100 分鐘）'],['指導教師',S.me.teacher],['班級座號',S.me.seat],['學生姓名',S.me.name],['組別與分工',S.me.role]];
+ cell.forEach(([a,b],i)=>{const x=M+(i%2)*90,w=i===cell.length-1?W-2*M-26:62;font(3.5,700);g.fillStyle='#5b574a';g.fillText(a,x,y+4);font(3.7);g.fillStyle='#17150f';wrap(b||'（未填寫）',w).slice(0,2).forEach((l,j)=>g.fillText(l,x+24,y+4+j*5));if(i%2||i===cell.length-1)y+=i===cell.length-1&&wrap(b||'',w).length>1?12:7});y+=1;
+ head('二、成果概述');text(S.plan.line?.trim()||'（未填寫）');text(`題材：${S.plan.theme||'（未填寫）'}　　成片長度：${total()} 秒　　鏡頭數：${S.plan.shots.length} 個　　剪輯軟體：DJI Mimo`,{z:3.5,c:'#5b574a'});
+ head('三、學習內容');sub('01 跟隨模式與運鏡練習');text(`練習運鏡：${S.try.move||'（未填寫）'}　　跟隨模式：${S.try.mode||'（未填寫）'}`);qa('第一次拍攝看到的問題',S.try.a);qa('第二次的修改與結果',S.try.b);
+ sub('02 分鏡表');
+ const cols=[[M,'鏡頭'],[M+14,'畫面內容'],[M+112,'景別'],[M+130,'運鏡'],[M+158,'秒數']];
+ const th=()=>{font(3.4,700);g.fillStyle='#5b574a';cols.forEach(([x,t])=>g.fillText(t,x,y+3.6));y+=5.5;g.fillStyle='#17150f';g.fillRect(M,y,W-2*M,.35);y+=1};
+ need(20);th();
+ S.plan.shots.forEach((x,i)=>{font(3.6);const L=wrap(x.text.trim()||'（未填寫）',94),h=L.length*5.4+2;if(y+h>H-M-6){page();th()}font(3.6);g.fillStyle='#17150f';L.forEach((l,j)=>g.fillText(l,cols[1][0],y+4.4+j*5.4));[[0,i+1],[2,x.size||'—'],[3,x.move||'—'],[4,sec(x)]].forEach(([c,v])=>g.fillText(v,cols[c][0],y+4.4));y+=h;g.fillStyle='#b9b4a2';g.fillRect(M,y,W-2*M,.2);y+=.6});y+=3;
+ sub('03 剪輯與聲音');qa('我剪掉了什麼，為什麼',S.edit.cut);qa('音樂或現場聲音怎麼幫助故事',S.edit.sound);
+ sub('自我評量');RUB.forEach((r,i)=>text(`${r[0]}：${S.rub[i]==null?'（未填寫）':LV[S.rub[i]].split(' ')[0]+'。'+r[1][S.rub[i]]}`,{gap:.3}));y+=2;
+ head('四、心得與省思');qa('最成功的鏡頭',S.ref.a);qa('困難與解決方法',S.ref.b);qa('如果重拍一次',S.ref.c);
+ head('五、佐證資料說明');
+ const im=[];for(const[p,n]of PIC)if(S.pic[p])try{im.push([await load(S.pic[p]),n])}catch{}
+ if(im.length){const bw=(W-2*M-6)/2,sz=im.map(([m])=>{const s=Math.min(bw/m.width,72/m.height);return[m.width*s,m.height*s]}),h=Math.max(...sz.map(s=>s[1]));need(h+9);im.forEach(([m,n],i)=>{const x=M+i*(bw+6);g.drawImage(m,x,y,...sz[i]);font(3.4);g.fillStyle='#5b574a';g.fillText(n,x,y+h+5)});y+=h+9}
+ text('小組短片檔案另外繳交於 Google Classroom。');
+ pages.forEach((c,i)=>{const q=c.getContext('2d');q.font=`400 3.2px ${F}`;q.fillStyle='#5b574a';q.textAlign='right';q.fillText(`${i+1} / ${pages.length}`,W-M,H-9)});
+ return pages};
+const toPdf=async(pages,title)=>{
+ const enc=new TextEncoder,parts=[],at=[];let n=0;const put=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);n+=b.length};
+ const obj=(i,...x)=>{at[i]=n;put(i+' 0 obj\n');x.forEach(put);put('\nendobj\n')};
+ const jp=[];for(const c of pages)jp.push(new Uint8Array(await(await new Promise(r=>c.toBlob(r,'image/jpeg',.88))).arrayBuffer()));
+ const hex='<FEFF'+[...Array(title.length)].map((_,i)=>title.charCodeAt(i).toString(16).padStart(4,'0')).join('').toUpperCase()+'>',N=pages.length;
+ put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R/Lang(zh-TW)>>');obj(2,`<</Type/Pages/Count ${N}/Kids[${jp.map((_,i)=>4+i*3+' 0 R').join(' ')}]>>`);obj(3,`<</Title${hex}>>`);
+ jp.forEach((j,i)=>{const p=4+i*3,s='q 595.28 0 0 841.89 0 0 cm /I Do Q';obj(p,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${p+2} 0 R>>>>/Contents ${p+1} 0 R>>`);obj(p+1,`<</Length ${s.length}>>stream\n${s}\nendstream`);obj(p+2,`<</Type/XObject/Subtype/Image/Width ${pages[i].width}/Height ${pages[i].height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`,j,'\nendstream')});
+ const x=n,c=4+N*3;put(`xref\n0 ${c}\n0000000000 65535 f \n`+at.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${c}/Root 1 0 R/Info 3 0 R>>\nstartxref\n${x}\n%%EOF`);
+ return{pdf:new Blob(parts,{type:'application/pdf'}),jp:jp.map(j=>URL.createObjectURL(new Blob([j],{type:'image/jpeg'})))}};
+const hosted=!!self.claude?.use,dl=hosted?self.claude.use('downloads').catch(()=>null):null;
+const APPLE=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+// iPhone／iPad：叫出系統的儲存選單，讓學生自己選位置
+const give=async(blob,name)=>{
+ const f=new File([blob],name,{type:blob.type});let can=false;try{can=APPLE&&!hosted&&!!navigator.canShare?.({files:[f]})}catch{}
+ if(can)try{await navigator.share({files:[f]});return say('sv','選「儲存到檔案」的話，請到「檔案」App，打開剛才選的資料夾。','ok')}catch(e){if(e.name==='AbortError')return say('sv','還沒有儲存。請再按一次，選「儲存到檔案」。','no')}
+ if(hosted){const d=await Promise.race([dl,new Promise(r=>setTimeout(()=>r(null),8000))]);if(!d)return say('sv','這個預覽畫面不能下載，請長按上面的圖片儲存。','no');try{await d.save({filename:name,data:blob});say('sv','已下載 '+name,'ok')}catch{say('sv','沒有完成下載，請再按一次。','no')}return}
+ const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('sv',APPLE?'檔案在「檔案」App 的「下載項目」。':'已送出下載，請到「下載」資料夾查看。','ok')};
+const copy=async(t,id)=>{try{await navigator.clipboard.writeText(t);say(id,'已複製','ok')}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const o=document.execCommand('copy');a.remove();say(id,o?'已複製':'無法複製，請手動選取文字',o?'ok':'no')}};
+
+/* ---------- 畫面與事件 ---------- */
+const drawAll=()=>{
+ for(const k in CK)$('ck-'+k).innerHTML=CK[k].map(([a,b],i)=>`<label class="ck"><input type="checkbox" id="${k}${i}" data-ck="${k}${i}"${S.ck[k+i]?' checked':''}><span><b>${a}</b><span>${b}</span></span></label>`).join('');
+ $('tm').innerHTML=opt(MV.map(m=>m[0]));$('tf').innerHTML=opt(MODES.map(m=>m[0]));
+ $$('[data-f]').forEach(e=>{const[a,b]=e.dataset.f.split('.');e.value=S[a][b]??''});
+ $('rub').innerHTML=RUB.map((r,i)=>`<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;padding:0">${r[0]}</legend><div class="o">${r[1].map((t,j)=>`<div><label><input type="radio" name="rub${i}" id="rub${i}${j}" data-rub="${i},${j}"${S.rub[i]===j?' checked':''}> <b>${LV[j]}</b><br>${t}</label></div>`).join('')}</div></fieldset>`).join('');
+ drawShots();drawMq();drawTrim();drawPics();drawMis();phone();out=null;$('out').hidden=true;say('mk','');say('mm','')};
+const phone=()=>{const p=S.phone,r=[['w','重量',170,300],['t','厚度',6.9,10],['b','寬度',67,84]];if(!r.some(([k])=>p[k]))return say('pm','建議範圍：170–300 公克、厚 6.9–10 公釐、寬 67–84 公釐。');const bad=r.filter(([k,,a,b])=>p[k]&&(+p[k]<a||+p[k]>b)).map(x=>x[1]),miss=r.filter(([k])=>!p[k]).map(x=>x[1]);
+ bad.length?say('pm',`${bad.join('、')}超出建議範圍。先拿掉保護殼再量，仍超出就換一支手機。`,'no'):miss.length?say('pm',`目前符合，還要填${miss.join('、')}。`):say('pm','三項都在建議範圍內，可以使用。','ok')};
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(d.f){const[a,b]=d.f.split('.');S[a][b]=t.value;if(a==='phone')phone();if(a==='plan')drawPlan();if(d.f==='me.seat'||d.f==='plan.title')drawFn()}
+ else if(d.s){const[i,k]=d.s.split(',');S.plan.shots[i][k]=t.value;drawPlan()}
+ else if(d.ck)S.ck[d.ck]=t.checked;else if(d.take)S.take[d.take]=t.checked;
+ else if(d.rub){const[i,j]=d.rub.split(',');S.rub[i]=+j}
+ else if(d.ax){ax[d.ax]=+t.value;return drawDials()}
+ else if(t.id==='ta'){S.trim[0]=Math.min(+t.value,S.trim[1]-1);drawTrim()}else if(t.id==='tb'){S.trim[1]=Math.max(+t.value,S.trim[0]+1);drawTrim()}else return;
+ save();prog()});
+document.addEventListener('change',async e=>{const k=e.target.dataset.pic,f=e.target.files?.[0];if(!k||!f)return;
+ try{const u=URL.createObjectURL(f),m=await load(u),s=Math.min(1,1100/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*s;c.height=m.height*s;c.getContext('2d').drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);S.pic[k]=c.toDataURL('image/jpeg',.8);say('picm',save()?'照片已放入學習紀錄。':'照片已放入，但這台裝置存不下。請先產生學習紀錄再離開。','ok');drawPics()}catch{say('picm','這個檔案打不開。請改用 JPG 或 PNG 照片，或先截圖再上傳。','no')}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.mode){mode=+d.mode;drawModes();drawDials();document.querySelector(`[data-mode="${mode}"]`).focus()}
+ else if(d.mq){const[i,j]=d.mq.split(',');S.mq[i]=+j;save();drawMq();prog();document.querySelector(`[data-mq="${d.mq}"]`).focus()}
+ else if(d.sh){const[a,i]=d.sh.split(','),n=+i,s=S.plan.shots,tk=s.map((_,j)=>!!S.take[j]);if(a==='del'){s.splice(n,1);tk.splice(n,1)}else{[s[n-1],s[n]]=[s[n],s[n-1]];[tk[n-1],tk[n]]=[tk[n],tk[n-1]]}S.take={...tk};save();drawShots();prog()}
+ else if(d.unpic){delete S.pic[d.unpic];save();drawPics();say('picm','照片已移除。')}
+ else if(d.act){const[k,p]=d.act.split(',');sim.act(k,isNaN(p)?p:+p);if(p==='h')setTimeout(()=>sim.release(k),1500);sim.el.scrollIntoView({block:'nearest',behavior:'smooth'})}
+ else if(d.do==='reset-mis'){S.mis=0;save();drawMis();say('mm','');newSim();prog()}
+ else if(d.do==='add'){S.plan.shots.push(shot('補充鏡頭',4));save();drawShots();prog();$(`s${S.plan.shots.length-1}t`).focus()}
+ else if(d.do==='copy-plan')copy(planText(),'cpm');
+ else if(d.do==='copy-fn')copy(fnBase().join('_')+'.mp4','fnm');
+ else if(d.do==='clear')$('dlg').showModal();else if(d.do==='clear-no')$('dlg').close();
+ else if(d.do==='clear-yes'){$('dlg').close();try{localStorage.removeItem(KEY)}catch{}S=fresh();drawAll();newSim();location.hash='#home';show()}
+ else if(d.do==='make'){b.disabled=true;say('mk','正在排版…');try{const s=JSON.stringify({...S,pic:0})+$('rub').textContent+'國立屏北高級中學美術課程學習成果科目名稱單元時間未填寫佐證資料說明心得與省思一二三四五、';await Promise.race([Promise.all([400,700,900].map(w=>document.fonts.load(`${w} 16px "Noto Sans TC"`,s))),new Promise(r=>setTimeout(r,8000))]);
+   const pg=await buildPages();out=await toPdf(pg,'學習紀錄');out.name=`${fnBase().join('_')}_學習紀錄.pdf`;$('pages').innerHTML=out.jp.map((u,i)=>`<img src="${u}" alt="學習紀錄第 ${i+1} 頁">`).join('');$('out').hidden=false;say('sv','');say('mk',`共 ${pg.length} 頁。檢查內容，再下載。`,'ok')}catch(x){console.error(x);say('mk','沒有產生成功，請再按一次。','no')}b.disabled=false}
+ else if(d.do==='save'&&out)give(out.pdf,out.name)});
+addEventListener('hashchange',show);
+
+$('nav').innerHTML=`<a href="#home">首頁</a>`+T.map(t=>`<a href="#${t[0]}">${t[1]}<i></i></a>`).join('');
+for(const k in VID)$('v-'+k).innerHTML='<h3>DJI 官方教學影片</h3>'+VID[k].map(v=>`<a class="vid" href="https://cdn.djivideos.com/watch/${v[2]}" target="_blank" rel="noopener"><svg viewBox="0 0 64 44" aria-hidden="true"><rect width="64" height="44" rx="5" fill="#17150f"/><path d="M25 12L43 22 25 32z" fill="#ffd21f"/></svg><span><b>${v[0]}</b><span lang="en">${v[1]}</span></span></a>`).join('')+'<p class="note">影片在 DJI 網站開啟。打不開時，到<a href="https://www.dji.com/osmo-mobile-7-series/video" target="_blank" rel="noopener">官方影片頁</a>找相同的英文片名。</p>';
+$('keys').innerHTML=Object.entries(KEYS).map(([k,[n,a]])=>`<div><b>${n}</b><div class="chips">${Object.entries(a).sort((x,y)=>(x[0]==='h')-(y[0]==='h')).map(([p,t])=>`<button class="chip" type="button" data-act="${k},${p}"><b>${PRESS[p]||{u:'往上推',d:'往下推',l:'往左推',r:'往右推'}[p]}</b> ${t}</button>`).join('')}</div></div>`).join('');
+$('dials').innerHTML=AX.map((n,i)=>`<div><b>${n}</b><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55" fill="var(--fill)" stroke="var(--line)"/><g id="dn${i}"><rect x="54" y="12" width="12" height="96" rx="6" fill="#9a978b"/></g><g id="dp${i}"><path d="M60 14L68 34H63V60H57V34H52z" fill="var(--rec)"/><circle cx="60" cy="60" r="7" fill="var(--rec)"/></g></svg><input type="range" min="-60" max="60" value="${ax[i]}" data-ax="${i}" aria-label="把手${n}"><span class="note" id="dt${i}"></span></div>`).join('');
+$('mv').innerHTML=MV.map(([n,h,w,p,p2,wall],i)=>`<div><svg viewBox="0 0 300 150" role="img" aria-label="${n}的俯視路線"><defs><marker id="ar${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#d9261c"/></marker></defs>${wall?'<rect x="40" y="70" width="80" height="16" fill="#5b574a"/><text x="80" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#17150f">牆</text>':''}<circle cx="150" cy="58" r="12" fill="#17150f"/><text x="170" y="${p2?66:46}" font-size="13" font-weight="700" fill="#17150f">主角</text>${p2?`<path d="${p2}" stroke="#17150f" stroke-width="4" stroke-dasharray="6 5" fill="none"/>`:''}<path d="${p}" stroke="#d9261c" stroke-width="6" fill="none" marker-end="url(#ar${i})"/></svg><h3>${n}</h3><p>${h}</p><p class="note">${w}</p></div>`).join('')+'';
+$('ex').innerHTML=EX.map((x,i)=>`<tr><td>${i+1}</td>${x.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
+$('strip').innerHTML=[...Array(12)].map((_,i)=>frame(i)).join('');
+drawModes();drawDials();
+const start=d=>{let o=d&&d.plan?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o){const f=fresh();for(const k in f)if(o[k]!=null)S[k]=Array.isArray(f[k])||typeof f[k]!=='object'?o[k]:{...f[k],...o[k]}}
+ drawAll();const home=document.querySelector('[data-sim=""]');home.innerHTML='';new Sim(home,false);newSim();show()};
+const hot=self.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
