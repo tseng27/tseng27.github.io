@@ -1,53 +1,29 @@
-/* 曝光原理實驗、挑戰關卡、筆記、課堂代碼。 */
+/* 曝光原理實驗、攝影師的專輯、筆記、課堂代碼。 */
 (function(){
 'use strict';
 const $=id=>document.getElementById(id), C=window.Cam, {APS,SHS,ISOS,fmtSh,near,clamp,lg}=C;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const well=r=>Math.abs(r.face)<1.3;
-const deg=r=>r.key?Math.abs(r.key.az):0;
 
-// ---------- 挑戰：校刊攝影社的一年。ok(r) 收到一張照片的紀錄
-const CH=[
- {t:'第一章　社課第一天',d:'學長把相機交給你：先拍到清楚、亮度剛好的照片。',k:[
-  {id:'a1',n:'第一張清楚的人像',g:'臉部亮度正常、對焦在臉上、沒有手震。',p:{scene:'alley',mode:'P',fr:'bust',focal:85},ok:r=>r.who!=='none'&&well(r)&&r.rev.items.every(x=>x.k!=='對焦'&&x.k!=='手震'||x.ok===2)},
-  {id:'a2',n:'讓背景消失',g:'用 Av 模式，光圈 F2 或更大，拍胸上人像。',h:'光圈數字越小，開口越大，背景越糊。',p:{scene:'umbrella',mode:'Av',ap:8,fr:'bust',focal:85},ok:r=>r.who!=='none'&&r.ap<=2&&r.focal/r.dist>25&&well(r)},
-  {id:'a3',n:'人和街道都要清楚',g:'光圈 F11 以上，焦距 35mm 以內，不能手震。',h:'小光圈進光少，快門會變慢，注意手震警告。',p:{scene:'alley',mode:'Av',ap:2.8,fr:'full',focal:35},ok:r=>r.who!=='none'&&r.ap>=11&&r.focal<=35&&well(r)&&!r.shake},
-  {id:'a4',n:'直拍全身照',g:'切到直拍，把人從頭到腳拍進去。',p:{scene:'alley',mode:'Av',ap:4,fr:'half',focal:50},ok:r=>r.port&&r.who!=='none'&&2*18/r.focal*r.dist>1.8&&well(r)}]},
- {t:'第二章　運動會',d:'腳踏車隊從操場外經過，學著控制時間。',k:[
-  {id:'b1',n:'凍結騎士',g:'打開「腳踏車經過」，等騎士進到畫面，用 1/500 或更快的快門拍。',p:{scene:'umbrella',mode:'Tv',sh:1/60,move:true,who:"none",focus:5.5,focal:50,tab:'Exp'},ok:r=>r.move&&!r.pan&&r.sh<=1/500&&Math.abs(r.mean)<1.8},
-  {id:'b2',n:'讓騎士流動起來',g:'背景清楚、騎士拉出殘影，快門 1/15 或更慢，要用三腳架。',p:{scene:'umbrella',mode:'Tv',sh:1/500,move:true,who:"none",focus:5.5,focal:35,tab:"Exp"},ok:r=>r.move&&!r.pan&&r.sh>=1/15&&r.tripod&&Math.abs(r.mean)<1.8},
-  {id:'b3',n:'追焦',g:'打開追焦，快門在 1/60 到 1/20 之間：騎士清楚、背景流動。',p:{scene:'umbrella',mode:'Tv',sh:1/500,move:true,who:'none',focal:70,tab:'Scene'},ok:r=>r.pan&&r.sh<=1/20*1.01&&r.sh>=1/60*.99}]},
- {t:'第三章　放學後的光',d:'相機的自動測光也會被騙，換你來判斷。',k:[
-  {id:'c1',n:'逆光不要變黑臉',g:'公園逆光，不開閃燈，用曝光補償讓臉亮起來。',h:'背景很亮時相機會壓暗整張照片，把曝光補償往正的方向調。',p:{scene:'park',mode:'Av',ap:2.8,fr:'bust',focal:85,comp:-1},ok:r=>r.scene==='park'&&!r.flash&&r.who!=='none'&&r.comp>=.6&&well(r)},
-  {id:'c2',n:'故意拍成剪影',g:'同一個公園，讓臉比標準暗 3 級左右，背景仍有細節。',p:{scene:'park',mode:'Av',ap:5.6,fr:'half',focal:50},ok:r=>r.scene==='park'&&!r.flash&&r.who!=='none'&&r.face<-2.8&&r.hi<.1},
-  {id:'c3',n:'保留燈光的溫度',g:'在咖啡廳，把白平衡改成手動色溫，讓畫面比自動更暖。',h:'色溫數字設得越高，相機會把畫面調得越暖。',p:{scene:'cafe',mode:'Av',ap:2,fr:'bust',focal:50,tab:'Lens'},ok:r=>r.scene==='cafe'&&r.wb!=='auto'&&r.wbK>=3600&&r.wbK<=6000&&well(r)},
-  {id:'c4',n:'全手動',g:'用 M 模式、關掉自動 ISO，讓臉部亮度落在正負 1 級內。',p:{scene:'alley',mode:'M',isoAuto:false,iso:100,ap:16,sh:1/1000,fr:'bust',focal:85,tab:'Exp'},ok:r=>r.mode==='M'&&!r.isoAuto&&r.who!=='none'&&Math.abs(r.face)<1&&!r.flash}]},
- {t:'第四章　夜間採訪',d:'天黑後光線只剩幾千分之一，每一級都要計較。',k:[
-  {id:'d1',n:'手持夜拍不手震',g:'雨後廣場、不用三腳架，臉亮度正常而且沒有手震。',h:'開大光圈，再提高 ISO。',p:{scene:'plaza',mode:'Av',ap:8,isoAuto:false,iso:400,fr:'bust',focal:50},ok:r=>r.scene==='plaza'&&!r.tripod&&!r.shake&&!r.flash&&r.who!=='none'&&Math.abs(r.face)<1.5},
-  {id:'d2',n:'乾淨的夜景',g:'港灣，ISO 400 以內、三腳架、沒有人物，亮度正常。',p:{scene:'bay',mode:'Av',ap:8,who:'none',focal:35,isoAuto:true},ok:r=>r.scene==='bay'&&r.who==='none'&&r.iso<=400&&r.tripod&&Math.abs(r.mean)<2.2},
-  {id:'d3',n:'車燈光軌',g:'港灣車流，三腳架，快門 4 秒以上。',p:{scene:'bay',mode:'Tv',sh:1/60,who:'none',move:true,focal:35,tab:'Exp'},ok:r=>r.scene==='bay'&&r.move&&r.sh>=4&&r.tripod&&r.diff<2}]},
- {t:'第五章　戶外閃燈',d:'把一盞燈帶出門，太陽在哪裡就由你決定。',k:[
-  {id:'e1',n:'逆光補臉',g:'公園逆光，開閃燈把臉補亮，背景的樹不能過曝。',p:{scene:'park',mode:'Av',ap:4,fr:'bust',focal:85,tab:'Flash'},ok:r=>r.scene==='park'&&r.flash&&well(r)&&r.hi<.12},
-  {id:'e2',n:'把白天壓暗',g:'讓環境光比標準暗 1.5 級以上，人物用閃燈打亮。',h:'先用 M 模式把背景調暗，再開閃燈。快門超過 1/250 要開高速同步。',p:{scene:'umbrella',mode:'Av',ap:4,fr:'half',focal:50,tab:'Flash'},ok:r=>!['studio','bay','plaza','cafe'].includes(r.scene)&&r.flash&&r.diff<=-1.5&&well(r)&&!r.cut},
-  {id:'e3',n:'避開黑帶',g:'白天用 F2.8 或更大的光圈加閃燈，畫面不能有黑帶。',h:'大光圈白天需要很快的快門，記得開高速同步。',p:{scene:'park',mode:'M',isoAuto:false,iso:100,ap:2.8,sh:1/1600,rig:'fill',fr:'bust',focal:85,tab:'Flash'},ok:r=>['park','alley','umbrella'].includes(r.scene)&&r.flash&&r.ap<=2.8&&!r.cut&&well(r)},
-  {id:'e4',n:'夜景人像',g:'廣場夜晚，慢快門加閃燈，人和背景燈光都看得見。',h:'快門 1/30 到 1/4 之間，用三腳架。CTO 色片能讓人和街燈顏色一致。',p:{scene:'plaza',mode:'M',isoAuto:false,iso:400,ap:2.8,sh:1/250,rig:'fill',fr:'half',focal:50,tab:'Flash'},ok:r=>['plaza','bay'].includes(r.scene)&&r.flash&&r.sh>=1/30&&r.diff>-2.5&&well(r)}]},
- {t:'第六章　攝影棚',d:'社團借到攝影棚，要拍畢業紀念冊。',k:[
-  {id:'f1',n:'林布蘭光',g:'單燈放在側面 45 到 70 度、高 30 度以上。',p:{scene:'studio',rig:'oncam',fr:'bust',focal:85,tab:'Flash'},ok:r=>r.scene==='studio'&&r.nl===1&&deg(r)>=45&&deg(r)<=70&&r.key.el>=30},
-  {id:'f2',n:'柔和的證件照',g:'用至少兩盞燈，主燈用大型控光罩，臉部亮度正常。',p:{scene:'studio',rig:'split',fr:'bust',focal:85,tab:'Flash'},ok:r=>r.scene==='studio'&&r.nl>=2&&['octa','umbrella','soft60'].includes(r.key.mod)&&deg(r)<=50&&Math.abs(r.face)<1.3},
-  {id:'f3',n:'黑背景肖像',g:'背景紙在畫面裡接近全黑，人仍然是亮的。',h:'選黑色背景紙，或讓人離背景遠一點、燈離人近一點。',p:{scene:'studio',rig:'r45',fr:'bust',focal:85,tab:'Flash'},ok:r=>r.scene==='studio'&&well(r)&&r.mean<-2},
-  {id:'f4',n:'色片雙人舞',g:'至少兩盞燈加上色片，拍出兩種顏色的光。',p:{scene:'studio',rig:'r45',fr:'bust',focal:85,tab:'Flash'},ok:r=>r.scene==='studio'&&r.gels>=2}]}
-];
+// ---------- 攝影師的專輯（內容在 albums.js）
+const CH=window.ALBUMS;
 const ALL=CH.flatMap(c=>c.k), byId=Object.fromEntries(ALL.map(k=>[k.id,k]));
 let done={},now=null,best=0,shots=0;
 const St={get:(k,d)=>window.App?App.store.get(k,d):d,set:(k,v)=>window.App&&App.store.set(k,v)};
 const save=()=>St.set('cam2',{done,best,shots});
 function check(r){ const s=C.S; r.port=s.portrait; r.shake=r.rev.items.some(x=>x.k==='手震'&&x.ok<2); r.cut=r.rev.items.some(x=>x.k==='閃燈同步'); r.gels=s.flash.on?s.flash.lights.filter(l=>l.on&&l.gel!=='none').length:0; shots++; best=Math.max(best,r.rev.score);
-  const got=[]; const list=now?[now]:ALL; list.forEach(k=>{ if(!done[k.id]&&k.ok(r)){done[k.id]=1;got.push(k.n);} }); if(now&&done[now.id]&&got.length){now=null;} save(); renderNow(); renderTasks(); renderMine(); return got; }
-function begin(k){ now=k; renderNow(); App.preset(JSON.parse(JSON.stringify({tab:'Exp',...k.p}))).then(()=>App.msg(k.n)); }
-function renderNow(){ let e=$('tkNow'); if(!now){ if(e) e.remove(); return; } if(!e){ e=document.createElement('div'); e.id='tkNow'; $('side').prepend(e); } e.innerHTML=`<b>挑戰：${now.n}</b>${now.g}${now.h?`<br>提示：${now.h}`:''}<button type="button" aria-label="結束挑戰">✕</button>`; e.querySelector('button').onclick=()=>{now=null;renderNow();}; }
+  const got=[]; const list=now?[now]:ALL; list.forEach(k=>{ if(k.ok(r)){ if(!done[k.id]||now) keep(k.id,r.url); if(!done[k.id]){done[k.id]=1;got.push(k.n);} } }); if(now&&done[now.id]&&got.length){now=null;} save(); renderNow(); renderTasks(); renderMine(); return got; }
+let pics={}; // 專輯裡的成品，縮小後存在這台裝置
+function keep(id,url){ const i=new Image(); i.onload=()=>{ const k=460/Math.max(i.width,i.height),c=document.createElement('canvas'); c.width=Math.round(i.width*k); c.height=Math.round(i.height*k); c.getContext('2d').drawImage(i,0,0,c.width,c.height); pics[id]=c.toDataURL('image/jpeg',.8); St.set('cam2pic',pics); renderTasks(); }; i.src=url; }
+function begin(k){ now=k; shown=false; renderNow(); App.preset(JSON.parse(JSON.stringify({tab:'Exp',...k.p}))).then(()=>App.msg(k.n)); }
+let shown=false;
+function demo(){ const S=C.S,{rig,fr,click,fit,wall,wallZ,hss,...r}=JSON.parse(JSON.stringify(now.x)); shown=true; Object.assign(S,r); if(r.lens) S.focal=clamp(S.focal,...C.lens().f); if(rig){C.setRig(rig);S.flash.on=true;S.flash.ttl=true;} if(hss) S.flash.hss=true; if(wall) S.studio.wall=wall; if(wallZ) S.studio.wallZ=wallZ; if(click) document.querySelector(`[data-r=${click}]`).click(); if(r.pan){S.move=true;S.isoAuto=true;S.focus=5.5;S.afOn='spot';} if(fr) App.framing(fr); C.resetMeter(); App.refresh(); if(fit) setTimeout(()=>{ S.sh=SHS[near(SHS,S.sh*2**(-C.D.diff))]; App.refresh(); },700); renderNow(); App.msg('已套用示範設定，看看改了哪些，再按快門'); }
+function renderNow(){ let e=$('tkNow'); if(!now){ if(e) e.remove(); return; } if(!e){ e=document.createElement('div'); e.id='tkNow'; $('side').prepend(e); } const al=CH.find(c=>c.k.includes(now)); e.innerHTML=`<b>${al.t}：${now.n}</b>${now.g}<ol>${now.s.map(x=>`<li>${x}</li>`).join('')}</ol><button type="button" class="ghost" id="demo">${shown?'再套用一次示範設定':'示範設定給我看'}</button><button type="button" class="xx" aria-label="結束這張">✕</button>`; e.querySelector('.xx').onclick=()=>{now=null;renderNow();}; $('demo').onclick=demo; }
 let set=null; // 老師出的作業
-function renderTasks(){ const n=ALL.filter(k=>done[k.id]).length; $('tasksPage').innerHTML=`<h1>校刊攝影社的一年</h1><p class="lead">${ALL.length} 個拍攝任務，從第一張清楚的人像拍到攝影棚布光。按「開始」會幫你準備好場景，拍完相機自動判斷有沒有過關。</p><p>完成 ${n} / ${ALL.length}</p><div class="prog"><i style="width:${n/ALL.length*100}%"></i></div><p><button type="button" class="btn" id="draw">抽一個自由題目</button></p><p id="drawT" class="lead"></p>`+CH.map(c=>`<div class="chap"><div><h2 style="margin-top:0">${c.t}</h2><p>${c.d}</p></div><div>${c.k.map(k=>`<div class="tk ${done[k.id]?'done':''}"><span class="m" aria-label="${done[k.id]?'已完成':'未完成'}">${done[k.id]?'✓':''}</span><div><h3>${k.n}${set&&set.t.includes(k.id)?'（老師指定）':''}</h3><p>${k.g}</p></div><button type="button" class="ghost" data-k="${k.id}">${done[k.id]?'再拍一次':'開始'}</button></div>`).join('')}</div></div>`).join('');
-  $('tasksPage').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>begin(byId[b.dataset.k])); $('draw').onclick=()=>{ $('drawT').textContent=FREE[Math.random()*FREE.length|0]; }; }
+let openAl=null;
+function renderTasks(){ const n=ALL.filter(k=>done[k.id]).length, cnt=c=>c.k.filter(k=>done[k.id]).length, al=CH.find(c=>c.id===openAl); const cover=c=>{const p=c.k.find(k=>pics[k.id]);return p?pics[p.id]:`th/${c.cv}.jpg`;};
+  if(al){ const m=cnt(al), ph=al.k.filter(k=>pics[k.id]); $('tasksPage').innerHTML=`<p><button type="button" class="ghost" id="back">所有專輯</button></p><h1>${al.t}：${al.sub}</h1><p class="lead">${al.d}</p>${ph.length?`<div class="spread n${Math.min(ph.length,6)}">${ph.map(k=>`<figure><img src="${pics[k.id]}" alt="${esc(k.n)}"><figcaption>${k.n}</figcaption></figure>`).join('')}</div>`:''}<div class="two alb"><div><h2>出發前</h2><ul class="tips">${al.tip.map(t=>`<li>${t}</li>`).join('')}</ul></div><div><h2>進度</h2><p>${m===al.k.length?'這本專輯完成了。不滿意的照片可以重拍，會換上新的一張。':`完成 ${m} / ${al.k.length} 張`}</p><div class="prog"><i style="width:${m/al.k.length*100}%"></i></div></div></div>${al.k.map((k,i)=>`<div class="tk ${done[k.id]?'done':''}"><span class="m" aria-label="${done[k.id]?'已完成':'未完成'}">${done[k.id]?'✓':i+1}</span><div><h3>${k.n}${set&&set.t.includes(k.id)?'（老師指定）':''}</h3><p>${k.g}</p></div><button type="button" class="ghost" data-k="${k.id}">${done[k.id]?'重拍':'開始拍'}</button></div>`).join('')}`; $('back').onclick=()=>{openAl=null;renderTasks();}; }
+  else { $('tasksPage').innerHTML=`<h1>攝影師的專輯</h1><p class="lead">你是接案的專業攝影師，每本專輯是一個客戶。每張照片都有拍攝步驟和示範設定，拍到符合需求，照片就會放進專輯。</p><p>完成 ${n} / ${ALL.length} 張</p><div class="prog"><i style="width:${n/ALL.length*100}%"></i></div><div class="albs">${CH.map(c=>`<button type="button" data-al="${c.id}"><img src="${cover(c)}" alt=""><b>${c.t}</b><span>${c.sub}</span><small>${cnt(c)} / ${c.k.length} 張${set&&c.k.some(k=>set.t.includes(k.id)&&!done[k.id])?'，有老師指定的作業':''}</small></button>`).join('')}</div><p style="margin-top:28px"><button type="button" class="btn" id="draw">抽一個自由題目</button></p><p id="drawT" class="lead"></p>`; $('tasksPage').querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{openAl=b.dataset.al;renderTasks();window.scrollTo(0,0);}); $('draw').onclick=()=>{ $('drawT').textContent=FREE[Math.random()*FREE.length|0]; }; }
+  $('tasksPage').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>begin(byId[b.dataset.k])); }
 const FREE=['用一種顏色當主題，在彩傘大街拍三張。','只用一盞燈，拍出「剛收到壞消息」的表情氣氛。','同一個人，拍出夏天和冬天兩種感覺，只能改白平衡和曝光。','不讓主角的臉清楚，仍然看得出是在等人。','拍一張三分之二是空白的照片。','用最慢的快門，讓夜晚的街道變安靜。','替一首歌拍封面，直拍，光圈自己決定。','拍兩張一樣大小的臉：一張 24mm、一張 200mm，比較背景。','只用後方的燈，畫出人的輪廓。','在咖啡廳拍一張看起來像早上的照片。'];
 
 // ---------- 曝光原理：雨水裝進桶子
@@ -105,6 +81,6 @@ function renderMine(){ if(!$('cMine')) return; renderSet(); const c=enc('R',{n:$
 function renderTable(){ if(!table.length){ $('cTab').innerHTML=''; return; } $('cTab').innerHTML=`<div class="tw"><table><thead><tr><th>座號或暱稱</th><th>作業</th><th>作業進度</th><th>全部任務</th><th>最高分</th><th>拍攝張數</th></tr></thead><tbody>${table.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.a)}</td><td>${r.g?r.g.join(' / '):'未載入作業'}</td><td>${r.d.length} / ${ALL.length}</td><td>${r.b}</td><td>${r.s}</td></tr>`).join('')}</tbody></table></div><p style="margin-top:12px"><button type="button" class="ghost" id="cCsv">複製成試算表格式</button> <button type="button" class="ghost" id="cClr">清空表格</button></p>`; $('cCsv').onclick=()=>{ const safe=s=>/^[=+\-@]/.test(s)?"'"+s:s; copy([['座號或暱稱','作業','作業進度','完成任務','最高分','拍攝張數','完成的任務名稱'],...table.map(r=>[safe(r.n),safe(r.a),r.g?r.g[0]+' of '+r.g[1]:'',r.d.length,r.b,r.s,r.d.map(i=>byId[i].n).join('、')])].map(r=>r.map(x=>String(x).replace(/[\t\n]/g,' ')).join('\t')).join('\n')); };
  $('cClr').onclick=e=>{ const b=e.currentTarget; if(b.dataset.y){table=[];St.set('cam2table',table);renderTable();} else {b.dataset.y=1;b.textContent='再按一次就清空';} }; }
 
-window.Learn={check,begin,CH,ALL,enc,dec,init(){ const s=St.get('cam2',{}); done=s.done||{};best=s.best||0;shots=s.shots||0; set=St.get('cam2set',null); table=St.get('cam2table',[]); renderLight(); renderTasks(); renderNotes(); renderClass(); }};
+window.Learn={demo,check,begin,CH,ALL,enc,dec,init(){ pics=St.get('cam2pic',{}); const s=St.get('cam2',{}); done=s.done||{};best=s.best||0;shots=s.shots||0; set=St.get('cam2set',null); table=St.get('cam2table',[]); renderLight(); renderTasks(); renderNotes(); renderClass(); }};
 window.addEventListener('page',e=>{ on=e.detail==='light'; if(on&&!raf&&$('rain')) raf=requestAnimationFrame(rain); });
 })();

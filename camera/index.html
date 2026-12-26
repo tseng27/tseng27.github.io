@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <title>單眼相機練習場</title>
-<meta name="claude:search" content="單眼相機模擬器，在實景與真人人像裡練習光圈、快門、ISO、對焦與構圖，拍完有講評。可以架設戶外閃燈與攝影棚布光、匯入手機照片套用單眼設定，還有挑戰關卡、攝影筆記與課堂作業代碼。深色相機機身風格的攝影教學網頁。">
+<meta name="claude:search" content="單眼相機模擬器，在實景與真人人像裡練習光圈、快門、ISO、對焦與構圖，拍完有講評。可以架設戶外閃燈與攝影棚布光、匯入手機照片套用單眼設定，還有人像、風景、寵物、家庭與旅遊專輯任務、攝影筆記與課堂作業代碼。深色相機機身風格的攝影教學網頁。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="在瀏覽器裡練習單眼相機和閃燈架設：實景、真人、即時曝光、拍後講評。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/site.css?v=9c7ceaaf">
+<link rel="stylesheet" href="css/site.css?v=787f3b3a">
 </head>
 <body>
 <header id="top"><a class="brand" href="#shoot">單眼相機練習場</a>
-<nav id="nav" aria-label="主選單"><a href="#shoot">拍攝</a><a href="#light">曝光原理</a><a href="#mycam">我的鏡頭</a><a href="#tasks">挑戰</a><a href="#notes">筆記</a><a href="#class">課堂</a><a href="#mini">微縮場景</a></nav></header>
+<nav id="nav" aria-label="主選單"><a href="#shoot">拍攝</a><a href="#light">曝光原理</a><a href="#mycam">我的鏡頭</a><a href="#tasks">專輯</a><a href="#notes">筆記</a><a href="#class">課堂</a><a href="#mini">微縮場景</a></nav></header>
 <main>
 
 <section id="shootPage" aria-label="拍攝">
 <div id="left">
  <div id="camera">
   <div id="stageBox"><div id="stage"><canvas id="view" aria-label="相機觀景窗，點一下對焦，拖曳構圖"></canvas>
-   <div id="gridL" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="afb" aria-hidden="true"></div>
+   <div id="gridL" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="afb" aria-hidden="true"></div><div id="osd" aria-hidden="true"></div><div id="quick" hidden></div>
    <canvas id="histo" width="150" height="54" aria-label="亮度分布圖"></canvas><div id="flash" aria-hidden="true"></div><div id="expo" hidden></div><div id="load" role="status">載入中…</div></div></div>
   <div id="lcd" role="status" aria-label="相機設定"></div>
-  <div id="deck"><div id="modes" role="group" aria-label="拍攝模式"><button type="button" data-m="P">P</button><button type="button" data-m="Av">Av</button><button type="button" data-m="Tv">Tv</button><button type="button" data-m="M">M</button></div><button type="button" id="shoot" aria-label="按下快門"><span>快門</span></button></div>
+  <div id="deck"><div id="modes" role="group" aria-label="拍攝模式"></div><button type="button" id="qb" aria-label="快速設定">設定</button><button type="button" id="shoot" aria-label="按下快門"><span>快門</span></button></div>
  </div>
 </div>
 <div id="side">
@@ -30,6 +30,8 @@
 
  <div id="panels">
  <div class="panel" id="pExp">
+  <div class="pair" id="skinR"><label for="skin">相機介面</label><select id="skin"><option value="std">標準</option><option value="canon">Canon</option><option value="nikon">Nikon</option><option value="sony">Sony</option><option value="fuji">FUJIFILM</option></select></div><p id="skinT" class="note"></p>
+  <div id="tryR" hidden><b id="tryT"></b><div id="tries" class="chips tight"></div></div>
   <p id="modeN" class="note"></p>
   <div class="dials">
   <div class="dial" data-k="ap"><label for="ap">光圈</label><output id="apO"></output><input type="range" id="ap" min="0" step="1"><small><span>背景模糊</span><span>前後清楚</span></small></div>
@@ -37,17 +39,20 @@
   <div class="dial" data-k="iso"><label for="iso">ISO</label><label class="sw mini"><input type="checkbox" id="isoA"><i></i>自動</label><output id="isoO"></output><input type="range" id="iso" min="0" step="1"><small><span>乾淨</span><span>雜訊多</span></small></div>
   <div class="dial" data-k="ev"><label for="ev">曝光補償</label><output id="evO"></output><input type="range" id="ev" min="-9" max="9" step="1"><small><span>暗一點</span><span>亮一點</span></small></div>
   </div>
+  <div class="dial" data-k="wb"><span class="dl">白平衡</span><output id="wbO"></output></div><div id="wb" class="chips tight" role="group" aria-label="白平衡"><button type="button" data-w="auto">自動</button><button type="button" data-w="5500">晴天</button><button type="button" data-w="6500">陰天</button><button type="button" data-w="7500">陰影</button><button type="button" data-w="3200">鎢絲燈</button><button type="button" data-w="4200">日光燈</button><button type="button" data-w="k">自訂</button></div>
+  <div class="row" id="wbR"><label for="wbK">色溫</label><small id="wbH">往右變暖，往左變冷</small><input type="range" id="wbK" min="2200" max="10000" step="100"></div>
   <p id="tip" role="status"></p>
   <div class="dof"><div class="bar"><i id="dofB"></i><b id="dofS"></b></div><div class="ticks" aria-hidden="true"><span>0.5</span><span>2</span><span>8</span><span>30 公尺</span></div><p id="dofT"></p></div>
  </div>
 
  <div class="panel" id="pScene">
-  <h2>地點</h2><div id="scenes"></div>
-  <h2>主角</h2><div id="who" class="seg"><button type="button" data-k="mei">她</button><button type="button" data-k="jun">他</button><button type="button" data-k="mine">我的照片</button><button type="button" data-k="none">不放人</button></div>
+  <h2>快門練習場景</h2><div id="scenes2" class="scg"></div>
+  <h2>人像場景</h2><div id="scenes" class="scg"></div>
+  <h2>主角</h2><div id="who" class="chips tight"><button type="button" data-k="mei">她</button><button type="button" data-k="jun">他</button><button type="button" data-k="fam">一家人</button><button type="button" data-k="dog">小狗</button><button type="button" data-k="cat">小貓</button><button type="button" data-k="mine">我的照片</button><button type="button" data-k="none">不放人</button></div>
   <input type="file" accept="image/*" id="mineF" class="vh" tabindex="-1" aria-label="選擇自己的照片">
   <p id="mineMsg" class="note" role="status" hidden></p>
   <div id="mineBox" hidden><label class="ghost lbl" for="mineF">換一張照片</label><p class="note">選臉朝前、光線平均、全身或半身的照片。去背在這台裝置上完成，不會上傳。拍同學要先問過本人。</p></div>
-  <div id="clBox"><h2>參考服裝圖片</h2><div class="pair"><label class="ghost lbl" for="clF">選服裝或布料圖片</label><canvas id="clPrev" width="64" height="64" hidden aria-label="取用的布料"></canvas></div><input type="file" accept="image/*" id="clF" class="vh" tabindex="-1" aria-label="選擇服裝圖片">
+  <div id="clBox"><h2>參考服裝圖片</h2><div class="pair"><label class="ghost lbl" for="clF">選服裝或布料圖片</label></div><div id="clPick" hidden><canvas id="clPrev" aria-label="服裝圖片，點一下選擇要取用的布料"></canvas><p class="note">點圖片選要取哪一塊布料，紅框就是取用的範圍。</p></div><input type="file" accept="image/*" id="clF" class="vh" tabindex="-1" aria-label="選擇服裝圖片">
    <div id="clOpt" hidden><div class="seg"><button type="button" data-cp="top">上身</button><button type="button" data-cp="bot">下身</button></div><div class="seg" style="margin-top:8px"><button type="button" data-cm="tex">花紋</button><button type="button" data-cm="flat">只用顏色</button></div><div class="row" id="clSRow"><label for="clS">花紋大小</label><input type="range" id="clS" min="0.1" max="0.8" step="0.02" value="0.32"></div><button type="button" class="ghost" id="clR">換回原本的衣服</button></div><p id="clMsg" class="note" role="status">把圖片裡的顏色或花紋換到虛擬模特兒身上。</p></div>
   <div class="row" id="lightRow"><label for="light">現場光線</label><output id="lightO"></output><input type="range" id="light" min="-4" max="3" step="0.5"></div>
   <div id="studioRow"><div class="pair"><label for="wall">背景紙顏色</label><input type="color" id="wall"></div><div class="wallc" role="group" aria-label="常用背景色"><button type="button" data-c="#f1f0ec" aria-label="白"></button><button type="button" data-c="#8c8f92" aria-label="中灰"></button><button type="button" data-c="#1c1d20" aria-label="黑"></button><button type="button" data-c="#7f3d2c" aria-label="磚紅"></button><button type="button" data-c="#2f4f5e" aria-label="藍灰"></button><button type="button" data-c="#c9a24a" aria-label="芥末黃"></button></div>
@@ -57,15 +62,15 @@
  </div>
 
  <div class="panel" id="pLens">
+  <h2>鏡頭種類</h2><select id="lens" aria-label="鏡頭種類"></select><p id="lensT" class="note"></p>
   <h2>構圖</h2><div class="seg"><button type="button" data-fr="full">全身</button><button type="button" data-fr="half">半身</button><button type="button" data-fr="bust">胸上</button><button type="button" data-fr="close">特寫</button></div>
-  <div class="row"><label for="focal">焦距</label><output id="focalO"></output><input type="range" id="focal" min="18" max="200" step="1"></div>
+  <div class="row"><label for="focal">焦距</label><output id="focalO"></output><input type="range" id="focal" min="16" max="200" step="1"></div>
   <div class="row"><label for="dist">相機到人的距離</label><output id="distO"></output><input type="range" id="dist" min="0.6" max="9" step="0.05"></div>
   <label class="sw"><input type="checkbox" id="mf"><i></i>手動對焦</label>
   <div class="row" id="focRow"><label for="foc">對焦距離</label><output id="focO"></output><input type="range" id="foc" min="-0.7" max="5.9" step="0.02"></div>
+  <h2>減光鏡</h2><div class="seg" id="nd"><button type="button" data-n="0">不裝</button><button type="button" data-n="3">ND8</button><button type="button" data-n="6">ND64</button><button type="button" data-n="10">ND1000</button></div><p id="ndT" class="note"></p>
   <h2>穩定</h2><label class="sw"><input type="checkbox" id="tripod"><i></i>三腳架</label><label class="sw"><input type="checkbox" id="is"><i></i>鏡頭防手震</label>
-  <h2>顏色與測光</h2>
-  <div class="pair"><label for="wb">白平衡</label><select id="wb"><option value="auto">自動</option><option value="5500">晴天 5500K</option><option value="6500">陰天 6500K</option><option value="7500">陰影 7500K</option><option value="3200">鎢絲燈 3200K</option><option value="4200">日光燈 4200K</option><option value="k">自己調色溫</option></select></div>
-  <div class="row" id="wbR"><label for="wbK">色溫</label><output id="wbO"></output><input type="range" id="wbK" min="2200" max="10000" step="100"></div>
+  <h2>測光</h2>
   <div class="pair"><label for="metr">測光方式</label><select id="metr"><option value="eval">整個畫面（評價）</option><option value="center">中央重點</option><option value="spot">對焦點（點測光）</option></select></div>
   <h2>觀景窗</h2><label class="sw"><input type="checkbox" id="portrait"><i></i>直拍</label><label class="sw"><input type="checkbox" id="gridT"><i></i>三分構圖線</label><label class="sw"><input type="checkbox" id="prevT"><i></i>預覽晃動與流動</label>
  </div>
@@ -107,11 +112,11 @@
 <section id="classPage" class="page" hidden></section>
 <section id="miniPage" class="page" hidden><h1>微縮場景</h1><p class="lead">上一版的迷你街道。可以調整時間、天氣和地點，適合練習光軌和一天中的色溫變化。</p><p><a class="btn" href="mini.html">用整頁開啟微縮場景</a></p><iframe id="miniF" title="微縮場景"></iframe></section>
 </main>
-<footer>實景取自 Poly Haven 的 CC0 環境照片。人物為 AI 生成，不是真實的人。你拍的照片和匯入的照片只留在這台裝置。</footer>
+<footer>實景取自 Poly Haven 的 CC0 環境照片，瀑布、海浪、港邊和人物為 AI 生成。相機介面為教學示意，與各廠牌無關，商標屬於各公司。你拍的照片和匯入的照片只留在這台裝置。</footer>
 
 <div class="sheet" id="review" hidden role="dialog" aria-modal="true" aria-label="拍攝講評"><div class="card"><button type="button" class="x" aria-label="關閉">✕</button><div class="rv"><img id="rvImg" alt="剛拍的照片"><div class="rvT"><p id="rvMeta"></p><p class="sc"><b id="rvScore"></b><span id="rvWord"></span></p><p id="rvGot" hidden></p><ul id="rvList"></ul><div class="acts"><button type="button" class="btn x">繼續拍</button><button type="button" class="ghost" id="rvCmp">和上一張比較</button></div><details id="rvMore"><summary>把這張的設定寫成 AI 生圖提示詞</summary><p class="note">適用各種 AI 生圖工具。先勾選要一起上傳的參考圖，再依照編號順序上傳。</p><div id="prRef"><label class="ck"><input type="checkbox" value="person"><span>人物照片</span></label><label class="ck"><input type="checkbox" value="cloth"><span>服裝圖片（只用在虛構人物）</span></label><label class="ck"><input type="checkbox" value="shot"><span>這張練習照片，參考構圖和光線</span></label><label class="ck"><input type="checkbox" value="place"><span>場景圖片</span></label></div><div class="seg" style="margin:8px 0"><button type="button" data-pl="zh">中文</button><button type="button" data-pl="en">English</button></div><textarea id="rvPrompt" rows="12" readonly aria-label="提示詞"></textarea><button type="button" class="ghost" id="rvCopy">複製提示詞</button></details></div></div></div></div>
 <div class="sheet" id="compare" hidden role="dialog" aria-modal="true" aria-labelledby="cpTitle"><div class="card wide"><button type="button" class="x" aria-label="關閉">✕</button><h2 id="cpTitle"></h2><p id="cpTip" class="note"></p><div id="cpGrid"></div><div id="cpAB" hidden><div class="ab"><img id="abB" alt="舊照片"><img id="abA" alt="新照片"><i id="abL"></i><input type="range" id="abR" min="0" max="100" value="50" aria-label="對照分隔線"></div><p class="abt"><span id="abAt"></span><span id="abBt"></span></p></div></div></div>
 <div id="toast" role="status"></div>
-<script src="js/data.js?v=9c7ceaaf"></script><script src="js/engine.js?v=9c7ceaaf"></script><script src="js/camera.js?v=9c7ceaaf"></script><script src="js/learn.js?v=9c7ceaaf"></script><script src="js/mycam.js?v=9c7ceaaf"></script><script src="js/people.js?v=9c7ceaaf"></script><script src="js/app.js?v=9c7ceaaf"></script>
+<script src="js/data.js?v=787f3b3a"></script><script src="js/engine.js?v=787f3b3a"></script><script src="js/camera.js?v=787f3b3a"></script><script src="js/albums.js?v=787f3b3a"></script><script src="js/skins.js?v=787f3b3a"></script><script src="js/learn.js?v=787f3b3a"></script><script src="js/mycam.js?v=787f3b3a"></script><script src="js/people.js?v=787f3b3a"></script><script src="js/app.js?v=787f3b3a"></script>
 </body>
 </html>
