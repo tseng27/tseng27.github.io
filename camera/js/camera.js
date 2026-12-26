@@ -42,7 +42,7 @@ const scene=()=>SCENES[S.scene], data=()=>SCENE_DATA[S.scene];
 const camH=()=>S.scene==='studio'?1.5:data().h;
 const aspect=()=>S.portrait?2/3:1.5, tanH=()=>(S.portrait?18:12)/S.focal, sensorW=()=>S.portrait?.024:.036;
 const EV=()=>scene().ev+S.light;
-const headY=()=>S.who==='jun'?1.635:1.535;
+const headY=()=>S.who==='mine'?1.53:S.who==='jun'?1.635:1.535;
 function setRig(id){ const r=RIGS[id]; S.flash.rig=id; S.flash.lights=r.l.map(x=>({...x})); }
 setRig('fill');
 function handMin(){ return 1/Math.max(30,S.focal)*(S.is?6:1); }

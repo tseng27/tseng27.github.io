@@ -65,5 +65,5 @@ function build(){ $('mycamPage').innerHTML=`<h1>我的鏡頭</h1><p class="lead"
  ui(); }
 window.addEventListener('page',e=>{ open=e.detail==='mycam'; if(open){ if(!$('mcFile')) build(); touch(); } else if(live) stop(); });
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&live) stop(); });
-window.MyCam={photo,M,ui};
+window.MyCam={photo,M,ui,loadNet,box,refine};
 })();
