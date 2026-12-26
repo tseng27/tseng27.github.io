@@ -18,17 +18,17 @@
 <section id="shootPage" aria-label="拍攝">
 <div id="left">
  <div id="camera">
-  <div id="stage"><canvas id="view" aria-label="相機觀景窗，點一下對焦，拖曳構圖"></canvas>
+  <div id="stageBox"><div id="stage"><canvas id="view" aria-label="相機觀景窗，點一下對焦，拖曳構圖"></canvas>
    <div id="gridL" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="afb" aria-hidden="true"></div>
-   <canvas id="histo" width="150" height="54" aria-label="亮度分布圖"></canvas><div id="flash" aria-hidden="true"></div><div id="expo" hidden></div><div id="load" role="status">載入中…</div></div>
+   <canvas id="histo" width="150" height="54" aria-label="亮度分布圖"></canvas><div id="flash" aria-hidden="true"></div><div id="expo" hidden></div><div id="load" role="status">載入中…</div></div></div>
   <div id="lcd" role="status" aria-label="相機設定"></div>
   <div id="deck"><div id="modes" role="group" aria-label="拍攝模式"><button type="button" data-m="P">P</button><button type="button" data-m="Av">Av</button><button type="button" data-m="Tv">Tv</button><button type="button" data-m="M">M</button></div><button type="button" id="shoot" aria-label="按下快門"><span>快門</span></button></div>
  </div>
- <div id="slotL"></div>
 </div>
 <div id="side">
- <div id="tabs" role="tablist"><button type="button" role="tab" data-t="Exp" id="tExp">曝光</button><button type="button" role="tab" data-t="Scene">場景</button><button type="button" role="tab" data-t="Lens">鏡頭</button><button type="button" role="tab" data-t="Flash">閃燈</button><button type="button" role="tab" data-t="Help">比較</button></div>
+ <div id="tabs" role="tablist"><button type="button" role="tab" data-t="Exp" id="tExp">曝光</button><button type="button" role="tab" data-t="Scene">場景</button><button type="button" role="tab" data-t="Lens">鏡頭</button><button type="button" role="tab" data-t="Flash">閃燈</button><button type="button" role="tab" data-t="Help">照片</button></div>
 
+ <div id="panels">
  <div class="panel" id="pExp">
   <p id="modeN" class="note"></p>
   <div class="dials">
@@ -86,12 +86,13 @@
  </div>
 
  <div class="panel" id="pHelp">
+  <h2>底片匣</h2><div id="roll"></div>
+  <button type="button" id="cmpBtn" class="ghost" disabled>左右對照最近兩張</button>
   <h2>自動拍四張來比較</h2><p class="note">曝光維持一樣，一次只改一樣設定。用你現在的場景和構圖拍。</p>
   <div class="chips big"><button type="button" data-strip="ap">光圈</button><button type="button" data-strip="sh">快門</button><button type="button" data-strip="iso">ISO</button><button type="button" data-strip="fl">焦距</button><button type="button" data-strip="rig">燈位</button></div>
-  <h2>比較自己拍的</h2><button type="button" id="cmpBtn" class="ghost" disabled>左右對照最近兩張</button>
+   </div>
  </div>
 </div>
-<div id="rollWrap"><h2>底片匣</h2><div id="roll"></div></div>
 </section>
 
 <section id="lightPage" class="page" hidden></section>
