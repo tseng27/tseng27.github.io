@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0;font:14px/1.5 system-ui,sans-serif}</style>
+<title>單眼相機練習場</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Share+Tech+Mono&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: a camera body. Viewfinder (with its green LCD info strip) on the left, the camera's dials on the right, then contact sheet and lessons underneath. One deliberate dark look, like holding a camera. */
+:root{
+  color-scheme: dark;
+  --bg:#121315;
+  --body:#1b1c1f;      /* camera body plastic */
+  --body-2:#24262a;
+  --line:#33363c;
+  --fg:#e9e7e2;
+  --muted:#999ea6;
+  --lcd:#7dff9a;       /* viewfinder LCD green */
+  --warn:#ff6a4d;
+  --accent:#e2b04a;    /* shutter-button gold */
+  --accent-ink:#1a1204;
+  --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-lcd:"Share Tech Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--font-body);font-size:14px;line-height:1.5}
+*{box-sizing:border-box}
+.wrap{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:16px 32px;max-width:1500px;margin:0 auto;display:grid;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+h1{font-size:20px;margin:0;font-weight:700;letter-spacing:.02em}
+header p{margin:0;color:var(--muted)}
+header a{color:var(--accent)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media (max-width:920px){.main{grid-template-columns:minmax(0,1fr)}}
+.finder{background:#050505;border-radius:14px;padding:14px;border:1px solid var(--line);display:grid;gap:8px}
+.vf{position:relative;aspect-ratio:3/2;max-width:100%;border-radius:4px;overflow:hidden;background:#000}
+.vf canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.af{position:absolute;inset:0;pointer-events:none}
+.af i{position:absolute;width:3.2%;aspect-ratio:1;border:1.5px solid rgba(255,255,255,.55);transform:translate(-50%,-50%);border-radius:1px}
+.af i.on{border-color:#ff3b2f;box-shadow:0 0 6px rgba(255,59,47,.8)}
+.af i.ok{border-color:var(--lcd)}
+.frame-lines{position:absolute;inset:6%;border:1px solid rgba(255,255,255,.18);pointer-events:none}
+.flash{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .08s}
+.flash.go{opacity:1}
+.busy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--font-lcd);color:var(--lcd);font-size:15px;background:rgba(0,0,0,.6);padding:6px 12px;border-radius:4px}
+.lcd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;font-family:var(--font-lcd);color:var(--lcd);font-size:20px;letter-spacing:.04em;padding:2px 6px;font-variant-numeric:tabular-nums}
+.lcd .warn{color:var(--warn)}
+.lcd .blink{animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.meter{display:flex;align-items:flex-end;gap:0;font-size:12px;line-height:1}
+.meter span{display:grid;justify-items:center;width:13px}
+.meter b{display:block;width:2px;height:7px;background:var(--lcd);margin-top:2px}
+.meter span.major b{height:11px}
+.meter .needle{color:var(--lcd)}
+.meter small{font-size:10px;line-height:1.2;min-height:12px}
+.meter .pm{width:auto;padding:0 4px;font-size:16px;align-self:center}
+.side{display:grid;gap:12px;min-width:0}
+.card{background:var(--body);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px;min-width:0}
+.card h2{font-size:12px;margin:0;color:var(--muted);font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+button{font:inherit;font-size:13px;background:var(--body-2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dial{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dial button{font-family:var(--font-lcd);font-size:18px;padding:8px 0;border-radius:50px}
+.param{display:grid;grid-template-columns:62px 36px minmax(0,1fr) 36px;gap:6px;align-items:center}
+.param label{color:var(--muted);font-size:13px}
+.param output{font-family:var(--font-lcd);font-size:20px;text-align:center;color:var(--fg)}
+.param output.auto{color:var(--muted)}
+.param button{padding:4px 0;font-size:16px}
+.ctl{display:grid;grid-template-columns:62px minmax(0,1fr) 64px;gap:8px;align-items:center}
+.ctl label{color:var(--muted);font-size:13px}
+.ctl output{font-family:var(--font-lcd);font-size:15px;text-align:right}
+select{font:inherit;font-size:13px;background:var(--body-2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 6px;width:100%}
+.timebar{display:grid;grid-template-columns:62px minmax(0,1fr) 64px;gap:8px;align-items:center}
+.timebar input{accent-color:#ffb45a}
+.envinfo{font-family:var(--font-lcd);font-size:13px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.switch{display:flex;align-items:center;gap:8px;font-size:13px}
+.shoot{display:flex;gap:10px;align-items:center}
+.shoot button{flex:1;background:var(--accent);color:var(--accent-ink);border:none;font-size:17px;font-weight:700;padding:12px;border-radius:999px}
+.note{color:var(--muted);font-size:12px;margin:0}
+#histo{width:100%;height:70px;background:#0b0b0c;border-radius:4px}
+.lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+@media (max-width:920px){.lower{grid-template-columns:minmax(0,1fr)}}
+.lesson{display:grid;gap:8px}
+.lesson div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start}
+.lesson b{font-family:var(--font-lcd);font-size:15px;color:var(--accent);font-weight:400}
+.lesson p{margin:0;max-width:62ch;line-height:1.7}
+.lesson p.warn{color:var(--warn)}
+.tri{display:grid;gap:6px}
+.scale{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;font-size:12px;color:var(--muted)}
+.scale .bar{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,#2b2e33,#4a4e55)}
+.scale .bar i{position:absolute;top:2px;width:14px;height:14px;border-radius:50%;background:var(--accent);transform:translateX(-50%)}
+.scale .bar em{position:absolute;top:1px;font-style:normal;font-size:11px;color:#c8ccd2}
+.tasks{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.tasks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;line-height:1.6}
+.tasks li::before{content:"";width:16px;height:16px;border-radius:4px;border:1.5px solid var(--muted);margin-top:3px}
+.tasks li.done::before{background:var(--lcd);border-color:var(--lcd)}
+.tasks li.done span{color:var(--muted)}
+.tasks small{display:block;color:var(--muted);font-size:12px}
+.roll{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.shot{flex:none;width:180px;display:grid;gap:4px;background:none;border:none;padding:0;text-align:left;cursor:pointer}
+.shot img{width:180px;aspect-ratio:3/2;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.shot span{font-family:var(--font-lcd);font-size:12px;color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;padding:24px 0}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.86);display:grid;place-items:center;z-index:20;padding:max(16px, env(safe-area-inset-left, 0px))}
+.lightbox .inner{display:grid;gap:10px;max-width:min(1100px,100%);width:100%}
+.lightbox img{width:100%;border-radius:6px}
+.lightbox .meta{font-family:var(--font-lcd);color:var(--lcd);font-size:16px}
+.lightbox textarea{width:100%;min-height:90px;background:var(--body-2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;font:12.5px/1.6 var(--font-lcd)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>單眼相機練習場</h1>
+    <p>透過觀景窗拍攝微縮人像與街景，練習光圈、快門、ISO、白平衡與 P / Av / Tv / M 模式。原本的<a href="https://claude.ai/artifact/AsbvqpLtWHqcM58W1nqcsz" target="_blank" rel="noopener">微型虛擬攝影棚</a>照常可用。</p>
+  </header>
+
+  <div class="main">
+    <div class="finder">
+      <div class="vf" id="vf">
+        <canvas id="view" aria-label="觀景窗，點一下對焦，拖曳改變取景角度"></canvas>
+        <div class="frame-lines"></div>
+        <div class="af" id="af"></div>
+        <div class="flash" id="flash"></div>
+        <div class="busy" id="busy" hidden>曝光中…</div>
+        <div id="mload" style="position:absolute;left:10px;bottom:8px;font:12px var(--font-lcd);color:var(--lcd);background:rgba(0,0,0,.55);padding:3px 8px;border-radius:4px;pointer-events:none">載入真實模型 0/9</div>
+      </div>
+      <div class="lcd" id="lcd"></div>
+    </div>
+
+    <div class="side">
+      <section class="card">
+        <h2>模式轉盤</h2>
+        <div class="dial" id="dial">
+          <button type="button" data-m="P">P</button><button type="button" data-m="Av">Av</button><button type="button" data-m="Tv">Tv</button><button type="button" data-m="M">M</button>
+        </div>
+        <p class="note" id="modeNote"></p>
+      </section>
+
+      <section class="card">
+        <h2>曝光設定</h2>
+        <div class="param"><label>光圈</label><button type="button" id="apDn" aria-label="光圈開大">−</button><output id="apO"></output><button type="button" id="apUp" aria-label="光圈縮小">+</button></div>
+        <div class="param"><label>快門</label><button type="button" id="shDn" aria-label="快門變慢">−</button><output id="shO"></output><button type="button" id="shUp" aria-label="快門變快">+</button></div>
+        <div class="param"><label>ISO</label><button type="button" id="isoDn" aria-label="ISO 降低">−</button><output id="isoO"></output><button type="button" id="isoUp" aria-label="ISO 提高">+</button></div>
+        <div class="param"><label>曝光補償</label><button type="button" id="evDn" aria-label="減少曝光">−</button><output id="evO"></output><button type="button" id="evUp" aria-label="增加曝光">+</button></div>
+        <label class="switch"><input id="isoAuto" type="checkbox" checked> ISO 自動</label>
+        <div class="ctl"><label for="wbSel">白平衡</label><select id="wbSel"></select><output id="wbO"></output></div>
+        <div class="ctl" id="wbKRow" hidden><label for="wbK">色溫 K</label><input id="wbK" type="range" min="2500" max="10000" step="100" value="5200"><output id="wbKO"></output></div>
+      </section>
+
+      <section class="card">
+        <h2>鏡頭與拍攝</h2>
+        <div class="ctl"><label for="focal">焦距</label><input id="focal" type="range" min="18" max="200" step="1" value="85"><output id="focalO"></output></div>
+        <label class="switch"><input id="tripod" type="checkbox"> 使用三腳架</label>
+        <label class="switch"><input id="liveBlur" type="checkbox" checked> 觀景窗預覽動態模糊</label>
+        <div class="shoot"><button type="button" id="shoot">拍攝（空白鍵）</button></div>
+        <p class="note">點觀景窗任一處對焦，拖曳可改變取景角度，滾輪可前後移動。用「人像取景」快速對準模特兒。</p>
+      </section>
+
+      <section class="card">
+        <h2>場地與時間</h2>
+        <div class="row" id="locs"></div>
+        <div class="timebar"><label for="hour">時間</label><input id="hour" type="range" min="5" max="23.5" step="0.25" value="15.5"><output id="hourO"></output></div>
+        <div class="row" id="hourBtns"></div>
+        <div class="row"><button type="button" id="wClear">晴天</button><button type="button" id="wCloud">陰天</button></div>
+        <p class="envinfo" id="envInfo"></p>
+        <div class="row"><span class="note">人像取景</span><button type="button" data-fr="full">全身</button><button type="button" data-fr="half">半身</button><button type="button" data-fr="close">特寫</button><button type="button" data-fr="wide">全景</button><button type="button" id="lookBtn">換造型</button></div>
+        <canvas id="histo" width="600" height="140" aria-label="亮度直方圖"></canvas>
+        <p class="note" id="histoNote">直方圖：左邊是暗部、右邊是亮部。堆到最右邊代表過曝，堆到最左邊代表欠曝。</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>照片回顧</h2>
+    <div class="roll" id="roll"><p class="empty">還沒有照片。調好設定後按「拍攝」，照片會連同拍攝參數出現在這裡。</p></div>
+  </section>
+
+  <div class="lower">
+    <section class="card">
+      <h2>現在的設定會怎樣</h2>
+      <div class="lesson" id="lesson"></div>
+      <div class="tri" id="tri"></div>
+    </section>
+    <section class="card">
+      <h2>練習任務</h2>
+      <ul class="tasks" id="tasks"></ul>
+      <p class="note">任務在按下拍攝時判定。</p>
+    </section>
+  </div>
+</div>
+
+<div class="lightbox" id="lb" hidden>
+  <div class="inner">
+    <img id="lbImg" alt="拍攝的照片">
+    <div class="meta" id="lbMeta"></div>
+    <textarea id="lbPrompt" spellcheck="false" aria-label="這張照片的生圖提示詞"></textarea>
+    <div class="row"><button type="button" class="on" id="lbCopy">複製提示詞</button><button type="button" id="lbClose">關閉</button><span class="note" id="lbToast"></span></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const lg = Math.log2;
+
+// ---------- camera tables (1/3-stop steps, like a real body)
+const APS = [1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22];
+const SHS = [30,25,20,15,13,10,8,6,5,4,3.2,2.5,2,1.6,1.3,1,.8,.6,.5,.4,.3,1/4,1/5,1/6,1/8,1/10,1/13,1/15,1/20,1/25,1/30,1/40,1/50,1/60,1/80,1/100,1/125,1/160,1/200,1/250,1/320,1/400,1/500,1/640,1/800,1/1000,1/1250,1/1600,1/2000,1/2500,1/3200,1/4000];
+const ISOS = [100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200,4000,5000,6400,8000,10000,12800,16000,20000,25600];
+const lerp=(a,b,t)=>a+(b-a)*Math.min(1,Math.max(0,t));
+function ramp(x, pts){ // piecewise-linear lookup over [x, value] points
+  if(x<=pts[0][0]) return pts[0][1]; for(let i=1;i<pts.length;i++){ if(x<=pts[i][0]){ const [x0,v0]=pts[i-1],[x1,v1]=pts[i]; return v0+(v1-v0)*(x-x0)/(x1-x0); } } return pts[pts.length-1][1]; }
+function colRamp(x, pts){ if(x<=pts[0][0]) return new THREE.Color(pts[0][1]); for(let i=1;i<pts.length;i++){ if(x<=pts[i][0]){ const t=(x-pts[i-1][0])/(pts[i][0]-pts[i-1][0]); return new THREE.Color(pts[i-1][1]).lerp(new THREE.Color(pts[i][1]), t); } } return new THREE.Color(pts[pts.length-1][1]); }
+const LOCS = { street:{zh:'城市街道'}, park:{zh:'公園'}, beach:{zh:'海邊'}, cafe:{zh:'咖啡廳（室內）'} };
+let L = {}; // current light: ev, sky, sunEl, sunAz, sunK, sunI, hemi, night, gain, sceneK
+function envNow(){
+  const h = st.hour, cloudy = st.weather==='cloud';
+  const el = h>=6 && h<=19 ? 68*Math.sin(Math.PI*(h-6)/13) - 4 : -12;     // sun elevation in degrees
+  const az = 100 + (h-6)/13*160;                                            // east (right) → behind → west (left)
+  const night = Math.min(1, Math.max(0, (2 - el)/9));
+  let ev = ramp(el, [[-10,4],[-5,6],[-1,8.5],[3,10.5],[10,12.5],[25,14],[45,15]]);
+  if(cloudy) ev = Math.max(4, ev - (el>0 ? 2.5 : 1));
+  if(st.loc==='cafe') ev = Math.max(6, ev - 5);
+  const sunK = ramp(el, [[-10,9000],[-1,7000],[1,2300],[6,2700],[15,3800],[30,5000],[45,5600]]);
+  let sky = colRamp(el, [[-10,0x0b1226],[-5,0x22356a],[-1,0x5b5a8c],[2,0xf08a5a],[8,0xf6b070],[16,0xeec9a0],[26,0xa8cdea],[45,0x8fc2ec]]);
+  if(cloudy) sky.lerp(new THREE.Color(night>.5?0x1a1d24:0xb9bfc7), .7);
+  const sunI = el>0 ? ramp(el,[[0,.5],[6,1.1],[20,1.4],[45,1.5]]) * (cloudy?.25:1) : .18;
+  const hemi = lerp(cloudy?1.0:.7, .15, night);
+  let sceneK = el>0 ? (cloudy?Math.max(sunK,6500):sunK) : 4000;
+  if(st.loc==='cafe') sceneK = night>.5 ? 2800 : 4300;
+  else if(night>.6) sceneK = 3400;
+  const gain = st.loc==='cafe' ? lerp(.75,.9,night) : lerp(cloudy?.7:.58, 1.1, night);
+  L = {ev:Math.round(ev*3)/3, sky, sunEl:el, sunAz:az, sunK, sunI, hemi, night, gain, sceneK, cloudy};
+  return L;
+}
+function kelvin(k){ const t=k/100; let r,g,b; if(t<=66){r=255;g=99.47*Math.log(t)-161.12;}else{r=329.7*Math.pow(t-60,-.1332);g=288.12*Math.pow(t-60,-.0755);} if(t>=66)b=255;else if(t<=19)b=0;else b=138.52*Math.log(t-10)-305.04; const c=v=>Math.max(0,Math.min(255,v))/255; return new THREE.Color(c(r),c(g),c(b)); }
+function nearestIdx(arr, v, logScale){ let bi=0, bd=1e9; arr.forEach((a,i)=>{ const d = logScale?Math.abs(lg(a)-lg(v)):Math.abs(a-v); if(d<bd){bd=d;bi=i;} }); return bi; }
+function fmtSh(t){ if(t>=1) return (Math.round(t*10)/10)+'"'; if(t>=.3) return '0"'+Math.round(t*10); return '1/'+Math.round(1/t); }
+
+// ---------- state
+const st = { mode:'Av', ap:4, sh:1/125, iso:200, isoAuto:true, comp:0, focal:85, tripod:false, focus:9, af:4, hour:15.5, weather:'clear', loc:'park', wb:'auto', wbK:5200, look:0 };
+let derived = {ap:4, sh:1/125, iso:200, clamped:false, diff:0};
+
+// ---------- renderer & scene
+const canvas = $('view');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:false});
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(27, 1.5, .03, 80);
+camera.position.set(0, 3.4, 9.5);
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.target.set(0, .5, 0); controls.enableDamping = true; controls.maxPolarAngle = Math.PI*.48; controls.minDistance = .15; controls.maxDistance = 22; controls.enablePan = false;
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0x556644, .5); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:1,far:60}); sun.shadow.bias=-.0005;
+scene.add(sun); scene.add(sun.target);
+
+const M = (c,r=.75,ex)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r},ex||{}));
+const G = { box:(w,h,d)=>new THREE.BoxGeometry(w,h,d), cyl:(a,b,h,n=20)=>new THREE.CylinderGeometry(a,b,h,n), sph:(r,n=16)=>new THREE.SphereGeometry(r,n,Math.ceil(n*.7)), cone:(r,h,n=12)=>new THREE.ConeGeometry(r,h,n), cap:(r,l)=>new THREE.CapsuleGeometry(r,l,4,10), tor:(R,r)=>new THREE.TorusGeometry(R,r,8,48) };
+// ---------- procedural textures (greyscale multipliers so each material keeps its colour)
+function rng(seed){ let x = seed>>>0 || 1; return ()=>{ x ^= x<<13; x>>>=0; x ^= x>>17; x ^= x<<5; x>>>=0; return x/4294967296; }; }
+function vnoise(size, cell, seed){ // tileable value noise
+  const n = Math.max(1, Math.round(size/cell)), g = new Float32Array(n*n), r = rng(seed); for(let i=0;i<n*n;i++) g[i]=r();
+  return (x,y)=>{ const fx=x/size*n, fy=y/size*n, ix=Math.floor(fx), iy=Math.floor(fy), tx=fx-ix, ty=fy-iy, sx=tx*tx*(3-2*tx), sy=ty*ty*(3-2*ty);
+    const i0=((ix%n)+n)%n, i1=(i0+1)%n, j0=((iy%n)+n)%n, j1=(j0+1)%n, a=g[j0*n+i0], b=g[j0*n+i1], c=g[j1*n+i0], d=g[j1*n+i1];
+    return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy; };
+}
+function fbm(size, cell, oct, seed){ const ns=[]; for(let o=0;o<oct;o++) ns.push(vnoise(size, Math.max(1,cell/2**o), seed+o*97)); return (x,y)=>{ let v=0,a=.5,t=0; ns.forEach(f=>{ v+=f(x,y)*a; t+=a; a*=.5; }); return v/t; }; }
+function makeTex(size, fn, post){
+  const c = document.createElement('canvas'); c.width = c.height = size; const ctx = c.getContext('2d'), img = ctx.createImageData(size,size), d = img.data;
+  for(let y=0;y<size;y++) for(let x=0;x<size;x++){ const v = fn(x,y), i=(y*size+x)*4; const rgb = Array.isArray(v)?v:[v,v,v]; d[i]=Math.max(0,Math.min(255,rgb[0]*255)); d[i+1]=Math.max(0,Math.min(255,rgb[1]*255)); d[i+2]=Math.max(0,Math.min(255,rgb[2]*255)); d[i+3]=255; }
+  ctx.putImageData(img,0,0); if(post) post(ctx,size);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+const T = {};
+(function(){
+  const S=256, r=rng(7);
+  { const a=fbm(S,64,5,11), sp=rng(3); T.asphalt = makeTex(S,(x,y)=>{ const k=sp(); return .74+.2*a(x,y)+(k>.985?.14:k<.01?-.18:0)+(sp()-.5)*.06; }); }
+  { const a=fbm(S,32,4,21), t=rng(5), tone=[]; for(let i=0;i<64;i++) tone.push(.86+t()*.12);
+    T.paving = makeTex(S,(x,y)=>{ const u=x%32, v=y%32, edge = (u<2||v<2)?.62:1; return edge*(tone[(y>>5)*8+(x>>5)]*.9+.1*a(x,y)); }); }
+  { const a=fbm(S,128,5,31), b=fbm(S,16,3,41);
+    T.grass = makeTex(S,(x,y)=>{ const v=.62+.3*a(x,y)+.12*(b(x,y)-.5); return [v*1.0, v, v*.86]; },(ctx,S)=>{ const q=rng(9); for(let i=0;i<2600;i++){ const x=q()*S, y=q()*S, l=3+q()*5, dx=(q()-.5)*2; ctx.strokeStyle = q()>.5?'rgba(255,255,220,.22)':'rgba(0,30,0,.25)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+dx,y-l); ctx.stroke(); } }); }
+  { const a=fbm(S,64,5,51), sp=rng(13); T.sand = makeTex(S,(x,y)=>{ const rip = .04*Math.sin((y+a(x,y)*60)/S*Math.PI*2*9); return .84+.1*a(x,y)+rip+(sp()-.5)*.1; }); }
+  { const a=fbm(S,128,5,61), b=fbm(S,8,2,71); T.plaster = makeTex(S,(x,y)=>.86+.1*a(x,y)+.05*(b(x,y)-.5)); }
+  { const a=fbm(S,32,3,81), t=rng(17), tone=[]; for(let i=0;i<256;i++) tone.push(.8+t()*.2);
+    T.roof = makeTex(S,(x,y)=>{ const row=y>>4, off=(row%2)*8, col=((x+off)>>4)&15, v=(y%16)/16, u=((x+off)%16); const shade = .62+.38*Math.pow(v,.6) - (u<1?.2:0); return shade*tone[row*16+col]*(.9+.1*a(x,y)); }); }
+  { const a=fbm(S,64,4,91), t=rng(19), tone=[]; for(let i=0;i<8;i++) tone.push(.78+t()*.22);
+    T.wood = makeTex(S,(x,y)=>{ const pl=y>>5, v=y%32; const grain=.06*Math.sin((x*.08+a(x,y)*14+pl*3)); const gap = v<1.5?.45:1; return gap*(tone[pl]+grain+.08*(a(x*3%S,y)-.5)); }); }
+  { const a=fbm(S,16,4,101); T.bark = makeTex(S,(x,y)=>{ const s=vnoise(S,8,7)(x*.25,y*4%S); return .55+.35*a(x,y*.3%S)*s+.1; }); }
+  { const a=fbm(S,48,5,111), b=fbm(S,12,3,121); T.leaf = makeTex(S,(x,y)=>{ const v=a(x,y), h=b(x,y); const k=.45+.75*Math.pow(v,1.4)+.25*(h-.5); return [k*.95,k,k*.8]; }); }
+  { const a=fbm(S,64,4,131); T.ripple = makeTex(S,(x,y)=>.5+.5*Math.sin((x+a(x,y)*90)/S*Math.PI*2*6)*Math.sin((y+a(y,x)*70)/S*Math.PI*2*4)); }
+  { const a=fbm(S,24,4,141); T.skin = makeTex(S,(x,y)=>.93+.07*a(x,y)); }
+  { const a=fbm(S,4,2,151), b=fbm(S,64,3,161); T.fabric = makeTex(S,(x,y)=>.9+.05*a(x,y)+.05*b(x,y)); }
+})();
+// world-space UVs so a texture tile has the same real size on every object: k = tiles per scene unit
+function wuv(geo, k){ const p=geo.attributes.position, n=geo.attributes.normal, uv=geo.attributes.uv; for(let i=0;i<p.count;i++){ const ax=Math.abs(n.getX(i)), ay=Math.abs(n.getY(i)), az=Math.abs(n.getZ(i));
+    if(ay>=ax&&ay>=az) uv.setXY(i, p.getX(i)*k, p.getZ(i)*k); else if(ax>=az) uv.setXY(i, p.getZ(i)*k, p.getY(i)*k); else uv.setXY(i, p.getX(i)*k, p.getY(i)*k); } uv.needsUpdate=true; return geo; }
+const TX = (c, r, t, bump, ex)=>M(c, r, Object.assign({map:T[t], bumpMap:T[t], bumpScale:bump||.004}, ex||{}));
+let cur = null;
+function add(m,x,y,z,p=cur||scene){ m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; p.add(m); return m; }
+const glowMats = []; // emissive materials that light up at night
+function glow(c, k=1, always=0){ const m = new THREE.MeshStandardMaterial({color:0x222222, emissive:c, emissiveIntensity:0, roughness:.4}); m.userData.k=k; m.userData.always=always; glowMats.push(m); return m; }
+
+// ---------- sky: gradient, sun disc, drifting clouds and stars; the same dome lights the scene through a PMREM environment map
+const SKY_FS = `varying vec3 vDir; uniform vec3 zen, hor, sunDir, sunCol, glowCol, cloudCol, gnd; uniform float sunVis, cover, night, t;
+  float hs(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+  float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hs(i),hs(i+vec2(1,0)),f.x), mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x), f.y); }
+  float fb(vec2 p){ float v=0., a=.5; for(int i=0;i<5;i++){ v+=a*vn(p); p=p*2.03+vec2(1.7,9.2); a*=.5; } return v; }
+  void main(){
+    vec3 d = normalize(vDir); float y = d.y, mu = max(dot(d, sunDir), 0.);
+    float hz = pow(1. - max(y, 0.), 4.);
+    vec3 col = mix(zen, hor, hz) + glowCol*(pow(mu, 6.)*.55 + pow(mu, 1.5)*.18*hz)*sunVis;
+    col += sunCol * smoothstep(.99955, .9998, mu) * 40. * sunVis;
+    if(y > 0.){
+      vec2 sp = d.xz/(y+.25)*160.; float st = step(.9975, hs(floor(sp))); col += vec3(st*night*.9*smoothstep(0.,.25,y));
+      vec2 cp = d.xz/(y+.1)*1.3 + vec2(t*.004, 0.); float n = fb(cp);
+      float c = smoothstep(1.-cover, 1.-cover+.32, n) * smoothstep(.0, .18, y);
+      vec3 cc = cloudCol*(.72 + .5*fb(cp*2.3+4.)) + glowCol*pow(mu, 3.)*.7*sunVis;
+      col = mix(col, cc, c*.92);
+    } else col = mix(hor, gnd, smoothstep(0., .08, -y));
+    gl_FragColor = vec4(col, 1.);
+  }`;
+const skyU = { zen:{value:new THREE.Color()}, hor:{value:new THREE.Color()}, gnd:{value:new THREE.Color()}, sunDir:{value:new THREE.Vector3(0,1,0)}, sunCol:{value:new THREE.Color()}, glowCol:{value:new THREE.Color()}, cloudCol:{value:new THREE.Color()}, sunVis:{value:1}, cover:{value:.4}, night:{value:0}, t:{value:0} };
+const skyMat = new THREE.ShaderMaterial({ uniforms:skyU, side:THREE.BackSide, depthWrite:false, fog:false,
+  vertexShader:'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader:SKY_FS });
+const skyDome = new THREE.Mesh(new THREE.SphereGeometry(60, 48, 24), skyMat); skyDome.renderOrder = -1; skyDome.frustumCulled = false; scene.add(skyDome);
+const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(new THREE.SphereGeometry(60, 48, 24), skyMat));
+const pmrem = new THREE.PMREMGenerator(renderer); let envRT = null, envDirty = true, envAt = 0;
+function rebuildEnv(){ const old = envRT; envRT = pmrem.fromScene(envScene, 0, .1, 100); scene.environment = envRT.texture; if(old) old.dispose(); envDirty = false; envAt = performance.now(); }
+function skyFromEnv(e){
+  const day = e.sunEl > 0, el = THREE.MathUtils.degToRad(e.sunEl), az = THREE.MathUtils.degToRad(e.sunAz);
+  skyU.sunDir.value.set(Math.cos(el)*Math.sin(az), Math.sin(el), Math.cos(el)*Math.cos(az));
+  const k = kelvin(Math.max(1900, e.sunK)), golden = Math.max(0, 1 - Math.abs(e.sunEl-2)/14);
+  skyU.zen.value.copy(e.sky).lerp(new THREE.Color(0x2f62b8).multiplyScalar(e.night>.5?.12:1), e.cloudy?.1:.45*(1-golden*.6)).multiplyScalar(e.cloudy?.95:.9);
+  skyU.hor.value.copy(e.sky).lerp(e.cloudy?new THREE.Color(0xdfe2e6):new THREE.Color(0xffffff).lerp(k,.6), e.night>.6?.05:.45).multiplyScalar(e.night>.6?.9:1.1);
+  skyU.gnd.value.copy(skyU.hor.value).lerp(e.sky,.5).multiplyScalar(.85);
+  skyU.sunCol.value.copy(k); skyU.glowCol.value.copy(k).multiplyScalar(lerp(.4, 1, golden+.2));
+  skyU.sunVis.value = (e.cloudy ? .12 : 1) * THREE.MathUtils.smoothstep(e.sunEl, -3, 1);
+  skyU.cover.value = e.cloudy ? .97 : .42; skyU.night.value = e.cloudy ? 0 : e.night;
+  const cl = e.night>.6 ? new THREE.Color(0x30343e) : e.cloudy ? new THREE.Color(0xc7cbd1) : new THREE.Color(0xffffff).lerp(k, golden*.7);
+  skyU.cloudCol.value.copy(cl).multiplyScalar(e.night>.6 ? (e.cloudy?.5:.35) : (e.cloudy?.82:1.02) * lerp(.55, 1, Math.min(1,(e.sunEl+4)/16)));
+  envDirty = true;
+}
+
+// ground and roads
+const ground = new THREE.Mesh(wuv(new THREE.PlaneGeometry(80,80),1.6), TX(0x84b25f,.95,'grass',.006)); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
+const groups = {}; ['street','park','beach','cafe'].forEach(k=>{ groups[k]=new THREE.Group(); scene.add(groups[k]); });
+const nightLights = []; // point lights that switch on after dark: [light, strength, alwaysOnShare]
+cur = groups.street;
+const roadM = TX(0x6a6d72,.9,'asphalt',.003), lineM = TX(0xf1eedf,.8,'asphalt',.002), walkM = TX(0xd2ccc0,.9,'paving',.003);
+add(new THREE.Mesh(wuv(G.box(60,.02,1.2),1.2), roadM),0,.01,0).castShadow=false;
+add(new THREE.Mesh(wuv(G.box(1.2,.021,60),1.2), roadM),0,.011,0).castShadow=false;
+for(let i=-30;i<30;i+=1){ if(Math.abs(i)<1) continue; add(new THREE.Mesh(G.box(.45,.01,.05), lineM),i,.025,0).castShadow=false; add(new THREE.Mesh(G.box(.05,.01,.45), lineM),0,.026,i).castShadow=false; }
+[[0,.8,60,.4],[0,-.8,60,.4]].forEach(([x,z,w,d])=>add(new THREE.Mesh(wuv(G.box(w,.05,d),6), walkM),x,.025,z).castShadow=false);
+[[.8,0,.4,60],[-.8,0,.4,60]].forEach(([x,z,w,d])=>add(new THREE.Mesh(wuv(G.box(w,.051,d),6), walkM),x,.026,z).castShadow=false);
+
+// houses with windows that glow at night
+const walls=[0xf6c2c2,0xf7e3a1,0xa8d8ea,0xc8e6c9,0xffd3a5,0xd7c4f0,0xf1f1f1,0xe9b8a0];
+const roofs=[0xc4504a,0x4a6fa5,0x6b4f3a,0x3f7d5a,0xb5654a];
+const winGlow = glow(0xffc66b, 1.6); winGlow.roughness = .06; winGlow.userData.glass = true; winGlow.color.set(0x1a1f26); const frameM = M(0xf2efe8,.6);
+const GLB = {}, GLB_ROT = { woman:0, car:Math.PI/2, house:0, town:0, tree:0, palm:0, bench:0, cafe:0 };
+const winU = { value:0 };
+const SLOTS = { house:[], tree:[], palm:[], cafe:[] }; // procedural stand-ins that the generated 3D models replace once loaded
+function house(x,z,w,d,h,ry,i){
+  const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=ry; cur.add(g); SLOTS.house.push({g,w,d,h,i});
+  add(new THREE.Mesh(wuv(G.box(w,h,d),1.5), TX(walls[i%walls.length],.92,'plaster',.003)),0,h/2,0,g);
+  add(new THREE.Mesh(wuv(G.box(w+.03,.08,d+.03),1.5), TX(0x8a8580,.9,'plaster')),0,.04,0,g);
+  const rt=T.roof.clone(); rt.needsUpdate=true; rt.repeat.set(6,3);
+  const r=new THREE.Mesh(new THREE.CylinderGeometry(.01,w*.78,w*.55,4,1), M(roofs[i%roofs.length],.7,{map:rt,bumpMap:rt,bumpScale:.006})); r.rotation.y=Math.PI/4; r.scale.z=d/w; add(r,0,h+w*.27,0,g);
+  for(let fl=0; fl<Math.max(1,Math.round(h/.7)); fl++) for(let k=-1;k<=1;k+=2){ add(new THREE.Mesh(G.box(w*.22,.2,.02), frameM), k*w*.24, .45+fl*.6, d/2+.006, g); add(new THREE.Mesh(G.box(w*.18,.16,.02), winGlow), k*w*.24, .45+fl*.6, d/2+.012, g);
+    add(new THREE.Mesh(G.box(w*.26,.02,.05), frameM), k*w*.24, .36+fl*.6, d/2+.02, g); }
+  add(new THREE.Mesh(G.box(w*.24,.33,.02), frameM),0,.165,d/2+.006,g); add(new THREE.Mesh(wuv(G.box(w*.2,.3,.02),6), TX(0x6b4a2f,.6,'wood')),0,.15,d/2+.012,g);
+}
+let hi=0;
+[[-2.2,-2,1.1,.9,1.1],[-3.8,-1.8,1,.9,.8],[-2,-4,1,1,1.8],[2.3,-2.1,1.2,1,1.3],[3.9,-2,.9,.9,.9],[2.4,-4.2,1,1,2.2],[-2.3,2.2,1,.9,.9],[-3.9,2.3,1.1,.9,1.2],[2.3,2.3,1,.9,1],[4,2.2,1.1,1,1.6],[5.8,-2,1,.9,1.1],[-5.8,2.2,1,.9,1],[-6,-2.2,1,1,1.4],[6.2,2.4,1.1,1,.9]].forEach(h=>{
+  const face = h[1]<0 ? 0 : Math.PI; house(h[0],h[1],h[2],h[3],h[4],face,hi++);
+});
+// trees: a bark trunk and a clump of noisy leaf blobs
+const barkM = TX(0x6b5440,.95,'bark',.01), leafMs = [0x4f7f3a,0x3e6e33,0x5f8a3f].map(c=>TX(c,.85,'leaf',.02));
+function blob(r, seed){ const g = new THREE.IcosahedronGeometry(r, 3), p = g.attributes.position, q = rng(seed), f = vnoise(64, 9, seed);
+  for(let i=0;i<p.count;i++){ const v = new THREE.Vector3().fromBufferAttribute(p,i); const n = .78 + .3*f((v.x/r+1)*32, (v.y/r+v.z/r+2)*16) + (q()-.5)*.08; v.multiplyScalar(n); p.setXYZ(i,v.x,v.y,v.z); }
+  g.computeVertexNormals(); return g; }
+function tree(x, z, s, i){
+  const tg = new THREE.Group(); tg.position.set(x,0,z); cur.add(tg); SLOTS.tree.push({g:tg, s, i}); const keep = cur; cur = tg; x = 0; z = 0;
+  const tr = new THREE.Mesh(G.cyl(.05*s,.085*s,1.3*s,8), barkM); tr.userData.keep = true; add(tr, x, .65*s, z);
+  const q = rng(i*31+5), n = 5 + (i%3);
+  for(let k=0;k<n;k++){ const a = k/n*Math.PI*2 + q(), rr = k? .32*s : 0, y = (k? 1.35 : 1.6)*s + (q()-.5)*.3*s;
+    add(new THREE.Mesh(blob((.36+q()*.14)*s*(k?1:1.15), i*13+k), leafMs[(i+k)%3]), x+Math.cos(a)*rr, y, z+Math.sin(a)*rr); }
+  cur = keep;
+}
+[[-1.6,-1.5],[1.5,-1.5],[-1.5,1.6],[3.1,1.6],[-4.8,-1.4],[4.8,1.5],[-4.8,1.5],[4.8,-1.4],[-3,-5.5],[3.5,-5.6],[-7,-4],[7.2,-4.2],[-1.4,-6],[1.2,4.6],[-1.5,4.2],[-7.2,4.2],[7,4.4]].forEach(([x,z],i)=>{
+  const s=.8+((i*37)%10)/25; tree(x,z,s*.62,i);
+});
+// street lamps
+const lampGlow = glow(0xffd28a, 6);
+const lampLights = [];
+[[-1.2,1.2],[1.2,-1.2],[3.4,1.2],[-3.4,-1.2]].forEach(([x,z])=>{
+  add(new THREE.Mesh(G.cyl(.02,.03,1.1,8), M(0x2b2b2b,.4)),x,.55,z);
+  add(new THREE.Mesh(G.sph(.07,12), lampGlow),x,1.12,z);
+  const pl = new THREE.PointLight(0xffc27a, 0, 4.5, 2); pl.position.set(x,1.05,z); cur.add(pl); lampLights.push(pl); nightLights.push([pl,1.3,0]);
+});
+// ferris wheel in the park (rotates; bright at night for long exposures)
+const wheel = new THREE.Group(); wheel.position.set(-3.6,2.1,-6.8); cur.add(wheel);
+[-0.9,0.9].forEach(dx=>{ const leg=new THREE.Mesh(G.box(.08,2.3,.08), M(0xdddddd,.5)); leg.rotation.z = dx>0?-.32:.32; add(leg,-3.6+dx*.4,1.05,-6.8); });
+const rim = new THREE.Mesh(G.tor(1.5,.04), M(0xf2f2f2,.4)); add(rim,0,0,0,wheel);
+const wheelGlow = glow(0xff5fa8, 14), wheelGlow2 = glow(0x6fd3ff, 14);
+for(let i=0;i<12;i++){ const a=i/12*Math.PI*2; const sp=new THREE.Mesh(G.box(.03,1.5,.03), M(0xdddddd,.5)); sp.position.set(Math.cos(a)*.75,Math.sin(a)*.75,0); sp.rotation.z=a+Math.PI/2; sp.castShadow=true; wheel.add(sp);
+  add(new THREE.Mesh(G.sph(.05,8), i%2?wheelGlow:wheelGlow2), Math.cos(a)*1.5, Math.sin(a)*1.5, .05, wheel); }
+const cabins=[]; for(let i=0;i<8;i++){ const c=new THREE.Mesh(G.box(.26,.24,.24), M([0xe0574f,0xf2b544,0x3d7dd8,0x5fb37a][i%4],.5)); c.castShadow=true; cur.add(c); cabins.push(c); }
+
+// moving cars with head and tail lights
+const headGlow = glow(0xfff6dd, 40), tailGlow = glow(0xff2a1a, 22);
+function car(color){
+  const g=new THREE.Group(); g.scale.setScalar(1.35); cur.add(g);
+  add(new THREE.Mesh(new THREE.BoxGeometry(.62,.18,.32,4,2,2), new THREE.MeshPhysicalMaterial({color, roughness:.38, clearcoat:1, clearcoatRoughness:.06})),0,.14,0,g);
+  add(new THREE.Mesh(G.box(.34,.15,.29), M(0x1b222b,.05)),-.04,.3,0,g); add(new THREE.Mesh(G.box(.36,.02,.3), new THREE.MeshPhysicalMaterial({color, roughness:.38, clearcoat:1})),-.04,.385,0,g);
+  [[-.2,.16],[.2,.16],[-.2,-.16],[.2,-.16]].forEach(p=>{ const w=new THREE.Mesh(G.cyl(.07,.07,.05,12), M(0x222222)); w.rotation.x=Math.PI/2; add(w,p[0],.07,p[1],g); });
+  [-.09,.09].forEach(z=>{ add(new THREE.Mesh(G.sph(.035,8), headGlow),.32,.15,z,g); add(new THREE.Mesh(G.sph(.03,8), tailGlow),-.32,.15,z,g); });
+  return g;
+}
+const carTints = [0xd8312b, 0x2f6fd8, 0xf4c430, 0xf2f2f2];
+const cars = [ {g:car(0xd8312b), axis:'x', lane:.28, dir:1, speed:2.6, off:0}, {g:car(0x2f6fd8), axis:'x', lane:-.28, dir:-1, speed:2.1, off:9}, {g:car(0xf4c430), axis:'z', lane:-.28, dir:1, speed:2.3, off:4}, {g:car(0xffffff), axis:'z', lane:.28, dir:-1, speed:1.8, off:15} ];
+// walking figures
+function person(shirt){ const g=new THREE.Group(); cur.add(g); [-.025,.025].forEach(x=>add(new THREE.Mesh(G.cap(.024,.12), M(0x2b2f3a)),x,.09,0,g)); add(new THREE.Mesh(G.cap(.05,.11), M(shirt,.6)),0,.25,0,g); add(new THREE.Mesh(G.sph(.046,12), M(0xf1c9a5,.6)),0,.39,0,g); return g; }
+const walkers = [ {g:person(0xe0574f), x0:-6.5, z:.85, span:5, speed:.45}, {g:person(0x3d7dd8), x0:3, z:-.85, span:6, speed:.35}, {g:person(0xf2b544), z0:-4, x:.85, span:7, speed:.4, axis:'z'}, {g:person(0x9b6ad6), x0:-1, z:-.75, span:3, speed:.25} ];
+// a still subject near the camera for focus practice
+const hero = new THREE.Group(); hero.position.set(-1.7,0,3.4); cur.add(hero);
+(function(){ const p=person(0xf6f6f2); cur.remove(p); hero.add(p); p.scale.setScalar(1.12); add(new THREE.Mesh(G.box(.08,.05,.04), M(0x111111,.3)), .0,.42,.08, hero); })();
+const heroSign = new THREE.Mesh(G.box(.5,.32,.04), M(0xe2b04a,.5)); add(heroSign, -.55,.5,0, hero); add(new THREE.Mesh(G.cyl(.015,.015,.5,6), M(0x6b4a2f)), -.55,.2,0, hero);
+
+
+// ---------- park: trees behind the model, a bench, flower beds and string lights for night bokeh
+cur = groups.park;
+add(new THREE.Mesh(wuv(G.box(1.4,.02,30),2), TX(0xd8c9a6,.95,'sand',.004)), .9,.01,-6).castShadow=false;
+[[-2.2,-2.5,1.3],[2.6,-3,1.5],[-4,-5,1.6],[4.2,-5.5,1.4],[0,-7,1.8],[-6,-2.5,1.2],[6,-2.8,1.3],[-1.2,-10,2],[3.5,-9.5,1.9],[-5,-9,1.7],[7.5,-7,1.6],[-8,-6,1.5]].forEach(([x,z,s],i)=>{
+  tree(x, z, s*1.25, i+40);
+});
+const bench = new THREE.Group(); bench.position.set(-.5,0,-.6); bench.rotation.y=.25; bench.scale.setScalar(.6); cur.add(bench);
+add(new THREE.Mesh(wuv(G.box(.9,.04,.24),4), TX(0x8b5e3c,.7,'wood')),0,.2,0,bench); add(new THREE.Mesh(wuv(G.box(.9,.18,.03),4), TX(0x8b5e3c,.7,'wood')),0,.34,-.11,bench);
+[-.4,.4].forEach(x=>add(new THREE.Mesh(G.box(.04,.2,.22), M(0x2b2b2b)),x,.1,0,bench));
+const flowerCols=[0xff6b8a,0xffd34d,0xffffff,0xb57bff,0xff8c42];
+for(let i=0;i<70;i++){ const x=-3.5+((i*53)%70)/10, z=-1.6-((i*31)%25)/10; if(Math.abs(x-.9)<.8) continue; add(new THREE.Mesh(G.sph(.05,6), M(flowerCols[i%5],.6)),x,.07,z); }
+const fairy = glow(0xffe2a0, 9, .0);
+for(let i=0;i<46;i++){ const x=-4.5+i*.2, y=1.55-Math.sin(i/45*Math.PI)*.35 + (i%2)*.02; add(new THREE.Mesh(G.sph(.025,6), fairy), x, y, -2.6); }
+[[-3.2,-1.8],[3.6,-1.9]].forEach(([x,z])=>{ add(new THREE.Mesh(G.cyl(.02,.03,1.3,8), M(0x2b2b2b,.4)),x,.65,z); add(new THREE.Mesh(G.sph(.08,12), glow(0xffd28a,6)),x,1.32,z);
+  const pl=new THREE.PointLight(0xffc27a,0,4,2); pl.position.set(x,1.25,z); cur.add(pl); nightLights.push([pl,1.4,0]); });
+
+// ---------- beach: sand, sea to the horizon, palms, an umbrella
+cur = groups.beach;
+const sea = new THREE.Mesh(wuv(new THREE.PlaneGeometry(90,40),.6), M(0x1f5f80,.07,{bumpMap:T.ripple, bumpScale:.02})); sea.rotation.x=-Math.PI/2; sea.position.set(0,.02,-23); sea.receiveShadow=true; cur.add(sea);
+const surf = new THREE.Mesh(new THREE.PlaneGeometry(90,.5), M(0xf4f2ea,.6)); surf.rotation.x=-Math.PI/2; surf.position.set(0,.025,-3.1); cur.add(surf);
+[[-3.4,-1.5,1.1],[3.8,-2.2,1.3],[-6,-.5,1.2]].forEach(([x,z,s])=>{ const pg=new THREE.Group(); cur.add(pg); SLOTS.palm.push({g:pg,x,z,s}); const keep=cur; cur=pg; const t=new THREE.Mesh(G.cyl(.06*s,.1*s,2.4*s,8), M(0x8b6a48)); t.rotation.z=.12; add(t,x,1.2*s,z);
+  for(let i=0;i<7;i++){ const l=new THREE.Mesh(G.box(1.2*s,.03,.3*s), M(0x3f8a4a)); l.rotation.y=i*.9; l.rotation.z=-.4; add(l,x+.15+Math.cos(i*.9)*.5*s,2.35*s,z-Math.sin(i*.9)*.5*s); } cur=keep; });
+add(new THREE.Mesh(G.cyl(.012,.012,.65,8), M(0xf5f5f5)),1.1,.33,-.4); add(new THREE.Mesh(G.cone(.42,.16,12), M(0xe0574f,.6)),1.1,.68,-.4);
+add(new THREE.Mesh(G.box(.25,.01,.5), M(0x3d7dd8,.8)),1.3,.012,-.2).castShadow=false;
+const beachGlow = glow(0xffb45a, 7);
+[[-1.6,-1.8],[1.4,-2.2]].forEach(([x,z])=>{ add(new THREE.Mesh(G.cyl(.05,.05,.5,8), M(0x5a3d26)),x,.25,z); add(new THREE.Mesh(G.cone(.06,.14,8), beachGlow),x,.57,z); });
+
+// ---------- cafe: wood floor, back wall with a window that shows the sky, pendant lamps
+cur = groups.cafe;
+const cafeFloor = new THREE.Mesh(wuv(new THREE.PlaneGeometry(14,10),.8), TX(0x9a6b45,.45,'wood',.004)); cafeFloor.rotation.x=-Math.PI/2; cafeFloor.position.set(0,.012,-1); cafeFloor.receiveShadow=true; cur.add(cafeFloor);
+const wallM = TX(0xe9dfd0,.9,'plaster',.004);
+add(new THREE.Mesh(wuv(G.box(14,4,.1),.6), wallM),0,2,-4.2).castShadow=false;
+add(new THREE.Mesh(wuv(G.box(.1,4,10),.6), wallM),-6,2,0).castShadow=false;
+const windowSky = new THREE.MeshBasicMaterial({color:0x9fcbec});
+const win = new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.8), windowSky); win.position.set(1.2,1.9,-4.14); cur.add(win);
+[[-0.4,1.9],[2.8,1.9]].forEach(([x,y])=>add(new THREE.Mesh(G.box(.08,1.9,.08), M(0x3a2a20)),x,y,-4.1)); add(new THREE.Mesh(G.box(3.3,.08,.1), M(0x3a2a20)),1.2,1.9,-4.1);
+const windowLight = new THREE.SpotLight(0xffffff, 0, 14, .7, .9, 1); windowLight.position.set(1.2,2.6,-3.6); windowLight.target.position.set(.2,0,1); windowLight.castShadow=true; cur.add(windowLight); cur.add(windowLight.target);
+const pendantGlow = glow(0xffc070, 5, .55);
+[[-1.6,-1.6],[0,-2.2],[1.8,-1.4]].forEach(([x,z])=>{ add(new THREE.Mesh(G.cyl(.005,.005,1.2,4), M(0x222222)),x,3.4,z); add(new THREE.Mesh(G.cone(.18,.16,16,), M(0x2b2b2b,.4)),x,2.75,z); add(new THREE.Mesh(G.sph(.06,10), pendantGlow),x,2.66,z);
+  const pl=new THREE.PointLight(0xffb468,0,5,2); pl.position.set(x,2.6,z); cur.add(pl); nightLights.push([pl,3,.5]); });
+[[-2.2,-2.6],[2.4,-2.4],[-3.6,-.6]].forEach(([x,z])=>{ const cg=new THREE.Group(); cur.add(cg); SLOTS.cafe.push({g:cg,x,z}); const keep=cur; cur=cg; add(new THREE.Mesh(G.cyl(.4,.4,.04,24), M(0xf4f0e8,.4)),x,.75,z); add(new THREE.Mesh(G.cyl(.04,.06,.73,8), M(0x2b2b2b)),x,.37,z);
+  add(new THREE.Mesh(G.cyl(.05,.04,.1,12), M(0xffffff,.3)),x+.1,.82,z); cur=keep; });
+add(new THREE.Mesh(wuv(G.box(2.4,1.6,.4),1.5), TX(0x6b4a2f,.55,'wood')),-4,0.8,-3.9);
+for(let i=0;i<10;i++) add(new THREE.Mesh(G.cyl(.08,.08,.22,10), M([0xe0574f,0xf2b544,0x3d7dd8,0x5fb37a,0xf4f4f4][i%5],.4)),-5+i*.22,1.72,-3.9);
+add(new THREE.Mesh(G.cyl(.18,.14,.35,12), M(0xb5654a)),3.4,.18,-3.4); add(new THREE.Mesh(blob(.45,77), leafMs[0]),3.4,.75,-3.4);
+groups.cafe.scale.setScalar(.3); nightLights.forEach(([l])=>{ if(l.parent===groups.cafe) l.distance*=.3; }); windowLight.distance*=.3;
+cur = null;
+
+// ---------- portrait model (faces the camera, +z)
+const LOOKS = [
+  {zh:'白襯衫牛仔褲', top:0xf4f4f2, bottom:0x34507a, hair:0x2b1d14, skirt:false, long:true},
+  {zh:'紅洋裝', top:0xc9302c, bottom:0xc9302c, hair:0x4a2e1c, skirt:true, long:true},
+  {zh:'黃色針織', top:0xf2c14e, bottom:0x3a3a3a, hair:0x111111, skirt:false, long:false},
+  {zh:'藍色洋裝', top:0x6fa3d8, bottom:0x6fa3d8, hair:0xc9a26b, skirt:true, long:true},
+];
+const model = new THREE.Group(); scene.add(model);
+let modelHead = new THREE.Vector3();
+const SCALE = 1/3.4; // metres → scene units (a 1.70 m person is 0.5 units)
+function buildModel(){
+  [...model.children].forEach(c=>model.remove(c));
+  const rl = REAL_LOOKS.filter(r=>GLB[r.id]);
+  if(rl.length){ const r = rl[st.look % rl.length]; modelH = r.h; headY = r.h*r.head*SCALE; const body = new THREE.Group(); body.scale.setScalar(SCALE); model.add(body); body.add(fitGLB(r.id, {height:r.h, rotY:0})); model.userData.body = body; model.userData.look = r; placeModel(); return; }
+  modelH = 1.70; headY = 1.59*SCALE; model.userData.look = null;
+  const o = LOOKS[st.look % LOOKS.length], skin = M(0xf3c3a0,.55,{map:T.skin}), top = M(o.top,.8,{map:T.fabric,bumpMap:T.fabric,bumpScale:.002}), bot = M(o.bottom,.8,{map:T.fabric,bumpMap:T.fabric,bumpScale:.002}), hair = M(o.hair,.6,{map:T.bark});
+  const body = new THREE.Group(); body.scale.setScalar(SCALE); model.add(body);
+  [-.09,.09].forEach(x=>{
+    add(new THREE.Mesh(G.cap(.062,.66), o.skirt?skin:bot), x,.47,0, body);               // legs, hip at ~0.88 m
+    add(new THREE.Mesh(G.box(.1,.07,.25), M(0x2b2b2b,.5)), x,.035,.04, body);            // shoes
+  });
+  if(o.skirt){ add(new THREE.Mesh(G.cyl(.15,.3,.45,24), bot), 0,.7,0, body); }
+  const hips = new THREE.Mesh(G.cap(.13,.06), o.skirt?bot:bot); hips.scale.set(1.25,1,.75); add(hips, 0,.9,0, body);
+  const torso = new THREE.Mesh(G.cap(.13,.3), top); torso.scale.set(1.25,1,.72); add(torso, 0,1.17,0, body);
+  [-1,1].forEach(sd=>{
+    const a=new THREE.Mesh(G.cap(.043,.6), o.skirt?skin:top); a.rotation.z=sd*.08; add(a, sd*.215,1.03,0, body);
+    add(new THREE.Mesh(G.sph(.048,10), skin), sd*.235,.66,0, body);
+  });
+  if(o.skirt){ [-1,1].forEach(sd=>{ const sl=new THREE.Mesh(G.cap(.05,.12), top); add(sl, sd*.205,1.33,0, body); }); }
+  add(new THREE.Mesh(G.cyl(.05,.055,.1,12), skin), 0,1.47,0, body);
+  const head = new THREE.Mesh(G.sph(.105,28), skin); head.scale.set(.9,1.12,.98); add(head, 0,1.59,0, body);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(.112,28,14,0,Math.PI*2,0,Math.PI*.56), hair); cap.scale.set(.93,1.1,1); cap.rotation.x=-.3; add(cap, 0,1.605,-.01, body);
+  if(o.long){ const back=new THREE.Mesh(G.cap(.1,.26), hair); back.scale.set(1,1,.45); add(back, 0,1.43,-.07, body); }
+  [-.038,.038].forEach(x=>add(new THREE.Mesh(G.sph(.012,8), M(0x1a1a1a,.3)), x,1.6,.098, body));
+  model.userData.body = body;
+}
+let headY = 1.59*SCALE, modelH = 1.70; // the chosen model's head height (scene units) and standing height (m)
+const REAL_LOOKS = [ {id:'woman', zh:'寫實女生', h:1.70, head:.935, en:'a young woman in a white shirt and jeans'}, {id:'pearl', zh:'珍珠耳環少女公仔', h:1.25, head:.8, fr:1.7, en:'a cute Girl with a Pearl Earring style figurine with a blue and gold headscarf and a brown dress'} ];
+const MODEL_AT = { street:[1.6,0,.85,-.25], park:[.9,0,.6,0], beach:[0,0,.4,.15], cafe:[.1,0,.1,-.2] };
+function placeModel(){ const p = MODEL_AT[st.loc]; model.position.set(p[0],p[1],p[2]); model.rotation.y = p[3]; model.updateMatrixWorld(true); modelHead.set(0,headY,0); model.localToWorld(modelHead); }
+buildModel();
+
+// ---------- generated 3D models (Krea TRELLIS), loaded next to the page; procedural shapes stay until each one arrives
+function fitGLB(name, o){ // clone, turn, scale to a real size and stand on y=0 (sizes in the parent's units)
+  const c = GLB[name].clone(true); c.rotation.y = o.rotY||0; c.updateMatrixWorld(true);
+  let b = new THREE.Box3().setFromObject(c), sz = b.getSize(new THREE.Vector3());
+  const k = o.height ? o.height/sz.y : o.width ? o.width/sz.x : o.depth ? o.depth/sz.z : 1; c.scale.setScalar(k); c.updateMatrixWorld(true);
+  b = new THREE.Box3().setFromObject(c); const ctr = b.getCenter(new THREE.Vector3()); c.position.set(-ctr.x, -b.min.y, -ctr.z);
+  const w = new THREE.Group(); w.add(c); return w;
+}
+function smoothNormals(g){ // average normals across UV seams so generated meshes shade smoothly
+  g.computeVertexNormals(); const p = g.attributes.position, n = g.attributes.normal, acc = new Map(), key = i=>Math.round(p.getX(i)*1e4)+','+Math.round(p.getY(i)*1e4)+','+Math.round(p.getZ(i)*1e4);
+  for(let i=0;i<p.count;i++){ const k = key(i), a = acc.get(k) || [0,0,0]; a[0]+=n.getX(i); a[1]+=n.getY(i); a[2]+=n.getZ(i); acc.set(k,a); }
+  for(let i=0;i<p.count;i++){ const a = acc.get(key(i)), l = Math.hypot(a[0],a[1],a[2])||1; n.setXYZ(i, a[0]/l, a[1]/l, a[2]/l); } n.needsUpdate = true; }
+function prepGLB(root, name){
+  root.traverse(o=>{ if(!o.isMesh) return; if(!o.geometry.userData.hasNormals) smoothNormals(o.geometry); o.castShadow = o.receiveShadow = true;
+    const m = o.material; if(m.map){ m.map.encoding = THREE.LinearEncoding; m.map.anisotropy = 8; }
+    m.metalness = 0; m.roughness = m.userData.hasRough ? 1 : {car:.45, cafe:.6, bench:.7}[name] || .88; m.side = THREE.FrontSide;
+    if(name==='house' || name==='town') m.onBeforeCompile = sh=>{ sh.uniforms.winK = winU; sh.fragmentShader = 'uniform float winK;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      { float lum = dot(sampledDiffuseColor.rgb, vec3(.3,.59,.11)); vec3 upV = normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);
+        float vert = 1. - smoothstep(.2, .45, abs(dot(normal, upV))); totalEmissiveRadiance += vec3(1.,.74,.42) * winK * vert * (1. - smoothstep(.1, .2, lum)); }`); };
+    m.needsUpdate = true; });
+}
+function tintCar(root, hex){ // repaint the generated red body: strongly red, saturated texels take the new colour
+  const tint = { value:new THREE.Color(hex) };
+  root.traverse(o=>{ if(!o.isMesh) return; o.material = o.material.clone(); o.material.onBeforeCompile = sh=>{ sh.uniforms.tint = tint; sh.fragmentShader = 'uniform vec3 tint;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+    { vec3 c = sampledDiffuseColor.rgb; float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)); float sat = (mx-mn)/(mx+1e-3);
+      float red = smoothstep(.05, .2, c.r - max(c.g, c.b)) * smoothstep(.3, .5, sat); diffuseColor.rgb = mix(diffuseColor.rgb, tint * (mx*1.15), red); }`); }; });
+}
+function swapIn(g, part){ [...g.children].forEach(c=>{ if(!c.userData.keep && !c.isLight) g.remove(c); }); g.add(part); }
+function useModel(name){
+  if(name==='pearl'){ buildModel(); }
+  if(name==='woman'){ buildModel(); walkers.forEach((w,i)=>{ [...w.g.children].forEach(c=>w.g.remove(c)); const m = fitGLB('woman', {height:.48+i%2*.03, rotY:0}); w.g.add(m); }); }
+  if(name==='car') cars.forEach((c,i)=>{ c.g.children.forEach(ch=>{ if(ch.isMesh && !glowMats.includes(ch.material)) ch.visible = false; else if(ch.isMesh) ch.position.x *= 1.45; });
+    const m = fitGLB('car', {width:4.2*SCALE/1.35, rotY:GLB_ROT.car}); if(i) tintCar(m, carTints[i]); c.g.add(m); });
+  if(name==='house' || name==='town') SLOTS.house.forEach(h=>{ const town = h.h > 1.25; if((name==='town') !== town) return; if(!GLB[name]) return;
+    swapIn(h.g, fitGLB(name, {width:h.w*(town?1.05:1.15), rotY:GLB_ROT[name]})); });
+  if(name==='tree') SLOTS.tree.forEach(t=>{ const c = fitGLB('tree', {height:1.25*t.s, rotY:t.i*1.7}); c.position.y = .85*t.s; c.scale.x *= 1 + (t.i%3)*.08; swapIn(t.g, c); });
+  if(name==='palm') SLOTS.palm.forEach((p,i)=>{ const c = fitGLB('palm', {height:1.7*p.s, rotY:i*2.1}); c.position.set(p.x,0,p.z); swapIn(p.g, c); });
+  if(name==='bench'){ swapIn(bench, fitGLB('bench', {width:1.6*SCALE/.6, rotY:GLB_ROT.bench})); }
+  if(name==='cafe') SLOTS.cafe.forEach((t,i)=>{ const c = fitGLB('cafe', {height:.92, rotY:GLB_ROT.cafe + i*1.3}); c.position.set(t.x,0,t.z); swapIn(t.g, c); });
+  refreshFocusTargets(); applyEnv(); refresh();
+}
+// a small reader for these single-mesh glTF files (JSON + base64 geometry + one JPEG), so nothing depends on blob: or data: fetches
+async function readModel(n){
+  const base = new URL('models/', document.baseURI), j = await (await fetch(new URL(n+'.json', base))).json();
+  const more = await Promise.all((j.bufferParts||[]).map(async p=>(await (await fetch(new URL(p, base))).json()).data)); // a big mesh is split over several files
+  const raw = atob(j.buffers[0].uri.slice(j.buffers[0].uri.indexOf(',')+1) + more.join('')), u8 = new Uint8Array(raw.length); for(let i=0;i<raw.length;i++) u8[i] = raw.charCodeAt(i);
+  const acc = i=>{ const a = j.accessors[i], v = j.bufferViews[a.bufferView], n = {SCALAR:1,VEC2:2,VEC3:3}[a.type], Ty = {5125:Uint32Array,5123:Uint16Array,5126:Float32Array}[a.componentType];
+    const off = (v.byteOffset||0)+(a.byteOffset||0), st = (v.byteStride||0)/Ty.BYTES_PER_ELEMENT;
+    if(!st || st===n) return new Ty(u8.buffer.slice(off, off + a.count*n*Ty.BYTES_PER_ELEMENT));
+    const src = new Ty(u8.buffer.slice(off, off + ((a.count-1)*st+n)*Ty.BYTES_PER_ELEMENT)), out = new Ty(a.count*n);
+    for(let k=0;k<a.count;k++) for(let c=0;c<n;c++) out[k*n+c] = src[k*st+c]; return out; };
+  const pr = j.meshes[0].primitives[0], g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(acc(pr.attributes.POSITION),3)); g.setAttribute('uv', new THREE.BufferAttribute(acc(pr.attributes.TEXCOORD_0),2)); g.setIndex(new THREE.BufferAttribute(acc(pr.indices),1));
+  if(pr.attributes.NORMAL!==undefined){ g.setAttribute('normal', new THREE.BufferAttribute(acc(pr.attributes.NORMAL),3)); g.userData.hasNormals = true; }
+  const ml = j.materials[0] || {}, pbr = ml.pbrMetallicRoughness || {};
+  const img = t=>t ? new THREE.TextureLoader().loadAsync(new URL(j.images[j.textures ? j.textures[t.index].source : 0].uri, base).href).then(x=>{ x.flipY = false; x.wrapS = x.wrapT = THREE.RepeatWrapping; return x; }) : null;
+  const [map, nrm, mr] = await Promise.all([img(pbr.baseColorTexture || {index:0}), img(ml.normalTexture), img(pbr.metallicRoughnessTexture)]);
+  const mat = new THREE.MeshStandardMaterial({map}); if(nrm){ mat.normalMap = nrm; } if(mr){ mat.roughnessMap = mr; mat.userData.hasRough = true; }
+  const root = new THREE.Group(); root.add(new THREE.Mesh(g, mat)); return root;
+}
+let mDone = 0, mFail = [];
+function mStatus(){ const el = $('mload'); if(mFail.length){ el.textContent = '模型載入失敗：' + mFail.join('、'); return; } el.textContent = '載入真實模型 ' + mDone + '/9'; if(mDone===9) setTimeout(()=>el.hidden = true, 1500); }
+['woman','pearl','car','tree','house','town','palm','bench','cafe'].forEach(n=>readModel(n).then(root=>{ prepGLB(root, n); GLB[n] = root; useModel(n); mDone++; mStatus(); }).catch(e=>{ console.warn('model', n, e); mFail.push(n+' ('+(e&&e.message||e)+')'); mStatus(); }));
+
+function animate(t){
+  cars.forEach(c=>{ const L=30, p=((c.off + t*c.speed) % L + L) % L - L/2; const v = p*c.dir;
+    if(c.axis==='x'){ c.g.position.set(v,.0,c.lane); c.g.rotation.y = c.dir>0?0:Math.PI; } else { c.g.position.set(c.lane,.0,v); c.g.rotation.y = c.dir>0?-Math.PI/2:Math.PI/2; } });
+  walkers.forEach(w=>{ const ph = (Math.sin(t*w.speed)*.5+.5)*w.span; const dir = Math.cos(t*w.speed)>0?1:-1;
+    if(w.axis==='z'){ w.g.position.set(w.x,.05,w.z0+ph); w.g.rotation.y = dir>0?0:Math.PI; } else { w.g.position.set(w.x0+ph,.05,w.z); w.g.rotation.y = dir>0?Math.PI/2:-Math.PI/2; }
+    w.g.position.y = .05 + Math.abs(Math.sin(t*8))*.015; });
+  wheel.rotation.z = t*.35; skyU.t.value = t; if(T.ripple){ T.ripple.offset.set(t*.012, t*.007); }
+  if(model.userData.body){ model.userData.body.rotation.y = Math.sin(t*.7)*.05; model.userData.body.position.y = Math.sin(t*1.3)*.001; }
+  cabins.forEach((c,i)=>{ const a = i/8*Math.PI*2 + t*.35; c.position.set(wheel.position.x+Math.cos(a)*1.5, wheel.position.y+Math.sin(a)*1.5-.18, wheel.position.z+.12); });
+}
+
+function applyEnv(){
+  envNow(); const e = L;
+  Object.keys(groups).forEach(k=>groups[k].visible = k===st.loc);
+  ground.material.color.set({street:0x84b25f, park:0x7aa956, beach:0xe3cf9e, cafe:0x6d6258}[st.loc]); ground.material.map = ground.material.bumpMap = st.loc==='beach' ? T.sand : T.grass; ground.material.needsUpdate = true;
+  skyFromEnv(e); scene.background = null; scene.fog = new THREE.Fog(skyU.hor.value.clone().lerp(e.sky,.5), st.loc==='beach'?30:20, st.loc==='beach'?75:55);
+  const skyL = Math.max(.08, (e.sky.r*.3+e.sky.g*.59+e.sky.b*.11)), envI = st.loc==='cafe' ? lerp(.35,.12,e.night) : Math.min(3, e.hemi*.85/skyL);
+  scene.traverse(o=>{ if(o.isMesh && o.material && o.material.isMeshStandardMaterial) o.material.envMapIntensity = o.material.userData.glass ? Math.max(envI,.6) : envI; });
+  hemi.intensity = (st.loc==='cafe' ? lerp(.55,.25,e.night) : e.hemi) * .35; hemi.color.copy(st.loc==='cafe'&&e.night>.5 ? kelvin(2800) : e.sunEl>0?kelvin(e.sunK):new THREE.Color(0x5a6a9a)).lerp(new THREE.Color(0xffffff),.5);
+  const el=THREE.MathUtils.degToRad(Math.max(e.sunEl, 25)*(e.sunEl>0?1:1)), az=THREE.MathUtils.degToRad(e.sunAz);
+  const realEl = THREE.MathUtils.degToRad(Math.max(1.5, e.sunEl));
+  const useEl = e.sunEl>0 ? realEl : el;
+  sun.position.set(20*Math.cos(useEl)*Math.sin(az), 20*Math.sin(useEl), 20*Math.cos(useEl)*Math.cos(az));
+  sun.intensity = st.loc==='cafe' ? e.sunI*.15 : e.sunI; sun.color.copy(e.sunEl>0 ? kelvin(e.sunK) : new THREE.Color(0x8fa3d6));
+  glowMats.forEach(m=>{ m.emissiveIntensity = Math.max(e.night, m.userData.always) * m.userData.k; }); winU.value = e.night * 1.4;
+  nightLights.forEach(([l,k,a])=>l.intensity = Math.max(e.night, a)*k);
+  windowSky.color.copy(e.sky).multiplyScalar(e.night>.5?1:1.6);
+  windowLight.intensity = e.sunEl>0 ? (e.cloudy?.8:1.6)*lerp(.4,1,e.sunEl/30) : 0; windowLight.color.copy(e.sunEl>0?kelvin(e.cloudy?6500:e.sunK):new THREE.Color(0x000000));
+  sea.material.color.copy(new THREE.Color(0x2d7fa8).lerp(e.sky, .45));
+  placeModel();
+}
+// ---------- white balance
+const WBS = [['auto','AWB 自動'],['5200','日光 5200K'],['6000','陰天 6000K'],['7000','陰影 7000K'],['3200','鎢絲燈 3200K'],['4000','螢光燈 4000K'],['k','自訂 K']];
+function wbK(){ if(st.wb==='auto') return Math.min(6800, Math.max(3600, L.sceneK*.75 + 1300)); if(st.wb==='k') return st.wbK; return +st.wb; }
+
+// ---------- exposure logic
+function snapAp(n){ return APS[nearestIdx(APS,n,true)]; }
+function snapSh(t){ return SHS[nearestIdx(SHS,t,true)]; }
+function snapIso(i){ return ISOS[nearestIdx(ISOS,i,true)]; }
+function handheldMin(){ return 1/Math.max(30, st.focal); }
+function solve(){
+  const E = L.ev;
+  let ap = st.ap, sh = st.sh, iso = st.isoAuto ? 100 : st.iso, clamped = false;
+  const comp = st.mode==='M' && !st.isoAuto ? 0 : st.comp;
+  const need = isoV => E + lg(isoV/100) - comp;      // Av + Tv required for correct exposure
+  const tvOf = t => lg(1/t), avOf = n => lg(n*n);
+  if(st.mode==='P'){
+    const pick = isoV => { const EV = need(isoV); let av = Math.min(lg(22*22), Math.max(lg(1.8*1.8), EV*.5 - .5)); return {av, tv:EV-av}; };
+    let r = pick(iso);
+    if(st.isoAuto){ while(r.tv < tvOf(st.tripod?1/8:handheldMin()) && iso < 6400){ iso = snapIso(iso*Math.pow(2,1/3)+.1); r = pick(iso); } }
+    ap = snapAp(Math.sqrt(Math.pow(2,r.av))); sh = Math.pow(2,-(need(iso)-avOf(ap)));
+  } else if(st.mode==='Av'){
+    let tv = need(iso) - avOf(ap);
+    if(st.isoAuto){ while(tv < tvOf(st.tripod?1/4:handheldMin()) && iso < 6400){ iso = snapIso(iso*Math.pow(2,1/3)+.1); tv = need(iso) - avOf(ap); } }
+    sh = Math.pow(2,-tv);
+  } else if(st.mode==='Tv'){
+    let av = need(iso) - tvOf(sh);
+    if(st.isoAuto){ while(av < avOf(1.8) && iso < 25600){ iso = snapIso(iso*Math.pow(2,1/3)+.1); av = need(iso) - tvOf(sh); } }
+    ap = Math.sqrt(Math.pow(2,av));
+  } else { // M
+    if(st.isoAuto){ iso = 100*Math.pow(2, avOf(ap)+tvOf(sh) - E + comp); }
+  }
+  // clamp to what the body and lens can do
+  if(st.mode!=='Tv' && st.mode!=='M'){ if(sh>30){sh=30;clamped=true;} if(sh<1/4000){sh=1/4000;clamped=true;} sh = snapSh(sh); }
+  if(st.mode==='Tv'){ if(ap<1.8){ap=1.8;clamped=true;} if(ap>22){ap=22;clamped=true;} ap = snapAp(ap); }
+  if(iso<100){ iso=100; if(st.isoAuto && st.mode==='M') clamped=true; } if(iso>25600){ iso=25600; clamped=true; }
+  iso = snapIso(iso);
+  const setEV = avOf(ap) + tvOf(sh) - lg(iso/100);
+  const diff = E - setEV;      // + = brighter than metered "correct"
+  derived = {ap, sh, iso, clamped, diff};
+  return derived;
+}
+
+// ---------- render pipeline: scene → DOF + exposure → (afterimage) → screen with grain
+let rtScene, rtPost, rtA, rtB, rtHist, rtAO, rtLit, rtBl1, rtBl2;
+function makeRT(w,h,depth){ const rt = new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType}); if(depth){ rt.depthTexture = new THREE.DepthTexture(w,h); rt.depthTexture.type = THREE.UnsignedIntType; } return rt; }
+const quadCam = new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+const quadScene = new THREE.Scene(); const quad = new THREE.Mesh(new THREE.PlaneGeometry(2,2)); quadScene.add(quad);
+const VS = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }';
+const postMat = new THREE.ShaderMaterial({ vertexShader:VS, uniforms:{ tColor:{value:null}, tDepth:{value:null}, wb:{value:new THREE.Vector3(1,1,1)}, near:{value:.03}, far:{value:80}, focus:{value:9}, cocK:{value:0}, expo:{value:1}, res:{value:new THREE.Vector2(1,1)} },
+  fragmentShader:`
+  #include <packing>
+  uniform sampler2D tColor, tDepth; uniform float near, far, focus, cocK, expo; uniform vec2 res; uniform vec3 wb; varying vec2 vUv;
+  float dist(vec2 uv){ return -perspectiveDepthToViewZ(texture2D(tDepth, uv).x, near, far); }
+  float coc(float d){ return min(26., cocK * abs(d - focus) / max(d,.01)); }
+  vec3 aces(vec3 x){ x*=.8; return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
+  void main(){
+    float d0 = dist(vUv); float c0 = coc(d0);
+    vec3 acc = texture2D(tColor, vUv).rgb; float wsum = 1.;
+    if(c0 > .6){
+      for(int i=0;i<40;i++){
+        float fi=float(i); float r = sqrt((fi+.5)/40.)*c0; float a = fi*2.39996;
+        vec2 uv = vUv + vec2(cos(a),sin(a))*r/res;
+        float ds = dist(uv); float cs = coc(ds);
+        float w = (ds < d0 - .05) ? smoothstep(0., 1., cs/(r+.5)) : 1.;   // sharper background must not bleed over a nearer edge
+        acc += texture2D(tColor, uv).rgb * w; wsum += w;
+      }
+    }
+    gl_FragColor = vec4(acc/wsum * expo * wb, 1.);
+  }`, depthTest:false, depthWrite:false });
+// screen-space ambient occlusion from the depth buffer (half resolution), then applied with a small blur
+const AO_K = []; { const q = rng(77); for(let i=0;i<16;i++){ const v = new THREE.Vector3(q()*2-1, q()*2-1, q()).normalize(); let sc = i/16; sc = .1+.9*sc*sc; AO_K.push(v.multiplyScalar(sc*(.5+q()*.5))); } }
+const aoMat = new THREE.ShaderMaterial({ vertexShader:VS, uniforms:{ tDepth:{value:null}, near:{value:.03}, far:{value:80}, proj:{value:new THREE.Matrix4()}, projInv:{value:new THREE.Matrix4()}, kern:{value:AO_K}, radius:{value:.09}, res:{value:new THREE.Vector2(1,1)} },
+  fragmentShader:`#include <packing>
+  uniform sampler2D tDepth; uniform float near, far, radius; uniform mat4 proj, projInv; uniform vec3 kern[16]; uniform vec2 res; varying vec2 vUv;
+  vec3 vpos(vec2 uv){ float z = texture2D(tDepth, uv).x; vec4 v = projInv * vec4(uv*2.-1., z*2.-1., 1.); return v.xyz/v.w; }
+  void main(){
+    float z0 = texture2D(tDepth, vUv).x; if(z0 >= .9999){ gl_FragColor = vec4(1.); return; }
+    vec3 p = vpos(vUv); vec3 n = normalize(cross(dFdx(p), dFdy(p)));
+    float a = fract(sin(dot(floor(vUv*res), vec2(12.9898,78.233)))*43758.5453)*6.2831;
+    vec3 rv = vec3(cos(a), sin(a), 0.); vec3 tg = normalize(rv - n*dot(rv,n)); mat3 tbn = mat3(tg, cross(n,tg), n);
+    float R = radius * clamp(-p.z*.12, .35, 3.), occ = 0.;
+    for(int i=0;i<16;i++){
+      vec3 sp = p + tbn*kern[i]*R; vec4 c = proj*vec4(sp,1.); vec2 uv = c.xy/c.w*.5+.5;
+      float sz = vpos(uv).z; float rc = smoothstep(0., 1., R/abs(p.z - sz));
+      occ += (sz >= sp.z + .002*R*10. ? 1. : 0.) * rc;
+    }
+    gl_FragColor = vec4(vec3(1. - occ/16.), 1.);
+  }`, depthTest:false, depthWrite:false });
+aoMat.extensions = { derivatives:true };
+const litMat = new THREE.ShaderMaterial({ vertexShader:VS, uniforms:{ tColor:{value:null}, tAO:{value:null}, res:{value:new THREE.Vector2(1,1)}, k:{value:.85} },
+  fragmentShader:`uniform sampler2D tColor, tAO; uniform vec2 res; uniform float k; varying vec2 vUv;
+  void main(){ float ao = 0.; for(int x=-2;x<2;x++) for(int y=-2;y<2;y++) ao += texture2D(tAO, vUv + (vec2(x,y)+.5)*2./res).r; ao /= 16.;
+    gl_FragColor = vec4(texture2D(tColor, vUv).rgb * mix(1., ao, k), 1.); }`, depthTest:false, depthWrite:false });
+// bloom: bright HDR light spreads into a soft halo (lamps, the sun, specular glints)
+const brightMat = new THREE.ShaderMaterial({ vertexShader:VS, uniforms:{ tSrc:{value:null}, thr:{value:1.1}, res:{value:new THREE.Vector2(1,1)} },
+  fragmentShader:`uniform sampler2D tSrc; uniform float thr; uniform vec2 res; varying vec2 vUv;
+  void main(){ vec3 c = vec3(0.); for(int x=0;x<2;x++) for(int y=0;y<2;y++){ vec3 s = texture2D(tSrc, vUv + (vec2(x,y)-.5)/res).rgb; c += max(s - thr, 0.); } gl_FragColor = vec4(min(c*.25, vec3(40.)), 1.); }`, depthTest:false, depthWrite:false });
+const blurMat = new THREE.ShaderMaterial({ vertexShader:VS, uniforms:{ tSrc:{value:null}, dir:{value:new THREE.Vector2(1,0)} },
+  fragmentShader:`uniform sampler2D tSrc; uniform vec2 dir; varying vec2 vUv;
+  void main(){ vec3 c = texture2D(tSrc, vUv).rgb*.1964825; c += (texture2D(tSrc, vUv+dir*1.411765).rgb + texture2D(tSrc, vUv-dir*1.411765).rgb)*.296906; c += (texture2D(tSrc, vUv+dir*3.294118).rgb + texture2D(tSrc, vUv-dir*3.294118).rgb)*.094470; c += (texture2D(tSrc, vUv+dir*5.176471).rgb + texture2D(tSrc, vUv-dir*5.176471).rgb)*.010381; gl_FragColor = vec4(c,1.); }`, depthTest:false, depthWrite:false });
+const blendMat = new THREE.ShaderMaterial({ vertexShader:VS, uniforms:{ tNew:{value:null}, tPrev:{value:null}, a:{value:1} },
+  fragmentShader:'uniform sampler2D tNew,tPrev; uniform float a; varying vec2 vUv; void main(){ gl_FragColor = vec4(mix(texture2D(tPrev,vUv).rgb, texture2D(tNew,vUv).rgb, a),1.); }', depthTest:false, depthWrite:false });
+const outMat = new THREE.ShaderMaterial({ vertexShader:VS, uniforms:{ tSrc:{value:null}, tBloom:{value:null}, bloom:{value:.55}, noise:{value:0}, seed:{value:0}, vig:{value:.2}, res:{value:new THREE.Vector2(1,1)} },
+  fragmentShader:`uniform sampler2D tSrc, tBloom; uniform float noise, seed, vig, bloom; uniform vec2 res; varying vec2 vUv;
+  float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + seed) * 43758.5453); }
+  vec3 aces(vec3 x){ x*=.8; return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
+  vec3 grade(vec3 c){ float l = dot(c, vec3(.2126,.7152,.0722)); c = mix(vec3(l), c, 1.06); c = c*c*(3.-2.*c)*.22 + c*.78; c += vec3(-.006,.0,.012)*(1.-l)*(1.-l) + vec3(.012,.005,-.01)*l*l; return c; }
+  void main(){ vec2 q0 = vUv-.5; vec2 ca = q0*dot(q0,q0)*.006;
+    vec3 hdr = vec3(texture2D(tSrc, vUv+ca).r, texture2D(tSrc, vUv).g, texture2D(tSrc, vUv-ca).b) + texture2D(tBloom, vUv).rgb*bloom;
+    vec3 c = grade(aces(hdr)); vec2 px = floor(vUv*res);
+    float l = dot(c, vec3(.299,.587,.114));
+    float n = (h(px)-.5) * noise * (1.3 - l*.8);
+    vec3 cn = vec3(h(px+3.1)-.5, h(px+7.7)-.5, h(px+1.9)-.5) * noise * .6 * (1.2-l);
+    c += n + cn; vec2 q = vUv-.5; c *= 1. - dot(q,q)*vig*2.;
+    gl_FragColor = vec4(clamp(c,0.,1.),1.); }`, depthTest:false, depthWrite:false });
+function pass(mat, target){ quad.material = mat; renderer.setRenderTarget(target); renderer.render(quadScene, quadCam); }
+function bloomFrom(src){ brightMat.uniforms.tSrc.value = src.texture; brightMat.uniforms.res.value.set(src.width, src.height); pass(brightMat, rtBl1);
+  const w = rtBl1.width, h = rtBl1.height;
+  for(let i=0;i<2;i++){ blurMat.uniforms.tSrc.value = rtBl1.texture; blurMat.uniforms.dir.value.set((1+i*1.5)/w, 0); pass(blurMat, rtBl2); blurMat.uniforms.tSrc.value = rtBl2.texture; blurMat.uniforms.dir.value.set(0, (1+i*1.5)/h); pass(blurMat, rtBl1); }
+  outMat.uniforms.tBloom.value = rtBl1.texture; }
+
+function resize(){
+  const w = canvas.clientWidth, h = canvas.clientHeight; if(!w||!h) return;
+  renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix();
+  const pr = renderer.getPixelRatio(), W = Math.floor(w*pr), H = Math.floor(h*pr);
+  [rtScene, rtPost, rtA, rtB, rtAO, rtLit, rtBl1, rtBl2].forEach(r=>r && r.dispose());
+  rtScene = makeRT(W,H,true); rtPost = makeRT(W,H); rtA = makeRT(W,H); rtB = makeRT(W,H); rtLit = makeRT(W,H);
+  rtAO = new THREE.WebGLRenderTarget(Math.ceil(W/2), Math.ceil(H/2)); rtBl1 = makeRT(Math.ceil(W/4), Math.ceil(H/4)); rtBl2 = makeRT(Math.ceil(W/4), Math.ceil(H/4));
+  aoMat.uniforms.res.value.set(rtAO.width, rtAO.height); litMat.uniforms.res.value.set(rtAO.width, rtAO.height);
+  if(!rtHist) rtHist = new THREE.WebGLRenderTarget(160,107);
+  postMat.uniforms.res.value.set(W,H); outMat.uniforms.res.value.set(W,H);
+}
+new ResizeObserver(resize).observe(canvas);
+
+const UNIT = 3.4; // depth-of-field scale: one scene unit is 3.4 m, so the 0.5-unit model is a 1.70 m person
+function setLens(){ camera.fov = 2*THREE.MathUtils.radToDeg(Math.atan(12/st.focal)); camera.updateProjectionMatrix(); }
+function updateUniforms(){
+  const d = derived, f = st.focal/1000, S = st.focus*UNIT, A = f/d.ap;
+  const W = postMat.uniforms.res.value.x;
+  // circle of confusion in pixels for an object at distance D (scene units): cocK * |D-S| / D
+  postMat.uniforms.cocK.value = (A * f / Math.max(.001, S - f)) / .036 * W;
+  postMat.uniforms.focus.value = st.focus;
+  postMat.uniforms.expo.value = Math.pow(2, d.diff) * L.gain;
+  const ref = kelvin(5500), wc = kelvin(wbK()); postMat.uniforms.wb.value.set(ref.r/wc.r, ref.g/wc.g, ref.b/wc.b).multiplyScalar(wc.g/ref.g);
+  outMat.uniforms.noise.value = Math.max(0, lg(d.iso/100)) * .016 + (d.iso>3200? (lg(d.iso/3200))*.02 : 0);
+  outMat.uniforms.vig.value = .12 + Math.max(0, (4-d.ap))*.06;
+}
+function renderOnce(target){ skyDome.position.copy(camera.position); renderer.setRenderTarget(rtScene); renderer.render(scene, camera);
+  aoMat.uniforms.tDepth.value = rtScene.depthTexture; aoMat.uniforms.proj.value.copy(camera.projectionMatrix); aoMat.uniforms.projInv.value.copy(camera.projectionMatrixInverse); pass(aoMat, rtAO);
+  litMat.uniforms.tColor.value = rtScene.texture; litMat.uniforms.tAO.value = rtAO.texture; pass(litMat, rtLit);
+  postMat.uniforms.tColor.value = rtLit.texture; postMat.uniforms.tDepth.value = rtScene.depthTexture; pass(postMat, target); }
+
+let simT = 0, lastNow = performance.now(), frame = 0, swap = false, busy = false;
+function loop(now){
+  requestAnimationFrame(loop);
+  if(busy || !rtScene) return;
+  const dt = Math.min(.1, (now - lastNow)/1000); lastNow = now; simT += dt;
+  animate(simT); controls.update();
+  if(envDirty && now - envAt > 150) rebuildEnv();
+  renderOnce(rtPost);
+  const prev = swap ? rtA : rtB, next = swap ? rtB : rtA; swap = !swap;
+  blendMat.uniforms.tNew.value = rtPost.texture; blendMat.uniforms.tPrev.value = prev.texture;
+  blendMat.uniforms.a.value = $('liveBlur').checked ? Math.min(1, Math.max(.015, dt / Math.max(dt, derived.sh))) : 1;
+  pass(blendMat, next);
+  bloomFrom(next); outMat.uniforms.tSrc.value = next.texture; outMat.uniforms.seed.value = (frame%60)*1.37;
+  pass(outMat, null);
+  if(++frame % 8 === 0) histogram(next);
+}
+
+// ---------- histogram (reads a small copy of the live frame)
+const hctx = $('histo').getContext('2d'); const hbuf = new Uint8Array(160*107*4);
+function histogram(src){
+  outMat.uniforms.tSrc.value = src.texture; pass(outMat, rtHist);
+  renderer.readRenderTargetPixels(rtHist, 0,0,160,107, hbuf); renderer.setRenderTarget(null);
+  const bins = new Array(64).fill(0); let clipHi=0, clipLo=0;
+  for(let i=0;i<hbuf.length;i+=4){ const l = .299*hbuf[i]+.587*hbuf[i+1]+.114*hbuf[i+2]; bins[Math.min(63, l>>2)]++; if(l>=250) clipHi++; if(l<=4) clipLo++; }
+  const mx = Math.max(...bins.slice(1,63), 1), W=600, H=140; hctx.clearRect(0,0,W,H);
+  hctx.strokeStyle='#2c2f34'; for(let i=1;i<4;i++){ hctx.beginPath(); hctx.moveTo(W*i/4,0); hctx.lineTo(W*i/4,H); hctx.stroke(); }
+  hctx.fillStyle='#d9dde3'; bins.forEach((v,i)=>{ const h=Math.min(H, v/mx*H*.92); hctx.fillRect(i*W/64, H-h, W/64-1, h); });
+  const tot = hbuf.length/4;
+  if(clipHi/tot>.04){ hctx.fillStyle='#ff6a4d'; hctx.fillRect(W-8,0,8,H); }
+  if(clipLo/tot>.08){ hctx.fillStyle='#4d8dff'; hctx.fillRect(0,0,8,H); }
+  $('histoNote').textContent = clipHi/tot>.04 ? '亮部堆在最右邊，有地方過曝變成純白了。' : clipLo/tot>.08 ? '暗部堆在最左邊，有地方欠曝變成全黑了。' : '直方圖：左邊是暗部、右邊是亮部。堆到最右邊代表過曝，堆到最左邊代表欠曝。';
+}
+
+// ---------- focus: tap the viewfinder (a drag still turns the view)
+const AFP = [[.3,.35],[.5,.3],[.7,.35],[.25,.5],[.5,.5],[.75,.5],[.3,.65],[.5,.7],[.7,.65]];
+$('af').innerHTML = AFP.map(p=>`<i style="left:${p[0]*100}%;top:${p[1]*100}%"></i>`).join('');
+const ray = new THREE.Raycaster();
+let focusTargets = [];
+function refreshFocusTargets(){ focusTargets = []; scene.traverse(o=>{ if(o.isMesh && o!==ground && o!==skyDome) focusTargets.push(o); }); focusTargets.push(ground); }
+refreshFocusTargets();
+function focusAt(u,v){
+  ray.setFromCamera(new THREE.Vector2(u*2-1, -(v*2-1)), camera);
+  const hit = ray.intersectObjects(focusTargets.filter(o=>{ let p=o; while(p){ if(!p.visible) return false; p=p.parent; } return true; }), false)[0];
+  st.focus = hit ? hit.distance : 30;
+  let bi=0,bd=9; AFP.forEach((p,i)=>{ const d=Math.hypot(p[0]-u,(p[1]-v)*.67); if(d<bd){bd=d;bi=i;} }); st.af = bi;
+  const els = $('af').children; [...els].forEach((e,i)=>{ e.className = i===bi?'on':''; });
+  setTimeout(()=>{ [...els].forEach((e,i)=>{ e.className = i===bi?'ok':''; }); }, 250);
+  refresh();
+}
+let downAt = null;
+canvas.addEventListener('pointerdown', e=>{ downAt = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', e=>{ if(downAt && Math.hypot(e.clientX-downAt[0], e.clientY-downAt[1])<6){ const b = canvas.getBoundingClientRect(); focusAt((e.clientX-b.left)/b.width, (e.clientY-b.top)/b.height); } downAt=null; });
+let lastCamKey = '';
+controls.addEventListener('change', ()=>{ const k = camera.position.toArray().map(v=>v.toFixed(1)).join(); if(k!==lastCamKey){ lastCamKey=k; } });
+
+// ---------- capture: averages sub-frames across the shutter time, with hand shake when not on a tripod
+const roll = []; let taskDone = {};
+try{ taskDone = JSON.parse(localStorage.getItem('dslr-tasks')||'{}'); }catch(e){}
+function shake(){ if(st.tripod) return 0; const t = derived.sh, safe = handheldMin(); const base = .012*Math.sqrt(t)*(st.focal/50); return t <= safe ? base*.12 : base; }
+function capture(){
+  if(busy || !rtScene) return; busy = true;
+  const t = derived.sh, n = t < 1/500 ? 1 : t < 1/60 ? 8 : t < .5 ? 32 : t < 2 ? 72 : 120, span = Math.min(t, 3.5);
+  $('flash').classList.add('go'); if(t>=.5){ $('busy').hidden = false; }
+  setTimeout(()=>{
+    const amp = shake(); const q0 = camera.quaternion.clone(); const t0 = simT;
+    let wx = 0, wy = 0;
+    for(let i=0;i<n;i++){
+      animate(t0 + span*i/Math.max(1,n-1));
+      wx += (Math.random()-.5)*amp*.6; wy += (Math.random()-.5)*amp*.6;
+      camera.quaternion.copy(q0); camera.rotateX(wx); camera.rotateY(wy);
+      renderOnce(rtPost);
+      const prev = i%2 ? rtA : rtB, next = i%2 ? rtB : rtA;
+      blendMat.uniforms.tNew.value = rtPost.texture; blendMat.uniforms.tPrev.value = prev.texture; blendMat.uniforms.a.value = 1/(i+1);
+      pass(blendMat, next);
+      if(i===n-1){ bloomFrom(next); outMat.uniforms.tSrc.value = next.texture; }
+    }
+    camera.quaternion.copy(q0);
+    outMat.uniforms.seed.value = Math.random()*100; pass(outMat, null);
+    const url = canvas.toDataURL('image/jpeg', .9);
+    simT = t0 + span;
+    const camAz = Math.atan2(camera.position.x-modelHead.x, camera.position.z-modelHead.z)*180/Math.PI, rel = Math.abs(((L.sunAz - camAz + 540) % 360) - 180);
+    const shot = { url, ap:derived.ap, sh:derived.sh, iso:derived.iso, focal:st.focal, mode:st.mode, loc:st.loc, hour:st.hour, night:L.night, sunEl:L.sunEl, cloudy:L.cloudy, sunRel:rel, wb:st.wb, wbK:wbK(), sceneK:L.sceneK, diff:derived.diff, tripod:st.tripod, focus:st.focus, modelDist:camera.position.distanceTo(modelHead), look:st.look, lookEn:model.userData.look ? model.userData.look.en : '', shake:amp };
+    roll.unshift(shot); renderRoll(); checkTasks(shot);
+    $('flash').classList.remove('go'); $('busy').hidden = true; busy = false; lastNow = performance.now();
+  }, 90);
+}
+$('shoot').onclick = capture;
+window.addEventListener('keydown', e=>{ if(e.code==='Space' && !/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){ e.preventDefault(); capture(); } if(e.key==='Escape') $('lb').hidden = true; });
+
+function metaLine(s){ return `${s.mode}  F${s.ap}  ${fmtSh(s.sh)}  ISO ${s.iso}  ${s.focal}mm  ${s.diff>=0?'+':''}${(Math.round(s.diff*3)/3).toFixed(1)}EV`; }
+function renderRoll(){
+  const box = $('roll'); box.innerHTML = '';
+  roll.slice(0,30).forEach((s,i)=>{ const b = document.createElement('button'); b.type='button'; b.className='shot';
+    b.innerHTML = `<img src="${s.url}" alt="第 ${roll.length-i} 張"><span>${metaLine(s)}</span>`; b.onclick = ()=>openShot(s); box.appendChild(b); });
+}
+function shotPrompt(s){
+  const time = s.night>.8 ? 'at night' : s.night>.3 ? 'during blue hour just after sunset' : s.sunEl<10 ? 'at golden hour with a low warm sun' : s.hour<11 ? 'in soft morning light' : s.hour<14 ? 'under bright midday sun' : 'in warm afternoon light';
+  const place = {street:'a tiny diorama town street with pastel houses, toy cars and a ferris wheel', park:'a miniature park with lush trees, a wooden bench, flower beds and string lights', beach:'a miniature beach with turquoise sea, palm trees and a red umbrella', cafe:'a miniature cozy cafe interior with a big window, pendant lamps and bookshelves'}[s.loc];
+  const portrait = s.modelDist < 3 && s.focus < s.modelDist + .4;
+  const look = LOOKS[s.look % LOOKS.length];
+  const subj = portrait ? (s.lookEn ? `a portrait of a tiny figurine of ${s.lookEn} in ${place}` : `a portrait of a tiny figurine of a young woman (${{0:'white shirt and jeans',1:'red dress',2:'yellow knit sweater',3:'light blue dress'}[s.look % LOOKS.length]}) in ${place}`) : place;
+  const dof = s.ap<=2.8 ? 'very shallow depth of field with creamy bokeh' : s.ap>=11 ? 'deep depth of field, everything sharp' : 'moderate depth of field';
+  const mo = s.sh<=1/500 ? 'motion frozen crisply' : s.sh>=.5 ? `long exposure of ${fmtSh(s.sh).replace('"','s')}${s.loc==='street'?', cars turned into light trails and the ferris wheel into glowing circles':', moving lights smeared into soft streaks'}` : s.sh>=1/30 ? 'slight motion blur' : 'natural motion';
+  const back = s.sunEl>0 && s.sunEl<15 && s.sunRel<60 ? ', backlit by the sun with a glowing rim light on the hair' : '';
+  const wbd = s.sceneK - s.wbK; const wbt = Math.abs(wbd)<500 ? 'neutral natural white balance' : wbd<0 ? 'warm amber color cast' : 'cool blue color cast';
+  const grain = s.iso>=3200 ? `, visible high-ISO grain (ISO ${s.iso})` : '';
+  const exp = s.diff>1 ? ', bright overexposed airy look' : s.diff<-1 ? ', dark underexposed moody look' : '';
+  return `Miniature tilt-shift photograph of ${subj}, ${time}${s.cloudy?', overcast sky':''}${back}. Shot on a full-frame DSLR with a ${s.focal}mm lens at f/${s.ap}, ${fmtSh(s.sh).replace('"','s')}, ISO ${s.iso}: ${dof}, ${mo}, ${wbt}${grain}${exp}. The miniature world fills the entire frame and continues beyond the borders. Highly detailed handcrafted miniature world, macro photography, photorealistic. No visible backdrop, no table, no studio set. --ar 3:2`;
+}
+function openShot(s){ $('lbImg').src = s.url; $('lbMeta').textContent = metaLine(s); $('lbPrompt').value = shotPrompt(s); $('lbToast').textContent=''; $('lb').hidden = false; }
+$('lbClose').onclick = ()=>$('lb').hidden = true;
+$('lb').onclick = e=>{ if(e.target===$('lb')) $('lb').hidden = true; };
+$('lbCopy').onclick = ()=>{ const ta=$('lbPrompt'); try{ navigator.clipboard.writeText(ta.value).then(()=>$('lbToast').textContent='已複製', ()=>{ ta.select(); $('lbToast').textContent='已選取，請按 Ctrl/⌘+C'; }); }catch(e){ ta.select(); } };
+
+// ---------- tasks
+const TASKS = [
+  {id:'portrait', t:'人像背景虛化', d:'到公園，焦距 85mm 以上、光圈 F2.8 或更大，對焦在模特兒臉上，讓背景樹林糊開。', ok:s=>s.loc==='park' && s.focal>=85 && s.ap<=2.8 && Math.abs(s.focus-s.modelDist)<.2 && Math.abs(s.diff)<=1},
+  {id:'backlight', t:'逆光人像', d:'到海邊，把時間調到黃昏，讓太陽在模特兒背後（太陽高度 15° 以下），拍出頭髮的金色輪廓光。', ok:s=>s.loc==='beach' && s.sunEl>0 && s.sunEl<15 && s.sunRel<60 && Math.abs(s.diff)<=1.34},
+  {id:'bokehnight', t:'夜晚燈串散景', d:'公園夜晚（21:00 以後），大光圈對焦在模特兒，讓後面的燈串變成光點。', ok:s=>s.loc==='park' && s.night>.8 && s.ap<=2.8 && Math.abs(s.focus-s.modelDist)<.2 && Math.abs(s.diff)<=1.34},
+  {id:'wbcafe', t:'室內白平衡', d:'咖啡廳晚上只有暖色吊燈，把白平衡設成鎢絲燈 3200K 左右，拍出自然膚色。', ok:s=>s.loc==='cafe' && s.night>.8 && s.wbK>=2800 && s.wbK<=3600 && Math.abs(s.diff)<=1},
+  {id:'freeze', t:'凍結動作', d:'在城市街道拍到行駛中的小汽車而且沒有拖影：快門 1/500 以上。', ok:s=>s.loc==='street' && s.sh<=1/500 && Math.abs(s.diff)<=1},
+  {id:'trails', t:'車流光軌', d:'城市街道、時間 21:00 以後，用三腳架、快門 2 秒以上，拍出車燈光軌。', ok:s=>s.loc==='street' && s.night>.8 && s.tripod && s.sh>=2 && Math.abs(s.diff)<=1.34},
+  {id:'manual', t:'M 模式正確曝光', d:'用 M 模式並關掉 ISO 自動，自己把曝光尺調到 0 附近（±1/3 級）。', ok:s=>s.mode==='M' && s.manualIso && Math.abs(s.diff)<=.34},
+  {id:'steady', t:'手持不手震', d:'不用三腳架、焦距 100mm 以上，快門要快過 1/焦距。', ok:s=>!s.tripod && s.focal>=100 && s.sh<=1/s.focal && Math.abs(s.diff)<=1},
+];
+function checkTasks(s){ s.manualIso = !st.isoAuto; TASKS.forEach(k=>{ if(k.ok(s)) taskDone[k.id]=true; }); try{ localStorage.setItem('dslr-tasks', JSON.stringify(taskDone)); }catch(e){} renderTasks(); }
+function renderTasks(){ $('tasks').innerHTML = TASKS.map(k=>`<li class="${taskDone[k.id]?'done':''}"><span>${k.t}<small>${k.d}</small></span></li>`).join(''); }
+
+// ---------- controls
+function stepArr(arr, v, d){ const i = nearestIdx(arr, v, true); return arr[Math.max(0, Math.min(arr.length-1, i+d))]; }
+$('apDn').onclick = ()=>{ st.ap = stepArr(APS, st.ap, -1); refresh(); };
+$('apUp').onclick = ()=>{ st.ap = stepArr(APS, st.ap, 1); refresh(); };
+$('shDn').onclick = ()=>{ st.sh = stepArr(SHS, st.sh, -1); refresh(); };
+$('shUp').onclick = ()=>{ st.sh = stepArr(SHS, st.sh, 1); refresh(); };
+$('isoDn').onclick = ()=>{ st.iso = stepArr(ISOS, st.iso, -1); refresh(); };
+$('isoUp').onclick = ()=>{ st.iso = stepArr(ISOS, st.iso, 1); refresh(); };
+$('evDn').onclick = ()=>{ st.comp = Math.max(-3, Math.round((st.comp-1/3)*3)/3); refresh(); };
+$('evUp').onclick = ()=>{ st.comp = Math.min(3, Math.round((st.comp+1/3)*3)/3); refresh(); };
+$('isoAuto').onchange = e=>{ st.isoAuto = e.target.checked; if(!st.isoAuto) st.iso = derived.iso; refresh(); };
+$('tripod').onchange = e=>{ st.tripod = e.target.checked; refresh(); };
+$('focal').oninput = e=>{ st.focal = +e.target.value; setLens(); refresh(); };
+document.querySelectorAll('#dial button').forEach(b=>b.onclick=()=>{
+  // keep what the meter was showing when switching, like a real body
+  st.ap = derived.ap; st.sh = derived.sh; if(!st.isoAuto) st.iso = derived.iso;
+  st.mode = b.dataset.m; refresh();
+});
+Object.keys(LOCS).forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.textContent=LOCS[k].zh; b.dataset.k=k; b.onclick=()=>{ st.loc=k; applyEnv(); frameShot('full'); refresh(); }; $('locs').appendChild(b); });
+[['清晨',6.5],['上午',9.5],['中午',12.5],['下午',15.5],['黃昏',18],['藍調',19.2],['夜晚',21.5]].forEach(([n,h])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=n; b.onclick=()=>{ st.hour=h; $('hour').value=h; applyEnv(); refresh(); }; $('hourBtns').appendChild(b); });
+$('hour').oninput = e=>{ st.hour=+e.target.value; applyEnv(); refresh(); };
+$('wClear').onclick = ()=>{ st.weather='clear'; applyEnv(); refresh(); };
+$('wCloud').onclick = ()=>{ st.weather='cloud'; applyEnv(); refresh(); };
+$('wbSel').innerHTML = WBS.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');
+$('wbSel').onchange = e=>{ st.wb=e.target.value; $('wbKRow').hidden = st.wb!=='k'; refresh(); };
+$('wbK').oninput = e=>{ st.wbK=+e.target.value; refresh(); };
+$('lookBtn').onclick = ()=>{ st.look++; buildModel(); refreshFocusTargets(); const r = model.userData.look; if(r) $('lookBtn').textContent = '換造型（' + r.zh + '）'; };
+function frameShot(kind){
+  const fr = (model.userData.look && model.userData.look.fr) || 1, H = {full:2.2*modelH/1.7, half:.95*modelH/1.7*fr, close:.45*fr, wide:0}[kind]*SCALE;
+  if(!H){ controls.target.set(0,.5,0); camera.position.set(0,3.4,9.5); controls.update(); return; }
+  const tgt = new THREE.Vector3(); tgt.copy(modelHead); tgt.y = kind==='close' ? headY - .04*SCALE*fr : (kind==='full' ? .52 : fr>1 ? .66 : .74)*modelH*SCALE;
+  const fov = THREE.MathUtils.degToRad(camera.fov), d = H/(2*Math.tan(fov/2));
+  const dir = new THREE.Vector3(Math.sin(model.rotation.y)*.9, .18, Math.cos(model.rotation.y)).normalize();
+  controls.target.copy(tgt); camera.position.copy(tgt).addScaledVector(dir, Math.max(controls.minDistance, d)); controls.update();
+  setTimeout(()=>{ const v=modelHead.clone(); v.project(camera); focusAt(v.x*.5+.5, -v.y*.5+.5); }, 30);
+}
+document.querySelectorAll('[data-fr]').forEach(b=>b.onclick=()=>frameShot(b.dataset.fr));
+const MODE_NOTE = {
+  P:'P 程式自動：相機同時決定光圈和快門，你只要構圖、按快門，可用曝光補償調亮暗。',
+  Av:'Av 光圈優先：你決定光圈（控制景深），相機自動配快門。最常用的模式。',
+  Tv:'Tv 快門優先：你決定快門（控制動態），相機自動配光圈。拍運動、車流常用。',
+  M:'M 手動：光圈和快門都由你決定，看觀景窗下方的曝光指示調到 0 就是相機認為的正確曝光。'
+};
+function meterHtml(diff, blink){
+  let h = '<span class="meter" aria-label="曝光指示"><span class="pm">−</span>';
+  for(let i=-9;i<=9;i++){ const major = i%3===0; const on = Math.round(Math.max(-9,Math.min(9,diff*3)))===i;
+    const lab = major ? (i===0?'0':Math.abs(i/3)) : '';
+    h += `<span class="${major?'major':''}">${on?`<em class="needle ${blink?'blink':''}" style="font-style:normal">▼</em>`:'&nbsp;'}<b style="opacity:${major?1:.55}"></b><small>${lab}</small></span>`; }
+  return h + '<span class="pm">+</span></span>';
+}
+function refresh(){
+  const d = solve(); updateUniforms();
+  document.querySelectorAll('#dial button').forEach(b=>b.classList.toggle('on', b.dataset.m===st.mode));
+  $('modeNote').textContent = MODE_NOTE[st.mode];
+  const apUser = st.mode==='Av'||st.mode==='M', shUser = st.mode==='Tv'||st.mode==='M', evUser = st.mode!=='M' || st.isoAuto;
+  ['apDn','apUp'].forEach(id=>$(id).disabled=!apUser); ['shDn','shUp'].forEach(id=>$(id).disabled=!shUser);
+  ['isoDn','isoUp'].forEach(id=>$(id).disabled=st.isoAuto); ['evDn','evUp'].forEach(id=>$(id).disabled=!evUser);
+  $('apO').textContent = 'F'+d.ap; $('apO').className = apUser?'':'auto';
+  $('shO').textContent = fmtSh(d.sh); $('shO').className = shUser?'':'auto';
+  $('isoO').textContent = (st.isoAuto?'A ':'')+d.iso; $('isoO').className = st.isoAuto?'auto':'';
+  $('evO').textContent = (st.comp>0?'+':'')+(Math.round(st.comp*3)/3).toFixed(1); $('evO').className = evUser?'':'auto';
+  $('focalO').textContent = st.focal+'mm';
+  document.querySelectorAll('#locs button').forEach(b=>b.classList.toggle('on', b.dataset.k===st.loc));
+  $('wClear').classList.toggle('on', st.weather==='clear'); $('wCloud').classList.toggle('on', st.weather==='cloud');
+  const hh = Math.floor(st.hour), mm = Math.round((st.hour-hh)*60); $('hourO').textContent = `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+  $('envInfo').textContent = `場景亮度 EV${L.ev.toFixed(1)}　主要光源色溫約 ${Math.round(L.sceneK/100)*100}K　${L.sunEl>0?'太陽高度 '+Math.round(L.sunEl)+'°':'太陽已下山'}`;
+  $('wbSel').value = st.wb; $('wbO').textContent = Math.round(wbK()/100)*100+'K'; $('wbKO').textContent = st.wbK+'K';
+  // viewfinder info strip
+  const shakeRisk = !st.tripod && d.sh > handheldMin();
+  const showDiff = st.mode==='M' && !st.isoAuto ? d.diff : (d.clamped ? d.diff : st.comp);
+  $('lcd').innerHTML = `<span>${st.mode}</span><span class="${shakeRisk?'warn':''}">${fmtSh(d.sh)}</span><span>F${d.ap}</span>${meterHtml(showDiff, d.clamped || (st.mode==='M' && Math.abs(d.diff)>3))}<span>ISO ${d.iso}</span><span>${st.wb==='auto'?'AWB':Math.round(wbK())+'K'}</span><span>${st.focal}mm</span>`;
+  renderLesson(d, shakeRisk);
+}
+function wbLesson(){
+  const k = wbK(), sk = L.sceneK, dk = sk - k;
+  const base = st.wb==='auto' ? `自動白平衡把畫面校正到約 ${Math.round(k/100)*100}K。` : `白平衡設定 ${Math.round(k/100)*100}K。`;
+  const light = `現在的主要光源約 ${Math.round(sk/100)*100}K${sk<3600?'（偏暖的橘黃光）':sk>6500?'（偏冷的藍光）':'（接近中性日光）'}。`;
+  const res = Math.abs(dk) < 500 ? '兩者接近，膚色和白色會很自然。' : dk < 0 ? '光源比設定暖，畫面會偏橘黃，想要自然膚色就把白平衡調低（例如鎢絲燈 3200K）。' : '光源比設定冷，畫面會偏藍，想要自然就把白平衡調高（例如陰天或陰影）。';
+  return base + light + res + ' 黃昏時故意用日光白平衡，可以保留溫暖的夕陽色。';
+}
+function pos(arr, v){ return nearestIdx(arr, v, true)/(arr.length-1)*100; }
+function renderLesson(d, shakeRisk){
+  const ap = d.ap<=2.8 ? '大光圈：進光多、景深淺，只有對焦的地方清楚，前後景糊成一片，很適合凸顯主角。'
+           : d.ap<=8 ? '中等光圈：景深適中，主體清楚、背景略帶模糊，是最好用的範圍。'
+           : d.ap<=13 ? '小光圈：景深深，前後景都清楚，適合拍風景和整個場景。'
+           : '非常小的光圈：景深最深，但進光很少，而且繞射會讓畫面變得稍微不銳利。';
+  const tSafe = handheldMin();
+  let sh, shWarn=false;
+  if(d.sh<=1/500) sh = '高速快門：能把行駛的車子、走路的人凍結得清清楚楚。';
+  else if(d.sh<=1/60) sh = '一般快門：手持拍攝很安全，快速移動的車子可能有一點點拖影。';
+  else if(d.sh<1) sh = '慢速快門：移動的東西會拉出拖影，可以用來表現速度感。';
+  else sh = '長時間曝光：車燈會拉成光軌、摩天輪會變成光圈，一定要用三腳架。';
+  if(shakeRisk){ sh += ` 目前比安全快門（約 1/${Math.round(1/tSafe)}，也就是 1/焦距）還慢，手持容易手震，請開三腳架或提高 ISO。`; shWarn = true; }
+  const iso = d.iso<=400 ? 'ISO 低：畫質最乾淨，光線充足時用。' : d.iso<=3200 ? 'ISO 中高：暗處開始出現細微雜訊，但換來更快的快門。' : 'ISO 很高：雜訊明顯、色彩變髒，盡量只在非常暗又不能用腳架時使用。';
+  const E = L.ev, setEV = lg(d.ap*d.ap)+lg(1/d.sh)-lg(d.iso/100);
+  const ex = Math.abs(d.diff)<.17 ? '曝光正確。' : d.diff>0 ? `比正確曝光亮 ${Math.abs(d.diff).toFixed(1)} 級。` : `比正確曝光暗 ${Math.abs(d.diff).toFixed(1)} 級。`;
+  $('lesson').innerHTML = `
+    <div><b>F${d.ap}</b><p>${ap}</p></div>
+    <div><b>${fmtSh(d.sh)}</b><p class="${shWarn?'warn':''}">${sh}</p></div>
+    <div><b>ISO</b><p>${iso}</p></div>
+    <div><b>WB</b><p>${wbLesson()}</p></div>
+    <div><b>EV</b><p>「${LOCS[st.loc].zh}・${$('hourO').textContent}${L.cloudy?'・陰天':''}」的亮度約 EV${E.toFixed(1)}，目前設定是 EV${setEV.toFixed(1)}，${ex}光圈、快門、ISO 任一個讓畫面亮一級，就要讓另一個暗一級，曝光才會一樣。</p></div>`;
+  $('tri').innerHTML = `
+    <div class="scale"><span>光圈</span><div class="bar"><em style="left:4px">F1.8 淺景深</em><em style="right:6px">F22 深景深</em><i style="left:${pos(APS,d.ap)}%"></i></div></div>
+    <div class="scale"><span>快門</span><div class="bar"><em style="left:4px">30" 拖影</em><em style="right:6px">1/4000 凍結</em><i style="left:${pos(SHS,d.sh)}%"></i></div></div>
+    <div class="scale"><span>ISO</span><div class="bar"><em style="left:4px">100 乾淨</em><em style="right:6px">25600 雜訊</em><i style="left:${pos(ISOS,d.iso)}%"></i></div></div>`;
+}
+
+// start: focus on the photographer near the camera
+applyEnv(); setLens(); resize(); renderTasks(); refresh(); animate(0); refreshFocusTargets();
+requestAnimationFrame(()=>{ controls.update(); camera.updateMatrixWorld(); frameShot('full'); requestAnimationFrame(loop); });
+})();
+</script>
