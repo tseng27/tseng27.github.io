@@ -51,45 +51,49 @@ const PS=()=>S.mode==='P'?'P 模式由相機決定光圈和快門。想自己調
 const wheelS=d=>{ if(armed==='iso'){ armT=performance.now(); return go.iso(d); } if(armed==='ev'){ armT=performance.now(); return go.ev(d); }
   if(smallS()){ if(S.mode==='M') return go.ap(d); if(S.mode==='Av') return go.ap(d); if(S.mode==='Tv') return go.sh(d); return go.ev(d); }
   if(S.mode==='Av') return go.ap(d); if(S.mode==='Tv'||S.mode==='M') return go.sh(d); return App.msg('P 模式：按控制轉輪右鍵 ISO 再轉動可調 ISO，或用曝光補償轉盤'); };
-const frontA7=d=>{ if(S.mode==='Av') return go.ap(d); if(S.mode==='Tv'||S.mode==='M') return go.sh(d); App.msg(PS()); };
-const rearA7=d=>{ if(S.mode==='Av'||S.mode==='M') return go.ap(d); if(S.mode==='Tv') return go.sh(d); App.msg(PS()); };
+// α7 III 依官方說明書的出廠設定：M 模式前轉盤光圈、後轉盤快門；選定 ISO 後前轉盤 1/3 級、後轉盤 1 級；控制轉輪平時沒有指定功能
+const isoArm=(d,n)=>{ armT=performance.now(); for(let i=0;i<n;i++) go.iso(d); };
+const frontA7=d=>armed==='iso'?isoArm(d,1):frontA72(d);
+const rearA7=d=>armed==='iso'?isoArm(d,3):rearA72(d);
+const wheelA7=d=>armed==='iso'?isoArm(d,1):App.msg('出廠時單獨轉控制轉輪沒有作用。先按右鍵 ISO 再轉，或在選單裡指定功能');
+const wbA7=()=>{ qOpen=true; playImg=null; App.msg('C1 出廠設定是白平衡，在螢幕上點白平衡來換'); };
 const frontA72=d=>{ if(S.mode==='Av'||S.mode==='M') return go.ap(d); if(S.mode==='Tv') return go.sh(d); App.msg(PS()); };
 const rearA72=d=>{ if(S.mode==='Av') return go.ap(d); if(S.mode==='Tv'||S.mode==='M') return go.sh(d); App.msg(PS()); };
 const topDial=d=>{ if(armed==='iso'){ armT=performance.now(); return go.iso(d); } if(S.mode==='Av') return go.ap(d); if(S.mode==='Tv'||S.mode==='M') return go.sh(d); App.msg(PS()); };
 const cycleMode=()=>{ const l=['P','Av','Tv','M']; setMode(l[(l.indexOf(S.mode)+1)%4]); App.msg('拍攝模式：'+sk().ml(S.mode)+'（再按一次換下一個）'); };
-const A7MODES=['AUTO','P','A','S','M','1','2','影片','S&Q'];
+const A7MODES=['AUTO','P','A','S','M','1','2','影片','S&Q','SCN'];
 const wheelLabels={iso:'ISO',disp:'DISP',drive:'過片',dn:''};
 const SB={
-a7iii:{n:'Sony α7 III',sony:1,modes:['P','Av','Tv','M'],wl:{dn:'WB'},
+a7iii:{n:'Sony α7 III',sony:1,modes:['P','Av','Tv','M'],wl:{dn:''},
   hump:[[-2.75,2.5,.1],[-2.35,4.35,.25],[-1.7,4.75,.2],[1.7,4.75,.2],[2.35,4.35,.25],[2.75,2.5,.1]],sh:[2.8,2.85],
   c:[
-  ['mode','dialY',{x:2.55,z:.15,r:1.02,h:.8,lab:A7MODES,off:0},'模式轉盤','右肩。A 是光圈先決，S 是快門先決，1、2 是自訂記憶。'],
-  ['evd','dialY',{x:5.55,z:.95,r:.84,h:.55,y:2.8,lab:['+3','+2','+1','0','-1','-2','-3'],half:1},'曝光補償轉盤','機頂最右邊，直接轉到 ±3。往 + 轉照片變亮，往 − 轉變暗。',d=>go.ev(-d)],
-  ['front','dialX',{x:5.0,y:2.0,z:-3.95,r:.6,w:.95},'前轉盤','握把前側，用食指轉。A 模式調光圈，S 模式調快門，M 模式調快門。',frontA7],
-  ['rearl','dialY',{x:4.55,z:1.62,r:.8,h:.42,y:2.5,thumb:1},'後轉盤','機背右上，用拇指轉。A 模式調光圈，S 模式調快門，M 模式調光圈。',rearA7],
+  ['mode','dialY',{x:2.55,z:.15,r:1.02,h:.8,lab:A7MODES,off:0},'模式轉盤','右肩。A 是光圈先決，S 是快門先決，1、2 是自訂記憶，SCN 是場景選擇。'],
+  ['evd','dialY',{x:5.55,z:.95,r:.84,h:.55,y:2.8,lab:['+3','+2','+1','0','-1','-2','-3'],half:1},'曝光補償轉盤','機頂最右邊，直接轉到 ±3。往 + 轉照片變亮，往 − 轉變暗。M 模式要用自動 ISO 才有作用。',d=>go.ev(-d)],
+  ['front','dialX',{x:5.0,y:2.0,z:-3.95,r:.6,w:.95},'前轉盤','握把前側，用食指轉。M 和 A 模式調光圈，S 模式調快門。',frontA7],
+  ['rearl','dialY',{x:4.55,z:1.62,r:.8,h:.42,y:2.5,thumb:1},'後轉盤','機背右上，用拇指轉。M 和 S 模式調快門，A 模式調光圈。',rearA7],
   ['shoot','shutter',{x:5.05,y:2.95,z:-3.05,ring:1},'快門鈕','半按對焦，按到底拍照。外圈是電源撥桿。',act.shoot],
   ['power','ringsw',{x:5.05,y:2.88,z:-3.05},'電源撥桿','轉動快門外圈的 ON/OFF 撥桿開關機。',act.power],
-  ['c1','topb',{x:3.95,y:2.95,z:-1.85,r:.26,t:'C1'},'C1 自訂鍵','可以指定成自己常用的功能。',act.c],
-  ['c2','topb',{x:4.75,y:2.93,z:-1.35,r:.26,t:'C2'},'C2 自訂鍵','可以指定成自己常用的功能。',act.c],
+  ['c1','topb',{x:3.95,y:2.95,z:-1.85,r:.26,t:'C1'},'C1 自訂鍵','出廠設定是白平衡，可以改成自己常用的功能。',wbA7],
+  ['c2','topb',{x:4.75,y:2.93,z:-1.35,r:.26,t:'C2'},'C2 自訂鍵','出廠設定是對焦區域，可以改成自己常用的功能。',()=>App.msg('C2 出廠設定是對焦區域。這裡直接點螢幕選對焦點')],
   ['menu','rear',{x:-5.6,y:2.1,r:.3,t:'MENU',side:1},'MENU 選單','打開選單。',act.menu],
-  ['c3','rear',{x:-4.35,y:2.1,r:.27,t:'C3'},'C3 自訂鍵','可以指定成自己常用的功能。',act.c],
+  ['c3','rear',{x:-4.35,y:2.1,r:.27,t:'C3'},'C3 自訂鍵','出廠設定是對焦模式，看照片時是保護照片。',()=>App.msg('C3 出廠設定是對焦模式。這裡轉鏡頭的對焦環就會切到手動')],
   ['rec','rear',{x:1.25,y:2.15,r:.22,dot:1},'MOVIE 錄影鍵','在電子觀景窗右側，紅色圓點。開始和停止錄影。',act.rec],
   ['af','rear',{x:3.15,y:1.75,r:.33,t:'AF-ON'},'AF-ON','用拇指對焦，快門鈕就只負責拍照。',act.af],
-  ['ael','rear',{x:5.65,y:1.75,r:.3,t:'AEL'},'AEL 曝光鎖定','先對著臉測光並鎖住，再重新構圖。',act.lock],
+  ['ael','rear',{x:5.65,y:1.75,r:.3,t:'AEL'},'AEL 曝光鎖定','先對著臉測光，按住不放鎖住曝光，再重新構圖。',()=>App.msg('AEL：按住不放可以鎖住曝光，這裡只示範位置')],
   ['stick','stick',{x:4.35,y:1.05},'多重選擇器','中間的搖桿，推動來移動對焦點，按下回到臉部。',act.af],
   ['q','rear',{x:2.95,y:.2,r:.3,t:'Fn'},'Fn 功能鍵','打開常用設定。',act.q],
-  ['wheel','dialZ',{x:4.35,y:-1.35,r:1.12,in:.5},'控制轉輪','轉動調整已選定的項目。右鍵 ISO、上鍵 DISP、左鍵過片模式、下鍵白平衡。',wheelS],
-  ['set','rear',{x:4.35,y:-1.35,r:.4,t:'●'},'中央鍵','確定選擇，也會結束 ISO 或曝光補償的調整。',()=>{armed=null;act.q();}],
-  ['wR','wdir',{x:4.35,y:-1.35,dx:1,dy:0,t:'ISO'},'右鍵 ISO','按一下選定 ISO，再轉動控制轉輪調整。',armS('iso')],
+  ['wheel','dialZ',{x:4.35,y:-1.35,r:1.12,in:.5},'控制轉輪','先按右鍵選定 ISO 再轉動。上鍵 DISP、左鍵過片模式。下鍵和單獨轉動在出廠時沒有指定功能。',wheelA7],
+  ['set','rear',{x:4.35,y:-1.35,r:.4,t:'●'},'中央鍵','確定選擇。拍照時的出廠設定是眼部對焦。',()=>{ if(armed){ armed=null; return; } act.af(); }],
+  ['wR','wdir',{x:4.35,y:-1.35,dx:1,dy:0,t:'ISO'},'右鍵 ISO','按一下選定 ISO，再轉控制轉輪。前轉盤一次 1/3 級，後轉盤一次 1 級。',()=>{ armS('iso')(); if(armed) App.msg('ISO：轉控制轉輪或前轉盤一次 1/3 級，後轉盤一次 1 級'); }],
   ['wU','wdir',{x:4.35,y:-1.35,dx:0,dy:1,t:'DISP'},'上鍵 DISP','切換螢幕顯示的資訊。',act.info],
   ['wL','wdir',{x:4.35,y:-1.35,dx:-1,dy:0,t:'過片'},'左鍵 過片','選擇單張、連拍或自拍定時。',act.drive],
-  ['wD','wdir',{x:4.35,y:-1.35,dx:0,dy:-1,t:'WB'},'下鍵 WB','選擇白平衡。',()=>App.msg('下鍵：白平衡。這裡可在曝光分頁選白平衡')],
+  ['wD','wdir',{x:4.35,y:-1.35,dx:0,dy:-1,t:''},'下鍵','出廠時沒有指定功能，可以在選單裡自己設定。',()=>App.msg('下鍵出廠時沒有指定功能，可以在選單裡設定')],
   ['play','rear',{x:3.0,y:-3.2,r:.3,t:'▶'},'播放鍵','看剛拍的照片。',act.play],
-  ['del','rear',{x:5.65,y:-3.2,r:.3,t:'🗑'},'C4／刪除鍵','刪除照片，平常是 C4 自訂鍵。',act.del]],
+  ['del','rear',{x:5.65,y:-3.2,r:.3,t:'🗑'},'C4／刪除鍵','看照片時是刪除。拍照時是 C4 自訂鍵，出廠設定是觸控操作。',act.del]],
   how:{mode:['mode','轉右肩上的模式轉盤。'],
-    ap:[()=>S.mode==='M'?'rearl':'front',()=>S.mode==='M'?'M 模式：拇指轉機背右上的後轉盤調光圈（前轉盤調快門）。':'轉到 A，用食指轉握把前側的前轉盤，或拇指轉機背右上的後轉盤。'],
-    sh:[()=>S.mode==='M'?'front':'rearl',()=>S.mode==='M'?'M 模式：食指轉握把前側的前轉盤調快門（後轉盤調光圈）。':'轉到 S，用拇指轉機背右上的後轉盤，或食指轉前轉盤。'],
-    iso:[['wR','wheel'],'先按控制轉輪右鍵 ISO，再轉動控制轉輪。最小值再往下就是自動。'],
+    ap:['front','轉到 A 或 M，用食指轉握把前側的前轉盤。'],
+    sh:['rearl','轉到 S 或 M，用拇指轉機背右上的後轉盤。'],
+    iso:[['wR','wheel'],'先按控制轉輪右鍵 ISO，再轉動控制轉輪或前轉盤。最小值再往下就是自動。'],
     ev:['evd','拇指轉機頂最右邊的曝光補償轉盤，直接轉到 ±。']}},
 a7ii:{n:'Sony α7 II',sony:1,modes:['P','Av','Tv','M'],wl:{dn:'WB'},
   hump:[[-2.7,2.5,.1],[-2.3,4.2,.25],[-1.65,4.6,.2],[1.65,4.6,.2],[2.3,4.2,.25],[2.7,2.5,.1]],sh:[2.8,2.85],
@@ -367,7 +371,7 @@ function tags(){ const ids=labels?MAJOR.filter(i=>ctl[i]):hot.length?hot:picked&
 
 // ---------- 操作
 function sync(){ App.refresh(); }
-function step(id,d){ const c=ctl[id]; if(!c||!c.f) return; if(!power){ App.msg('電源是關的，先打開電源'); return; } if(id!=='main'&&id!=='wheel'&&!(id==='dialc'&&armed==='iso')) armed=null; c.f(d,true); if(!c.idx&&!c.ang) c.tg=(c.tg||0)+d*c.det; if(navigator.vibrate) try{navigator.vibrate(6);}catch(e){} hot=[]; sync(); }
+function step(id,d){ const c=ctl[id]; if(!c||!c.f) return; if(!power){ App.msg('電源是關的，先打開電源'); return; } if(id!=='main'&&id!=='wheel'&&!(armed==='iso'&&(id==='dialc'||(isS()&&model==='a7iii'&&(id==='front'||id==='rearl'))))) armed=null; c.f(d,true); if(!c.idx&&!c.ang) c.tg=(c.tg||0)+d*c.det; if(navigator.vibrate) try{navigator.vibrate(6);}catch(e){} hot=[]; sync(); }
 function press(id){ const c=ctl[id]; if(!c) return; c.press=1; if(!power&&id!=='power') App.msg('電源是關的，先打開電源'); else c.f(); if(hot.includes(id)) hot=hot.filter(x=>x!==id); sync(); dirtyS(); }
 function pick(id){ picked=id; card(); need=true; }
 function wire(){ const box=$('b3'),ray=new T.Raycaster(); let dr=null; const pts=new Map(); let pinch=0; const at=e=>{const b=box.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top];};
