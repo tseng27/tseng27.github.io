@@ -36,5 +36,5 @@ const IT=[
 ];
 function quick(open){ const e=document.getElementById('quick'); if(open!==undefined) e.hidden=!open; if(e.hidden) return; e.innerHTML=IT.map((x,i)=>`<button type="button" data-i="${i}"><small>${x[0]}</small><b>${x[1]()}</b></button>`).join(''); e.querySelectorAll('button').forEach(b=>b.onclick=ev=>{ev.stopPropagation();IT[+b.dataset.i][2]();App.refresh();const n=document.querySelector(`#quick [data-i="${b.dataset.i}"]`);if(n)n.focus();}); }
 function set(n){ if(!SK[n]) n='std'; k=n; document.body.dataset.skin=k; const box=document.getElementById('modes'); box.innerHTML=cur().m.map(m=>`<button type="button" data-m="${m}">${ml(m)}</button>`).join(''); document.getElementById('qb').textContent=cur().q; document.getElementById('skinT').textContent=cur().t?cur().t+'版面為教學示意，不是原廠軟體。':''; document.getElementById('skinT').hidden=!cur().t; document.getElementById('skin').value=k; }
-window.Skins={SK,set,ml,lcd,osd,quick,wb,get k(){return k;}};
+window.Skins={SK,IT,set,ml,lcd,osd,quick,wb,get k(){return k;}};
 })();

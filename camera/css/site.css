@@ -114,3 +114,18 @@ body:not([data-skin=std]) #lcd{background:#0b0c0d;color:#f3f2ee}
 .tips{margin:0;padding-left:20px}.tips li{margin-bottom:6px}.alb{margin-bottom:12px}
 #tkNow{max-height:min(210px,32dvh)}#tkNow ol{margin:6px 0 8px;padding-left:20px}#tkNow .xx{position:absolute;right:4px;top:4px;width:44px;background:none;border:0}#tkNow #demo{position:static;width:auto;border:1px solid var(--dim);border-radius:6px;padding:0 14px}
 @media(max-width:560px){.spread{grid-template-columns:repeat(2,1fr);padding:12px}.spread figure{grid-column:span 1}.spread figure:first-child{grid-column:1/-1}.albs{grid-template-columns:1fr 1fr;gap:10px}#tkNow{max-height:24dvh}}
+
+/* 3D 機身 */
+#b3,#bvs,#tabs #tBody{display:none}#b3{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#75797e 0,#4a4d52 45%,#26282b 100%);touch-action:none;cursor:move;user-select:none;-webkit-user-select:none}#b3V{display:block;width:100%;height:100%}
+#b3L span{position:absolute;left:0;top:0;background:#111214e0;color:var(--ink);font-size:13px;line-height:22px;padding:0 9px;border-radius:11px;white-space:nowrap;pointer-events:none}
+#b3B0{border:1px solid var(--line);background:var(--up);border-radius:22px;padding:0 14px;font-weight:600;font-size:15px;white-space:nowrap}
+.b3on #b3{display:block}.b3on #tabs #tBody{display:block}.b3on #modes,.b3on #qb,.b3on #lcd,.b3on #gridL,.b3on #afb,.b3on #osd,.b3on #quick,.b3on #histo{display:none!important}
+.b3on #bvs{display:flex;background:#121314;border-radius:24px;padding:3px}#bvs button{background:none;border:0;border-radius:22px;padding:0 13px;color:var(--dim);font-size:15px}#bvs [aria-pressed=true]{background:var(--ink);color:#17181a}
+.b3on #stage,.b3on #stage.port{width:100%;height:100%;aspect-ratio:auto;cursor:default}.b3on #view{visibility:hidden}
+#b3B button{font-size:14px;padding:0 2px}#pBody>.seg{margin-top:12px}#b3H{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#b3H button{border:1px solid var(--line);background:none;border-radius:6px;padding:7px 10px;text-align:left;line-height:1.35}#b3H b,#b3H span{display:block}#b3H b{font-size:14px;font-weight:500}#b3H span{font:600 17px var(--num);color:var(--dim);min-height:1.3em}#b3H [aria-pressed=true]{border-color:var(--hot);box-shadow:inset 0 0 0 1px var(--hot)}
+.b3how{background:var(--up);border-radius:6px;padding:10px 14px;margin:10px 0 0}#b3C{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}#b3C p{margin:2px 0 8px;font-size:15px;color:var(--dim)}.pm{display:flex;align-items:center;gap:14px}.pm button{width:64px;border:1px solid var(--line);background:var(--up);border-radius:6px;font-size:20px}.pm span{color:var(--dim);font-size:14px}
+.b3t{background:var(--up);border-radius:6px;padding:12px 14px}.b3t small,.b3t b{display:block}.b3t small{color:var(--dim)}.b3t b{font-size:18px;margin:2px 0 10px}.b3t button+button{margin-left:8px}
+@media(max-width:1000px) and (max-aspect-ratio:11/10){.b3on #stageBox{height:min(84vw,44vh)!important;height:min(84vw,44dvh)!important}}
+@media(max-width:560px){#deck{gap:6px;padding:6px 8px}#b3B0{padding:0 9px;font-size:14px}#modes button{width:38px}#shoot{width:78px}#bvs button{padding:0 11px}}
+#bvs button{white-space:nowrap}#b3B button{min-width:0;flex:auto;white-space:nowrap}@media(max-width:760px) and (min-aspect-ratio:11/10){#deck{gap:6px;padding:4px 8px}#bvs button{padding:0 8px;font-size:14px}#shoot{width:84px}#b3H{grid-template-columns:1fr 1fr}#b3B button{font-size:12px}}
+.b3t{margin-top:12px}
