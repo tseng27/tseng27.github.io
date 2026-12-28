@@ -56,7 +56,7 @@ nav button{min-height:36px;padding:3px 12px;margin-left:8px;font-size:14px;borde
 .pts li::marker{color:var(--acc)}
 .bk{display:inline-block;font-weight:700;margin:0 14px 10px 0}
 .talk{margin:0 0 18px;padding:0;list-style:none}.talk li{padding:12px 0;border-top:1px solid var(--line)}
-.rail{list-style:none;padding:0;margin:0 0 44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.rail{list-style:none;padding:0;margin:0 0 44px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .rail button{width:100%;height:100%;gap:10px;line-height:1.4;border:0;border-top:2px solid var(--line);border-radius:0;justify-content:flex-start;padding:12px 4px;color:var(--mute)}
 .rail li.y button{border-color:var(--acc);color:var(--ink)}.rail b{color:var(--acc)}
 .sort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
@@ -78,6 +78,8 @@ nav button{min-height:36px;padding:3px 12px;margin-left:8px;font-size:14px;borde
 .ph img{width:100%;height:100%;object-fit:contain;display:block}
 .ph label{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:400;cursor:pointer;font-size:15px;padding:8px}
 .ph input{position:absolute;opacity:0;width:1px;height:1px}.ph:focus-within{outline:2px solid var(--acc)}
+.pc{display:grid;gap:6px;align-content:start}.pc b{font-size:14px}.pc select,.pc input{padding:8px 10px}
+.ph.add{min-height:112px;width:100%;align-self:start}
 .ph .x{position:absolute;right:6px;top:6px;padding:2px 12px;background:var(--bg);font-size:14px}
 .ck label{display:flex;gap:12px;font-weight:400;margin:0;padding:8px 0;align-items:flex-start}
 .ck input{width:20px;height:20px;flex:none;margin-top:4px;accent-color:var(--acc)}
@@ -98,6 +100,7 @@ mark{background:none;color:var(--acc);font-weight:700}
 .a4 .ttl{font-size:36px;font-weight:500;line-height:1.3;padding:22px 0 18px}
 .a4 table{width:100%;border-collapse:collapse}.a4 td,.a4 th{border:0;border-bottom:1px solid #dededb;padding:7px 0;text-align:left}.a4 th{width:7em;font-weight:400;color:#666}
 .a4 .im{display:flex;gap:12px;align-items:flex-start;margin:8px 0}.a4 .im img{display:block;max-height:250px}
+.a4 figure{margin:0;width:330px}.a4 figcaption{font-size:13px;line-height:1.6;color:#666;margin-top:4px;overflow-wrap:anywhere}
 .a4 .key{background:#f5f5f3;padding:14px 18px;margin-top:12px}
 .a4 .sm{font-size:13px;color:#666}
 .a4 .ft{position:absolute;left:60px;right:60px;bottom:24px;display:flex;justify-content:space-between;font-size:12px;color:#666}
@@ -111,7 +114,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}footer.
 .tip{background:var(--soft);border-radius:4px;padding:14px 18px;margin-top:18px}
 .chat p{max-width:86%;border-radius:4px;padding:10px 16px;margin:0 0 8px;width:fit-content}.chat p b{display:block;font-size:13px;font-weight:400;opacity:.75}.chat .ai{background:var(--soft)}.chat .me{background:var(--ink);color:var(--bg);margin-left:auto}
 .exp{display:grid;gap:16px}.exp img{display:block;width:100%;height:auto;border:1px solid var(--line)}
-svg.big{display:block;width:100%;max-width:480px;margin-bottom:14px}
+.exi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.exi figure{margin:0}.exi svg{display:block;width:100%}.exi figcaption{font-size:14px;color:var(--mute);margin-top:4px}
 @media(max-width:820px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.head .in{grid-template-columns:minmax(0,1fr) 92px;gap:16px}#chair{max-height:46vh}}
 @media(max-width:600px){.rail{gap:6px}.rail button{flex-direction:column;align-items:flex-start;gap:0;font-size:14px;padding:8px 0}.modes button{font-size:14px}}
 </style>
@@ -159,6 +162,8 @@ m1:`<rect width="120" height="90" fill="${Y}"/><rect x="36" y="14" width="48" he
 m2:`<rect width="120" height="90" fill="${Y}"/><path d="M47 44h26L60 78z" fill="none" stroke="${K}" stroke-width="2"/><path d="M44 42a16 16 0 1 1 32 0z" fill="${R}"/>`,
 m3:`<rect width="120" height="90" fill="${Y}"/><path d="M42 14v62M78 46v30M42 46h36" fill="none" stroke="${K}" stroke-width="4"/><path d="M42 20v14" stroke="${R}" stroke-width="4"/>`,
 strap:`<rect width="120" height="90" fill="${Y}"/><path d="M24 18h46v30H42l-10 9v-9h-8z" fill="${W}" stroke="${K}" stroke-width="1.5"/><path d="M50 40h46v28h-8v9l-10-9H50z" fill="${R}"/>`,
+skt:`<rect width="120" height="90" fill="#fbfbf9"/><g fill="none" stroke="#555" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M65 15l1-9 10-3M39 16q21-2 42 0l-1 5q-20 1-40 0zM43 21l2 19M78 21l-2 19M42 40q18 2 36-1l-4 41q-14 2-28 0zM46 75q14 2 28 0M47 47l6 6M56 46l8 8M67 46l6 6M49 60l7 7M60 60l8 8"/><path d="M77 45q18 3 15 20-2 16-8 15-5-2-2-10 2-9-7-13"/></g><g font-size="6" fill="#555"><text x="96" y="62">軟提繩</text><text x="15" y="60">舊毛巾</text><text x="15" y="80">底部加厚</text></g>`,
+cup2:`<rect width="120" height="90" fill="${Y}"/><path d="M65 14V5l12-3" fill="none" stroke="${K}" stroke-width="2.5"/><path d="M42 20h36l-6 58H48z" fill="${W}" stroke="${K}" stroke-width="1.2"/><path d="M44 31h32l-1 10H45z" fill="#c9c9c4"/><rect x="39" y="15" width="42" height="5" rx="1" fill="${K}"/><path d="M42 40h36l-4 40H46z" fill="${R}"/><path d="M43 48h34M44 56h32M45 64h30" stroke="${W}" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="56" y="44" width="8" height="27" rx="4" fill="#c9c9c4" stroke="${W}" stroke-width="1.5"/><rect x="43" y="76" width="34" height="7" rx="2" fill="${B}"/><path d="M75 46q21 2 19 20-2 15-9 13-6-3-2-11 1-8-8-12" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/><circle cx="75" cy="46" r="2.6" fill="${W}" stroke="${K}" stroke-width="1.2"/>`,
 cup:`<rect width="120" height="90" fill="${Y}"/><path d="M65 14V5l12-3" fill="none" stroke="${K}" stroke-width="2.5"/><path d="M42 20h36l-6 58H48z" fill="${W}" stroke="${K}" stroke-width="1.2"/><path d="M44 31h32l-1 10H45z" fill="#c9c9c4"/><rect x="39" y="15" width="42" height="5" rx="1" fill="${K}"/><path d="M42 40h36l-4 40H46z" fill="${R}"/><path d="M43 48h34M44 56h32M45 64h30" stroke="${W}" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="43" y="76" width="34" height="7" rx="2" fill="${B}"/><path d="M78 46q15 2 10 17-3 8-13 6" fill="none" stroke="${K}" stroke-width="2"/>`};
 const ic=(k,w=120)=>`<svg viewBox="0 0 120 90" width="${w}" aria-hidden="true">${IC[k]}</svg>`;
 
@@ -177,17 +182,27 @@ const by=id=>M.find(m=>m.id===id);
 const IDEAS=['雨天走進教室，雨傘不知道放哪裡，地板濕成一片','書包太重，走到三樓肩膀很痠','午餐後便當盒的湯汁漏在袋子裡','耳機線、充電線總是纏在一起','阿嬤看不清楚藥袋上的字，常常忘記吃藥','騎腳踏車回家，天黑後別人看不到你','美術課的水彩筆和顏料散得滿桌都是','下課只有 10 分鐘，飲水機前面總是大排長龍'];
 
 /* ---------- 狀態與加密儲存 ---------- */
-const blank=()=>({q:{},a:{},ph:{},ck:{},o:{pack:0,heat:4},sl:{},p:{pUnit:'改造生活：設計的思考與創意',pTime:'',pTeacher:'',pName:'',pClass:'',pSum:'',pRef:'',pEv:''}});
+const blank=()=>({q:{},a:{},ph:{},pk:{},ck:{},o:{pack:0,heat:4},sl:{},p:{pUnit:'改造生活：設計的思考與創意',pTime:'',pTeacher:'',pName:'',pClass:'',pSum:'',pRef:'',pEv:''}});
 let S=blank(),U=null,svT=null,demo=false;
 const UK='design5.users.v1',enc=new TextEncoder(),dec=new TextDecoder();
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
 const unb=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 const users=()=>{try{return JSON.parse(localStorage.getItem(UK)||'{}')}catch(e){return{}}};
+/* 紀錄放在 IndexedDB（照片張數不受 localStorage 5MB 限制）；localStorage 只留 {idb:1} 標記。
+   localStorage 裡若是完整紀錄，代表是舊版或備援寫入的，一定比較新。 */
+let dbP=null;
+const idb=()=>dbP??=new Promise((y,n)=>{const q=indexedDB.open('design5',1);q.onupgradeneeded=()=>q.result.createObjectStore('u');q.onsuccess=()=>y(q.result);q.onerror=()=>n(q.error)});
+const tx1=(m,f)=>idb().then(d=>new Promise((y,n)=>{const t=d.transaction('u',m),q=f(t.objectStore('u'));t.oncomplete=()=>y(q.result);t.onerror=t.onabort=()=>n(t.error)}));
+const tx=(m,f)=>tx1(m,f).catch(()=>{dbP=null;return tx1(m,f)});
+const setLS=(id,v)=>{const all=users();if(v)all[id]=v;else delete all[id];localStorage.setItem(UK,JSON.stringify(all))};
+async function getU(id){const l=users()[id];if(l&&!l.idb)return{salt:l.salt,iv:unb(l.iv),ct:unb(l.ct)};try{return await tx('readonly',o=>o.get(id))}catch(e){if(l)throw e;return null}}
+async function putU(id,v){try{await tx('readwrite',o=>o.put(v,id))}catch(e){setLS(id,{salt:v.salt,iv:b64(v.iv),ct:b64(v.ct)});return}if(!users()[id]?.idb)try{setLS(id,{idb:1})}catch(e){}}
+const delU=async id=>{try{await tx('readwrite',o=>o.delete(id))}catch(e){}try{setLS(id)}catch(e){}};
 const idOf=async s=>b64(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('design5:'+s.replace(/\s+/g,''))))).slice(0,24);
 async function derive(pin,salt){const k=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 let chain=Promise.resolve();
 function flush(){clearTimeout(svT);const u=U;if(!u)return chain;const json=JSON.stringify(S);
- return chain=chain.then(async()=>{try{const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},u.key,enc.encode(json));const all=users();all[u.id]={salt:u.salt,iv:b64(iv),ct:b64(new Uint8Array(ct))};localStorage.setItem(UK,JSON.stringify(all));$('storeMsg').textContent=''}
+ return chain=chain.then(async()=>{try{const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},u.key,enc.encode(json));await putU(u.id,{salt:u.salt,iv,ct:new Uint8Array(ct)});$('storeMsg').textContent=''}
  catch(e){$('storeMsg').textContent='這台裝置的儲存空間不足，最近的修改沒有存到。請先移除幾張照片，或馬上產生學習歷程保存。';toast('儲存空間不足，請看頁面最下方說明')}})}
 const save=()=>{if(U){clearTimeout(svT);svT=setTimeout(flush,400)}};
 addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
@@ -195,9 +210,9 @@ const A=k=>S.a[k]||'';
 const len=k=>A(k).trim().length;
 const oDone=m=>!m.ord||(S.q[m.id+'o']||0)>=m.ord.items.length;
 const sDone=m=>!m.sort||m.sort.items.every((x,i)=>(S.q[m.id+'s']||{})[i]===x[1]);
-const need={s1:[['why1','寫出你選的包裝與理由',15]],s2:[['obj','寫出物品名稱'],['m3w','寫出體檢結果與改法',20]],s3:[['who','寫出為誰設計'],['pain','寫出遇到的困擾',10],['title','幫產品取名字'],['use','寫出怎麼使用',10],['mat','寫出外形與材料',5],['dt','寫出設計思考',2],['judge','寫出你對 AI 建議的判斷',20]]};
+const need={s1:[['why1','寫出你選的包裝與理由',15]],s2:[['obj','寫出物品名稱'],['m3w','寫出體檢結果與改法',20]],s3:[['who','寫出為誰設計'],['pain','寫出遇到的困擾',10],['title','幫產品取名字'],['use','寫出怎麼使用',10],['mat','寫出外形與材料',5],['dt','寫出設計思考',2],['judge','寫出你對 AI 建議的判斷',20],['rv','寫出 AI 圖和草圖的比較',10],['rv2','寫出優化前後的改變',15]]};
 function todo(m){const t=[];if(!oDone(m))t.push('完成排序');if(!sDone(m))t.push('完成分類');need[m.id].forEach(([k,l,n=1])=>{if(len(k)<n)t.push(l+(n>5?`（至少 ${n} 字）`:''))});
- if(m.chk){if(!(S.ph.m6||[]).some(Boolean))t.push('放入產品圖');if(m.chk.some((c,i)=>!(S.ck.s3||[])[i]))t.push('完成自我檢核')}return t}
+ if(m.chk){if(!imgsOf(S).length)t.push('放入產品圖');if(m.chk.some((c,i)=>!(S.ck.s3||[])[i]))t.push('完成自我檢核')}return t}
 const done=m=>!todo(m).length;
 
 /* ---------- 元件 ---------- */
@@ -205,7 +220,14 @@ const orderHtml=m=>{const n=S.q[m.id+'o']||0,it=m.ord.items,sh=it.map((x,i)=>i).
  return `<h2>${m.ord.h}</h2><p>${m.ord.d}</p><div class="ord" data-ord="${m.id}">${sh.map(i=>`<button data-i="${i}" class="${i<n?'y':''}" ${i<n?'disabled':''}><b>${i<n?i+1:'？'}</b><span>${it[i]}</span></button>`).join('')}</div><p class="r" id="oMsg" aria-live="polite" style="margin-top:10px">${n>=it.length?'順序正確！':`已排好 ${n} / ${it.length}`}</p>${n?`<button data-redo="${m.id}o">重新排</button>`:''}`};
 const sortHtml=m=>{const q=S.q[m.id+'s']||{},s=m.sort;return `<h2>${s.h}</h2><p>${s.d}</p><div class="sort">${s.items.map((x,i)=>{const v=q[i],y=v===x[1],n=v!==undefined&&!y;return `<div class="it ${y?'y':n?'n':''}"><b>${x[0]}</b><div class="bs" data-sort="${m.id}" data-i="${i}">${s.bs.map((b,j)=>`<button aria-pressed="${v===j}" data-v="${j}" ${y?'disabled':''}>${b}</button>`).join('')}</div><p class="r" aria-live="polite">${y?'答對了。'+x[2]:n?'再看看課本的說明，換一個試試。':''}</p></div>`}).join('')}</div>`};
 const ta=(k,l,ph='',one)=>`<label for="f_${k}">${l}</label>${one?`<input id="f_${k}" data-a="${k}" value="${esc(A(k))}" placeholder="${ph}">`:`<textarea id="f_${k}" data-a="${k}" placeholder="${ph}">${esc(A(k))}</textarea>`}`;
-const photos=(k,n)=>`<div class="photos">${Array.from({length:n},(_,i)=>{const s=(S.ph[k]||[])[i];return `<div class="ph">${s?`<img src="${s}" alt="已放入的照片 ${i+1}"><button class="x" data-del="${k}" data-i="${i}">移除</button>`:`<label>＋ 放入照片 ${i+1}<input type="file" accept="image/jpeg,image/png,image/webp" data-up="${k}" data-i="${i}"></label>`}</div>`}).join('')}</div><p class="note">照片會縮小後存在這台裝置。請拍作品或物品，不要拍到別人的臉。</p>`;
+const KD=['草圖','AI 生成圖','優化後的圖','實作或測試照片','其他佐證'];
+const imgsOf=D=>(D.ph.m6||[]).map((src,i)=>({src,i,k:'',c:'',...(D.pk?.m6||[])[i]})).filter(x=>x.src);
+function normP(){const L=imgsOf(S);S.ph.m6=L.map(x=>x.src);S.pk={m6:L.map(({k,c})=>({k,c}))}}
+/* f：只顯示並新增這一類；d：新增時預設的類型 */
+const gal=(f='',d='')=>`<div data-gal data-f="${f}" data-d="${d}">${galH(f,d)}</div>`;
+const galH=(f,d)=>{const L=imgsOf(S).map((x,n)=>({...x,n:n+1})).filter(x=>!f||x.k===f);return `<div class="photos">${L.map(x=>`<div class="pc"><div class="ph"><img src="${x.src}" alt="圖 ${x.n}${x.k?'，'+x.k:''}"><button class="x" data-del="${x.i}" aria-label="移除圖 ${x.n}">移除</button></div><b>圖 ${x.n}</b><select data-kd="${x.i}" aria-label="圖 ${x.n} 的類型">${(x.k?KD:['',...KD]).map(k=>`<option value="${k}" ${k===x.k?'selected':''}>${k||'選擇類型'}</option>`).join('')}</select><input data-cap="${x.i}" value="${esc(x.c)}" placeholder="說明（可不填）" aria-label="圖 ${x.n} 的說明" maxlength="60"></div>`).join('')}<div class="ph add"><label>＋ ${f?'放入'+f:'放入圖片'}<input type="file" multiple accept="image/jpeg,image/png,image/webp" data-up="${f||d}"></label></div></div>`};
+const PNOTE='<p class="note">張數不限，可以一次選好幾張。請拍作品或物品，不要拍到別人的臉。</p>';
+const regal=()=>document.querySelectorAll('[data-gal]').forEach(g=>g.innerHTML=galH(g.dataset.f,g.dataset.d));
 const picks=(k,opts)=>`<div class="bs row" role="group">${opts.map(o=>`<button data-pick="${k}" data-v="${esc(o[0])}" aria-pressed="${A(k)===o[0]}">${o[1]}</button>`).join('')}</div>`;
 
 /* 冰淇淋實驗 */
@@ -254,15 +276,38 @@ const sketch=()=>`請畫一張產品設計示意圖。如果我有附上草圖�
 外形與材料：${A('mat')||'（還沒填）'}
 設計思考：${A('dt')||'（還沒填）'}
 要求：單一產品、乾淨背景、柔和光線，看得清楚材質和使用方式；不要出現品牌商標、文字或真實人物的臉。`;
+const refine=()=>`請當我的設計顧問，陪我把這件產品再優化一次。我會附上我的草圖和剛才生成的產品圖。如果你沒看到圖，請先提醒我附上。
+
+產品名稱：${A('title')||'（還沒填）'}
+使用的人：${A('who')||'（還沒填）'}
+解決的問題：${A('sol')||A('pain')||'（還沒填）'}
+我發現的差異或問題：${A('rv')||'（請先問我）'}
+這次最想改的一件事：${A('rv1')||'（請先問我）'}
+
+先不要畫圖。請照順序進行，一次只問我一個問題，等我回答再繼續，每次回覆不超過 120 字：
+第 1 步【比較】看圖說出一個有保留住草圖想法的地方，和一個走樣或看不清楚的地方，問我哪一個比較接近我真正想要的，為什麼。
+第 2 步【試用】描述使用的人實際拿來用的一個情境，指出圖上最可能不好用的一個地方，問我會怎麼改。
+第 3 步【檢查】從通用、綠色、情感、使用者經驗中，挑出這件產品目前最弱的一項，說明你從圖上哪裡看出來，問我要不要加強，加強了又會犧牲什麼。
+第 4 步【選擇】根據我的回答，提出兩個不同的修改方向，各說一個優點和一個缺點，問我選哪一個或怎麼混合，並請我說出理由。
+
+我決定之後，才生成優化後的產品圖：只改我決定要改的地方，其他部分保持一樣。如果你不能畫圖，就給我一段可以複製的畫圖提示詞。
+畫完後問我：「這次修改，真的有幫到使用的人嗎？」讓我自己回答，不要替我寫結論。
+
+規則：
+・我只回「都可以」或「不知道」時，請換一個更簡單的問法，不要替我決定。
+・從圖上看不出來的事，請直接說看不出來，不要猜。
+・圖中不要出現品牌商標、文字或真實人物的臉。`;
 const hl=(t,L)=>L.reduce((h,[l,k])=>{const v=esc(A(k));return v.trim()?h.replace(l+v,()=>l+'<mark>'+v+'</mark>'):h},esc(t));
 const whoH=()=>[['me','我自己',A('who').trim()==='我自己'],['ot','別人',len('who')>0&&A('who').trim()!=='我自己']].map(x=>`<button data-who="${x[0]}" aria-pressed="${x[2]}">${x[1]}</button>`).join('');
 const coachH=()=>hl(coach(),[['這件產品是為誰設計的：','who'],['遇到的困擾：','pain']]);
 const sketchH=()=>hl(sketch(),[['產品名稱：','title'],['使用的人：','who'],['解決的問題：','sol'],['怎麼使用：','use'],['外形與材料：','mat'],['設計思考：','dt']]);
+const refineH=()=>hl(refine(),[['產品名稱：','title'],['使用的人：','who'],['解決的問題：','sol'],['我發現的差異或問題：','rv'],['這次最想改的一件事：','rv1']]);
 const strip=(on,off,L)=>{const ok=L.every(x=>len(x[1]));return `<b>${ok?on:off}</b>`+L.map(([l,k])=>`<span>${l}：${len(k)?nl(A(k).trim()):'（還沒填）'}</span>`).join('')};
 const GOT={got:()=>strip('第一項已帶入下面的提示詞','第一項還沒填完，填好會自動帶入這裡',[['為誰設計','who'],['遇到的困擾','pain']]),
 got3:()=>strip('延續第一項：你的產品要解決這件事','延續第一項（還沒填完）',[['為誰設計','who'],['遇到的困擾','pain']]),
-got4:()=>strip('第三項的產品已帶入下面的畫圖提示詞','第三項還沒填完，填好會自動帶入這裡',[['產品名稱','title'],['怎麼使用','use'],['外形與材料','mat']])};
-const PJ=[['p1','找困擾',()=>len('who')>=1&&len('pain')>=10],['p2','和 AI 對話',()=>S.o.cp||len('title')>0],['p3','完成產品',()=>need.s3.slice(2).every(([k,,n=1])=>len(k)>=n)],['p4','生成產品圖',()=>(S.ph.m6||[]).some(Boolean)]];
+got4:()=>strip('第三項的產品已帶入下面的畫圖提示詞','第三項還沒填完，填好會自動帶入這裡',[['產品名稱','title'],['怎麼使用','use'],['外形與材料','mat']]),
+got5:()=>strip('你的觀察已帶入下面的優化提示詞','先完成第 1 步的觀察，會自動帶入這裡',[['發現的問題','rv'],['最想改的事','rv1']])};
+const PJ=[['p1','找困擾',()=>len('who')>=1&&len('pain')>=10],['p2','和 AI 對話',()=>S.o.cp||len('title')>0],['p3','完成產品',()=>need.s3.slice(2,7).every(([k,,n=1])=>len(k)>=n)],['p4','生成產品圖',()=>imgsOf(S).length>0],['p5','再次優化',()=>len('rv')>=10&&len('rv2')>=15]];
 const rail=()=>PJ.map((x,i)=>`<li class="${x[2]()?'y':''}"><button data-to="${x[0]}"><b>${x[2]()?'✓':i+1}</b>${x[1]}</button></li>`).join('');
 const CARD=[['產品名稱','title'],['解決的問題','sol'],['怎麼使用','use'],['外形與材料','mat'],['設計思考','dt']];
 function parseCard(t){const o={},p=t.replace(/[*#`]/g,'').split(/【\s*([^】]+?)\s*】/);for(let i=1;i<p.length;i+=2){const c=CARD.find(x=>p[i]===x[0]),v=p[i+1].replace(/^[\s:：\-・]+|[\s\-・]+$/g,'');if(c&&v)o[c[1]]=v}return o}
@@ -272,23 +317,29 @@ const X={
 s1:()=>`<section class="band"><div class="in two"><div id="melt">${melt()}</div><div><h2>測試：哪一款包裝最不髒手？</h2><p>換包裝、拉時間，觀察結果。這是示意模型，數字不是真實實驗。</p><div class="bs row" id="pk">${PK.map((p,i)=>`<button data-pk="${i}" aria-pressed="${S.o.pack===i}">${p[0]}</button>`).join('')}</div><label for="heat">放在太陽下幾分鐘</label><input type="range" id="heat" min="0" max="10" value="${S.o.heat}"><p class="fb" id="pkT">${PK[S.o.pack][2]}</p>${ta('why1','如果你是設計師，會選哪一款？還要改進什麼？','我選……，因為測試時……；但它還有……的問題，我想改成……')}</div></div></section>`,
 s2:()=>`<section class="band"><div class="in"><h2>物品體檢：它的設計好在哪裡？</h2><p>拿起身邊的一件物品（水壺、剪刀、書包都可以），實際用用看，再打分數。</p><div class="two"><div>${ta('obj','我體檢的物品','例：學校的飲水機',1)}${AX.map((a,i)=>`<label for="sl${i}">${['通用：每個人都能輕鬆用','綠色：材料環保、耐用、好回收','情感：看了、用了心情好','UX：操作順手，會想一直用'][i]}　<output id="so${i}">${slv(i)}</output> 分</label><input type="range" id="sl${i}" data-sl="${i}" min="1" max="5" value="${slv(i)}">`).join('')}</div><div><div id="radar">${radar()}</div></div></div>${ta('m3w','它最強和最弱的地方是什麼？你會怎麼改？','最強的是……，因為我使用時……；最弱的是……，我想改成……')}</div></section>`,
 s3:()=>`<section class="band" id="p1"><div class="in"><p style="font-size:18px">這一關是<b>一個連續的專題</b>：前一項寫的內容，會自動接到下一項。</p><p><button data-ex="e1">看完整範例</button></p><ol class="rail" id="rail">${rail()}</ol><h2>一、先找一個真實的困擾（5 分鐘）</h2><p>這個困擾可以是你自己的，也可以是別人的。生活裡有什麼事讓你覺得「好麻煩」？</p><div class="two"><div><label>這件產品是為誰設計的？</label><div class="row bs" id="whoP">${whoH()}</div>${ta('who','使用的人（可以寫自己；寫別人時不用寫真實姓名）','例：我自己、每天搬講義的小老師',1)}${ta('pain','遇到什麼困擾？','我（他）在……的時候，總是……')}</div><div><h3>想不到？抽一個來聯想</h3><p class="fb" id="ideaT" aria-live="polite">雨天走進教室，雨傘不知道放哪裡，地板濕成一片</p><div class="row"><button class="pri" id="useI">用這個題目</button><button id="idea">再抽一個</button></div></div></div></div></section>
-<section class="band blue" id="p2"><div class="in"><h2>二、和 AI 對話，想出產品（20 分鐘）</h2><p><button data-ex="e2">看這一步的範例</button></p><div class="got" id="got" aria-live="polite">${GOT.got()}</div><div class="two"><div><ol class="talk"><li><b>同理</b>　AI 問你使用的人和情境</li><li><b>定義</b>　確認「誰需要什麼，因為什麼」</li><li><b>發想</b>　AI 給三個方向，你來選或混合</li><li><b>實作</b>　決定外形、材料和用法</li><li><b>測試</b>　AI 扮演使用者挑毛病，你來改</li></ol><p>AI 一次問一題，你用自己的話回答。覺得它的建議不好，就直接說「我不喜歡，因為……」。</p></div><div><p><b>1. 複製提示詞</b>（紅字是你在第一項寫的）</p><pre id="pc">${coachH()}</pre><div class="row"><button data-copy="pc">複製對話提示詞</button></div><p style="margin-top:16px"><b>2. 打開 AI，貼上後開始聊</b></p><div class="row"><a class="btn wh" href="https://gemini.google.com/app" target="_blank" rel="noopener">開啟 Gemini</a><a class="btn wh" href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT</a></div><p class="note" style="margin-top:10px">不要輸入姓名、學校、電話或照片裡的人臉。</p></div></div></div></section>
-<section class="band" id="p3"><div class="in"><h2>三、完成你的產品（10 分鐘）</h2><p><button data-ex="e3">看這一步的範例</button></p><div class="got" id="got3">${GOT.got3()}</div><label for="card">把 AI 最後整理的產品卡貼在這裡</label><textarea id="card" placeholder="【產品名稱】……【解決的問題】……"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="fill">填入下面的欄位</button><span class="note">會取代欄位裡原本的內容。也可以不貼，直接自己寫。</span></div>
+<section class="band blue" id="p2"><div class="in"><h2>二、和 AI 對話，想出產品（15 分鐘）</h2><p><button data-ex="e2">看這一步的範例</button></p><div class="got" id="got" aria-live="polite">${GOT.got()}</div><div class="two"><div><ol class="talk"><li><b>同理</b>　AI 問你使用的人和情境</li><li><b>定義</b>　確認「誰需要什麼，因為什麼」</li><li><b>發想</b>　AI 給三個方向，你來選或混合</li><li><b>實作</b>　決定外形、材料和用法</li><li><b>測試</b>　AI 扮演使用者挑毛病，你來改</li></ol><p>AI 一次問一題，你用自己的話回答。覺得它的建議不好，就直接說「我不喜歡，因為……」。</p></div><div><p><b>1. 複製提示詞</b>（紅字是你在第一項寫的）</p><pre id="pc">${coachH()}</pre><div class="row"><button data-copy="pc">複製對話提示詞</button></div><p style="margin-top:16px"><b>2. 打開 AI，貼上後開始聊</b></p><div class="row"><a class="btn wh" href="https://gemini.google.com/app" target="_blank" rel="noopener">開啟 Gemini</a><a class="btn wh" href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT</a></div><p class="note" style="margin-top:10px">不要輸入姓名、學校、電話或照片裡的人臉。</p></div></div></div></section>
+<section class="band" id="p3"><div class="in"><h2>三、完成你的產品（8 分鐘）</h2><p><button data-ex="e3">看這一步的範例</button></p><div class="got" id="got3">${GOT.got3()}</div><label for="card">把 AI 最後整理的產品卡貼在這裡</label><textarea id="card" placeholder="【產品名稱】……【解決的問題】……"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="fill">填入下面的欄位</button><span class="note">會取代欄位裡原本的內容。也可以不貼，直接自己寫。</span></div>
 <div class="two"><div>${ta('title','產品名稱','',1)}${ta('sol','解決的問題','誰需要什麼，因為什麼')}${ta('use','怎麼使用','先……，再……')}</div><div>${ta('mat','外形與材料','形狀像……，用……做成')}${ta('dt','用到哪一種設計思考？','例：通用設計，因為……')}</div></div>
 ${ta('judge','我採用了 AI 的哪個建議？改掉或拒絕了哪個？為什麼？','我採用……，因為……；我沒有用……，因為……')}</div></section>
-<section class="band" id="p4"><div class="in"><h2>四、用 AI 生成產品圖（5 分鐘）</h2><p><button data-ex="e4">看這一步的範例</button></p><div class="got" id="got4">${GOT.got4()}</div><div class="two"><div><p><b>1. 複製畫圖提示詞</b>，貼到剛才的 AI 對話。先在紙上畫草圖、拍照一起附上，會更像你想的樣子。</p><pre id="ps">${sketchH()}</pre><button data-copy="ps">複製畫圖提示詞</button></div><div><p><b>2. 把圖存下來，放到這裡</b>（草圖或 AI 圖，至少一張）</p>${photos('m6',2)}<p>跟你想的不一樣？告訴 AI 要改哪裡，例如：「把手再大一點，材質改成回收布料」。</p></div></div>
-<div class="ck" style="margin-top:20px"><h3>自我檢核</h3>${by('s3').chk.map((c,i)=>`<label><input type="checkbox" data-ck="s3" data-i="${i}" ${(S.ck.s3||[])[i]?'checked':''}><span>${c}</span></label>`).join('')}</div></div></section>`
+<section class="band" id="p4"><div class="in"><h2>四、用 AI 生成產品圖（5 分鐘）</h2><p><button data-ex="e4">看這一步的範例</button></p><div class="got" id="got4">${GOT.got4()}</div><div class="two"><div><p><b>1. 複製畫圖提示詞</b>，貼到剛才的 AI 對話。先在紙上畫草圖、拍照一起附上，會更像你想的樣子。</p><pre id="ps">${sketchH()}</pre><button data-copy="ps">複製畫圖提示詞</button></div><div><p><b>2. 把草圖和 AI 圖都放到這裡</b>（至少一張）</p>${gal()}${PNOTE}</div></div></div></section>
+<section class="band blue" id="p5"><div class="in"><h2>五、和 AI 再優化一次（7 分鐘）</h2><p>AI 畫得漂亮，不代表設計得好。先用自己的眼睛找問題，再請 AI 陪你改。</p><p><button data-ex="e6">看這一步的範例</button></p><div class="two"><div><h3>1. 先自己比一比</h3>${ta('rv','AI 圖和你的草圖（或想法）哪裡不一樣？哪裡用起來會有問題？','草圖上是……，AI 畫成……；如果真的拿來用，……會不方便')}${ta('rv1','這次最想改的一件事','例：把手太小，想改成整隻手握得住',1)}</div><div><h3>2. 複製提示詞，附上草圖和 AI 圖</h3><div class="got" id="got5" style="margin-bottom:12px">${GOT.got5()}</div><pre id="pr">${refineH()}</pre><button data-copy="pr">複製優化提示詞</button><p class="note" style="margin-top:10px">貼到剛才的 AI 對話。AI 會先問你四個問題，你決定要怎麼改，它才畫圖。</p></div></div>
+<div class="two" style="margin-top:28px"><div><h3>3. 放入優化後的圖</h3>${gal('優化後的圖')}</div><div><h3>4. 寫下你的決定</h3>${ta('rv2','優化前後改了什麼？為什麼這樣比較好？有沒有哪個建議你沒採用？','我把……改成……，因為使用的人……；AI 建議……，我沒有採用，因為……')}</div></div></div></section>
+<section class="band"><div class="in">
+<div class="ck"><h3>自我檢核</h3>${by('s3').chk.map((c,i)=>`<label><input type="checkbox" data-ck="s3" data-i="${i}" ${(S.ck.s3||[])[i]?'checked':''}><span>${c}</span></label>`).join('')}</div></div></section>`
 };
 
 /* ---------- 範例（虛構） ---------- */
-const EX={who:'我自己',pain:'我每天都喝冰的手搖飲，可是杯子外面會一直流水，把課本和桌子弄濕，手也濕濕的。',title:'喝不濕杯套',sol:'我需要一個能吸住水珠的東西，因為上課時課本就放在飲料旁邊。',use:'先把杯套套在杯子上，再把飲料放桌上。喝完拆下來擰乾，用提繩掛著晾。',mat:'用舊毛巾縫成圓筒，底部加厚，旁邊有一條可以提也可以掛的繩子。',dt:'綠色設計，因為用舊毛巾做，可以洗了再用；也是使用者經驗設計，因為提繩讓我一手就能拿走。',judge:'我採用了 AI 說的「放進書包會弄濕別的東西」，所以加了提繩，讓它可以掛在外面晾。我沒有用「加裝降溫晶片」，因為太貴，也要充電，一塊毛巾就能解決。'};
+const EX={who:'我自己',pain:'我每天都喝冰的手搖飲，可是杯子外面會一直流水，把課本和桌子弄濕，手也濕濕的。',title:'喝不濕杯套',sol:'我需要一個能吸住水珠的東西，因為上課時課本就放在飲料旁邊。',use:'先把杯套套在杯子上，再把飲料放桌上。喝完拆下來擰乾，用提繩掛著晾。',mat:'用舊毛巾縫成圓筒，底部加厚，旁邊有一條可以提也可以掛的繩子。',dt:'綠色設計，因為用舊毛巾做，可以洗了再用；也是使用者經驗設計，因為提繩讓我一手就能拿走。',judge:'我採用了 AI 說的「放進書包會弄濕別的東西」，所以加了提繩，讓它可以掛在外面晾。我沒有用「加裝降溫晶片」，因為太貴，也要充電，一塊毛巾就能解決。',rv:'草圖的提繩是軟軟的布繩，AI 卻畫成像馬克杯的硬把手，這樣沒辦法掛在書包上。杯套也把杯子包滿了，看不到飲料剩多少。',rv1:'把硬把手改回可以掛在書包上的軟提繩',rv2:'我把硬把手改成有按扣的軟提繩，可以扣在書包背帶上晾乾；正面留一條直的開口，看得到飲料剩多少。AI 還建議縫一個放吸管的口袋，我沒有採用，因為布變厚會比較難乾。'};
 const TALK=[['同理',[['ai','你通常在哪裡喝？水流下來的時候，你當下怎麼處理？'],['me','教室。我會拿衛生紙墊著，可是一下就爛掉，還會黏在杯子上。']]],['定義',[['ai','我整理一下：「你需要一個能吸水又不會爛的東西，因為課本就在旁邊。」對嗎？'],['me','對，而且我不想每次都丟衛生紙。']]],['發想',[['ai','三個方向：① 綠色：用舊毛巾做可以重複洗的杯套。② 情感：遇冷會變色、出現圖案的杯墊。③ 使用者經驗：夾在桌邊、不占位子的杯架。你想選哪個，或怎麼混合？'],['me','我選①，可是要方便拿，像③那樣順手。'],['ai','也可以加一片降溫晶片，讓杯子不流水。'],['me','不要，太貴了，還要充電。']]],['實作',[['ai','杯套要怎麼套上去？開口用鬆緊帶，還是直接做成圓筒？'],['me','圓筒就好，底部厚一點，水都流到下面。']]],['測試',[['ai','我假裝在用：飲料喝完了，濕濕的杯套放進書包，課本又濕了。你要怎麼改？'],['me','加一條繩子，可以掛在書包外面晾，也可以提著走。']]]];
 const exF=L=>`<dl>${L.map(([l,k])=>`<dt>${l}</dt><dd>${EX[k]}</dd>`).join('')}</dl>`;
+const RT=[['比較',[['ai','底部加厚有保留下來；提繩變成硬的把手了。哪一個比較接近你真正想要的？為什麼？'],['me','底部是對的。提繩要軟的，才能掛在書包上晾。']]],['試用',[['ai','你上課拿起來喝，杯套把杯子包滿，看不到還剩多少。你會怎麼改？'],['me','正面開一條直的洞，看得到裡面就好。']]],['檢查',[['ai','目前最弱的是使用者經驗：從圖上看不出繩子怎麼扣上書包。要加強嗎？加上扣子就不是全布料了。'],['me','要，加一個小按扣就好，其他都用舊毛巾。']]],['選擇',[['ai','方向一：提繩加按扣，簡單好洗，但不能放東西。方向二：再縫一個吸管口袋，方便收納，但布比較厚。你選哪個？理由是什麼？'],['me','方向一。口袋會變厚，比較難乾。']]]];
+const exI=L=>`<div class="exi">${L.map(([k,t])=>`<figure><svg viewBox="0 0 120 90" role="img" aria-label="${t}">${IC[k]}</svg><figcaption>${t}</figcaption></figure>`).join('')}</div>`;
 const EXS=[['e1','一、找困擾',()=>exF([['為誰設計','who'],['遇到的困擾','pain']])+'<p class="tip"><b>為什麼寫得好？</b>他寫的是自己天天遇到的小事，還說出在哪裡、發生什麼。不用很偉大，只要夠具體。</p>'],
 ['e2','二、和 AI 對話',()=>`<div class="chat">${TALK.map(([t,L])=>`<h4>${t}</h4>`+L.map(m=>`<p class="${m[0]}"><b>${m[0]==='ai'?'AI':'學生'}</b>${m[1]}</p>`).join('')).join('')}</div><p class="tip"><b>為什麼聊得好？</b>他會說「不要，因為……」，也會把兩個方向混在一起。產品是他決定的，不是 AI 決定的。</p>`],
 ['e3','三、完成產品',()=>exF([['產品名稱','title'],['解決的問題','sol'],['怎麼使用','use'],['外形與材料','mat'],['設計思考','dt'],['我對 AI 建議的判斷','judge']])+'<p class="tip"><b>為什麼寫得好？</b>每一項都說得出「因為」。最後也寫清楚採用了什麼、拒絕了什麼。</p>'],
-['e4','四、產品圖',()=>`<svg class="big" viewBox="0 0 120 90" role="img" aria-label="手搖飲套著紅色毛巾杯套，底部加厚，旁邊有黑色提繩">${IC.cup}</svg><p>圖上看得到三個重點：毛巾杯套、加厚的底部、旁邊的提繩。</p><p class="tip"><b>你的圖可以是</b>手繪草圖的照片，或 AI 畫的圖。這張是示意插圖。</p>`],
-['e5','五、學習歷程檔案',()=>`<p>前面寫的內容會自動排成 A4 檔案，再補上成果概述和心得就完成了。你最後要交的就像這樣：</p><p><a class="btn pri" href="https://tseng27.github.io/design-unit5/example.pdf" target="_blank" rel="noopener">打開範例 PDF</a></p><div class="exp">${[1,2,3].map(i=>`<img src="example-${i}.jpg" width="1191" height="1683" loading="lazy" alt="範例學習歷程第 ${i} 頁">`).join('')}</div><p class="tip"><b>心得怎麼寫？</b>他寫了三件事：想法有什麼改變、和 AI 合作時怎麼判斷、下次想怎麼做。</p>`]];
+['e4','四、產品圖',()=>exI([['skt','草圖'],['cup','AI 生成圖']])+`<p>草圖標了三個重點：舊毛巾、加厚的底部、軟提繩。AI 圖很像，但不完全一樣。</p><p class="tip"><b>兩張都要留。</b>有草圖才能比較 AI 改掉了什麼。這裡的圖是示意插圖，你的可以是手繪照片和 AI 畫的圖。</p>`],
+['e6','五、再優化一次',()=>exF([['我發現的問題','rv'],['最想改的一件事','rv1']])+`<div class="chat">${RT.map(([t,L])=>`<h4>${t}</h4>`+L.map(m=>`<p class="${m[0]}"><b>${m[0]==='ai'?'AI':'學生'}</b>${m[1]}</p>`).join('')).join('')}</div>`+exI([['cup','優化前'],['cup2','優化後']])+exF([['優化後的改變','rv2']])+'<p class="tip"><b>為什麼改得好？</b>他先自己找出問題，才去問 AI。每個修改都說得出對使用的人有什麼幫助，也拒絕了一個不適合的建議。</p>'],
+['e5','六、學習歷程檔案',()=>`<p>前面寫的內容會自動排成 A4 檔案，再補上成果概述和心得就完成了。你最後要交的就像這樣：</p><p><a class="btn pri" href="https://tseng27.github.io/design-unit5/example.pdf" target="_blank" rel="noopener">打開範例 PDF</a></p><div class="exp">${[1,2,3].map(i=>`<img src="example-${i}.jpg" width="1191" height="1683" loading="lazy" alt="範例學習歷程第 ${i} 頁">`).join('')}</div><p class="tip"><b>心得怎麼寫？</b>他寫了三件事：想法有什麼改變、和 AI 合作時怎麼判斷、下次想怎麼做。</p>`]];
 function openEx(k){const D=$('exD');D.innerHTML=`<div class="exh"><b id="exT">範例：喝不濕杯套</b><button data-close>關閉</button></div><div class="exb"><p>這是虛構的學生作品，讓你看看每一步可以怎麼寫。看完請寫自己的困擾，不要照抄。</p><div class="row">${EXS.map(x=>`<button data-et="${x[0]}">${x[1]}</button>`).join('')}</div>${EXS.map(x=>`<section id="${x[0]}"><h2>${x[1]}</h2>${x[2]()}</section>`).join('')}<div class="row" style="margin-top:26px"><button class="pri" data-close>看完了，換我做</button></div></div>`;if(!D.open)D.showModal();D.scrollTop=0;if(k!=='e1')$(k).scrollIntoView()}
 $('exD').addEventListener('click',e=>{const D=$('exD'),b=e.target.closest('button');if(e.target===D)return D.close();if(!b)return;if(b.dataset.et)$(b.dataset.et).scrollIntoView();else if('close' in b.dataset)D.close()});
 $('exD').addEventListener('close',()=>{$('exD').innerHTML='';if(location.hash==='#example')history.replaceState(null,'','#s3'),go()});
@@ -311,22 +362,22 @@ ${m.ord?`<section class="band"><div class="in" id="ordB">${orderHtml(m)}</div></
 
 /* ---------- 學習歷程 ---------- */
 const svgUri=(k)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 120 90">${IC[k]}</svg>`);
-function demoState(){const d=blank();Object.assign(d.p,{pName:'王小設（示範）',pClass:'一年○班 00 號',pTeacher:'○○○ 老師',pTime:'○○ 學年度第 ○ 學期，共 2 節',pSum:'這個單元讓我認識到，設計是從人的需求出發來解決問題。我學了設計思考的五個步驟和四種設計思考，並從自己每天喝手搖飲弄濕課本的困擾出發，和 AI 討論五輪，設計出用舊毛巾做的「喝不濕杯套」。',pRef:'以前我覺得設計就是把東西畫漂亮。這次我從自己每天覺得煩的小事開始，才發現原來「好麻煩」就是設計的起點。\n和 AI 對話時，它給的點子很多，可是有些太貴，有些我根本不會用。最後要選哪一個，還是得靠我自己判斷。\n下次我想真的拿舊毛巾縫一個，帶到學校用一個星期，看看會不會有新的問題。',pEv:'圖 1 為「喝不濕杯套」產品設計圖（示範以插圖代替）。產品發想使用 AI 對話協助，選擇與修改由我決定。\nAI 對話摘要：\n同理：我說明在教室喝飲料，用衛生紙墊著會爛掉。\n定義：我需要能吸水又不會爛的東西，因為課本就在旁邊。\n發想：AI 提出毛巾杯套、變色杯墊、桌邊杯架三個方向，我選毛巾杯套，並拒絕降溫晶片。\n實作：我決定做成圓筒，底部加厚。\n測試：AI 指出濕杯套會弄濕書包，我加上可以掛著晾的提繩。'});
+function demoState(){const d=blank();Object.assign(d.p,{pName:'王小設（示範）',pClass:'一年○班 00 號',pTeacher:'○○○ 老師',pTime:'○○ 學年度第 ○ 學期，共 2 節',pSum:'這個單元讓我認識到，設計是從人的需求出發來解決問題。我學了設計思考的五個步驟和四種設計思考，並從自己每天喝手搖飲弄濕課本的困擾出發，和 AI 討論五輪，設計出用舊毛巾做的「喝不濕杯套」。',pRef:'以前我覺得設計就是把東西畫漂亮。這次我從自己每天覺得煩的小事開始，才發現原來「好麻煩」就是設計的起點。\n和 AI 對話時，它給的點子很多，可是有些太貴，有些我根本不會用。最後要選哪一個，還是得靠我自己判斷。\n下次我想真的拿舊毛巾縫一個，帶到學校用一個星期，看看會不會有新的問題。',pEv:'圖 1 是我的草圖，圖 2、圖 3 由 AI 依照我的想法生成（示範以插圖代替）。產品發想使用 AI 對話協助，選擇與修改由我決定。\nAI 對話摘要：\n同理：我說明在教室喝飲料，用衛生紙墊著會爛掉。\n定義：我需要能吸水又不會爛的東西，因為課本就在旁邊。\n發想：AI 提出毛巾杯套、變色杯墊、桌邊杯架三個方向，我選毛巾杯套，並拒絕降溫晶片。\n實作與測試：我做成圓筒，底部加厚；AI 指出濕杯套會弄濕書包，我加上可以掛著晾的提繩。\n優化：我比較草圖和 AI 圖，改回軟提繩、加按扣和開口，並拒絕吸管口袋。'});
  d.a={why1:'我選加寬的紙盤套，測試 8 分鐘手只有一點髒，又比杯裝少用塑膠。但拿久了還是會滿出來，我想在紙盤加一圈摺起來的邊。',obj:'學校的飲水機',m3w:'最強的是使用者經驗，按鈕有顏色分冷熱，不用說明就會用。最弱的是通用，出水口太高，坐輪椅的同學很難接水。我想在旁邊加一個較低的出水口。',...EX};
- d.sl={0:2,1:3,2:3,3:5};d.ph={m6:[svgUri('cup')]};return d}
+ d.sl={0:2,1:3,2:3,3:5};d.ph={m6:['skt','cup','cup2'].map(svgUri)};d.pk={m6:[{k:'草圖',c:'標出舊毛巾、加厚底部和軟提繩'},{k:'AI 生成圖',c:'提繩變成硬把手'},{k:'優化後的圖',c:'改回軟提繩，正面留開口'}]};return d}
 function blocks(D){const p=D.p,a=k=>(D.a[k]||'').trim(),no='<span class="sm">（尚未填寫）</span>',o=[];
  const para=(t,pre='')=>{t=(t||'').trim();if(!t){o.push(`<p>${pre}${no}</p>`);return}t.split(/\n+/).forEach((l,i)=>{const s=l.match(/[^。！？]{0,160}[。！？]?/g).filter(Boolean);let b='',f=1;const put=()=>{if(b){o.push(`<p>${i===0&&f?pre:''}${esc(b)}</p>`);b='';f=0}};s.forEach(x=>{if((b+x).length>200)put();b+=x});put()})};
- const imgs=(k,w)=>{const s=(D.ph[k]||[]).filter(Boolean);for(let i=0;i<s.length;i+=2)o.push(`<div class="im">${s.slice(i,i+2).map(x=>`<img src="${x}" style="max-width:${w||330}px">`).join('')}</div>`)};
+ const IM=imgsOf(D),imgs=()=>{for(let i=0;i<IM.length;i+=2)o.push(`<div class="im">${IM.slice(i,i+2).map((x,j)=>`<figure><img src="${x.src}" style="max-width:330px"><figcaption>圖 ${i+j+1}${x.k?'　'+x.k:''}${x.c.trim()?'：'+esc(x.c.trim()):''}</figcaption></figure>`).join('')}</div>`)};
  o.push(`<div class="ttl">${esc(p.pUnit||'改造生活：設計的思考與創意')}</div>`);
  o.push(`<h4>一、基本資料</h4><table>${[['科目名稱','美術'],['單元名稱',p.pUnit],['課程時間',p.pTime],['指導教師',p.pTeacher],['學生姓名',`${p.pName||''}　${p.pClass||''}`]].map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>`);
  o.push('<h4>二、成果概述</h4>');para(p.pSum);
  const h=(t,first)=>o.push((first?'<h4>三、學習內容</h4>':'')+`<h5>${t}</h5>`);
  h('01　設計思考：冰淇淋包裝測試',1);para(a('why1'));
  o.push(`<h5>02　物品體檢：${esc(a('obj')||'（未填）')}</h5><p class="sm">評分（滿分 5）：${AX.map((x,i)=>`${x} ${D.sl[i]??3}`).join('、')}</p>`);para(a('m3w'));
- h(`03　我的設計產品：${esc(a('title')||'（未命名）')}`);imgs('m6');[['為誰設計','who'],['觀察到的困擾','pain'],['解決的問題','sol'],['怎麼使用','use'],['外形與材料','mat'],['設計思考','dt'],['我對 AI 建議的判斷','judge']].forEach(x=>para(a(x[1]),`<b>${x[0]}：</b>`));
+ h(`03　我的設計產品：${esc(a('title')||'（未命名）')}`);imgs();[['為誰設計','who'],['觀察到的困擾','pain'],['解決的問題','sol'],['怎麼使用','use'],['外形與材料','mat'],['設計思考','dt'],['我對 AI 建議的判斷','judge'],['優化前我發現的問題','rv'],['優化後的改變','rv2']].forEach(x=>para(a(x[1]),`<b>${x[0]}：</b>`));
  o.push('<div class="key"><b>學習重點</b><br>・設計是有目的的行為，為了解決人的問題與需求。<br>・設計思考五步驟：同理、定義、發想、實作、測試，並反覆修正。<br>・從通用、綠色、情感、使用者經驗四個角度評估設計。<br>・和 AI 對話能得到更多點子，但要自己判斷和決定。</div>');
  o.push('<h4>四、心得與省思</h4>');para(p.pRef);
- o.push('<h4>五、佐證資料說明</h4>');o.push(`<p>本檔案收錄產品圖 ${(D.ph.m6||[]).filter(Boolean).length} 張。</p>`);para(p.pEv);return o}
+ o.push('<h4>五、佐證資料說明</h4>');o.push(`<p>本檔案收錄圖片 ${IM.length} 張${IM.length?'：'+IM.map((x,i)=>`圖 ${i+1} ${x.k||'產品圖'}`).join('、'):''}。</p>`);para(p.pEv);return o}
 function draw(){const box=$('a4s');if(!box)return;const D=demo?demoState():S,p=D.p;box.style.transform='';box.innerHTML='';let pg,body,n=0;
  const add=()=>{n++;pg=document.createElement('div');pg.className='a4';pg.innerHTML=`<div class="hd"><span>國立屏北高級中學｜美術課程學習成果</span><span>設計的思考與創意</span></div><div class="bd"></div><div class="ft"><span>${esc(p.pName)}　${esc(p.pClass)}</span><span>第 ${n} 頁</span></div>${demo&&n===1?'<div class="demo">示範</div>':''}`;box.append(pg);body=pg.querySelector('.bd')};
  add();const max=930;let prev=null;
@@ -343,7 +394,8 @@ function portfolio(){const miss=M.filter(m=>!done(m));return `<header class="ban
 <section class="band"><div class="in two"><div>${miss.length?`<p class="fb" style="margin-top:0">還沒完成：${miss.map(m=>`<a href="#${m.id}">${m.n}</a>`).join('、')}</p>`:''}<p><button data-ex="e5">看學習歷程範例</button></p><h2>補上這些內容</h2>${PF.map(f=>`<label for="${f[0]}">${f[1]}</label><input id="${f[0]}" data-p="${f[0]}" value="${esc(S.p[f[0]])}" placeholder="${f[2]||''}">`).join('')}
 <label for="pSum">成果概述（100–150 字）</label><textarea id="pSum" data-p="pSum" placeholder="這個單元我學到……，我完成了……">${esc(S.p.pSum)}</textarea>
 <label for="pRef">心得與省思</label><textarea id="pRef" data-p="pRef" style="min-height:170px" placeholder="1. 我對設計的想法，上課前是……，現在是……&#10;2. 最困難的是……，我用……解決&#10;3. 如果再做一次，我會……">${esc(S.p.pRef)}</textarea>
-<label for="pEv">佐證資料說明</label><textarea id="pEv" data-p="pEv" placeholder="照片 1 是……。產品發想用了哪個 AI？哪些是自己決定的？">${esc(S.p.pEv)}</textarea>
+<label>佐證圖片</label><p class="note" style="margin:0">和關卡 3 是同一批圖片，在這裡也可以增加、改類型或寫說明。</p>${gal('','其他佐證')}${PNOTE}
+<label for="pEv">佐證資料說明</label><textarea id="pEv" data-p="pEv" placeholder="圖 1 是……。產品發想用了哪個 AI？哪些是自己決定的？">${esc(S.p.pEv)}</textarea>
 <h2 style="margin-top:28px">輸出與繳交</h2><div class="row"><button class="pri" id="mk">產生 A4 頁面圖片</button><button id="pdf" hidden>下載 PDF</button><button id="txt">複製文字版</button></div><p id="outM" aria-live="polite"></p><p>產生後，按「下載 PDF」；如果沒有這個按鈕，就在圖片上長按（手機）或按右鍵（電腦）儲存。再把檔案交到老師指定的地方。網站不會自動幫你繳交。</p><div id="out"></div>
 <p style="margin-top:24px"><button id="wipe">刪除我在這台裝置上的資料</button></p></div>
 <div><div class="bs row" style="margin-bottom:10px"><button data-demo="0" aria-pressed="${!demo}">我的成果</button><button data-demo="1" aria-pressed="${demo}">看完整示範</button></div><p class="note">示範是虛構的學生作業，請看它怎麼寫得具體，不要照抄。</p><div class="wrap4"><div id="a4s"></div></div></div></div></section>`}
@@ -361,7 +413,7 @@ async function make(){if(demo){demo=false;view();toast('已切回你的成果，
 async function pdf(){try{await load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');const d=new jspdf.jsPDF({unit:'mm',format:'a4'});pages.forEach((s,i)=>{if(i)d.addPage();d.addImage(s,'JPEG',0,0,210,297)});const fn=`設計單元學習歷程_${S.p.pName.trim()||'學生'}.pdf`,b=d.output('blob');
  if(dl)await dl.save({filename:fn,data:b});else{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}toast('PDF 已準備好')}catch(e){toast('這裡無法下載 PDF，請改存頁面圖片')}}
 async function copy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){toast('無法自動複製，請長按文字選取')}}
-function plain(){const d=document.createElement('div');return ['國立屏北高級中學｜美術課程學習成果',...blocks(S).map(b=>{d.innerHTML=b.replace(/<br>|<\/tr>|<\/h[45]>/g,'\n').replace(/<\/th>/g,'：');return d.textContent.trim()})].filter(Boolean).join('\n')}
+function plain(){const d=document.createElement('div');return ['國立屏北高級中學｜美術課程學習成果',...blocks(S).map(b=>{d.innerHTML=b.replace(/<br>|<\/tr>|<\/h[45]>|<\/figcaption>/g,'\n').replace(/<\/th>/g,'：');return d.textContent.trim()})].filter(Boolean).join('\n')}
 function shrink(f,max){return new Promise((y,n)=>{const u=URL.createObjectURL(f),im=new Image();im.onerror=()=>{URL.revokeObjectURL(u);n()};im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,im.width*k|0);c.height=Math.max(1,im.height*k|0);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);y(c.toDataURL('image/jpeg',.78))};im.src=u})}
 
 /* ---------- 路由與事件 ---------- */
@@ -370,18 +422,23 @@ function go(){const h=location.hash.slice(1);if(h==='example'){cur='s3';view();o
 addEventListener('hashchange',go);
 const tick=()=>{save();if($('rail'))$('rail').innerHTML=rail();const m=by(cur);if(m&&$('todo')){const t=nTodo(m);if($('todo').textContent!==t){$('todo').textContent=t;nav()}}};
 const press=(b)=>b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-const carry=()=>{$('pc').innerHTML=coachH();$('ps').innerHTML=sketchH();$('pc').scrollTop=$('ps').scrollTop=0;for(const k in GOT)$(k).innerHTML=GOT[k]();$('whoP').innerHTML=whoH()};
+const carry=()=>{$('pc').innerHTML=coachH();$('ps').innerHTML=sketchH();$('pr').innerHTML=refineH();$('pc').scrollTop=$('ps').scrollTop=$('pr').scrollTop=0;for(const k in GOT)$(k).innerHTML=GOT[k]();$('whoP').innerHTML=whoH()};
 let rT;const main=$('main');
+const pfDirty=()=>{if(cur!=='portfolio')return;pages=[];$('pdf').hidden=true;clearTimeout(rT);rT=setTimeout(()=>{if(!demo&&cur==='portfolio')redraw()},350)};
 main.addEventListener('input',e=>{const t=e.target,d=t.dataset;
  if(d.a){S.a[d.a]=t.value;if($('pc'))carry();tick()}
- else if(d.p){S.p[d.p]=t.value;save();pages=[];if($('pdf'))$('pdf').hidden=true;clearTimeout(rT);rT=setTimeout(()=>{if(!demo)redraw()},350)}
+ else if(d.p){S.p[d.p]=t.value;save();pfDirty()}
+ else if(d.cap){S.pk.m6[+d.cap].c=t.value;save();pfDirty()}
  else if(d.sl){S.sl[d.sl]=+t.value;$('so'+d.sl).textContent=t.value;$('radar').innerHTML=radar();tick()}
  else if(t.id==='heat'){S.o.heat=+t.value;$('melt').innerHTML=melt();save()}
 });
 main.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
  if(d.ck){(S.ck[d.ck]??=[])[+d.i]=t.checked;tick()}
- if(d.up){const f=t.files[0];if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)){toast('只能放 JPG、PNG 或 WebP 照片');t.value='';return}if(f.size>20e6){toast('照片超過 20MB，請換一張');t.value='';return}
-  try{const o=S,s=await shrink(f,1100);if(o!==S)return;(S.ph[d.up]??=[])[+d.i]=s;view();tick();toast('照片已放入')}catch(x){toast('這張照片讀不到，請換一張')}}});
+ if(d.kd){S.pk.m6[+d.kd].k=t.value;regal();tick();pfDirty()}
+ if(d.up!==undefined){const o=S,L=[...t.files];t.value='';let n=0,bad='';const k=d.up||(imgsOf(S).some(x=>x.k==='草圖')?'AI 生成圖':'草圖');normP();
+  for(const f of L){if(!/^image\/(jpeg|png|webp)$/.test(f.type)){bad='只能放 JPG、PNG 或 WebP 照片';continue}if(f.size>20e6){bad='照片超過 20MB，請換一張';continue}
+   try{const s=await shrink(f,1100);if(o!==S)return;S.ph.m6.push(s);S.pk.m6.push({k,c:''});n++}catch(x){bad='有照片讀不到，請換一張'}}
+  if(n){regal();tick();pfDirty()}toast(bad?(n?`已放入 ${n} 張，其他沒放入：`:'')+bad:`已放入 ${n} 張`)}});
 main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,m=by(cur);
  if(d.mode){mode=d.mode;press(b);$('chair').innerHTML=chairSvg(mode);$('chairT').textContent=CH[mode][1]}
  else if(b.closest('[data-ord]')){const k=m.id+'o',n=S.q[k]||0;if(+d.i===n){S.q[k]=n+1;$('ordB').innerHTML=orderHtml(m);tick()}else $('oMsg').textContent=n?'還不是它，想想前一步之後會發生什麼。':'還不是它，哪一個應該最先發生？'}
@@ -393,13 +450,13 @@ main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
  else if(b.id==='idea'){const n=IDEAS.filter(x=>x!==$('ideaT').textContent);$('ideaT').textContent=n[Math.random()*n.length|0]}
  else if(b.id==='useI'){const v=$('ideaT').textContent,o=A('pain').trim();S.a.pain=!o||IDEAS.includes(o)?v:o.includes(v)?o:o+'\n'+v;$('f_pain').value=S.a.pain;carry();tick();if(!len('who')){$('f_who').focus();toast('困擾已填入，再選是你自己還是別人遇到的')}else toast('已填入，並帶入第二項的提示詞')}
  else if(b.id==='fill'){const o=parseCard($('card').value),k=Object.keys(o);if(!k.length){toast('找不到產品卡格式，請確認有貼到【產品名稱】這些標題');return}k.forEach(x=>{S.a[x]=o[x];$('f_'+x).value=o[x]});carry();tick();toast(`已填入 ${k.length} 欄，請讀一遍，改成自己的話`)}
- else if(d.del){S.ph[d.del][+d.i]=null;view();tick()}
+ else if(d.del){S.ph.m6.splice(+d.del,1);S.pk.m6.splice(+d.del,1);regal();tick();pfDirty()}
  else if(d.to)$(d.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
- else if(d.copy){if(d.copy==='pc'){S.o.cp=1;tick()}copy($(d.copy).textContent,d.copy==='pc'&&!(len('who')&&len('pain'))?'已複製，但第一項還沒填完，AI 會先問你':d.copy==='ps'&&!(len('title')&&len('mat'))?'已複製，但第三項還沒填完，圖可能不像你的產品':'已複製，貼到 AI 工具就可以用')}
+ else if(d.copy){if(d.copy==='pc'){S.o.cp=1;tick()}copy($(d.copy).textContent,d.copy==='pc'&&!(len('who')&&len('pain'))?'已複製，但第一項還沒填完，AI 會先問你':d.copy==='ps'&&!(len('title')&&len('mat'))?'已複製，但第三項還沒填完，圖可能不像你的產品':d.copy==='pr'&&!(len('rv')&&len('rv1'))?'已複製，但你的觀察還沒寫，AI 會先問你':'已複製，貼到 AI 工具就可以用')}
  else if(d.demo){demo=d.demo==='1';press(b);redraw()}
  else if(b.id==='mk')make();else if(b.id==='pdf')pdf();else if(b.id==='txt')copy(plain(),'已複製文字版');
  else if(b.id==='wipe'){if(!U){toast('訪客模式沒有儲存任何資料');return}if(!d.c){d.c=1;b.textContent='確定刪除？再按一次';setTimeout(()=>{delete d.c;b.textContent='刪除我在這台裝置上的資料'},4000);return}
-  clearTimeout(svT);const id=U.id;U=null;chain.then(()=>{const all=users();delete all[id];try{localStorage.setItem(UK,JSON.stringify(all))}catch(e){}logout()})}});
+  clearTimeout(svT);const id=U.id;U=null;chain.then(()=>delU(id)).then(logout)}});
 /* 登入 */
 let isNew=false;const inert=v=>{for(const x of [$('nav'),$('main'),document.querySelector('footer')])x.inert=v;document.body.style.overflow=v?'hidden':''};
 const reset=()=>{isNew=false;$('gPin2w').hidden=true;$('gGo').textContent='登入';$('gMsg').textContent=''};
@@ -410,12 +467,12 @@ $('gSeat').addEventListener('input',reset);$('gGuest').addEventListener('click',
 $('gForm').addEventListener('submit',async e=>{e.preventDefault();const seat=$('gSeat').value.trim(),pin=$('gPin').value,say=t=>$('gMsg').textContent=t;
  if(!/^\S.{1,19}$/.test(seat))return say('請輸入班級座號，例如 10105');if(!/^\d{4,6}$/.test(pin))return say('密碼請用 4–6 位數字');if(!self.crypto?.subtle)return say('這個瀏覽器不支援加密儲存，請改用 Chrome 或 Safari');
  $('gGo').disabled=true;
- try{const id=await idOf(seat),r=users()[id];
-  if(r){const key=await derive(pin,unb(r.salt));let d;try{d=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(r.iv)},key,unb(r.ct))))}catch(x){say('密碼不對，請再試一次');return}const n=blank();S={...n,...d,p:{...n.p,...d.p},o:{...n.o,...d.o}};U={id,key,salt:r.salt,seat}}
+ try{const id=await idOf(seat),r=await getU(id);
+  if(r){const key=await derive(pin,unb(r.salt));let d;try{d=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:r.iv},key,r.ct)))}catch(x){say('密碼不對，請再試一次');return}const n=blank();S={...n,...d,p:{...n.p,...d.p},o:{...n.o,...d.o}};U={id,key,salt:r.salt,seat};normP();if(!users()[id]?.idb)flush()}
   else{if(!isNew){isNew=true;$('gPin2w').hidden=false;$('gGo').textContent='建立我的紀錄';say('這台裝置還沒有你的紀錄。請再輸入一次密碼。');$('gPin2').focus();return}if($('gPin2').value!==pin)return say('兩次密碼不一樣');const salt=crypto.getRandomValues(new Uint8Array(16));S=blank();S.p.pClass=seat;U={id,key:await derive(pin,salt),salt:b64(salt),seat};await flush()}
   enter();toast('歡迎，'+seat)}catch(x){say('登入失敗，請重新整理再試')}finally{$('gGo').disabled=false}});
 /* 發布新版時，保留訪客正在寫的內容（不含照片） */
-window.claude?.hot?.snapshot(()=>U?{}:{g:$('gate').hidden,s:{...S,ph:{}}});
+window.claude?.hot?.snapshot(()=>U?{}:{g:$('gate').hidden,s:{...S,ph:{},pk:{}}});
 const boot=d=>{inert(true);if(d?.g){S={...blank(),...d.s};enter()}else go()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot({});
 }
