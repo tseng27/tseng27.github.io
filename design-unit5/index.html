@@ -110,6 +110,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}footer.
 .exb dl{margin:0}.exb dt{font-size:14px;color:var(--mute);margin-top:14px}.exb dd{margin:0}
 .tip{background:var(--soft);border-radius:4px;padding:14px 18px;margin-top:18px}
 .chat p{max-width:86%;border-radius:4px;padding:10px 16px;margin:0 0 8px;width:fit-content}.chat p b{display:block;font-size:13px;font-weight:400;opacity:.75}.chat .ai{background:var(--soft)}.chat .me{background:var(--ink);color:var(--bg);margin-left:auto}
+.exp{display:grid;gap:16px}.exp img{display:block;width:100%;height:auto;border:1px solid var(--line)}
 svg.big{display:block;width:100%;max-width:480px;margin-bottom:14px}
 @media(max-width:820px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.head .in{grid-template-columns:minmax(0,1fr) 92px;gap:16px}#chair{max-height:46vh}}
 @media(max-width:600px){.rail{gap:6px}.rail button{flex-direction:column;align-items:flex-start;gap:0;font-size:14px;padding:8px 0}.modes button{font-size:14px}}
@@ -286,9 +287,10 @@ const exF=L=>`<dl>${L.map(([l,k])=>`<dt>${l}</dt><dd>${EX[k]}</dd>`).join('')}</
 const EXS=[['e1','一、找困擾',()=>exF([['為誰設計','who'],['遇到的困擾','pain']])+'<p class="tip"><b>為什麼寫得好？</b>他寫的是自己天天遇到的小事，還說出在哪裡、發生什麼。不用很偉大，只要夠具體。</p>'],
 ['e2','二、和 AI 對話',()=>`<div class="chat">${TALK.map(([t,L])=>`<h4>${t}</h4>`+L.map(m=>`<p class="${m[0]}"><b>${m[0]==='ai'?'AI':'學生'}</b>${m[1]}</p>`).join('')).join('')}</div><p class="tip"><b>為什麼聊得好？</b>他會說「不要，因為……」，也會把兩個方向混在一起。產品是他決定的，不是 AI 決定的。</p>`],
 ['e3','三、完成產品',()=>exF([['產品名稱','title'],['解決的問題','sol'],['怎麼使用','use'],['外形與材料','mat'],['設計思考','dt'],['我對 AI 建議的判斷','judge']])+'<p class="tip"><b>為什麼寫得好？</b>每一項都說得出「因為」。最後也寫清楚採用了什麼、拒絕了什麼。</p>'],
-['e4','四、產品圖',()=>`<svg class="big" viewBox="0 0 120 90" role="img" aria-label="手搖飲套著紅色毛巾杯套，底部加厚，旁邊有黑色提繩">${IC.cup}</svg><p>圖上看得到三個重點：毛巾杯套、加厚的底部、旁邊的提繩。</p><p class="tip"><b>你的圖可以是</b>手繪草圖的照片，或 AI 畫的圖。這張是示意插圖。</p>`]];
-function openEx(k){const D=$('exD');D.innerHTML=`<div class="exh"><b id="exT">範例：喝不濕杯套</b><button data-close>關閉</button></div><div class="exb"><p>這是虛構的學生作品，讓你看看每一步可以怎麼寫。看完請寫自己的困擾，不要照抄。</p><div class="row">${EXS.map(x=>`<button data-et="${x[0]}">${x[1]}</button>`).join('')}</div>${EXS.map(x=>`<section id="${x[0]}"><h2>${x[1]}</h2>${x[2]()}</section>`).join('')}<div class="row" style="margin-top:26px">${$('gate').hidden?'<button data-full>看完整的學習歷程範例</button>':''}<button class="pri" data-close>看完了，換我做</button></div></div>`;if(!D.open)D.showModal();D.scrollTop=0;if(k!=='e1')$(k).scrollIntoView()}
-$('exD').addEventListener('click',e=>{const D=$('exD'),b=e.target.closest('button');if(e.target===D)return D.close();if(!b)return;if(b.dataset.et)$(b.dataset.et).scrollIntoView();else if('close' in b.dataset)D.close();else if('full' in b.dataset){D.close();demo=true;if(cur==='portfolio')view();else location.hash='portfolio';setTimeout(()=>document.querySelector('.wrap4')?.scrollIntoView(),500)}});
+['e4','四、產品圖',()=>`<svg class="big" viewBox="0 0 120 90" role="img" aria-label="手搖飲套著紅色毛巾杯套，底部加厚，旁邊有黑色提繩">${IC.cup}</svg><p>圖上看得到三個重點：毛巾杯套、加厚的底部、旁邊的提繩。</p><p class="tip"><b>你的圖可以是</b>手繪草圖的照片，或 AI 畫的圖。這張是示意插圖。</p>`],
+['e5','五、學習歷程檔案',()=>`<p>前面寫的內容會自動排成 A4 檔案，再補上成果概述和心得就完成了。你最後要交的就像這樣：</p><p><a class="btn pri" href="https://tseng27.github.io/design-unit5/example.pdf" target="_blank" rel="noopener">打開範例 PDF</a></p><div class="exp">${[1,2,3].map(i=>`<img src="example-${i}.jpg" width="1191" height="1683" loading="lazy" alt="範例學習歷程第 ${i} 頁">`).join('')}</div><p class="tip"><b>心得怎麼寫？</b>他寫了三件事：想法有什麼改變、和 AI 合作時怎麼判斷、下次想怎麼做。</p>`]];
+function openEx(k){const D=$('exD');D.innerHTML=`<div class="exh"><b id="exT">範例：喝不濕杯套</b><button data-close>關閉</button></div><div class="exb"><p>這是虛構的學生作品，讓你看看每一步可以怎麼寫。看完請寫自己的困擾，不要照抄。</p><div class="row">${EXS.map(x=>`<button data-et="${x[0]}">${x[1]}</button>`).join('')}</div>${EXS.map(x=>`<section id="${x[0]}"><h2>${x[1]}</h2>${x[2]()}</section>`).join('')}<div class="row" style="margin-top:26px"><button class="pri" data-close>看完了，換我做</button></div></div>`;if(!D.open)D.showModal();D.scrollTop=0;if(k!=='e1')$(k).scrollIntoView()}
+$('exD').addEventListener('click',e=>{const D=$('exD'),b=e.target.closest('button');if(e.target===D)return D.close();if(!b)return;if(b.dataset.et)$(b.dataset.et).scrollIntoView();else if('close' in b.dataset)D.close()});
 $('exD').addEventListener('close',()=>{$('exD').innerHTML='';if(location.hash==='#example')history.replaceState(null,'','#s3'),go()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b)openEx(b.dataset.ex)});
 
@@ -309,7 +311,7 @@ ${m.ord?`<section class="band"><div class="in" id="ordB">${orderHtml(m)}</div></
 
 /* ---------- 學習歷程 ---------- */
 const svgUri=(k)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 120 90">${IC[k]}</svg>`);
-function demoState(){const d=blank();Object.assign(d.p,{pName:'王小設（示範）',pClass:'一年○班 00 號',pTeacher:'○○○ 老師',pTime:'○○ 學年度第 ○ 學期，共 2 節',pSum:'這個單元讓我認識到，設計是從人的需求出發來解決問題。我學了設計思考的五個步驟和四種設計思考，並從自己每天喝手搖飲弄濕課本的困擾出發，和 AI 討論五輪，設計出用舊毛巾做的「喝不濕杯套」。',pRef:'以前我覺得設計就是把東西畫漂亮。這次我從自己每天覺得煩的小事開始，才發現原來「好麻煩」就是設計的起點。\n和 AI 對話時，它給的點子很多，可是有些太貴，有些我根本不會用。最後要選哪一個，還是得靠我自己判斷。\n下次我想真的拿舊毛巾縫一個，帶到學校用一個星期，看看會不會有新的問題。',pEv:'照片 1 為產品設計圖。產品發想使用 AI 對話協助，決定與修改由我完成。示範圖片以插圖代替，請放自己的作品。'});
+function demoState(){const d=blank();Object.assign(d.p,{pName:'王小設（示範）',pClass:'一年○班 00 號',pTeacher:'○○○ 老師',pTime:'○○ 學年度第 ○ 學期，共 2 節',pSum:'這個單元讓我認識到，設計是從人的需求出發來解決問題。我學了設計思考的五個步驟和四種設計思考，並從自己每天喝手搖飲弄濕課本的困擾出發，和 AI 討論五輪，設計出用舊毛巾做的「喝不濕杯套」。',pRef:'以前我覺得設計就是把東西畫漂亮。這次我從自己每天覺得煩的小事開始，才發現原來「好麻煩」就是設計的起點。\n和 AI 對話時，它給的點子很多，可是有些太貴，有些我根本不會用。最後要選哪一個，還是得靠我自己判斷。\n下次我想真的拿舊毛巾縫一個，帶到學校用一個星期，看看會不會有新的問題。',pEv:'圖 1 為「喝不濕杯套」產品設計圖（示範以插圖代替）。產品發想使用 AI 對話協助，選擇與修改由我決定。\nAI 對話摘要：\n同理：我說明在教室喝飲料，用衛生紙墊著會爛掉。\n定義：我需要能吸水又不會爛的東西，因為課本就在旁邊。\n發想：AI 提出毛巾杯套、變色杯墊、桌邊杯架三個方向，我選毛巾杯套，並拒絕降溫晶片。\n實作：我決定做成圓筒，底部加厚。\n測試：AI 指出濕杯套會弄濕書包，我加上可以掛著晾的提繩。'});
  d.a={why1:'我選加寬的紙盤套，測試 8 分鐘手只有一點髒，又比杯裝少用塑膠。但拿久了還是會滿出來，我想在紙盤加一圈摺起來的邊。',obj:'學校的飲水機',m3w:'最強的是使用者經驗，按鈕有顏色分冷熱，不用說明就會用。最弱的是通用，出水口太高，坐輪椅的同學很難接水。我想在旁邊加一個較低的出水口。',...EX};
  d.sl={0:2,1:3,2:3,3:5};d.ph={m6:[svgUri('cup')]};return d}
 function blocks(D){const p=D.p,a=k=>(D.a[k]||'').trim(),no='<span class="sm">（尚未填寫）</span>',o=[];
@@ -338,7 +340,7 @@ async function redraw(){draw();const im=[...document.querySelectorAll('#a4s img'
 const roW=new ResizeObserver(fit);
 const PF=[['pName','學生姓名'],['pClass','班級座號'],['pTeacher','指導教師'],['pTime','課程時間','例：115 學年度第 1 學期，共 2 節'],['pUnit','單元名稱']];
 function portfolio(){const miss=M.filter(m=>!done(m));return `<header class="band hero head"><div class="in"><div><h1>整理我的學習歷程</h1><p class="lead" style="margin:0">三關的回答和產品圖已經放進右邊的 A4 頁面，補上基本資料、概述與省思就完成了。</p></div>${ic('m1',170)}</div></header>
-<section class="band"><div class="in two"><div>${miss.length?`<p class="fb" style="margin-top:0">還沒完成：${miss.map(m=>`<a href="#${m.id}">${m.n}</a>`).join('、')}</p>`:''}<h2>補上這些內容</h2>${PF.map(f=>`<label for="${f[0]}">${f[1]}</label><input id="${f[0]}" data-p="${f[0]}" value="${esc(S.p[f[0]])}" placeholder="${f[2]||''}">`).join('')}
+<section class="band"><div class="in two"><div>${miss.length?`<p class="fb" style="margin-top:0">還沒完成：${miss.map(m=>`<a href="#${m.id}">${m.n}</a>`).join('、')}</p>`:''}<p><button data-ex="e5">看學習歷程範例</button></p><h2>補上這些內容</h2>${PF.map(f=>`<label for="${f[0]}">${f[1]}</label><input id="${f[0]}" data-p="${f[0]}" value="${esc(S.p[f[0]])}" placeholder="${f[2]||''}">`).join('')}
 <label for="pSum">成果概述（100–150 字）</label><textarea id="pSum" data-p="pSum" placeholder="這個單元我學到……，我完成了……">${esc(S.p.pSum)}</textarea>
 <label for="pRef">心得與省思</label><textarea id="pRef" data-p="pRef" style="min-height:170px" placeholder="1. 我對設計的想法，上課前是……，現在是……&#10;2. 最困難的是……，我用……解決&#10;3. 如果再做一次，我會……">${esc(S.p.pRef)}</textarea>
 <label for="pEv">佐證資料說明</label><textarea id="pEv" data-p="pEv" placeholder="照片 1 是……。產品發想用了哪個 AI？哪些是自己決定的？">${esc(S.p.pEv)}</textarea>
