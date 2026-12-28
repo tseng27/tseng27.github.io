@@ -4,128 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>改造生活：設計的思考與創意</title>
-<meta name="claude:search" content="高中美術「設計的思考與創意」單元的兩節課自主學習網站，共三關。學生先用冰淇淋包裝認識設計思考五步驟，再分辨四種設計思考並替物品做體檢，最後複製提示詞和 AI 對話，想出自己的設計產品，整理成 A4 學習歷程。亮黃底、藍色與紅色的海報風格，主圖是一張會隨設計思考改變的椅子。">
+<meta name="claude:search" content="高中美術「設計的思考與創意」單元的兩節課自主學習網站，共三關。學生先用冰淇淋包裝認識設計思考五步驟，再分辨四種設計思考並替物品做體檢，最後複製提示詞和 AI 對話，想出自己的設計產品，整理成 A4 學習歷程。現代極簡風格，黑白灰配一個朱紅重點色，主圖是一張會隨設計思考改變的椅子。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#14151a);--ink:light-dark(#111318,#f1f1ee);--mute:light-dark(#575b66,#a9adb8);
---soft:light-dark(#f1f1ee,#1f2128);--line:light-dark(#d5d5d0,#383b46);--card:light-dark(#fff,#1a1c22);
---yel:#ffd21f;--blue:#1d3fd0;--link:light-dark(#1d3fd0,#9db0ff);--red:#e8391f;--ok:light-dark(#0b6b3a,#7fdca6);--no:light-dark(#b3240d,#ff9c8a)}
+--bg:light-dark(#fff,#121212);--ink:light-dark(#161616,#f0f0ee);--mute:light-dark(#666,#a6a6a3);
+--soft:light-dark(#f5f5f3,#1d1d1c);--line:light-dark(#dededb,#383836);--acc:light-dark(#d63a1e,#ff7a5c);--panel:#f1f1ef}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.2;margin:0 0 .5em;font-weight:900;text-wrap:balance}
-h1{font-size:clamp(34px,5.4vw,52px);line-height:1.1}h2{font-size:clamp(25px,3.2vw,34px)}h3{font-size:20px}
-p{margin:0 0 .8em}a{color:var(--link)}img,svg{max-width:100%}
-.band{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}
-.in{max-width:1180px;margin:0 auto}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;font-weight:500;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.2}h2{font-size:clamp(23px,2.6vw,30px)}h3{font-size:18px;font-weight:700}
+p{margin:0 0 .9em}a{color:var(--ink);text-underline-offset:4px}img,svg{max-width:100%}b{font-weight:700}
+.band{padding:clamp(40px,6vw,84px) max(5vw,20px)}
+main>.band+.band{border-top:1px solid var(--line)}
+.in{max-width:1080px;margin:0 auto}
 .note{font-size:14px;color:var(--mute)}
-button,.btn{font:inherit;font-weight:500;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
-button:disabled{opacity:.55;cursor:default}button:disabled[aria-pressed=true]{opacity:1}
-:is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--red);outline-offset:2px}
-input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1.5px solid var(--mute);border-radius:8px;background:var(--card);color:var(--ink)}
-input[type=range]{padding:0;accent-color:var(--blue);height:44px;border:0;background:none}
-textarea{min-height:104px;resize:vertical}
-label{font-weight:700;display:block;margin:14px 0 4px}
-nav{position:sticky;top:0;z-index:20;background:#111318;color:#fff;display:flex;gap:2px;align-items:center;padding:6px max(5vw,16px);overflow-x:auto}
+button,.btn{font:inherit;min-height:44px;padding:8px 18px;border-radius:4px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:hover,.btn:hover{background:var(--soft)}
+.pri,.pri:hover,button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}button:disabled[aria-pressed=true]{opacity:1}
+:is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:11px 13px;border:1px solid var(--mute);border-radius:4px;background:var(--bg);color:var(--ink)}
+::placeholder{color:var(--mute);opacity:1}
+input[type=range]{padding:0;accent-color:var(--acc);height:44px;border:0;background:none}
+textarea{min-height:112px;resize:vertical}
+label{font-weight:700;display:block;margin:20px 0 6px}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:0 max(5vw,16px);overflow-x:auto}
 nav a,nav span,nav button{flex:none;white-space:nowrap}
-nav a{color:#fff;text-decoration:none;padding:9px 12px;border-radius:6px;font-size:15px}
-nav a[aria-current=page]{background:var(--yel);color:#111318;font-weight:700}
-nav a.d::after{content:" ✓"}
-nav #who{margin-left:auto;padding-left:14px;font-size:14px;color:#d5d8e2}
-nav button{background:none;color:#fff;border:1.5px solid #fff;min-height:38px;padding:3px 12px;margin-left:8px;font-size:14px}
-.hero{background:var(--yel);color:#111318}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero .lead{font-size:18px;max-width:34em}
-.hero button,.hero .btn{background:#fff;color:#111318;border-color:#111318}
-.hero .pri{background:var(--blue);border-color:var(--blue);color:#fff}
-.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.modes button{padding:6px 2px;font-size:15px}
-.modes button[aria-pressed=true]{background:#111318;color:#fff}
-#chair{display:block;width:100%;height:auto}
-#chairT{min-height:3.4em;margin:8px 0 10px;font-weight:500}
-.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
-.mi{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;background:var(--soft);color:var(--ink);border-radius:12px;padding:14px;text-decoration:none}
-.mi svg{display:block;border-radius:8px}
-.mi b{font-size:19px;line-height:1.3;display:block}
-.mi:hover b{text-decoration:underline}
-.blue{background:var(--blue);color:#fff}.blue a{color:#fff}.blue .note{color:#d9e0ff}
-.head .in{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:24px;align-items:center}
-.head svg{border-radius:12px}
-.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 36px;margin:0;padding-left:1.2em}
-.pts li{margin-bottom:.35em}.pts li::marker{color:var(--red)}
-.bk{display:inline-block;background:var(--yel);color:#111318;font-weight:700;border-radius:6px;padding:3px 10px;margin:0 6px 8px 0;font-size:15px}
-.alt{background:var(--soft)}
-.talk{margin:0 0 16px;padding-left:1.3em;font-size:18px}.talk li{margin-bottom:8px}.talk b{color:var(--yel)}
-.blue pre{max-height:260px;border:1.5px solid #8fa3ff}.blue a.wh{background:#fff;color:#111318;border-color:#fff}
-.got{background:var(--yel);color:#111318;border-radius:8px;padding:12px 16px;margin-bottom:20px;display:grid;gap:2px;overflow-wrap:anywhere}
-.rail{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.rail button{width:100%;height:100%;gap:8px;line-height:1.3}.rail li.y button{background:var(--blue);border-color:var(--blue);color:#fff}.rail li.y b{color:var(--yel)}
-@media(max-width:600px){.rail{gap:5px}.rail button{flex-direction:column;gap:2px;padding:8px 2px;font-size:14px}}
-#exD{border:0;border-radius:14px;padding:0;width:min(820px,94vw);max-height:92dvh;background:var(--bg);color:var(--ink);scroll-padding-top:88px;overflow:auto}#exD::backdrop{background:#111318cc}
-.exh{position:sticky;top:0;z-index:2;background:var(--yel);color:#111318;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 20px;font-size:19px}.exh button{background:#fff;color:#111318;border-color:#111318}
-.exb{padding:20px}.exb section{margin-top:30px}.exb h4{margin:18px 0 6px;font-size:17px}
-.exb dl{margin:0}.exb dt{font-weight:700;margin-top:10px}.exb dd{margin:0}
-.tip{background:var(--soft);border-radius:8px;padding:10px 14px;margin-top:14px}
-.chat p{max-width:86%;border-radius:12px;padding:9px 14px;margin:0 0 8px;width:fit-content}.chat p b{display:block;font-size:14px}.chat .ai{background:var(--soft)}.chat .me{background:var(--blue);color:#fff;margin-left:auto}
-svg.big{display:block;width:100%;max-width:480px;border-radius:12px;margin-bottom:12px}
-mark{background:var(--yel);color:#111318;padding:1px 4px;border-radius:3px}
-summary{cursor:pointer;font-weight:700;padding:10px 0}
-.sort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
-.it{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.it .bs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.it .bs button{padding:4px 10px;font-size:15px;border-width:1.5px;flex:1 1 auto}.it .bs button:first-child:nth-last-child(6),.it .bs button:first-child:nth-last-child(6)~button{flex:1 1 30%}
-.it.y{border-color:var(--ok)}.it.y .r{color:var(--ok)}.it.n .r{color:var(--no)}
-.r{font-size:15px;margin:0}
-.bs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
-.ord{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
-.ord button{justify-content:flex-start;text-align:left;font-weight:500;align-items:flex-start;gap:10px;line-height:1.5}
-.ord button b{color:var(--red);flex:none}
-.ord button.y{background:var(--blue);border-color:var(--blue);color:#fff;opacity:1}.ord button.y b{color:var(--yel)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3.4vw,44px);align-items:start}
-.fb{background:var(--yel);color:#111318;border-radius:8px;padding:10px 14px;margin:14px 0;font-weight:500}
+nav a{text-decoration:none;color:var(--mute);padding:16px 10px 14px;border-bottom:2px solid transparent;font-size:15px}
+nav a:focus-visible,nav button:focus-visible{outline-offset:-3px}
+nav a:hover{color:var(--ink)}nav a[aria-current=page]{color:var(--ink);font-weight:700;border-color:var(--acc)}
+nav a.d::after{content:" ✓";color:var(--acc)}
+nav #who{margin-left:auto;padding-left:14px;font-size:14px;color:var(--mute)}
+nav button{min-height:36px;padding:3px 12px;margin-left:8px;font-size:14px;border-color:var(--line)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero .lead{font-size:18px;max-width:32em;color:var(--mute)}
+.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.modes button{padding:6px 2px;font-size:15px;border-color:transparent}
+#chair{display:block;width:100%;height:auto;background:var(--panel);margin-top:10px}
+#chairT{min-height:3.6em;margin:14px 0 0;font-size:15px;color:var(--mute)}
+.list{display:grid}
+.mi{display:grid;grid-template-columns:92px minmax(0,1fr);gap:20px;align-items:center;color:var(--ink);padding:18px 0;border-top:1px solid var(--line);text-decoration:none}
+.mi svg{display:block}.mi b{font-size:18px;font-weight:500;line-height:1.4;display:block}.mi:hover b{text-decoration:underline;text-decoration-color:var(--acc)}
+.blue{background:var(--soft)}
+.head .in{grid-template-columns:minmax(0,1fr) 170px}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 44px;margin:0;padding-left:1.1em}
+.pts li::marker{color:var(--acc)}
+.bk{display:inline-block;font-weight:700;margin:0 14px 10px 0}
+.talk{margin:0 0 18px;padding:0;list-style:none}.talk li{padding:12px 0;border-top:1px solid var(--line)}
+.rail{list-style:none;padding:0;margin:0 0 44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.rail button{width:100%;height:100%;gap:10px;line-height:1.4;border:0;border-top:2px solid var(--line);border-radius:0;justify-content:flex-start;padding:12px 4px;color:var(--mute)}
+.rail li.y button{border-color:var(--acc);color:var(--ink)}.rail b{color:var(--acc)}
+.sort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.it{border:1px solid var(--line);border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.it b{font-weight:500}.it .bs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.it .bs button{padding:4px 10px;font-size:15px;flex:1 1 auto;border-color:var(--line)}.it .bs button[aria-pressed=true]{border-color:var(--ink)}
+.it.y{border-color:var(--ink)}.it.n .r{color:var(--acc)}.r{font-size:15px;margin:0}
+.ord{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.ord button{justify-content:flex-start;text-align:left;align-items:flex-start;gap:10px;line-height:1.6;padding:14px;border-color:var(--line)}
+.ord button b{color:var(--acc);flex:none}
+.ord button.y{background:var(--soft);border-color:var(--ink);opacity:1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.fb,.got{background:var(--soft);border-radius:4px;padding:14px 18px;margin:16px 0}
+.got{display:grid;gap:2px;margin:0 0 24px;overflow-wrap:anywhere}.got b{color:var(--acc)}
+.blue .got,.blue .fb,.blue pre{background:var(--bg)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0}
-.ph{position:relative;aspect-ratio:4/3;border:2px dashed var(--mute);border-radius:10px;overflow:hidden;background:var(--card)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:10px 0}
+.ph{position:relative;aspect-ratio:4/3;border:1px dashed var(--mute);border-radius:4px;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:contain;display:block}
-.ph label{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:500;cursor:pointer;font-size:15px;padding:8px}
-.ph input{position:absolute;opacity:0;width:1px;height:1px}
-.ph:focus-within{outline:3px solid var(--red)}
-.ph .x{position:absolute;right:6px;top:6px;padding:2px 12px;background:#111318;color:#fff;border-color:#fff;font-size:14px}
-.ck label{display:flex;gap:10px;font-weight:400;margin:0;padding:7px 0;align-items:flex-start}
-.ck input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--blue)}
-.shop{display:grid;gap:0}
-.shop>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
-.shop .bs{display:flex;gap:4px}.shop button{padding:4px 10px;font-size:15px;border-width:1.5px}
-.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;background:var(--line);font-size:14px;font-weight:700}
-.bar i{font-style:normal;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#111318;color:#f4f4f0;padding:16px;border-radius:10px;font:15px/1.7 "Noto Sans TC",sans-serif;margin:0 0 10px;max-height:330px;overflow:auto}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111318;color:#fff;border:2px solid #fff;padding:10px 18px;border-radius:8px;z-index:150;width:max-content;max-width:92vw}
-#gate{position:fixed;inset:0;z-index:100;background:var(--yel);display:flex;align-items:safe center;justify-content:center;padding:16px;overflow:auto}
-#gate form{background:var(--card);border-radius:14px;padding:24px;max-width:430px;width:100%;display:grid;gap:12px}
-#gate label{margin-top:0}
-#gMsg{color:var(--no);margin:0;font-weight:500}
-.wrap4{overflow:hidden;background:var(--soft);padding:12px;border-radius:12px}
-.a4{width:794px;height:1123px;background:#fff;color:#16181d;margin:0 0 16px;padding:50px 56px 60px;font-size:15px;line-height:1.75;position:relative;overflow:hidden}
-.a4 .hd{display:flex;justify-content:space-between;border-bottom:4px solid #1d3fd0;padding-bottom:6px;margin-bottom:18px;font-size:13px;font-weight:700;color:#1d3fd0}
-.a4 h4{font-size:20px;margin:16px 0 8px;font-weight:900;color:#1d3fd0}
-.a4 h5{font-size:16px;margin:12px 0 4px;font-weight:700}
+.ph label{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:400;cursor:pointer;font-size:15px;padding:8px}
+.ph input{position:absolute;opacity:0;width:1px;height:1px}.ph:focus-within{outline:2px solid var(--acc)}
+.ph .x{position:absolute;right:6px;top:6px;padding:2px 12px;background:var(--bg);font-size:14px}
+.ck label{display:flex;gap:12px;font-weight:400;margin:0;padding:8px 0;align-items:flex-start}
+.ck input{width:20px;height:20px;flex:none;margin-top:4px;accent-color:var(--acc)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:18px;font:15px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;margin:0 0 12px;max-height:300px;overflow:auto}
+mark{background:none;color:var(--acc);font-weight:700}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:4px;z-index:150;width:max-content;max-width:92vw}
+#gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:safe center;justify-content:center;padding:24px 20px;overflow:auto}
+#gate form{max-width:400px;width:100%;display:grid;gap:14px}#gate label{margin-top:0}#gT{font-size:30px}
+#gMsg{color:var(--acc);margin:0}
+#storeMsg{color:var(--acc);margin:8px 0 0}
+.wrap4{overflow:hidden;background:var(--soft);padding:12px}
+.a4{width:794px;height:1123px;background:#fff;color:#161616;margin:0 0 16px;padding:50px 60px 60px;font-size:15px;line-height:1.8;position:relative;overflow:hidden}
+.a4 b{font-weight:700}
+.a4 .hd{display:flex;justify-content:space-between;border-bottom:1px solid #161616;padding-bottom:8px;margin-bottom:22px;font-size:12px;color:#666}
+.a4 h4{font-size:19px;margin:20px 0 8px;font-weight:700}
+.a4 h5{font-size:16px;margin:14px 0 4px;font-weight:700}
 .a4 p{margin:0 0 6px;overflow-wrap:anywhere}
-.a4 .ttl{font-size:36px;font-weight:900;line-height:1.25;background:#ffd21f;padding:22px 24px;margin-bottom:6px}
-.a4 table{width:100%;border-collapse:collapse}.a4 td,.a4 th{border:1px solid #c5c8d0;padding:6px 10px;text-align:left}.a4 th{width:7em;background:#f1f1ee}
-.a4 .im{display:flex;gap:12px;align-items:flex-start;margin:8px 0}
-.a4 .im img{display:block;max-height:250px}
-.a4 .key{background:#f1f1ee;padding:10px 14px;margin-top:8px}
-.a4 .sm{font-size:13px;color:#575b66}
-.a4 .ft{position:absolute;left:56px;right:56px;bottom:22px;display:flex;justify-content:space-between;font-size:12px;color:#575b66}
-.a4 .demo{position:absolute;right:56px;top:84px;border:3px solid #e8391f;color:#e8391f;font-weight:900;padding:4px 14px;font-size:20px;background:#fff}
+.a4 .ttl{font-size:36px;font-weight:500;line-height:1.3;padding:22px 0 18px}
+.a4 table{width:100%;border-collapse:collapse}.a4 td,.a4 th{border:0;border-bottom:1px solid #dededb;padding:7px 0;text-align:left}.a4 th{width:7em;font-weight:400;color:#666}
+.a4 .im{display:flex;gap:12px;align-items:flex-start;margin:8px 0}.a4 .im img{display:block;max-height:250px}
+.a4 .key{background:#f5f5f3;padding:14px 18px;margin-top:12px}
+.a4 .sm{font-size:13px;color:#666}
+.a4 .ft{position:absolute;left:60px;right:60px;bottom:24px;display:flex;justify-content:space-between;font-size:12px;color:#666}
+.a4 .demo{position:absolute;right:60px;top:98px;border:1px solid #d63a1e;color:#d63a1e;padding:2px 14px;font-size:16px}
 #out img{display:block;width:100%;max-width:460px;border:1px solid var(--line);margin:4px 0 16px}
-footer{background:#111318;color:#d5d8e2;font-size:14px}
-@media(max-width:820px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.head .in{grid-template-columns:minmax(0,1fr) 92px;gap:14px}#chair{max-height:46vh}}
-@media(max-width:480px){.shop>div{grid-template-columns:minmax(0,1fr)}.modes button{font-size:14px}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}footer.band{padding-block:36px}
+#exD{border:1px solid var(--line);border-radius:6px;padding:0;width:min(780px,94vw);max-height:92dvh;background:var(--bg);color:var(--ink);scroll-padding-top:88px;overflow:auto}#exD::backdrop{background:#0009}
+.exh{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;font-size:18px}
+.exb{padding:24px}.exb section{margin-top:40px}.exb h4{margin:20px 0 8px;font-size:15px;color:var(--acc)}
+.exb dl{margin:0}.exb dt{font-size:14px;color:var(--mute);margin-top:14px}.exb dd{margin:0}
+.tip{background:var(--soft);border-radius:4px;padding:14px 18px;margin-top:18px}
+.chat p{max-width:86%;border-radius:4px;padding:10px 16px;margin:0 0 8px;width:fit-content}.chat p b{display:block;font-size:13px;font-weight:400;opacity:.75}.chat .ai{background:var(--soft)}.chat .me{background:var(--ink);color:var(--bg);margin-left:auto}
+svg.big{display:block;width:100%;max-width:480px;margin-bottom:14px}
+@media(max-width:820px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.head .in{grid-template-columns:minmax(0,1fr) 92px;gap:16px}#chair{max-height:46vh}}
+@media(max-width:600px){.rail{gap:6px}.rail button{flex-direction:column;align-items:flex-start;gap:0;font-size:14px;padding:8px 0}.modes button{font-size:14px}}
 </style>
 </head>
 <body>
@@ -146,7 +133,7 @@ footer{background:#111318;color:#d5d8e2;font-size:14px}
 <dialog id="exD" aria-labelledby="exT"></dialog>
 <nav id="nav" aria-label="關卡"></nav>
 <main id="main"></main>
-<footer class="band"><div class="in">國立屏北高級中學 美術課自主學習。內容依據《高中美術（上）》第五課（課本 110–145 頁）重點改寫。頁面插圖皆為示意重繪，作品原圖請看課本。<p id="storeMsg" style="margin:8px 0 0;color:#ffd21f"></p></div></footer>
+<footer class="band"><div class="in">國立屏北高級中學 美術課自主學習。內容依據《高中美術（上）》第五課（課本 110–145 頁）重點改寫。頁面插圖皆為示意重繪，作品原圖請看課本。<p id="storeMsg"></p></div></footer>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -156,9 +143,9 @@ const nl=s=>esc(s).replace(/\n/g,'<br>');
 let tT;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('toast').hidden=true,2600)};
 
 /* ---------- 插圖 ---------- */
-const Y='#ffd21f',B='#1d3fd0',R='#e8391f',K='#111318',W='#fff';
-const call=(x,y,tx,ty,t,a='start')=>`<path d="M${x} ${y}L${tx} ${ty}" stroke="${K}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="${K}"/><text x="${tx+(a==='start'?6:-6)}" y="${ty+6}" text-anchor="${a}" font-size="17" font-weight="700" fill="${K}">${t}</text>`;
-function mosaic(x,y,w,h,s=20){const c=[B,R,W,'#8a5a34','#2c8f7a','#d99a5b',K];let o='',n=0;for(let j=0;j<h/s;j++)for(let i=0;i<w/s;i++){o+=`<rect x="${x+i*s}" y="${y+j*s}" width="${s}" height="${s}" fill="${c[(i*3+j*5+(i*j)%4+n++%2)%7]}" stroke="${Y}" stroke-width="1.5"/>`}return o}
+const Y='#f1f1ef',B='#262626',R='#d63a1e',K='#161616',W='#fff';
+const call=(x,y,tx,ty,t,a='start')=>`<path d="M${x} ${y}L${tx} ${ty}" stroke="${K}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="${K}"/><text x="${tx+(a==='start'?6:-6)}" y="${ty+6}" text-anchor="${a}" font-size="17" fill="${K}">${t}</text>`;
+function mosaic(x,y,w,h,s=20){const c=[B,'#8f8f8b',W,'#c4c4bf','#5c5c59',R,'#dcdcd7'];let o='',n=0;for(let j=0;j<h/s;j++)for(let i=0;i<w/s;i++){o+=`<rect x="${x+i*s}" y="${y+j*s}" width="${s}" height="${s}" fill="${c[(i*3+j*5+(i*j)%4+n++%2)%7]}" stroke="${Y}" stroke-width="1.5"/>`}return o}
 const CH={
 o:['原本','一張普通的椅子。按上面的按鈕，看看設計師從不同的「人」和「環境」出發，會怎麼改造它。',`<path d="M190 70h16v300h-16zM334 70h16v300h-16z" fill="${B}"/><rect x="190" y="84" width="160" height="26" fill="${B}"/><rect x="190" y="136" width="160" height="26" fill="${B}"/><rect x="176" y="232" width="188" height="24" fill="${B}"/>`],
 u:['通用','通用設計：不必特別改良，誰都能輕鬆使用。加扶手方便長輩撐起身，椅背開把手方便移動。',`<path d="M180 80h18v290h-18zM342 80h18v290h-18z" fill="${B}"/><rect x="180" y="80" width="180" height="92" rx="14" fill="${B}"/><rect x="232" y="94" width="76" height="24" rx="12" fill="${Y}"/><rect x="150" y="248" width="240" height="30" rx="8" fill="${R}"/><path d="M150 186h26v66h-26zM364 186h26v66h-26z" fill="${B}"/><rect x="138" y="178" width="52" height="18" rx="9" fill="${K}"/><rect x="350" y="178" width="52" height="18" rx="9" fill="${K}"/><path d="M160 276h18v94h-18zM362 276h18v94h-18z" fill="${B}"/>${call(270,106,400,60,'把手好搬')}${call(164,186,120,140,'扶手好撐','end')}${call(200,264,120,300,'座面加寬','end')}`],
@@ -167,14 +154,11 @@ e:['情感','情感設計：滿足心理的需求。圓圓的笑臉椅背和搖�
 x:['使用者經驗','使用者經驗設計：觀察人真正怎麼用。上課要掛書包、放課本、調高度，每一步都順手，才會想一直用。',`<path d="M190 70h16v170h-16zM334 70h16v170h-16z" fill="${B}"/><rect x="190" y="80" width="160" height="60" rx="8" fill="${B}"/><rect x="176" y="222" width="188" height="22" rx="6" fill="${R}"/><rect x="190" y="250" width="160" height="34" fill="${W}" stroke="${K}" stroke-width="4"/><rect x="204" y="258" width="90" height="8" fill="${B}"/><rect x="204" y="269" width="112" height="8" fill="${R}"/><rect x="260" y="284" width="20" height="60" fill="${K}"/><path d="M196 370l74-34 74 34" stroke="${K}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M350 156h20v14" stroke="${K}" stroke-width="6" fill="none"/><path d="M356 172h36v44h-36z" fill="${K}"/>${call(380,190,420,150,'掛書包')}${call(196,268,130,290,'放課本','end')}${call(262,316,150,346,'調高度','end')}`]};
 const chairSvg=m=>`<rect x="0" y="370" width="540" height="6" fill="${K}"/>${CH[m][2]}`;
 const IC={
-m1:`<rect width="120" height="90" fill="${B}"/><rect x="14" y="52" width="22" height="24" fill="${W}"/><rect x="44" y="38" width="22" height="38" fill="${Y}"/><rect x="74" y="22" width="32" height="54" fill="${R}"/>`,
-m2:`<rect width="120" height="90" fill="${B}"/><path d="M44 44h32L60 84z" fill="#d99a5b"/><circle cx="60" cy="32" r="19" fill="${R}"/><path d="M45 40v14q4 6 8 0V44" fill="${R}"/>`,
-m3:`<rect width="120" height="90" fill="${R}"/><path d="M40 14h7v64h-7zM74 44h7v34h-7z" fill="${W}"/><rect x="36" y="42" width="49" height="9" fill="${Y}"/><rect x="40" y="14" width="7" height="30" fill="${Y}"/>`,
-m4:`<rect width="120" height="90" fill="${K}"/><path d="M60 0v24" stroke="${W}" stroke-width="3"/><path d="M48 24h24l20 28H28z" fill="${Y}"/><path d="M41 34h38l5 7H36z" fill="${R}"/><circle cx="60" cy="56" r="8" fill="${W}"/>`,
-m5:`<rect width="120" height="90" fill="#0b6b3a"/><path d="M88 34a32 26 0 1 0 2 20" fill="none" stroke="${W}" stroke-width="9"/><path d="M98 20v24H74z" fill="${Y}"/>`,
-m6:`<rect width="120" height="90" fill="${B}"/><path d="M34 46h52l-9 34H43z" fill="#c9ccd4"/><path d="M60 46l17 0-4 34H60z" fill="#a4a8b4"/><path d="M60 46q-22-6-20-28 20 2 20 28q0-26 22-32 2 26-22 32" fill="#3fae6a"/>`};
-IC.strap=`<rect width="120" height="90" fill="${B}"/><circle cx="60" cy="15" r="9" fill="${W}"/><path d="M46 28h28l5 34H41z" fill="${W}"/><path d="M49 62h9v22h-9zM62 62h9v22h-9z" fill="${W}"/><path d="M32 54L54 27h12l22 27" fill="none" stroke="${Y}" stroke-width="7"/><path d="M20 54h22v24H20zM78 54h22v24H78z" fill="${R}"/>`;
-IC.cup=`<rect width="120" height="90" fill="${Y}"/><path d="M66 8l4-6h9" fill="none" stroke="${R}" stroke-width="4"/><path d="M66 8v14" stroke="${R}" stroke-width="4"/><path d="M41 20h38l-6 58H47z" fill="${W}" stroke="${K}" stroke-width="1.5"/><path d="M43 32h34l-4.500 44h-25z" fill="#b9733c"/><rect x="38" y="15" width="44" height="7" rx="2" fill="${K}"/><path d="M41 40h38l-4 40H45z" fill="${B}"/><path d="M42 47h36M43 56h34M44 65h32" stroke="${W}" stroke-width="2.500" stroke-dasharray="4 3"/><rect x="42" y="77" width="36" height="7" rx="3" fill="${R}"/><path d="M79 46q16 2 10 18-3 8-13 6" fill="none" stroke="${R}" stroke-width="4"/>`;
+m1:`<rect width="120" height="90" fill="${Y}"/><rect x="36" y="14" width="48" height="62" fill="${W}" stroke="${K}" stroke-width="1.5"/><path d="M44 26h22M44 36h32M44 43h32M44 50h24" stroke="${K}" stroke-width="1.5"/><rect x="44" y="58" width="14" height="10" fill="${R}"/>`,
+m2:`<rect width="120" height="90" fill="${Y}"/><path d="M47 44h26L60 78z" fill="none" stroke="${K}" stroke-width="2"/><path d="M44 42a16 16 0 1 1 32 0z" fill="${R}"/>`,
+m3:`<rect width="120" height="90" fill="${Y}"/><path d="M42 14v62M78 46v30M42 46h36" fill="none" stroke="${K}" stroke-width="4"/><path d="M42 20v14" stroke="${R}" stroke-width="4"/>`,
+strap:`<rect width="120" height="90" fill="${Y}"/><path d="M24 18h46v30H42l-10 9v-9h-8z" fill="${W}" stroke="${K}" stroke-width="1.5"/><path d="M50 40h46v28h-8v9l-10-9H50z" fill="${R}"/>`,
+cup:`<rect width="120" height="90" fill="${Y}"/><path d="M65 14V5l12-3" fill="none" stroke="${K}" stroke-width="2.5"/><path d="M42 20h36l-6 58H48z" fill="${W}" stroke="${K}" stroke-width="1.2"/><path d="M44 31h32l-1 10H45z" fill="#c9c9c4"/><rect x="39" y="15" width="42" height="5" rx="1" fill="${K}"/><path d="M42 40h36l-4 40H46z" fill="${R}"/><path d="M43 48h34M44 56h32M45 64h30" stroke="${W}" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="43" y="76" width="34" height="7" rx="2" fill="${B}"/><path d="M78 46q15 2 10 17-3 8-13 6" fill="none" stroke="${K}" stroke-width="2"/>`};
 const ic=(k,w=120)=>`<svg viewBox="0 0 120 90" width="${w}" aria-hidden="true">${IC[k]}</svg>`;
 
 /* ---------- 課程資料 ---------- */
@@ -226,11 +210,11 @@ const picks=(k,opts)=>`<div class="bs row" role="group">${opts.map(o=>`<button d
 /* 冰淇淋實驗 */
 const PK=[['只有餅乾筒',0,'餅乾筒擋不住融化的冰，很快就流到手上。'],['加寬的紙盤套',.62,'紙盤接住大部分冰，拿久了還是會滿出來。'],['有蓋子的杯裝',.95,'幾乎不髒手，可是多了蓋子和湯匙，會不會製造更多垃圾？']];
 function melt(){const p=S.o.pack,t=S.o.heat,m=t/10,d=Math.round(100*m*(1-PK[p][1])),r=58-22*m,dr=m*90*(1-PK[p][1]*.8);
- return `<svg viewBox="0 0 420 300" role="img" aria-label="冰淇淋融化 ${t} 分鐘，手沾到 ${d}%"><rect width="420" height="300" fill="${Y}"/><circle cx="350" cy="62" r="30" fill="${R}"/>${p===2?`<path d="M150 110h120l-16 130h-88z" fill="${W}" stroke="${K}" stroke-width="4"/><path d="M${158+8*m} ${128+40*m}h${104-16*m}l-10 ${100-40*m}h-${84-16*m}z" fill="${R}"/><path d="M146 110q64-${70} 128 0z" fill="${W}" fill-opacity=".6" stroke="${K}" stroke-width="4"/>`:`<path d="M168 128h84l-42 130z" fill="#d99a5b" stroke="${K}" stroke-width="3"/><path d="M182 128l40 90M238 128l-40 90" stroke="#a8692f" stroke-width="3"/><ellipse cx="210" cy="${122-r*.6}" rx="${r}" ry="${r*(1-.25*m)}" fill="${R}"/><path d="M168 118h84v${10+dr*.5}q-8 12-16 0v-${dr*.2}q-12 16-22 0v${dr*.45}q-9 14-18 0v-${dr*.4}q-14 12-28 0z" fill="${R}"/>${p===1?`<path d="M128 158h164l-22 26H150z" fill="${W}" stroke="${K}" stroke-width="4"/>`:''}`}<g><rect x="150" y="224" width="120" height="50" rx="22" fill="#e9b48e" stroke="${K}" stroke-width="3"/><path d="M180 226v46M210 226v46M240 226v46" stroke="${K}" stroke-width="2"/>${d>5?`<path d="M${200-d*.45} 224h${d*.9}v${6+d*.32}q-${d*.45} 12-${d*.9} 0z" fill="${R}"/>`:''}</g><text x="20" y="40" font-size="22" font-weight="900" fill="${K}">放了 ${t} 分鐘</text><text x="20" y="70" font-size="18" font-weight="700" fill="${K}">手髒程度 ${d}%</text></svg>`}
+ return `<svg viewBox="0 0 420 300" role="img" aria-label="冰淇淋融化 ${t} 分鐘，手沾到 ${d}%"><rect width="420" height="300" fill="${Y}"/><circle cx="350" cy="62" r="28" fill="none" stroke="${K}" stroke-width="2"/>${p===2?`<path d="M150 110h120l-16 130h-88z" fill="${W}" stroke="${K}" stroke-width="4"/><path d="M${158+8*m} ${128+40*m}h${104-16*m}l-10 ${100-40*m}h-${84-16*m}z" fill="${R}"/><path d="M146 110q64-${70} 128 0z" fill="${W}" fill-opacity=".6" stroke="${K}" stroke-width="4"/>`:`<path d="M168 128h84l-42 130z" fill="#e3e3df" stroke="${K}" stroke-width="3"/><path d="M182 128l40 90M238 128l-40 90" stroke="#8f8f8b" stroke-width="3"/><ellipse cx="210" cy="${122-r*.6}" rx="${r}" ry="${r*(1-.25*m)}" fill="${R}"/><path d="M168 118h84v${10+dr*.5}q-8 12-16 0v-${dr*.2}q-12 16-22 0v${dr*.45}q-9 14-18 0v-${dr*.4}q-14 12-28 0z" fill="${R}"/>${p===1?`<path d="M128 158h164l-22 26H150z" fill="${W}" stroke="${K}" stroke-width="4"/>`:''}`}<g><rect x="150" y="224" width="120" height="50" rx="22" fill="#fff" stroke="${K}" stroke-width="3"/><path d="M180 226v46M210 226v46M240 226v46" stroke="${K}" stroke-width="2"/>${d>5?`<path d="M${200-d*.45} 224h${d*.9}v${6+d*.32}q-${d*.45} 12-${d*.9} 0z" fill="${R}"/>`:''}</g><text x="20" y="40" font-size="22" fill="${K}">放了 ${t} 分鐘</text><text x="20" y="70" font-size="18" fill="${K}">手髒程度 ${d}%</text></svg>`}
 /* 雷達圖 */
 const AX=['通用','綠色','情感','UX'];const slv=i=>S.sl[i]??3;
 function radar(){const c=150,pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI/2;return[(c+Math.cos(a)*v*22).toFixed(1),(c+Math.sin(a)*v*22).toFixed(1)]};
- return `<svg viewBox="0 0 300 300" role="img" aria-label="設計體檢圖：${AX.map((a,i)=>a+slv(i)+'分').join('、')}" style="display:block;max-width:340px;margin:auto;color:var(--ink)">${[1,2,3,4,5].map(v=>`<polygon points="${AX.map((_,i)=>pt(i,v)).join(' ')}" fill="none" stroke="currentColor" stroke-opacity=".3"/>`).join('')}<polygon points="${AX.map((_,i)=>pt(i,slv(i))).join(' ')}" fill="${B}" fill-opacity=".75" stroke="${R}" stroke-width="4"/><g font-size="17" font-weight="700" fill="currentColor"><text x="150" y="26" text-anchor="middle">通用</text><text x="264" y="156">綠色</text><text x="150" y="286" text-anchor="middle">情感</text><text x="36" y="156" text-anchor="end">UX</text></g></svg>`}
+ return `<svg viewBox="0 0 300 300" role="img" aria-label="設計體檢圖：${AX.map((a,i)=>a+slv(i)+'分').join('、')}" style="display:block;max-width:340px;margin:auto;color:var(--ink)">${[1,2,3,4,5].map(v=>`<polygon points="${AX.map((_,i)=>pt(i,v)).join(' ')}" fill="none" stroke="currentColor" stroke-opacity=".3"/>`).join('')}<polygon points="${AX.map((_,i)=>pt(i,slv(i))).join(' ')}" fill="${R}" fill-opacity=".14" stroke="${R}" stroke-width="2"/><g font-size="17" font-weight="700" fill="currentColor"><text x="150" y="26" text-anchor="middle">通用</text><text x="264" y="156">綠色</text><text x="150" y="286" text-anchor="middle">情感</text><text x="36" y="156" text-anchor="end">UX</text></g></svg>`}
 /* AI 對話 */
 const coach=()=>`你是高中美術課的設計夥伴，要用對話陪我想出一件設計產品。請用繁體中文，語氣像親切的學長姊，每次回覆不超過 120 字。
 
@@ -287,11 +271,11 @@ const X={
 s1:()=>`<section class="band"><div class="in two"><div id="melt">${melt()}</div><div><h2>測試：哪一款包裝最不髒手？</h2><p>換包裝、拉時間，觀察結果。這是示意模型，數字不是真實實驗。</p><div class="bs row" id="pk">${PK.map((p,i)=>`<button data-pk="${i}" aria-pressed="${S.o.pack===i}">${p[0]}</button>`).join('')}</div><label for="heat">放在太陽下幾分鐘</label><input type="range" id="heat" min="0" max="10" value="${S.o.heat}"><p class="fb" id="pkT">${PK[S.o.pack][2]}</p>${ta('why1','如果你是設計師，會選哪一款？還要改進什麼？','我選……，因為測試時……；但它還有……的問題，我想改成……')}</div></div></section>`,
 s2:()=>`<section class="band"><div class="in"><h2>物品體檢：它的設計好在哪裡？</h2><p>拿起身邊的一件物品（水壺、剪刀、書包都可以），實際用用看，再打分數。</p><div class="two"><div>${ta('obj','我體檢的物品','例：學校的飲水機',1)}${AX.map((a,i)=>`<label for="sl${i}">${['通用：每個人都能輕鬆用','綠色：材料環保、耐用、好回收','情感：看了、用了心情好','UX：操作順手，會想一直用'][i]}　<output id="so${i}">${slv(i)}</output> 分</label><input type="range" id="sl${i}" data-sl="${i}" min="1" max="5" value="${slv(i)}">`).join('')}</div><div><div id="radar">${radar()}</div></div></div>${ta('m3w','它最強和最弱的地方是什麼？你會怎麼改？','最強的是……，因為我使用時……；最弱的是……，我想改成……')}</div></section>`,
 s3:()=>`<section class="band" id="p1"><div class="in"><p style="font-size:18px">這一關是<b>一個連續的專題</b>：前一項寫的內容，會自動接到下一項。</p><p><button data-ex="e1">看完整範例</button></p><ol class="rail" id="rail">${rail()}</ol><h2>一、先找一個真實的困擾（5 分鐘）</h2><p>這個困擾可以是你自己的，也可以是別人的。生活裡有什麼事讓你覺得「好麻煩」？</p><div class="two"><div><label>這件產品是為誰設計的？</label><div class="row bs" id="whoP">${whoH()}</div>${ta('who','使用的人（可以寫自己；寫別人時不用寫真實姓名）','例：我自己、每天搬講義的小老師',1)}${ta('pain','遇到什麼困擾？','我（他）在……的時候，總是……')}</div><div><h3>想不到？抽一個來聯想</h3><p class="fb" id="ideaT" aria-live="polite">雨天走進教室，雨傘不知道放哪裡，地板濕成一片</p><div class="row"><button class="pri" id="useI">用這個題目</button><button id="idea">再抽一個</button></div></div></div></div></section>
-<section class="band blue" id="p2"><div class="in"><h2>二、和 AI 對話，想出產品（20 分鐘）</h2><p><button data-ex="e2">看這一步的範例</button></p><div class="got" id="got" aria-live="polite">${GOT.got()}</div><div class="two"><div><ol class="talk"><li><b>同理</b>　AI 問你使用的人和情境</li><li><b>定義</b>　確認「誰需要什麼，因為什麼」</li><li><b>發想</b>　AI 給三個方向，你來選或混合</li><li><b>實作</b>　決定外形、材料和用法</li><li><b>測試</b>　AI 扮演使用者挑毛病，你來改</li></ol><p>AI 一次問一題，你用自己的話回答。覺得它的建議不好，就直接說「我不喜歡，因為……」。</p></div><div><p><b>1. 複製提示詞</b>（黃色是你在第一項寫的）</p><pre id="pc">${coachH()}</pre><div class="row"><button data-copy="pc">複製對話提示詞</button></div><p style="margin-top:16px"><b>2. 打開 AI，貼上後開始聊</b></p><div class="row"><a class="btn wh" href="https://gemini.google.com/app" target="_blank" rel="noopener">開啟 Gemini</a><a class="btn wh" href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT</a></div><p class="note" style="margin-top:10px">不要輸入姓名、學校、電話或照片裡的人臉。</p></div></div></div></section>
+<section class="band blue" id="p2"><div class="in"><h2>二、和 AI 對話，想出產品（20 分鐘）</h2><p><button data-ex="e2">看這一步的範例</button></p><div class="got" id="got" aria-live="polite">${GOT.got()}</div><div class="two"><div><ol class="talk"><li><b>同理</b>　AI 問你使用的人和情境</li><li><b>定義</b>　確認「誰需要什麼，因為什麼」</li><li><b>發想</b>　AI 給三個方向，你來選或混合</li><li><b>實作</b>　決定外形、材料和用法</li><li><b>測試</b>　AI 扮演使用者挑毛病，你來改</li></ol><p>AI 一次問一題，你用自己的話回答。覺得它的建議不好，就直接說「我不喜歡，因為……」。</p></div><div><p><b>1. 複製提示詞</b>（紅字是你在第一項寫的）</p><pre id="pc">${coachH()}</pre><div class="row"><button data-copy="pc">複製對話提示詞</button></div><p style="margin-top:16px"><b>2. 打開 AI，貼上後開始聊</b></p><div class="row"><a class="btn wh" href="https://gemini.google.com/app" target="_blank" rel="noopener">開啟 Gemini</a><a class="btn wh" href="https://chatgpt.com/" target="_blank" rel="noopener">開啟 ChatGPT</a></div><p class="note" style="margin-top:10px">不要輸入姓名、學校、電話或照片裡的人臉。</p></div></div></div></section>
 <section class="band" id="p3"><div class="in"><h2>三、完成你的產品（10 分鐘）</h2><p><button data-ex="e3">看這一步的範例</button></p><div class="got" id="got3">${GOT.got3()}</div><label for="card">把 AI 最後整理的產品卡貼在這裡</label><textarea id="card" placeholder="【產品名稱】……【解決的問題】……"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="fill">填入下面的欄位</button><span class="note">會取代欄位裡原本的內容。也可以不貼，直接自己寫。</span></div>
 <div class="two"><div>${ta('title','產品名稱','',1)}${ta('sol','解決的問題','誰需要什麼，因為什麼')}${ta('use','怎麼使用','先……，再……')}</div><div>${ta('mat','外形與材料','形狀像……，用……做成')}${ta('dt','用到哪一種設計思考？','例：通用設計，因為……')}</div></div>
 ${ta('judge','我採用了 AI 的哪個建議？改掉或拒絕了哪個？為什麼？','我採用……，因為……；我沒有用……，因為……')}</div></section>
-<section class="band alt" id="p4"><div class="in"><h2>四、用 AI 生成產品圖（5 分鐘）</h2><p><button data-ex="e4">看這一步的範例</button></p><div class="got" id="got4">${GOT.got4()}</div><div class="two"><div><p><b>1. 複製畫圖提示詞</b>，貼到剛才的 AI 對話。先在紙上畫草圖、拍照一起附上，會更像你想的樣子。</p><pre id="ps">${sketchH()}</pre><button data-copy="ps">複製畫圖提示詞</button></div><div><p><b>2. 把圖存下來，放到這裡</b>（草圖或 AI 圖，至少一張）</p>${photos('m6',2)}<p>跟你想的不一樣？告訴 AI 要改哪裡，例如：「把手再大一點，材質改成回收布料」。</p></div></div>
+<section class="band" id="p4"><div class="in"><h2>四、用 AI 生成產品圖（5 分鐘）</h2><p><button data-ex="e4">看這一步的範例</button></p><div class="got" id="got4">${GOT.got4()}</div><div class="two"><div><p><b>1. 複製畫圖提示詞</b>，貼到剛才的 AI 對話。先在紙上畫草圖、拍照一起附上，會更像你想的樣子。</p><pre id="ps">${sketchH()}</pre><button data-copy="ps">複製畫圖提示詞</button></div><div><p><b>2. 把圖存下來，放到這裡</b>（草圖或 AI 圖，至少一張）</p>${photos('m6',2)}<p>跟你想的不一樣？告訴 AI 要改哪裡，例如：「把手再大一點，材質改成回收布料」。</p></div></div>
 <div class="ck" style="margin-top:20px"><h3>自我檢核</h3>${by('s3').chk.map((c,i)=>`<label><input type="checkbox" data-ck="s3" data-i="${i}" ${(S.ck.s3||[])[i]?'checked':''}><span>${c}</span></label>`).join('')}</div></div></section>`
 };
 
@@ -302,7 +286,7 @@ const exF=L=>`<dl>${L.map(([l,k])=>`<dt>${l}</dt><dd>${EX[k]}</dd>`).join('')}</
 const EXS=[['e1','一、找困擾',()=>exF([['為誰設計','who'],['遇到的困擾','pain']])+'<p class="tip"><b>為什麼寫得好？</b>他寫的是自己天天遇到的小事，還說出在哪裡、發生什麼。不用很偉大，只要夠具體。</p>'],
 ['e2','二、和 AI 對話',()=>`<div class="chat">${TALK.map(([t,L])=>`<h4>${t}</h4>`+L.map(m=>`<p class="${m[0]}"><b>${m[0]==='ai'?'AI':'學生'}</b>${m[1]}</p>`).join('')).join('')}</div><p class="tip"><b>為什麼聊得好？</b>他會說「不要，因為……」，也會把兩個方向混在一起。產品是他決定的，不是 AI 決定的。</p>`],
 ['e3','三、完成產品',()=>exF([['產品名稱','title'],['解決的問題','sol'],['怎麼使用','use'],['外形與材料','mat'],['設計思考','dt'],['我對 AI 建議的判斷','judge']])+'<p class="tip"><b>為什麼寫得好？</b>每一項都說得出「因為」。最後也寫清楚採用了什麼、拒絕了什麼。</p>'],
-['e4','四、產品圖',()=>`<svg class="big" viewBox="0 0 120 90" role="img" aria-label="手搖飲套著藍色毛巾杯套，底部加厚，旁邊有紅色提繩">${IC.cup}</svg><p>圖上看得到三個重點：毛巾杯套、加厚的底部、紅色提繩。</p><p class="tip"><b>你的圖可以是</b>手繪草圖的照片，或 AI 畫的圖。這張是示意插圖。</p>`]];
+['e4','四、產品圖',()=>`<svg class="big" viewBox="0 0 120 90" role="img" aria-label="手搖飲套著紅色毛巾杯套，底部加厚，旁邊有黑色提繩">${IC.cup}</svg><p>圖上看得到三個重點：毛巾杯套、加厚的底部、旁邊的提繩。</p><p class="tip"><b>你的圖可以是</b>手繪草圖的照片，或 AI 畫的圖。這張是示意插圖。</p>`]];
 function openEx(k){const D=$('exD');D.innerHTML=`<div class="exh"><b id="exT">範例：喝不濕杯套</b><button data-close>關閉</button></div><div class="exb"><p>這是虛構的學生作品，讓你看看每一步可以怎麼寫。看完請寫自己的困擾，不要照抄。</p><div class="row">${EXS.map(x=>`<button data-et="${x[0]}">${x[1]}</button>`).join('')}</div>${EXS.map(x=>`<section id="${x[0]}"><h2>${x[1]}</h2>${x[2]()}</section>`).join('')}<div class="row" style="margin-top:26px">${$('gate').hidden?'<button data-full>看完整的學習歷程範例</button>':''}<button class="pri" data-close>看完了，換我做</button></div></div>`;if(!D.open)D.showModal();D.scrollTop=0;if(k!=='e1')$(k).scrollIntoView()}
 $('exD').addEventListener('click',e=>{const D=$('exD'),b=e.target.closest('button');if(e.target===D)return D.close();if(!b)return;if(b.dataset.et)$(b.dataset.et).scrollIntoView();else if('close' in b.dataset)D.close();else if('full' in b.dataset){D.close();demo=true;if(cur==='portfolio')view();else location.hash='portfolio';setTimeout(()=>document.querySelector('.wrap4')?.scrollIntoView(),500)}});
 $('exD').addEventListener('close',()=>{$('exD').innerHTML='';if(location.hash==='#example')history.replaceState(null,'','#s3'),go()});
@@ -313,15 +297,15 @@ let cur='home';
 const VIEWS=['home',...M.map(m=>m.id),'portfolio'];
 function nav(){$('nav').innerHTML=`<a href="#home" ${cur==='home'?'aria-current="page"':''}>首頁</a>`+M.map(m=>`<a href="#${m.id}" class="${done(m)?'d':''}" ${cur===m.id?'aria-current="page"':''}>${m.n}</a>`).join('')+`<a href="#portfolio" ${cur==='portfolio'?'aria-current="page"':''}>學習歷程</a><span id="who">${U?esc(U.seat):'訪客（不儲存）'}</span><button id="whoB">${U?'登出':'登入'}</button>`;}
 const nTodo=m=>{const t=todo(m);return t.length?`還差：${t.join('、')}。`:'這一關完成了，內容會自動帶入學習歷程。'};
-let mode='o';const row=m=>`<a class="mi" href="#${m.id}">${ic(m.ic,92)}<span><b>${m.t}</b><span class="note">${m.n}｜課本 ${m.p} 頁｜約 ${m.time} 分鐘${done(m)?'｜<b style="display:inline;font-size:14px;color:var(--ok)">已完成</b>':''}</span></span></a>`;
+let mode='o';const row=m=>`<a class="mi" href="#${m.id}">${ic(m.ic,92)}<span><b>${m.t}</b><span class="note">${m.n}｜課本 ${m.p} 頁｜約 ${m.time} 分鐘${done(m)?'｜<b style="display:inline;font-size:14px;color:var(--acc)">已完成</b>':''}</span></span></a>`;
 function home(){const n=M.filter(done).length,nx=M.find(m=>!done(m));return `<header class="band hero"><div class="in"><div><h1>改造生活：<br>設計的思考與創意</h1><p class="lead">設計不只是把東西變漂亮，而是替人解決問題。先學會設計師怎麼想，再和 AI 對話，設計出一件你自己的產品。</p><div class="row">${nx?`<a class="btn pri" href="#${nx.id}">${n||nx.id!=='s1'?'繼續':'開始'}${nx.n}</a>`:'<a class="btn pri" href="#portfolio">整理學習歷程</a>'}<button data-ex="e1">看範例作品</button><b>已完成 ${n} / 3 關</b></div><p style="margin-top:16px;font-size:15px">請準備《高中美術（上）》課本第五課。兩節課完成。</p></div>
 <div><div class="modes" role="group" aria-label="設計思考">${Object.keys(CH).map(k=>`<button data-mode="${k}" aria-pressed="${mode===k}">${k==='x'?'UX':CH[k][0]}</button>`).join('')}</div><svg id="chair" viewBox="0 30 540 350" role="img" aria-label="會隨設計思考改變的椅子">${chairSvg(mode)}</svg><p id="chairT" aria-live="polite">${CH[mode][1]}</p></div></div></header>
 <section class="band"><div class="in two">${[['第一節：認識設計',M.slice(0,2).map(row).join('')],['第二節：設計產品',row(M[2])+`<a class="mi" href="#portfolio">${ic('m1',92)}<span><b>整理學習歷程</b><span class="note">約 10 分鐘</span></span></a>`]].map(c=>`<div><h2>${c[0]}</h2><div class="list">${c[1]}</div></div>`).join('')}</div></section>
 <section class="band blue"><div class="in two"><div><h2>怎麼學？</h2><p>每一關先看課本，再玩小互動，最後寫下自己的想法。小互動可以一直試到對；開放題沒有標準答案，請寫自己看到的、想到的。</p></div><div><h2>資料存在哪裡？</h2><p>登入後，回答和照片加密存在這台裝置的瀏覽器。換裝置、清除瀏覽紀錄或忘記密碼都會看不到，所以完成後請盡快產生學習歷程並交給老師。</p></div></div></section>`}
 function mission(m){const i=M.indexOf(m);return `<header class="band hero head"><div class="in"><div><h1>${m.t}</h1><p class="lead" style="margin:0">${m.goal}</p></div>${ic(m.ic,170)}</div></header>
 ${m.pts?`<section class="band"><div class="in"><h2>先讀課本</h2><span class="bk">課本 ${m.p} 頁</span><span class="note">約 ${m.time} 分鐘</span><ul class="pts" style="margin-top:8px">${m.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div></section>`:''}
-${m.ord?`<section class="band alt"><div class="in" id="ordB">${orderHtml(m)}</div></section>`:''}${m.sort?`<section class="band alt"><div class="in" id="sortB">${sortHtml(m)}</div></section>`:''}${X[m.id]()}
-<section class="band alt" style="padding-block:26px"><div class="in"><p class="fb" id="todo" style="margin-top:0" aria-live="polite">${nTodo(m)}</p><div class="row" style="justify-content:space-between"><a class="btn" href="#${i?M[i-1].id:'home'}">${i?'上一關':'回首頁'}</a><a class="btn pri" href="#${i<M.length-1?M[i+1].id:'portfolio'}">${i<M.length-1?'下一關：'+M[i+1].t:'整理學習歷程'}</a></div></div></section>`}
+${m.ord?`<section class="band"><div class="in" id="ordB">${orderHtml(m)}</div></section>`:''}${m.sort?`<section class="band"><div class="in" id="sortB">${sortHtml(m)}</div></section>`:''}${X[m.id]()}
+<section class="band" style="padding-block:26px"><div class="in"><p class="fb" id="todo" style="margin-top:0" aria-live="polite">${nTodo(m)}</p><div class="row" style="justify-content:space-between"><a class="btn" href="#${i?M[i-1].id:'home'}">${i?'上一關':'回首頁'}</a><a class="btn pri" href="#${i<M.length-1?M[i+1].id:'portfolio'}">${i<M.length-1?'下一關：'+M[i+1].t:'整理學習歷程'}</a></div></div></section>`}
 
 /* ---------- 學習歷程 ---------- */
 const svgUri=(k)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 120 90">${IC[k]}</svg>`);
@@ -354,7 +338,7 @@ async function redraw(){draw();const im=[...document.querySelectorAll('#a4s img'
 const roW=new ResizeObserver(fit);
 const PF=[['pName','學生姓名'],['pClass','班級座號'],['pTeacher','指導教師'],['pTime','課程時間','例：115 學年度第 1 學期，共 2 節'],['pUnit','單元名稱']];
 function portfolio(){const miss=M.filter(m=>!done(m));return `<header class="band hero head"><div class="in"><div><h1>整理我的學習歷程</h1><p class="lead" style="margin:0">三關的回答和產品圖已經放進右邊的 A4 頁面，補上基本資料、概述與省思就完成了。</p></div>${ic('m1',170)}</div></header>
-<section class="band"><div class="in two"><div>${miss.length?`<p class="fb" style="margin-top:0">還沒完成：${miss.map(m=>`<a href="#${m.id}" style="color:#111318;font-weight:700">${m.n}</a>`).join('、')}</p>`:''}<h2>補上這些內容</h2>${PF.map(f=>`<label for="${f[0]}">${f[1]}</label><input id="${f[0]}" data-p="${f[0]}" value="${esc(S.p[f[0]])}" placeholder="${f[2]||''}">`).join('')}
+<section class="band"><div class="in two"><div>${miss.length?`<p class="fb" style="margin-top:0">還沒完成：${miss.map(m=>`<a href="#${m.id}">${m.n}</a>`).join('、')}</p>`:''}<h2>補上這些內容</h2>${PF.map(f=>`<label for="${f[0]}">${f[1]}</label><input id="${f[0]}" data-p="${f[0]}" value="${esc(S.p[f[0]])}" placeholder="${f[2]||''}">`).join('')}
 <label for="pSum">成果概述（100–150 字）</label><textarea id="pSum" data-p="pSum" placeholder="這個單元我學到……，我完成了……">${esc(S.p.pSum)}</textarea>
 <label for="pRef">心得與省思</label><textarea id="pRef" data-p="pRef" style="min-height:170px" placeholder="1. 我對設計的想法，上課前是……，現在是……&#10;2. 最困難的是……，我用……解決&#10;3. 如果再做一次，我會……">${esc(S.p.pRef)}</textarea>
 <label for="pEv">佐證資料說明</label><textarea id="pEv" data-p="pEv" placeholder="照片 1 是……。產品發想用了哪個 AI？哪些是自己決定的？">${esc(S.p.pEv)}</textarea>
