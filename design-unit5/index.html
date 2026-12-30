@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>改造生活：設計的思考與創意</title>
-<meta name="claude:search" content="高中美術「設計的思考與創意」單元的兩節課自主學習網站，共三關。學生先用冰淇淋包裝認識設計思考五步驟，再分辨四種設計思考並替物品做體檢，最後複製提示詞和 AI 對話，想出自己的設計產品，整理成 A4 學習歷程。現代極簡風格，黑白灰配一個朱紅重點色，主圖是一張會隨設計思考改變的椅子。">
+<meta name="claude:search" content="高中美術「設計的思考與創意」單元的兩節課自主學習網站，共四關。學生先用冰淇淋包裝認識設計思考五步驟，再分辨四種設計思考並替物品做體檢，最後複製提示詞和 AI 對話，想出自己的設計產品，整理成 A4 學習歷程。現代極簡風格，黑白灰配一個朱紅重點色，主圖是一張會隨設計思考改變的椅子。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -68,6 +68,7 @@ nav button{min-height:36px;padding:3px 12px;margin-left:8px;font-size:14px;borde
 .ord button{justify-content:flex-start;text-align:left;align-items:flex-start;gap:10px;line-height:1.6;padding:14px;border-color:var(--line)}
 .ord button b{color:var(--acc);flex:none}
 .ord button.y{background:var(--soft);border-color:var(--ink);opacity:1}
+.cases.c3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}.tbl{overflow-x:auto;margin-bottom:18px}.tbl table{border-collapse:collapse;width:100%;min-width:560px}.tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}.tbl thead th{color:var(--mute);font-weight:400;font-size:14px}
 .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,3vw,40px);margin:20px 0}
 .case{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:20px}.case svg{display:block;width:100%;margin-bottom:16px}.case h3{margin:0 0 4px;font-size:20px}.case p{margin:0 0 10px}.case .aw{color:var(--acc);font-weight:700;margin:0}
 .case ol{margin:0 0 12px;padding-left:1.5em}.case li::marker{font-weight:700;color:var(--acc)}.lk{gap:18px}
@@ -166,6 +167,7 @@ m2:`<rect width="120" height="90" fill="${Y}"/><path d="M47 44h26L60 78z" fill="
 m3:`<rect width="120" height="90" fill="${Y}"/><path d="M42 14v62M78 46v30M42 46h36" fill="none" stroke="${K}" stroke-width="4"/><path d="M42 20v14" stroke="${R}" stroke-width="4"/>`,
 strap:`<rect width="120" height="90" fill="${Y}"/><path d="M24 18h46v30H42l-10 9v-9h-8z" fill="${W}" stroke="${K}" stroke-width="1.5"/><path d="M50 40h46v28h-8v9l-10-9H50z" fill="${R}"/>`,
 skt:`<rect width="120" height="90" fill="#fbfbf9"/><g fill="none" stroke="#555" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M65 15l1-9 10-3M39 16q21-2 42 0l-1 5q-20 1-40 0zM43 21l2 19M78 21l-2 19M42 40q18 2 36-1l-4 41q-14 2-28 0zM46 75q14 2 28 0M47 47l6 6M56 46l8 8M67 46l6 6M49 60l7 7M60 60l8 8"/><path d="M77 45q18 3 15 20-2 16-8 15-5-2-2-10 2-9-7-13"/></g><g font-size="6" fill="#555"><text x="96" y="62">軟提繩</text><text x="15" y="60">舊毛巾</text><text x="15" y="80">底部加厚</text></g>`,
+m4:`<rect width="120" height="90" fill="${Y}"/><path d="M60 12l28 10v20c0 18-12 28-28 36-16-8-28-18-28-36V22z" fill="${W}" stroke="${K}" stroke-width="2"/><path d="M60 26a13 13 0 0 0-7 24v6h14v-6a13 13 0 0 0-7-24z" fill="${R}"/><path d="M54 60h12" stroke="${K}" stroke-width="2.5"/>`,
 cup2:`<rect width="120" height="90" fill="${Y}"/><path d="M65 14V5l12-3" fill="none" stroke="${K}" stroke-width="2.5"/><path d="M42 20h36l-6 58H48z" fill="${W}" stroke="${K}" stroke-width="1.2"/><path d="M44 31h32l-1 10H45z" fill="#c9c9c4"/><rect x="39" y="15" width="42" height="5" rx="1" fill="${K}"/><path d="M42 40h36l-4 40H46z" fill="${R}"/><path d="M43 48h34M44 56h32M45 64h30" stroke="${W}" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="56" y="44" width="8" height="27" rx="4" fill="#c9c9c4" stroke="${W}" stroke-width="1.5"/><rect x="43" y="76" width="34" height="7" rx="2" fill="${B}"/><path d="M75 46q21 2 19 20-2 15-9 13-6-3-2-11 1-8-8-12" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/><circle cx="75" cy="46" r="2.6" fill="${W}" stroke="${K}" stroke-width="1.2"/>`,
 cup:`<rect width="120" height="90" fill="${Y}"/><path d="M65 14V5l12-3" fill="none" stroke="${K}" stroke-width="2.5"/><path d="M42 20h36l-6 58H48z" fill="${W}" stroke="${K}" stroke-width="1.2"/><path d="M44 31h32l-1 10H45z" fill="#c9c9c4"/><rect x="39" y="15" width="42" height="5" rx="1" fill="${K}"/><path d="M42 40h36l-4 40H46z" fill="${R}"/><path d="M43 48h34M44 56h32M45 64h30" stroke="${W}" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="43" y="76" width="34" height="7" rx="2" fill="${B}"/><path d="M78 46q15 2 10 17-3 8-13 6" fill="none" stroke="${K}" stroke-width="2"/>`};
 const ic=(k,w=120)=>`<svg viewBox="0 0 120 90" width="${w}" aria-hidden="true">${IC[k]}</svg>`;
@@ -179,7 +181,11 @@ const M=[
  pts:['通用設計：不必改良，所有人都能輕鬆使用。','綠色設計：從生產、使用到丟棄都要想，減少耗損、容易回收、可以再使用。','情感設計：用起來愉快、看了喜歡，滿足心理需求。','使用者經驗設計（UX）：貼近人的使用習慣，讓人願意一直用。'],
  sort:{h:'這個案例主要用了哪一種思考？',d:'打開課本找到圖片再作答。好的設計常常同時符合好幾種，這裡選課本歸類的那一種。',bs:['通用','綠色','情感','UX'],items:[['像開易開罐一樣的拉環式酒塞（圖5-13）',0,'力氣小的人也打得開。'],['鞋盒結合提袋，少用 65% 紙材（圖5-16）',1,'減少紙材與運輸能源，提袋還能重複使用。'],['會顯示當地美景照的氣象 App（圖5-19）',2,'查天氣時心情也變好。'],['用圖像和直覺手勢操作的手機介面（圖5-22）',3,'貼近人的使用習慣，容易上手。'],['捷運站名加上英文代碼與數字（圖5-15）',0,'看不懂中文的外地旅客也能認出車站。'],['老三合院改建成民宿（圖5-21）',2,'喚起人們對古早生活的回憶。']]}},
 {id:'s3',ic:'strap',n:'關卡 3',t:'和 AI 一起想出產品',p:'116–125',time:40,goal:'從一個真實的生活困擾出發，和 AI 對話，想出一件屬於你的設計產品。',
- chk:['我的產品解決了我自己或別人的真實困擾','我說得出它用到哪一種設計思考','我自己做過決定，沒有全部照 AI 說的']}
+ chk:['我的產品解決了我自己或別人的真實困擾','我說得出它用到哪一種設計思考','我自己做過決定，沒有全部照 AI 說的']},
+{id:'s4',ic:'m4',n:'關卡 4',t:'保護創意，創造回報',p:'134',time:15,goal:'知道創意受法律保護，也能帶來收入、幫助別人，並替自己的產品想一個保護方法。',sf:1,
+ pts:['課本說，個人的創意受到智慧財產權保護，產品和服務也能帶來實質的經濟獲益。','別人想用你的創意，要先得到你的同意，也常常要付費。你用別人的創意也一樣。'],
+ sort:{h:'這些創意，靠什麼保護？',d:'一件產品常常同時用到好幾種權利。看看每一項最主要靠哪一種。',no:'再看看上面的表格，換一個試試。',bs:['專利','商標','著作權','還不能保護'],items:[['輪椅座墊的新構造，按一下就能打開',0,'新的構造或技術，要申請發明或新型專利。'],['檯燈特別的外形和花紋',0,'產品的外觀可以申請設計專利。'],['你的品牌名稱和標誌',1,'註冊商標後，別人不能拿相同或近似的標誌來混淆客人。'],['你親手畫的產品草圖',2,'畫完就有著作權，不用登記。'],['腦中的一個想法：「做個不會濕的杯套」',3,'法律保護的是具體的作品或技術，只有想法還不夠。先畫出來、做出來。'],['只打一句提示詞，全部由 AI 畫出來的圖',3,'智慧財產局 2026 年 12 月的指引說，純 AI 生成的內容不受著作權保護，你自己投入的創意才受保護。']]},
+ ord:{h:'把發明變成專利，要怎麼做？',d:'依順序點出來。',items:['記錄：留下草圖、日期、模型照片和 AI 對話','查詢：到專利資料庫找找看，有沒有人做過','準備：寫說明書、畫圖；未滿 18 歲要有家長簽名','申請：送件給智慧財產局並繳申請費','取得：審查通過、繳費公告後，拿到專利證書']}}
 ];
 const by=id=>M.find(m=>m.id===id);
 const IDEAS=['雨天走進教室，雨傘不知道放哪裡，地板濕成一片','書包太重，走到三樓肩膀很痠','午餐後便當盒的湯汁漏在袋子裡','耳機線、充電線總是纏在一起','阿嬤看不清楚藥袋上的字，常常忘記吃藥','騎腳踏車回家，天黑後別人看不到你','美術課的水彩筆和顏料散得滿桌都是','下課只有 10 分鐘，飲水機前面總是大排長龍'];
@@ -213,7 +219,7 @@ const A=k=>S.a[k]||'';
 const len=k=>A(k).trim().length;
 const oDone=m=>!m.ord||(S.q[m.id+'o']||0)>=m.ord.items.length;
 const sDone=m=>!m.sort||m.sort.items.every((x,i)=>(S.q[m.id+'s']||{})[i]===x[1]);
-const need={s1:[['why1','寫出你選的包裝與理由',15]],s2:[['obj','寫出物品名稱'],['m3w','寫出體檢結果與改法',20]],s3:[['who','寫出為誰設計'],['pain','寫出遇到的困擾',10],['title','幫產品取名字'],['use','寫出怎麼使用',10],['mat','寫出外形與材料',5],['dt','寫出設計思考',2],['judge','寫出你對 AI 建議的判斷',20],['rv','寫出 AI 圖和草圖的比較',10],['rv2','寫出優化前後的改變',15]]};
+const need={s1:[['why1','寫出你選的包裝與理由',15]],s2:[['obj','寫出物品名稱'],['m3w','寫出體檢結果與改法',20]],s3:[['who','寫出為誰設計'],['pain','寫出遇到的困擾',10],['title','幫產品取名字'],['use','寫出怎麼使用',10],['mat','寫出外形與材料',5],['dt','寫出設計思考',2],['judge','寫出你對 AI 建議的判斷',20],['rv','寫出 AI 圖和草圖的比較',10],['rv2','寫出優化前後的改變',15]],s4:[['ip1','寫出想保護的部分和權利',15],['ip3','寫出你想要的回報',15]]};
 function todo(m){const t=[];if(!oDone(m))t.push('完成排序');if(!sDone(m))t.push('完成分類');need[m.id].forEach(([k,l,n=1])=>{if(len(k)<n)t.push(l+(n>5?`（至少 ${n} 字）`:''))});
  if(m.chk){if(!imgsOf(S).length)t.push('放入產品圖');if(m.chk.some((c,i)=>!(S.ck.s3||[])[i]))t.push('完成自我檢核')}return t}
 const done=m=>!todo(m).length;
@@ -221,7 +227,7 @@ const done=m=>!todo(m).length;
 /* ---------- 元件 ---------- */
 const orderHtml=m=>{const n=S.q[m.id+'o']||0,it=m.ord.items,sh=it.map((x,i)=>i).sort((a,b)=>(a*7+3)%it.length-(b*7+3)%it.length);if(it.length===4)sh.splice(0,4,2,0,3,1);
  return `<h2>${m.ord.h}</h2><p>${m.ord.d}</p><div class="ord" data-ord="${m.id}">${sh.map(i=>`<button data-i="${i}" class="${i<n?'y':''}" ${i<n?'disabled':''}><b>${i<n?i+1:'？'}</b><span>${it[i]}</span></button>`).join('')}</div><p class="r" id="oMsg" aria-live="polite" style="margin-top:10px">${n>=it.length?'順序正確！':`已排好 ${n} / ${it.length}`}</p>${n?`<button data-redo="${m.id}o">重新排</button>`:''}`};
-const sortHtml=m=>{const q=S.q[m.id+'s']||{},s=m.sort;return `<h2>${s.h}</h2><p>${s.d}</p><div class="sort">${s.items.map((x,i)=>{const v=q[i],y=v===x[1],n=v!==undefined&&!y;return `<div class="it ${y?'y':n?'n':''}"><b>${x[0]}</b><div class="bs" data-sort="${m.id}" data-i="${i}">${s.bs.map((b,j)=>`<button aria-pressed="${v===j}" data-v="${j}" ${y?'disabled':''}>${b}</button>`).join('')}</div><p class="r" aria-live="polite">${y?'答對了。'+x[2]:n?'再看看課本的說明，換一個試試。':''}</p></div>`}).join('')}</div>`};
+const sortHtml=m=>{const q=S.q[m.id+'s']||{},s=m.sort;return `<h2>${s.h}</h2><p>${s.d}</p><div class="sort">${s.items.map((x,i)=>{const v=q[i],y=v===x[1],n=v!==undefined&&!y;return `<div class="it ${y?'y':n?'n':''}"><b>${x[0]}</b><div class="bs" data-sort="${m.id}" data-i="${i}">${s.bs.map((b,j)=>`<button aria-pressed="${v===j}" data-v="${j}" ${y?'disabled':''}>${b}</button>`).join('')}</div><p class="r" aria-live="polite">${y?'答對了。'+x[2]:n?s.no||'再看看課本的說明，換一個試試。':''}</p></div>`}).join('')}</div>`};
 const ta=(k,l,ph='',one)=>`<label for="f_${k}">${l}</label>${one?`<input id="f_${k}" data-a="${k}" value="${esc(A(k))}" placeholder="${ph}">`:`<textarea id="f_${k}" data-a="${k}" placeholder="${ph}">${esc(A(k))}</textarea>`}`;
 const KD=['草圖','AI 生成圖','優化後的圖','實作或測試照片','其他佐證'];
 const imgsOf=D=>(D.ph.m6||[]).map((src,i)=>({src,i,k:'',c:'',...(D.pk?.m6||[])[i]})).filter(x=>x.src);
@@ -337,7 +343,16 @@ const CASES=[
  s:`<rect x="34" y="26" width="172" height="108" rx="8" fill="${W}" stroke="${K}" stroke-width="2.5"/>${[0,1,2].map(i=>`<circle cx="${68+i*52}" cy="58" r="17" fill="#dcdcd7" stroke="${K}" stroke-width="1.5"/>`).join('')}<path d="M65 86a17 17 0 0 0 0 34zM71 86a17 17 0 0 1 0 34z" fill="${R}" stroke="${K}" stroke-width="1.5"/><path d="M117 86a17 17 0 0 0 0 34z" fill="${R}" stroke="${K}" stroke-width="1.5"/><path d="M123 86a17 17 0 0 1 0 34" fill="none" stroke="#8f8f8b" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="172" cy="103" r="17" fill="#dcdcd7" stroke="${K}" stroke-width="1.500"/>${ln('M68 80v46',1.5)}${mk(68,140,1)}${mk(146,103,2)}`},
 {n:'澎湖輪',a:'iF 設計獎 2025 得獎',w:'柏成設計、交通部航港局、台灣航業（台灣）',q:'舊船用了 34 年，只求把人、車和貨物載過去，搭船的過程不受重視。',p:['有親子室、咖啡廳和看海的長椅，燈光分成白天和夜間睡眠兩種。','白、藍色船身加上橘色線條，呼應澎湖的海和夕陽，上船就開始旅行。'],u:[['iF 官方頁面',iF+'penghu-ferry/701941'],['微笑台灣報導','https://smiletaiwan.cw.com.tw/article/6602']],
  s:`<path d="M66 40h96v18H66zM52 58h126v20H52z" fill="${W}" stroke="${K}" stroke-width="2"/><path d="M136 22h18v18h-18z" fill="${B}"/><path d="M22 78h196l-24 42H42z" fill="${B}"/>${ln('M30 90h180',4,'none',R)}${ln('M76 49h76M64 68h102',5,'none','#c4c4bf')}${ln('M14 134q14-10 28 0t28 0 28 0 28 0 28 0 28 0 28 0',2)}${mk(196,62,1)}${mk(120,106,2)}`}]];
-const caseH=()=>CASES[S.o.cs||0].map(c=>`<article class="case"><svg viewBox="0 0 240 160" role="img" aria-label="${c.n}示意圖"><rect width="240" height="160" fill="${Y}"/>${c.s}</svg><h3>${c.n}</h3><p class="aw">${c.a}</p><p class="note">${c.w}</p><p><b>原本的問題</b>　${c.q}</p><ol>${c.p.map(x=>`<li>${x}</li>`).join('')}</ol><p class="row lk">${c.u.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}</p></article>`).join('');
+const cardH=L=>L.map(c=>`<article class="case"><svg viewBox="0 0 240 160" role="img" aria-label="${c.n}示意圖"><rect width="240" height="160" fill="${Y}"/>${c.s}</svg><h3>${c.n}</h3><p class="aw">${c.a}</p><p class="note">${c.w}</p><p><b>原本的問題</b>　${c.q}</p><ol>${c.p.map(x=>`<li>${x}</li>`).join('')}</ol><p class="row lk">${c.u.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}</p></article>`).join('');
+const caseH=()=>cardH(CASES[S.o.cs||0]);
+/* 年紀相近的發明案例（2026-12-30 核對：Lemelson-MIT、Sun Journal、工商時報、全國科展說明書、NBC、CBS、Wikipedia） */
+const YOUNG=[
+{n:'蠟筆握套',a:'11 歲想到，14 歲拿到專利',w:'Cassidy Goldstein（美國）',q:'寫作業時蠟筆斷成小段，手指握不住，丟掉又浪費。',p:['把裝鮮花用的透明管拿來套住斷掉的蠟筆，又能繼續畫。','<b>回報：</b>她取得專利，授權給公司生產，合約寫明拿銷售額的 5%。18 歲受訪時，她估計每年大約收到 5,000 美元權利金。'],u:[['Lemelson-MIT 介紹','https://lemelson.mit.edu/resources/cassidy-goldstein'],['Sun Journal 報導','https://www.sunjournal.com/2006/07/15/young-inventors-crayon-holder-makes-mark/']],
+ s:`<rect x="60" y="62" width="112" height="36" rx="6" fill="${W}" stroke="${K}" stroke-width="2.5"/><path d="M172 66h20l22 14-22 14h-20z" fill="${R}"/><rect x="120" y="68" width="52" height="24" fill="${R}"/>${ln('M132 68v24M160 68v24',1.5)}${ln('M26 130q30-20 58 0t56-4',4,'none',R)}<path d="M176 122l22-6 6 18-22 6z" fill="#8f8f8b"/>${mk(90,80,1)}${mk(146,46,2)}`},
+{n:'輪椅方便椅',a:'高中生，取得發明專利',w:'明道高中學生團隊（臺中）',q:'同學的奶奶坐輪椅，移到馬桶時跌倒，傷勢加重。',p:['按下按鈕，座墊的氣墊收起、露出開口，不用移動身體就能如廁。','<b>回報：</b>全國科展高中組工程學科第三名，並取得發明專利。老師希望找到廠商合作量產，造福更多行動不便的人。'],u:[['工商時報報導','https://www.ctee.com.tw/news/20240314701642-431401'],['科展說明書','https://twsf.ntsec.gov.tw/activity/race-1/63/pdf/NPHSF2023-052317.pdf']],
+ s:`<circle cx="106" cy="110" r="34" fill="none" stroke="${K}" stroke-width="4"/><circle cx="106" cy="110" r="4" fill="${K}"/><circle cx="172" cy="132" r="12" fill="none" stroke="${K}" stroke-width="3.5"/>${ln('M78 22v64M66 22h12M78 86h84l12 32h18M84 58h62v26',4.5)}<rect x="82" y="74" width="26" height="12" rx="6" fill="${R}"/><rect x="134" y="74" width="26" height="12" rx="6" fill="${R}"/>${ln('M112 92v14h18V92',2.5,W)}<circle cx="146" cy="56" r="5" fill="${R}"/>${mk(121,72,1)}${mk(196,52,2)}`},
+{n:'Braigo 點字印表機',a:'13 歲左右做出原型，並獲得投資',w:'Shubham Banerjee（美國）',q:'點字印表機一台要 2,000 美元左右，很多視障者買不起。',p:['用樂高機器人改裝，材料大約 350 美元，並把第一版的做法免費公開，讓大家都能自己做。','<b>回報：</b>Intel 投資他的公司繼續研發。不過到 2018 年產品還沒有上市：有人投資，不代表一定賺錢。'],u:[['NBC 報導','https://www.nbcnews.com/tech/gadgets/entrepreneur-13-gets-intel-funding-low-cost-braille-printer-n245106'],['Wikipedia','https://en.wikipedia.org/wiki/Braigo']],
+ s:`<path d="M70 18h100v56H70z" fill="${W}" stroke="${K}" stroke-width="2"/>${[0,1,2,3].map(i=>[[0,0],[1,0],[0,1],[1,2]].slice(0,2+i%3).map(([x,y])=>`<circle cx="${84+i*22+x*8}" cy="${32+y*9}" r="2.8" fill="${K}"/>`).join('')).join('')}<rect x="44" y="70" width="152" height="60" rx="5" fill="${R}"/>${[0,1,2,3,4,5].map(i=>`<rect x="${54+i*23}" y="62" width="14" height="8" fill="${R}" stroke="${K}" stroke-width="1"/>`).join('')}<rect x="60" y="86" width="60" height="28" fill="${W}" stroke="${K}" stroke-width="2"/>${ln('M40 134h160',5)}${mk(90,100,1)}${mk(160,100,2)}`}];
 const TH=['通用設計','綠色設計','情感設計','使用者經驗'];
 
 /* ---------- 關卡專屬區塊 ---------- */
@@ -357,8 +372,30 @@ ${ta('judge','我採用了 AI 的哪個建議？改掉或拒絕了哪個？為�
 <div class="ck"><h3>自我檢核</h3>${by('s3').chk.map((c,i)=>`<label><input type="checkbox" data-ck="s3" data-i="${i}" ${(S.ck.s3||[])[i]?'checked':''}><span>${c}</span></label>`).join('')}</div></div></section>`
 };
 
+/* 關卡 4：法規依 2026-12-30 全國法規資料庫現行條文；設計專利優惠期修法（6→12 個月）2026-11-18 委員會初審通過、尚未三讀，三讀後要更新 */
+const PRE={s4:()=>`<section class="band blue"><div class="in"><h2>和你差不多年紀的發明</h2><p>他們都從一件麻煩的小事開始。創意的回報不只一種：可以是收入，也可以是幫助別人。</p><div class="cases c3">${cardH(YOUNG)}</div><p>台灣的例子還有：商業設計系學生發明的「筷子」，2011 年由廠商以 50 萬元買下技術。（<a href="https://www.ctee.com.tw/news/20150129700199-439901" target="_blank" rel="noopener">工商時報 2015</a>）</p><p class="note">插圖是示意重繪。拿到專利不保證賺錢，還要有人需要、有人願意生產，也要花時間和費用。</p></div></section>
+<section class="band"><div class="in"><h2>三種權利，保護不同的東西</h2><div class="tbl" tabindex="0" role="region" aria-label="三種權利比較"><table><thead><tr><th>權利</th><th>保護什麼</th><th>怎麼取得</th><th>保護多久</th></tr></thead><tbody><tr><th>專利</th><td>發明（新技術）、新型（新的形狀或構造）、設計（產品外觀）</td><td>向智慧財產局申請</td><td>從申請日起算：發明 20 年、新型 10 年、設計 15 年</td></tr><tr><th>商標</th><td>讓人認得你的名稱、標誌</td><td>向智慧財產局註冊</td><td>10 年，可以一直延展</td></tr><tr><th>著作權</th><td>你畫的圖、寫的文字、拍的照片</td><td>作品完成就有，不用登記</td><td>一般到作者過世後 50 年</td></tr></tbody></table></div><ul class="pts"><li><b>先申請，再公開。</b>放上網或參展後才申請，可能就不算「新」了。目前法律給的補救時間：發明、新型 12 個月，設計 6 個月。</li><li><b>尊重別人的創意。</b>不要叫 AI 模仿別人的作品或品牌；用了別人的圖文，要取得同意或合理引用，並註明出處。</li></ul></div></section>`};
+const deal=()=>`請扮演一位想買我產品授權的廠商，和我練習談判。請用繁體中文，每次回覆不超過 120 字，一次只問一個問題。
+
+產品名稱：${A('title')||'（請先問我）'}
+解決的問題：${A('sol')||A('pain')||'（請先問我）'}
+外形與材料：${A('mat')||'（請先問我）'}
+我想保護的部分：${A('ip1')||'（請先問我）'}
+我想要的回報：${A('ip3')||'（請先問我）'}
+
+請依序進行：
+第 1 輪：問我這個產品和市面上的有什麼不同。
+第 2 輪：質疑一個成本或製作上的困難，問我怎麼解決。
+第 3 輪：提出一個對我不太有利的條件（例如一次買斷），問我接不接受，為什麼。
+第 4 輪：問我願不願意留一部分做公益，或免費給需要的人使用。
+最後列出我說服你的一個地方，和我還要準備的兩件事。
+
+規則：這是課堂練習，價格都是假設的，請不要說成真實行情。法律問題請提醒我查智慧財產局或請教專業人士。`;
+const dealH=()=>hl(deal(),[['產品名稱：','title'],['解決的問題：','sol'],['外形與材料：','mat'],['我想保護的部分：','ip1'],['我想要的回報：','ip3']]);
+X.s4=()=>`<section class="band blue"><div class="in"><h2>保護我的產品</h2><p><button data-ex="e7">看這一步的範例</button></p><div class="got">${strip('關卡 3 的產品已帶入這裡','關卡 3 還沒填完，填好會自動帶入這裡',[['產品名稱','title'],['外形與材料','mat']])}</div><div class="two"><div>${ta('ip1','最想保護哪個部分？適合哪一種權利？','我最想保護……，它是新的（構造／外觀／名稱／圖），適合……，因為……')}${ta('ip2','市面上有相似的產品嗎？我的哪裡不同？（查完再寫，可不填）','我用「……」搜尋，找到……；我的不同是……')}<p class="row lk"><a href="https://tiponet.tipo.gov.tw/twpat3/twpatc/twpatkm" target="_blank" rel="noopener">台灣專利檢索（智慧財產局）</a><a href="https://patents.google.com/" target="_blank" rel="noopener">Google Patents</a></p>${ta('ip3','我希望這個創意帶來什麼回報？','例：授權給廠商收權利金、自己販售、免費公開給需要的人……，因為……')}</div><div><h3>想挑戰？和 AI 練習談授權</h3><p>讓 AI 扮演廠商，看你能不能說服它。</p><pre id="pn">${dealH()}</pre><button data-copy="pn">複製談判提示詞</button><p class="note" style="margin-top:10px">如果真的想申請專利，先別把完整做法放上網或貼給 AI，請先和老師、家長討論。這一關是法治教育的入門，正式申請請以智慧財產局的說明為準。</p></div></div></div></section>`;
+
 /* ---------- 範例（虛構） ---------- */
-const EX={who:'我自己',pain:'我每天都喝冰的手搖飲，可是杯子外面會一直流水，把課本和桌子弄濕，手也濕濕的。',title:'喝不濕杯套',sol:'我需要一個能吸住水珠的東西，因為上課時課本就放在飲料旁邊。',use:'先把杯套套在杯子上，再把飲料放桌上。喝完拆下來擰乾，用提繩掛著晾。',mat:'用舊毛巾縫成圓筒，底部加厚，旁邊有一條可以提也可以掛的繩子。',dt:'綠色設計，因為用舊毛巾做，可以洗了再用；也是使用者經驗設計，因為提繩讓我一手就能拿走。',judge:'我採用了 AI 說的「放進書包會弄濕別的東西」，所以加了提繩，讓它可以掛在外面晾。我沒有用「加裝降溫晶片」，因為太貴，也要充電，一塊毛巾就能解決。',rv:'草圖的提繩是軟軟的布繩，AI 卻畫成像馬克杯的硬把手，這樣沒辦法掛在書包上。杯套也把杯子包滿了，看不到飲料剩多少。',rv1:'把硬把手改回可以掛在書包上的軟提繩',rv2:'我把硬把手改成有按扣的軟提繩，可以扣在書包背帶上晾乾；正面留一條直的開口，看得到飲料剩多少。AI 還建議縫一個放吸管的口袋，我沒有採用，因為布變厚會比較難乾。'};
+const EX={who:'我自己',pain:'我每天都喝冰的手搖飲，可是杯子外面會一直流水，把課本和桌子弄濕，手也濕濕的。',title:'喝不濕杯套',sol:'我需要一個能吸住水珠的東西，因為上課時課本就放在飲料旁邊。',use:'先把杯套套在杯子上，再把飲料放桌上。喝完拆下來擰乾，用提繩掛著晾。',mat:'用舊毛巾縫成圓筒，底部加厚，旁邊有一條可以提也可以掛的繩子。',dt:'綠色設計，因為用舊毛巾做，可以洗了再用；也是使用者經驗設計，因為提繩讓我一手就能拿走。',judge:'我採用了 AI 說的「放進書包會弄濕別的東西」，所以加了提繩，讓它可以掛在外面晾。我沒有用「加裝降溫晶片」，因為太貴，也要充電，一塊毛巾就能解決。',rv:'草圖的提繩是軟軟的布繩，AI 卻畫成像馬克杯的硬把手，這樣沒辦法掛在書包上。杯套也把杯子包滿了，看不到飲料剩多少。',rv1:'把硬把手改回可以掛在書包上的軟提繩',rv2:'我把硬把手改成有按扣的軟提繩，可以扣在書包背帶上晾乾；正面留一條直的開口，看得到飲料剩多少。AI 還建議縫一個放吸管的口袋，我沒有採用，因為布變厚會比較難乾。',ip1:'我最想保護「軟提繩加按扣，正面留開口」的構造，可能適合申請新型專利。「喝不濕」這個名稱可以註冊商標，我畫的草圖則是畫完就有著作權。',ip2:'我看過的杯套大多是隔熱用的，我的是吸水、可以洗，還能扣在書包上晾乾。',ip3:'我想授權給文具廠商，每賣一個收一點權利金，再把一部分捐出來做環保活動。縫製的版型就免費公開，讓大家用家裡的舊毛巾自己做。'};
 const TALK=[['同理',[['ai','你通常在哪裡喝？水流下來的時候，你當下怎麼處理？'],['me','教室。我會拿衛生紙墊著，可是一下就爛掉，還會黏在杯子上。']]],['定義',[['ai','我整理一下：「你需要一個能吸水又不會爛的東西，因為課本就在旁邊。」對嗎？'],['me','對，而且我不想每次都丟衛生紙。']]],['發想',[['ai','三個方向：① 綠色：用舊毛巾做可以重複洗的杯套。② 情感：遇冷會變色、出現圖案的杯墊。③ 使用者經驗：夾在桌邊、不占位子的杯架。你想選哪個，或怎麼混合？'],['me','我選①，可是要方便拿，像③那樣順手。'],['ai','也可以加一片降溫晶片，讓杯子不流水。'],['me','不要，太貴了，還要充電。']]],['實作',[['ai','杯套要怎麼套上去？開口用鬆緊帶，還是直接做成圓筒？'],['me','圓筒就好，底部厚一點，水都流到下面。']]],['測試',[['ai','我假裝在用：飲料喝完了，濕濕的杯套放進書包，課本又濕了。你要怎麼改？'],['me','加一條繩子，可以掛在書包外面晾，也可以提著走。']]]];
 const exF=L=>`<dl>${L.map(([l,k])=>`<dt>${l}</dt><dd>${EX[k]}</dd>`).join('')}</dl>`;
 const RT=[['比較',[['ai','底部加厚有保留下來；提繩變成硬的把手了。哪一個比較接近你真正想要的？為什麼？'],['me','底部是對的。提繩要軟的，才能掛在書包上晾。']]],['試用',[['ai','你上課拿起來喝，杯套把杯子包滿，看不到還剩多少。你會怎麼改？'],['me','正面開一條直的洞，看得到裡面就好。']]],['檢查',[['ai','目前最弱的是使用者經驗：從圖上看不出繩子怎麼扣上書包。要加強嗎？加上扣子就不是全布料了。'],['me','要，加一個小按扣就好，其他都用舊毛巾。']]],['選擇',[['ai','方向一：提繩加按扣，簡單好洗，但不能放東西。方向二：再縫一個吸管口袋，方便收納，但布比較厚。你選哪個？理由是什麼？'],['me','方向一。口袋會變厚，比較難乾。']]]];
@@ -368,7 +405,8 @@ const EXS=[['e1','一、找困擾',()=>exF([['為誰設計','who'],['遇到的�
 ['e3','三、完成產品',()=>exF([['產品名稱','title'],['解決的問題','sol'],['怎麼使用','use'],['外形與材料','mat'],['設計思考','dt'],['我對 AI 建議的判斷','judge']])+'<p class="tip"><b>為什麼寫得好？</b>每一項都說得出「因為」。最後也寫清楚採用了什麼、拒絕了什麼。</p>'],
 ['e4','四、產品圖',()=>exI([['skt','草圖'],['cup','AI 生成圖']])+`<p>草圖標了三個重點：舊毛巾、加厚的底部、軟提繩。AI 圖很像，但不完全一樣。</p><p class="tip"><b>兩張都要留。</b>有草圖才能比較 AI 改掉了什麼。這裡的圖是示意插圖，你的可以是手繪照片和 AI 畫的圖。</p>`],
 ['e6','五、再優化一次',()=>exF([['我發現的問題','rv'],['最想改的一件事','rv1']])+`<div class="chat">${RT.map(([t,L])=>`<h4>${t}</h4>`+L.map(m=>`<p class="${m[0]}"><b>${m[0]==='ai'?'AI':'學生'}</b>${m[1]}</p>`).join('')).join('')}</div>`+exI([['cup','優化前'],['cup2','優化後']])+exF([['優化後的改變','rv2']])+'<p class="tip"><b>為什麼改得好？</b>他先自己找出問題，才去問 AI。每個修改都說得出對使用的人有什麼幫助，也拒絕了一個不適合的建議。</p>'],
-['e5','六、學習歷程檔案',()=>`<p>前面寫的內容會自動排成 A4 檔案，再補上成果概述和心得就完成了。你最後要交的就像這樣：</p><p><a class="btn pri" href="https://tseng27.github.io/design-unit5/example.pdf" target="_blank" rel="noopener">打開範例 PDF</a></p><div class="exp">${[1,2,3].map(i=>`<img src="example-${i}.jpg" width="1191" height="1683" loading="lazy" alt="範例學習歷程第 ${i} 頁">`).join('')}</div><p class="tip"><b>心得怎麼寫？</b>他寫了三件事：想法有什麼改變、和 AI 合作時怎麼判斷、下次想怎麼做。</p>`]];
+['e7','六、保護創意（關卡 4）',()=>exF([['想保護的部分','ip1'],['和現有產品的不同','ip2'],['希望帶來的回報','ip3']])+'<p class="tip"><b>為什麼想得周到？</b>他知道一件產品可以有好幾種權利，也想好了哪些要收費、哪些要分享。</p>'],
+['e5','七、學習歷程檔案',()=>`<p>前面寫的內容會自動排成 A4 檔案，再補上成果概述和心得就完成了。你最後要交的就像這樣：</p><p><a class="btn pri" href="https://tseng27.github.io/design-unit5/example.pdf" target="_blank" rel="noopener">打開範例 PDF</a></p><div class="exp">${[1,2,3,4].map(i=>`<img src="example-${i}.jpg" width="1191" height="1683" loading="lazy" alt="範例學習歷程第 ${i} 頁">`).join('')}</div><p class="tip"><b>心得怎麼寫？</b>他寫了三件事：想法有什麼改變、和 AI 合作時怎麼判斷、下次想怎麼做。</p>`]];
 function openEx(k){const D=$('exD');D.innerHTML=`<div class="exh"><b id="exT">範例：喝不濕杯套</b><button data-close>關閉</button></div><div class="exb"><p>這是虛構的學生作品，讓你看看每一步可以怎麼寫。看完請寫自己的困擾，不要照抄。</p><div class="row">${EXS.map(x=>`<button data-et="${x[0]}">${x[1]}</button>`).join('')}</div>${EXS.map(x=>`<section id="${x[0]}"><h2>${x[1]}</h2>${x[2]()}</section>`).join('')}<div class="row" style="margin-top:26px"><button class="pri" data-close>看完了，換我做</button></div></div>`;if(!D.open)D.showModal();D.scrollTop=0;if(k!=='e1')$(k).scrollIntoView()}
 $('exD').addEventListener('click',e=>{const D=$('exD'),b=e.target.closest('button');if(e.target===D)return D.close();if(!b)return;if(b.dataset.et)$(b.dataset.et).scrollIntoView();else if('close' in b.dataset)D.close()});
 $('exD').addEventListener('close',()=>{$('exD').innerHTML='';if(location.hash==='#example')history.replaceState(null,'','#s3'),go()});
@@ -380,13 +418,13 @@ const VIEWS=['home',...M.map(m=>m.id),'portfolio'];
 function nav(){$('nav').innerHTML=`<a href="#home" ${cur==='home'?'aria-current="page"':''}>首頁</a>`+M.map(m=>`<a href="#${m.id}" class="${done(m)?'d':''}" ${cur===m.id?'aria-current="page"':''}>${m.n}</a>`).join('')+`<a href="#portfolio" ${cur==='portfolio'?'aria-current="page"':''}>學習歷程</a><span id="who">${U?esc(U.seat):'訪客（不儲存）'}</span><button id="whoB">${U?'登出':'登入'}</button>`;}
 const nTodo=m=>{const t=todo(m);return t.length?`還差：${t.join('、')}。`:'這一關完成了，內容會自動帶入學習歷程。'};
 let mode='o';const row=m=>`<a class="mi" href="#${m.id}">${ic(m.ic,92)}<span><b>${m.t}</b><span class="note">${m.n}｜課本 ${m.p} 頁｜約 ${m.time} 分鐘${done(m)?'｜<b style="display:inline;font-size:14px;color:var(--acc)">已完成</b>':''}</span></span></a>`;
-function home(){const n=M.filter(done).length,nx=M.find(m=>!done(m));return `<header class="band hero"><div class="in"><div><h1>改造生活：<br>設計的思考與創意</h1><p class="lead">設計不只是把東西變漂亮，而是替人解決問題。先學會設計師怎麼想，再和 AI 對話，設計出一件你自己的產品。</p><div class="row">${nx?`<a class="btn pri" href="#${nx.id}">${n||nx.id!=='s1'?'繼續':'開始'}${nx.n}</a>`:'<a class="btn pri" href="#portfolio">整理學習歷程</a>'}<button data-ex="e1">看範例作品</button><b>已完成 ${n} / 3 關</b></div><p style="margin-top:16px;font-size:15px">請準備《高中美術（上）》課本第五課。兩節課完成。</p></div>
+function home(){const n=M.filter(done).length,nx=M.find(m=>!done(m));return `<header class="band hero"><div class="in"><div><h1>改造生活：<br>設計的思考與創意</h1><p class="lead">設計不只是把東西變漂亮，而是替人解決問題。先學會設計師怎麼想，再和 AI 對話，設計出一件你自己的產品。</p><div class="row">${nx?`<a class="btn pri" href="#${nx.id}">${n||nx.id!=='s1'?'繼續':'開始'}${nx.n}</a>`:'<a class="btn pri" href="#portfolio">整理學習歷程</a>'}<button data-ex="e1">看範例作品</button><b>已完成 ${n} / ${M.length} 關</b></div><p style="margin-top:16px;font-size:15px">請準備《高中美術（上）》課本第五課。約兩節課完成。</p></div>
 <div><div class="modes" role="group" aria-label="設計思考">${Object.keys(CH).map(k=>`<button data-mode="${k}" aria-pressed="${mode===k}">${k==='x'?'UX':CH[k][0]}</button>`).join('')}</div><svg id="chair" viewBox="0 30 540 350" role="img" aria-label="會隨設計思考改變的椅子">${chairSvg(mode)}</svg><p id="chairT" aria-live="polite">${CH[mode][1]}</p></div></div></header>
-<section class="band"><div class="in two">${[['第一節：認識設計',M.slice(0,2).map(row).join('')],['第二節：設計產品',row(M[2])+`<a class="mi" href="#portfolio">${ic('m1',92)}<span><b>整理學習歷程</b><span class="note">約 10 分鐘</span></span></a>`]].map(c=>`<div><h2>${c[0]}</h2><div class="list">${c[1]}</div></div>`).join('')}</div></section>
+<section class="band"><div class="in two">${[['第一節：認識設計',M.slice(0,2).map(row).join('')],['第二節：設計產品',row(M[2])+row(M[3])+`<a class="mi" href="#portfolio">${ic('m1',92)}<span><b>整理學習歷程</b><span class="note">約 10 分鐘</span></span></a>`]].map(c=>`<div><h2>${c[0]}</h2><div class="list">${c[1]}</div></div>`).join('')}</div></section>
 <section class="band blue"><div class="in two"><div><h2>怎麼學？</h2><p>每一關先看課本，再玩小互動，最後寫下自己的想法。小互動可以一直試到對；開放題沒有標準答案，請寫自己看到的、想到的。</p></div><div><h2>資料存在哪裡？</h2><p>登入後，回答和照片加密存在這台裝置的瀏覽器。換裝置、清除瀏覽紀錄或忘記密碼都會看不到，所以完成後請盡快產生學習歷程並交給老師。</p></div></div></section>`}
 function mission(m){const i=M.indexOf(m);return `<header class="band hero head"><div class="in"><div><h1>${m.t}</h1><p class="lead" style="margin:0">${m.goal}</p></div>${ic(m.ic,170)}</div></header>
 ${m.pts?`<section class="band"><div class="in"><h2>先讀課本</h2><span class="bk">課本 ${m.p} 頁</span><span class="note">約 ${m.time} 分鐘</span><ul class="pts" style="margin-top:8px">${m.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div></section>`:''}
-${m.ord?`<section class="band"><div class="in" id="ordB">${orderHtml(m)}</div></section>`:''}${m.sort?`<section class="band"><div class="in" id="sortB">${sortHtml(m)}</div></section>`:''}${X[m.id]()}
+${PRE[m.id]?.()||''}${(m.sf?['sort','ord']:['ord','sort']).map(k=>m[k]?`<section class="band"><div class="in" id="${k}B">${k==='ord'?orderHtml(m):sortHtml(m)}</div></section>`:'').join('')}${X[m.id]()}
 <section class="band" style="padding-block:26px"><div class="in"><p class="fb" id="todo" style="margin-top:0" aria-live="polite">${nTodo(m)}</p><div class="row" style="justify-content:space-between"><a class="btn" href="#${i?M[i-1].id:'home'}">${i?'上一關':'回首頁'}</a><a class="btn pri" href="#${i<M.length-1?M[i+1].id:'portfolio'}">${i<M.length-1?'下一關：'+M[i+1].t:'整理學習歷程'}</a></div></div></section>`}
 
 /* ---------- 學習歷程 ---------- */
@@ -404,7 +442,8 @@ function blocks(D){const p=D.p,a=k=>(D.a[k]||'').trim(),no='<span class="sm">（
  h('01　設計思考：冰淇淋包裝測試',1);para(a('why1'));
  o.push(`<h5>02　物品體檢：${esc(a('obj')||'（未填）')}</h5><p class="sm">評分（滿分 5）：${AX.map((x,i)=>`${x} ${D.sl[i]??3}`).join('、')}</p>`);para(a('m3w'));
  h(`03　我的設計產品：${esc(a('title')||'（未命名）')}`);imgs();[['為誰設計','who'],['觀察到的困擾','pain'],['解決的問題','sol'],['怎麼使用','use'],['外形與材料','mat'],['設計思考','dt'],['我對 AI 建議的判斷','judge'],['優化前我發現的問題','rv'],['優化後的改變','rv2']].forEach(x=>para(a(x[1]),`<b>${x[0]}：</b>`));
- o.push('<div class="key"><b>學習重點</b><br>・設計是有目的的行為，為了解決人的問題與需求。<br>・設計思考五步驟：同理、定義、發想、實作、測試，並反覆修正。<br>・從通用、綠色、情感、使用者經驗四個角度評估設計。<br>・和 AI 對話能得到更多點子，但要自己判斷和決定。</div>');
+ const ip=['ip1','ip2','ip3'].some(a);if(ip){h('04　保護創意，創造回報');[['想保護的部分','ip1'],['和現有產品的不同','ip2'],['希望帶來的回報','ip3']].forEach(x=>a(x[1])&&para(a(x[1]),`<b>${x[0]}：</b>`))}
+ o.push('<div class="key"><b>學習重點</b><br>・設計是有目的的行為，為了解決人的問題與需求。<br>・設計思考五步驟：同理、定義、發想、實作、測試，並反覆修正。<br>・從通用、綠色、情感、使用者經驗四個角度評估設計。<br>・和 AI 對話能得到更多點子，但要自己判斷和決定。'+(ip?'<br>・專利、商標、著作權保護不同的創意；創意能帶來收入，也能幫助別人。':'')+'</div>');
  o.push('<h4>四、心得與省思</h4>');para(p.pRef);
  o.push('<h4>五、佐證資料說明</h4>');o.push(`<p>本檔案收錄圖片 ${IM.length} 張${IM.length?'：'+IM.map((x,i)=>`圖 ${i+1} ${x.k||'產品圖'}`).join('、'):''}。</p>`);para(p.pEv);return o}
 function draw(){const box=$('a4s');if(!box)return;const D=demo?demoState():S,p=D.p;box.style.transform='';box.innerHTML='';let pg,body,n=0;
@@ -419,7 +458,7 @@ function fit(){const w=document.querySelector('.wrap4'),a=$('a4s');if(!w||!a)ret
 async function redraw(){draw();const im=[...document.querySelectorAll('#a4s img')];await Promise.all(im.map(x=>x.decode().catch(()=>{})));im.forEach(x=>x.naturalWidth&&fitI(x));fit()}
 const roW=new ResizeObserver(fit);
 const PF=[['pName','學生姓名'],['pClass','班級座號'],['pTeacher','指導教師'],['pTime','課程時間','例：115 學年度第 1 學期，共 2 節'],['pUnit','單元名稱']];
-function portfolio(){const miss=M.filter(m=>!done(m));return `<header class="band hero head"><div class="in"><div><h1>整理我的學習歷程</h1><p class="lead" style="margin:0">三關的回答和產品圖已經放進右邊的 A4 頁面，補上基本資料、概述與省思就完成了。</p></div>${ic('m1',170)}</div></header>
+function portfolio(){const miss=M.filter(m=>!done(m));return `<header class="band hero head"><div class="in"><div><h1>整理我的學習歷程</h1><p class="lead" style="margin:0">每一關的回答和產品圖已經放進右邊的 A4 頁面，補上基本資料、概述與省思就完成了。</p></div>${ic('m1',170)}</div></header>
 <section class="band"><div class="in two"><div>${miss.length?`<p class="fb" style="margin-top:0">還沒完成：${miss.map(m=>`<a href="#${m.id}">${m.n}</a>`).join('、')}</p>`:''}<p><button data-ex="e5">看學習歷程範例</button></p><h2>補上這些內容</h2>${PF.map(f=>`<label for="${f[0]}">${f[1]}</label><input id="${f[0]}" data-p="${f[0]}" value="${esc(S.p[f[0]])}" placeholder="${f[2]||''}">`).join('')}
 <label for="pSum">成果概述（100–150 字）</label><textarea id="pSum" data-p="pSum" placeholder="這個單元我學到……，我完成了……">${esc(S.p.pSum)}</textarea>
 <label for="pRef">心得與省思</label><textarea id="pRef" data-p="pRef" style="min-height:170px" placeholder="1. 我對設計的想法，上課前是……，現在是……&#10;2. 最困難的是……，我用……解決&#10;3. 如果再做一次，我會……">${esc(S.p.pRef)}</textarea>
@@ -455,7 +494,7 @@ const carry=()=>{$('pc').innerHTML=coachH();$('ps').innerHTML=sketchH();$('pr').
 let rT;const main=$('main');
 const pfDirty=()=>{if(cur!=='portfolio')return;pages=[];$('pdf').hidden=true;clearTimeout(rT);rT=setTimeout(()=>{if(!demo&&cur==='portfolio')redraw()},350)};
 main.addEventListener('input',e=>{const t=e.target,d=t.dataset;
- if(d.a){S.a[d.a]=t.value;if($('pc'))carry();tick()}
+ if(d.a){S.a[d.a]=t.value;if($('pc'))carry();if($('pn'))$('pn').innerHTML=dealH();tick()}
  else if(d.p){S.p[d.p]=t.value;save();pfDirty()}
  else if(d.cap){S.pk.m6[+d.cap].c=t.value;save();pfDirty()}
  else if(d.sl){S.sl[d.sl]=+t.value;$('so'+d.sl).textContent=t.value;$('radar').innerHTML=radar();tick()}
