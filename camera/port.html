@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>人像打光</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#17181a;--pan:#202225;--line:#3b3f44;--ink:#eceae5;--dim:#a9aca9;--key:#ff5b3a;--fill:#5cb3ff;--rim:#c8f04a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:22px;font-weight:900}h2{font-size:18px;font-weight:700}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer}
+button:hover{border-color:var(--dim)}button[aria-pressed=true]{background:var(--ink);color:#17181a;border-color:var(--ink);font-weight:700}
+.go{background:var(--key);border-color:var(--key);color:#17181a;font-weight:700}
+:focus-visible{outline:3px solid var(--fill);outline-offset:2px}
+input[type=text]{width:100%;min-height:44px;padding:6px 12px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 16px}header h1{flex:1 1 auto}
+.seg{display:flex;gap:6px}
+main{display:grid;gap:0}#left{display:contents}
+#stage{position:sticky;top:0;z-index:2;height:min(52vh,112vw);min-height:250px;background:#333;overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wait{position:absolute;inset:0;display:grid;place-items:center;background:#2a2a2b;font-size:18px}
+#tag{position:absolute;left:16px;top:12px;pointer-events:none;text-shadow:0 1px 8px #000b}#tag b{display:block;font-size:clamp(24px,4vw,36px);font-weight:900;line-height:1.15}
+#target{position:absolute;right:12px;top:12px;width:clamp(104px,26%,190px);background:#17181a;border-radius:6px;padding:6px;font-size:14px;text-align:center}#target img{display:block;width:100%;border-radius:3px}
+#tools{position:absolute;left:12px;bottom:12px;display:flex;gap:6px}#tools button{background:#17181acc}#tools button[aria-pressed=true]{background:var(--ink)}
+</style>
+<header><h1>人像打光</h1><div class="seg"><button id="mP" aria-pressed="true">自由練習</button><button id="mC" aria-pressed="false">猜光源挑戰</button></div></header>
+<main>
+<div id="left">
+<div id="stage">
+  <canvas id="cv" tabindex="0" aria-label="3D 模特兒舞台，拖動可移動選取的光源，也可用方向鍵"></canvas>
+  <svg id="ring" aria-hidden="true"></svg>
+  <div id="tag"><b id="nm">林布蘭光</b><span id="en">Rembrandt</span></div>
+  <div id="target" hidden><img id="tImg" alt="挑戰目標：請重現這張臉的光線"><span>目標</span></div>
+  <div id="tools"><button id="undo">復原</button><button id="dots" aria-pressed="true">光源標記</button></div>
+  <div id="wait">正在準備攝影棚…</div>
+</div>
+<style>
+#pre{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scroll-snap-type:x proximity;scroll-padding:16px}
+#pre button{flex:none;width:92px;padding:0 0 6px;border-width:2px;border-color:transparent;font-size:14px;line-height:1.3;scroll-snap-align:start}
+#pre button[aria-pressed=true]{background:none;color:var(--ink);border-color:var(--key)}
+#pre i{display:block;width:100%;aspect-ratio:4/5;background:#38383a center/cover;border-radius:4px;margin-bottom:5px}
+#look{padding:4px 16px 20px;display:grid;gap:10px;max-width:760px}
+</style>
+<nav id="pre" aria-label="經典打光"></nav>
+<section id="look"><h2>看哪裡</h2><p id="see"></p><p id="feel" style="color:var(--dim)"></p></section>
+<section id="quiz" hidden style="padding:16px;display:grid;gap:12px;max-width:760px"><h2>光從哪裡來？</h2><p>觀察目標圖的鼻影、眼窩和臉頰亮面，拖動舞台上的主光，做出一樣的光，再對答案。</p><div class="seg"><button id="chk" class="go">對答案</button><button id="nxt">換一題</button></div><p id="res" role="status" style="font-size:18px"></p></section>
+</div>
+<style>
+#panel{background:var(--pan);padding:16px;display:grid;gap:22px;align-content:start}
+#panel section{display:grid;gap:12px}
+#panel section+section{border-top:1px solid var(--line);padding-top:20px}
+#tabs button{flex:1;padding:6px 4px;white-space:nowrap}#tabs button::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:7px}
+.row{display:grid;grid-template-columns:5.2em minmax(0,1fr) 5.4em;gap:10px;align-items:center;min-height:40px}
+.row output{text-align:right;font-size:14px;color:var(--dim)}
+input[type=range]{width:100%;height:44px;accent-color:var(--c,var(--ink));margin:0;touch-action:pan-y}
+#cols{display:flex;flex-wrap:wrap;gap:8px}#cols button{width:44px;padding:0;border-radius:50%;border:3px solid var(--pan);box-shadow:0 0 0 1px var(--line)}#cols button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+#gob{display:flex;flex-wrap:wrap;gap:6px}#gob button{padding:6px 12px}
+#top{width:100%;max-width:300px;margin:auto;display:block}
+#pt{background:var(--bg);border-radius:6px;padding:12px;font-size:15px;user-select:all}
+#panel p.note{font-size:14px;color:var(--dim)}
+@media(max-width:560px){h1{font-size:18px}header button{padding:6px 10px}#pre button{width:76px}#tag b{font-size:22px}#tag span{font-size:14px}}
+/* 寬畫面：左邊舞台固定，右邊控制項自己捲動，調整時一直看得到人 */
+@media(min-width:900px),(min-width:640px) and (min-aspect-ratio:11/10){html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}header{flex:none}main{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) clamp(300px,34vw,390px);grid-template-rows:minmax(0,1fr)}#left{display:flex;flex-direction:column;min-height:0;min-width:0}#stage{position:relative;flex:1;height:auto;min-height:0}#pre,#look,#quiz{flex:none}#look{padding-bottom:12px;gap:4px;max-width:none}#panel{overflow-y:auto;overscroll-behavior:contain}}
+@media(max-height:760px) and (min-width:640px){#pre button{width:64px;font-size:13px}#pre i{aspect-ratio:1}#look h2{display:none}#look p{font-size:14px;line-height:1.45}}
+@media(max-height:520px) and (min-width:640px){#look,#pre i{display:none}#pre{padding:6px 12px}#pre button{width:auto;min-height:38px;padding:4px 10px;border-color:var(--line)}header{padding:2px 12px}header h1{font-size:17px}}
+</style>
+<div id="panel">
+<section><p class="note">拖動畫面上的光點：虛線圈內是前方，圈上是正側面，圈外是背後。</p><div class="seg" id="tabs"></div>
+<button id="on" aria-pressed="true">這盞燈：開</button>
+<div id="ctl" style="display:grid;gap:4px"></div>
+<div><p style="margin-bottom:8px">燈光顏色</p><div id="cols"></div></div>
+<div id="gw"><p style="margin-bottom:8px">主光遮片</p><div id="gob"></div></div></section>
+<section><h2>俯視燈位圖</h2><svg id="top" viewBox="0 0 300 250" role="img" aria-label="從上方看的燈位圖"></svg></section>
+<section><h2>場景</h2><div id="env" style="display:grid;gap:4px"></div></section>
+<section id="go"><h2>帶去攝影棚拍</h2><p class="note">把現在的燈位、柔硬和亮暗比例，帶到「拍攝」分頁的攝影棚，再用相機設定拍一張。遮片帶不過去，色片會換成最接近的一種。</p><button id="take">用這組燈去棚拍</button></section>
+<section id="mk"><h2>做成作品</h2>
+<label for="who">座號或組別</label><input type="text" id="who" maxlength="20" placeholder="例如：第 3 組" autocomplete="off">
+<label for="mood">這道光給人什麼感覺？</label><input type="text" id="mood" maxlength="40" placeholder="例如：像在等一個不會來的人" autocomplete="off">
+<button id="save" class="go">做成圖卡</button></section>
+<section id="pp"><h2>AI 生圖提示詞</h2><p id="pt"></p><button id="copy">複製提示詞</button></section>
+<p style="font-size:13px;color:var(--dim)">模特兒是 AI 生成的虛構成年人，不是真實人物。立體起伏由照片推算，所以身體只能左右轉 25 度。</p>
+</div>
+</main>
+<style>#dlg{border:0;border-radius:10px;background:var(--pan);color:var(--ink);padding:16px;width:min(560px,94vw);max-height:94vh}#dlg::backdrop{background:#000b}#dlg img{display:block;max-width:100%;max-height:66vh;margin:0 auto 12px;border-radius:4px}</style>
+<dialog id="dlg" aria-label="作品圖卡"><img id="card" alt="你的打光作品圖卡"><p id="tip" style="margin-bottom:12px">長按圖片可以儲存，或直接用平板截圖，再交給老師。</p><div class="seg"><button id="dl" class="go" hidden>下載圖片</button><button id="cls">關閉</button></div></dialog>
+<script src="lib/three.min.js?v=9ba19827"></script><script src="js/portmodel.js?v=9ba19827"></script><script src="js/portstudio.js?v=9ba19827"></script><script src="js/port.js?v=9ba19827"></script>
+</body></html>

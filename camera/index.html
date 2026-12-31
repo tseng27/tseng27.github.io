@@ -9,11 +9,11 @@
 <meta name="description" content="在瀏覽器裡練習單眼相機和閃燈架設：實景、真人、即時曝光、拍後講評。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/site.css?v=240afe82">
+<link rel="stylesheet" href="css/site.css?v=9ba19827">
 </head>
 <body>
 <header id="top"><a class="brand" href="#shoot">單眼相機練習場</a>
-<nav id="nav" aria-label="主選單"><a href="#shoot">拍攝</a><a href="#light">曝光原理</a><a href="#mycam">我的鏡頭</a><a href="#tasks">專輯</a><a href="#notes">筆記</a><a href="#class">課堂</a><a href="#mini">微縮場景</a></nav></header>
+<nav id="nav" aria-label="主選單"><a href="#shoot">拍攝</a><a href="#light">曝光原理</a><a href="#port">人像打光</a><a href="#mycam">我的鏡頭</a><a href="#tasks">專輯</a><a href="#notes">筆記</a><a href="#class">課堂</a><a href="#mini">微縮場景</a></nav></header>
 <main>
 
 <section id="shootPage" aria-label="拍攝">
@@ -112,6 +112,7 @@
 <section id="tasksPage" class="page" hidden></section>
 <section id="notesPage" class="page" hidden></section>
 <section id="classPage" class="page" hidden></section>
+<section id="portPage" hidden><iframe id="portF" title="人像打光" allow="clipboard-write"></iframe></section>
 <section id="miniPage" class="page" hidden><h1>微縮場景</h1><p class="lead">上一版的迷你街道。可以調整時間、天氣和地點，適合練習光軌和一天中的色溫變化。</p><p><a class="btn" href="mini.html">用整頁開啟微縮場景</a></p><iframe id="miniF" title="微縮場景"></iframe></section>
 </main>
 <footer>實景取自 Poly Haven 的 CC0 環境照片，瀑布、海浪、港邊和人物為 AI 生成。相機介面為教學示意，與各廠牌無關，商標屬於各公司。你拍的照片和匯入的照片只留在這台裝置。</footer>
@@ -119,6 +120,6 @@
 <div class="sheet" id="review" hidden role="dialog" aria-modal="true" aria-label="拍攝講評"><div class="card"><button type="button" class="x" aria-label="關閉">✕</button><div class="rv"><img id="rvImg" alt="剛拍的照片"><div class="rvT"><p id="rvMeta"></p><p class="sc"><b id="rvScore"></b><span id="rvWord"></span></p><p id="rvGot" hidden></p><ul id="rvList"></ul><div class="acts"><button type="button" class="btn x">繼續拍</button><button type="button" class="ghost" id="rvCmp">和上一張比較</button></div><details id="rvMore"><summary>把這張的設定寫成 AI 生圖提示詞</summary><p class="note">適用各種 AI 生圖工具。先勾選要一起上傳的參考圖，再依照編號順序上傳。</p><div id="prRef"><label class="ck"><input type="checkbox" value="person"><span>人物照片</span></label><label class="ck"><input type="checkbox" value="cloth"><span>服裝圖片（只用在虛構人物）</span></label><label class="ck"><input type="checkbox" value="shot"><span>這張練習照片，參考構圖和光線</span></label><label class="ck"><input type="checkbox" value="place"><span>場景圖片</span></label></div><div class="seg" style="margin:8px 0"><button type="button" data-pl="zh">中文</button><button type="button" data-pl="en">English</button></div><textarea id="rvPrompt" rows="12" readonly aria-label="提示詞"></textarea><button type="button" class="ghost" id="rvCopy">複製提示詞</button></details></div></div></div></div>
 <div class="sheet" id="compare" hidden role="dialog" aria-modal="true" aria-labelledby="cpTitle"><div class="card wide"><button type="button" class="x" aria-label="關閉">✕</button><h2 id="cpTitle"></h2><p id="cpTip" class="note"></p><div id="cpGrid"></div><div id="cpAB" hidden><div class="ab"><img id="abB" alt="舊照片"><img id="abA" alt="新照片"><i id="abL"></i><input type="range" id="abR" min="0" max="100" value="50" aria-label="對照分隔線"></div><p class="abt"><span id="abAt"></span><span id="abBt"></span></p></div></div></div>
 <div id="toast" role="status"></div>
-<script src="js/data.js?v=240afe82"></script><script src="js/engine.js?v=240afe82"></script><script src="js/camera.js?v=240afe82"></script><script src="js/albums.js?v=240afe82"></script><script src="js/skins.js?v=240afe82"></script><script src="js/learn.js?v=240afe82"></script><script src="js/mycam.js?v=240afe82"></script><script src="js/people.js?v=240afe82"></script><script src="js/body3d.js?v=240afe82"></script><script src="js/app.js?v=240afe82"></script>
+<script src="js/data.js?v=9ba19827"></script><script src="js/engine.js?v=9ba19827"></script><script src="js/camera.js?v=9ba19827"></script><script src="js/albums.js?v=9ba19827"></script><script src="js/skins.js?v=9ba19827"></script><script src="js/learn.js?v=9ba19827"></script><script src="js/mycam.js?v=9ba19827"></script><script src="js/people.js?v=9ba19827"></script><script src="js/body3d.js?v=9ba19827"></script><script src="js/app.js?v=9ba19827"></script>
 </body>
 </html>
