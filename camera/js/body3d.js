@@ -19,11 +19,11 @@ function setMode(m){ const D=C.D; S.ap=D.ap; S.sh=D.sh; S.mode=m; }
 const modeStep=l=>d=>{ const i=clamp(l.indexOf(S.mode)+d,0,3); if(l[i]!==S.mode) setMode(l[i]); };
 // FUJIFILM：光圈環和快門轉盤各有 A
 const fApA=()=>S.mode==='P'||S.mode==='Tv', fShA=()=>S.mode==='P'||S.mode==='Av', fMode=(a,s)=>setMode(a?(s?'P':'Tv'):(s?'Av':'M'));
-const FS=[1/8000,1/4000,1/2000,1/1000,1/500,1/250,1/125,1/60,1/30,1/15,1/8,1/4,1/2,1], FI=[100,200,400,800,1600,3200,6400,12800];
+const FS=[1/8000,1/4000,1/2000,1/1000,1/500,1/250,1/125,1/60,1/30,1/15,1/8,1/4,1/2,1], FI=[125,200,400,800,1600,3200,6400,12800];
 const nearL=(a,v)=>{let b=0;a.forEach((x,i)=>{if(Math.abs(Math.log2(x/v))<Math.abs(Math.log2(a[b]/v)))b=i;});return b;};
 const fAp=d=>{ if(fApA()){ if(d<0){ fMode(false,fShA()); S.ap=22; } return; } const i=near(APS,S.ap)+d; if(i>=APS.length) return fMode(true,fShA()); S.ap=APS[Math.max(i,near(APS,C.wide()))]; };
 const fSh=d=>{ if(fShA()){ if(d>0){ fMode(fApA(),false); S.sh=1/8000; } return; } const i=nearL(FS,S.sh)+d; if(i<0) return fMode(fApA(),true); S.sh=SHS[near(SHS,FS[Math.min(i,FS.length-1)])]; };
-const fIso=d=>{ if(S.isoAuto){ if(d>0){S.isoAuto=false;S.iso=100;} return; } const i=nearL(FI,S.iso)+d; if(i<0) S.isoAuto=true; else S.iso=FI[Math.min(i,FI.length-1)]; };
+const fIso=d=>{ if(S.isoAuto){ if(d>0){S.isoAuto=false;S.iso=125;} return; } const i=nearL(FI,S.iso)+d; if(i<0) S.isoAuto=true; else S.iso=FI[Math.min(i,FI.length-1)]; };
 const arm=k=>()=>{ armed=armed===k?null:k; armT=performance.now(); if(armed) App.msg(k==='ev'?'曝光補償：現在轉後面的主指令轉盤':'ISO：現在轉後面的主指令轉盤'); };
 
 // ---------- 按鍵動作
@@ -49,7 +49,7 @@ const armTop=k=>()=>{ armed=armed===k?null:k; armT=performance.now(); if(armed) 
 const PS=()=>S.mode==='P'?'P 模式由相機決定光圈和快門。想自己調，先切到 A、S 或 M':'';
 // 機背控制轉輪：轉動時依「已選定」的項目或模式調整
 const wheelS=d=>{ if(armed==='iso'){ armT=performance.now(); return go.iso(d); } if(armed==='ev'){ armT=performance.now(); return go.ev(d); }
-  if(smallS()){ if(S.mode==='M') return go.ap(d); if(S.mode==='Av') return go.ap(d); if(S.mode==='Tv') return go.sh(d); return go.ev(d); }
+  if(smallS()){ if(S.mode==='M'||S.mode==='Tv') return go.sh(d); if(S.mode==='Av') return go.ap(d); return App.msg('P 模式由相機決定光圈和快門。按右鍵選 ISO、下鍵選曝光補償，再轉動'); }
   if(S.mode==='Av') return go.ap(d); if(S.mode==='Tv'||S.mode==='M') return go.sh(d); return App.msg('P 模式：按控制轉輪右鍵 ISO 再轉動可調 ISO，或用曝光補償轉盤'); };
 // α7 III 依官方說明書的出廠設定：M 模式前轉盤光圈、後轉盤快門；選定 ISO 後前轉盤 1/3 級、後轉盤 1 級；控制轉輪平時沒有指定功能
 const isoArm=(d,n)=>{ armT=performance.now(); for(let i=0;i<n;i++) go.iso(d); };
@@ -59,192 +59,202 @@ const wheelA7=d=>armed==='iso'?isoArm(d,1):App.msg('出廠時單獨轉控制轉�
 const wbA7=()=>{ qOpen=true; playImg=null; App.msg('C1 出廠設定是白平衡，在螢幕上點白平衡來換'); };
 const frontA72=d=>{ if(S.mode==='Av'||S.mode==='M') return go.ap(d); if(S.mode==='Tv') return go.sh(d); App.msg(PS()); };
 const rearA72=d=>{ if(S.mode==='Av') return go.ap(d); if(S.mode==='Tv'||S.mode==='M') return go.sh(d); App.msg(PS()); };
-const topDial=d=>{ if(armed==='iso'){ armT=performance.now(); return go.iso(d); } if(S.mode==='Av') return go.ap(d); if(S.mode==='Tv'||S.mode==='M') return go.sh(d); App.msg(PS()); };
+const topDial=d=>{ if(armed==='iso'){ armT=performance.now(); return go.iso(d); } if(S.mode==='Av'||S.mode==='M') return go.ap(d); if(S.mode==='Tv') return go.sh(d); App.msg(PS()); };
 const cycleMode=()=>{ const l=['P','Av','Tv','M']; setMode(l[(l.indexOf(S.mode)+1)%4]); App.msg('拍攝模式：'+sk().ml(S.mode)+'（再按一次換下一個）'); };
 const A7MODES=['AUTO','P','A','S','M','1','2','影片','S&Q','SCN'];
 const wheelLabels={iso:'ISO',disp:'DISP',drive:'過片',dn:''};
+// 位置依各機官方說明書的部位圖量得（機身寬換算成 13.5 單位）。hx＝鏡頭光軸，mon＝螢幕[x,y,寬,高]，rel＝鏡頭釋放鈕在哪一側，dx＝屈光度轉盤，lamp＝正面的對焦輔助燈
+const EV7=['+3','+2','+1','0','-1','-2','-3'];
+const wheelC=(x,y,r,s,o={})=>[
+  ['wheel','dialZ',{x,y,r,in:.5},'控制轉輪',s.w,o.f],
+  ['set','rear',{x,y,r:.38,t:'●'},'中央鍵',s.c,()=>{ if(armed){ armed=null; return; } act.af(); }],
+  ['wR','wdir',{x,y,dx:1,dy:0,t:'ISO'},'右鍵 ISO',s.r||'按一下選定 ISO，再轉動控制轉輪調整。',o.iso||armS('iso')],
+  ['wU','wdir',{x,y,dx:0,dy:1,t:'DISP'},'上鍵 DISP','切換螢幕顯示的資訊。',act.info],
+  ['wL','wdir',{x,y,dx:-1,dy:0,t:'過片'},'左鍵 過片','選擇單張、連拍或自拍定時。',act.drive],
+  o.ev?['wD','wdir',{x,y,dx:0,dy:-1,t:'± EV'},'下鍵 ± 曝光補償','按一下選定曝光補償，再轉動控制轉輪調整 ±。看照片時是縮圖索引。',armS('ev')]
+      :['wD','wdir',{x,y,dx:0,dy:-1,t:''},'下鍵','出廠時沒有指定功能，可以在選單裡自己設定。',()=>App.msg('下鍵出廠時沒有指定功能，可以在選單裡設定')]];
+const afMf=(x,y,o={})=>['afsw','afsw',{x,y,...o},'AF/MF・AEL 切換桿與按鍵','撥桿選擇中間的按鍵要當 AF/MF 還是 AEL。在 AF/MF 位置按下，會暫時切換自動與手動對焦。看照片時是放大。',()=>{S.mf=!S.mf;App.msg(S.mf?'已切到手動對焦 MF':'已切回自動對焦 AF');}];
+const dio=(x,y,z,o={})=>['dio','dio',{x,y,z,...o},'屈光度調整轉盤','轉到觀景窗裡的字最清楚為止。戴眼鏡或近視的人先調這個。',()=>App.msg('屈光度調整：看著觀景窗裡的字，轉到最清楚')];
 const SB={
-a7iii:{n:'Sony α7 III',sony:1,modes:['P','Av','Tv','M'],wl:{dn:''},
-  hump:[[-2.75,2.5,.1],[-2.35,4.35,.25],[-1.7,4.75,.2],[1.7,4.75,.2],[2.35,4.35,.25],[2.75,2.5,.1]],sh:[2.8,2.85],
+a7iii:{n:'Sony α7 III',sony:1,modes:['P','Av','Tv','M'],wl:{dn:''},hx:-1.9,mon:[-2.45,-1.2,8.1,5.75],rel:1,lamp:[2.35,1.95],
+  hump:[[-2.75,2.5,.1],[-2.3,4.6,.3],[-1.6,5.15,.2],[1.6,5.15,.2],[2.3,4.6,.3],[2.75,2.5,.1]],sh:[2.8,2.85],ey:3.75,
   c:[
-  ['mode','dialY',{x:2.55,z:.15,r:1.02,h:.8,lab:A7MODES,off:0},'模式轉盤','右肩。A 是光圈先決，S 是快門先決，1、2 是自訂記憶，SCN 是場景選擇。'],
-  ['evd','dialY',{x:5.55,z:.95,r:.84,h:.55,y:2.8,lab:['+3','+2','+1','0','-1','-2','-3'],half:1},'曝光補償轉盤','機頂最右邊，直接轉到 ±3。往 + 轉照片變亮，往 − 轉變暗。M 模式要用自動 ISO 才有作用。',d=>go.ev(-d)],
-  ['front','dialX',{x:5.0,y:2.0,z:-3.95,r:.6,w:.95},'前轉盤','握把前側，用食指轉。M 和 A 模式調光圈，S 模式調快門。',frontA7],
-  ['rearl','dialY',{x:4.55,z:1.62,r:.8,h:.42,y:2.5,thumb:1},'後轉盤','機背右上，用拇指轉。M 和 S 模式調快門，A 模式調光圈。',rearA7],
-  ['shoot','shutter',{x:5.05,y:2.95,z:-3.05,ring:1},'快門鈕','半按對焦，按到底拍照。外圈是電源撥桿。',act.shoot],
-  ['power','ringsw',{x:5.05,y:2.88,z:-3.05},'電源撥桿','轉動快門外圈的 ON/OFF 撥桿開關機。',act.power],
-  ['c1','topb',{x:3.95,y:2.95,z:-1.85,r:.26,t:'C1'},'C1 自訂鍵','出廠設定是白平衡，可以改成自己常用的功能。',wbA7],
-  ['c2','topb',{x:4.75,y:2.93,z:-1.35,r:.26,t:'C2'},'C2 自訂鍵','出廠設定是對焦區域，可以改成自己常用的功能。',()=>App.msg('C2 出廠設定是對焦區域。這裡直接點螢幕選對焦點')],
-  ['menu','rear',{x:-5.6,y:2.1,r:.3,t:'MENU',side:1},'MENU 選單','打開選單。',act.menu],
-  ['c3','rear',{x:-4.35,y:2.1,r:.27,t:'C3'},'C3 自訂鍵','出廠設定是對焦模式，看照片時是保護照片。',()=>App.msg('C3 出廠設定是對焦模式。這裡轉鏡頭的對焦環就會切到手動')],
-  ['rec','rear',{x:1.25,y:2.15,r:.22,dot:1},'MOVIE 錄影鍵','在電子觀景窗右側，紅色圓點。開始和停止錄影。',act.rec],
-  ['af','rear',{x:3.15,y:1.75,r:.33,t:'AF-ON'},'AF-ON','用拇指對焦，快門鈕就只負責拍照。',act.af],
-  ['ael','rear',{x:5.65,y:1.75,r:.3,t:'AEL'},'AEL 曝光鎖定','先對著臉測光，按住不放鎖住曝光，再重新構圖。',()=>App.msg('AEL：按住不放可以鎖住曝光，這裡只示範位置')],
-  ['stick','stick',{x:4.35,y:1.05},'多重選擇器','中間的搖桿，推動來移動對焦點，按下回到臉部。',act.af],
-  ['q','rear',{x:2.95,y:.2,r:.3,t:'Fn'},'Fn 功能鍵','打開常用設定。',act.q],
-  ['wheel','dialZ',{x:4.35,y:-1.35,r:1.12,in:.5},'控制轉輪','先按右鍵選定 ISO 再轉動。上鍵 DISP、左鍵過片模式。下鍵和單獨轉動在出廠時沒有指定功能。',wheelA7],
-  ['set','rear',{x:4.35,y:-1.35,r:.4,t:'●'},'中央鍵','確定選擇。拍照時的出廠設定是眼部對焦。',()=>{ if(armed){ armed=null; return; } act.af(); }],
-  ['wR','wdir',{x:4.35,y:-1.35,dx:1,dy:0,t:'ISO'},'右鍵 ISO','按一下選定 ISO，再轉控制轉輪。前轉盤一次 1/3 級，後轉盤一次 1 級。',()=>{ armS('iso')(); if(armed) App.msg('ISO：轉控制轉輪或前轉盤一次 1/3 級，後轉盤一次 1 級'); }],
-  ['wU','wdir',{x:4.35,y:-1.35,dx:0,dy:1,t:'DISP'},'上鍵 DISP','切換螢幕顯示的資訊。',act.info],
-  ['wL','wdir',{x:4.35,y:-1.35,dx:-1,dy:0,t:'過片'},'左鍵 過片','選擇單張、連拍或自拍定時。',act.drive],
-  ['wD','wdir',{x:4.35,y:-1.35,dx:0,dy:-1,t:''},'下鍵','出廠時沒有指定功能，可以在選單裡自己設定。',()=>App.msg('下鍵出廠時沒有指定功能，可以在選單裡設定')],
-  ['play','rear',{x:3.0,y:-3.2,r:.3,t:'▶'},'播放鍵','看剛拍的照片。',act.play],
-  ['del','rear',{x:5.65,y:-3.2,r:.3,t:'🗑'},'C4／刪除鍵','看照片時是刪除。拍照時是 C4 自訂鍵，出廠設定是觸控操作。',act.del]],
-  how:{mode:['mode','轉右肩上的模式轉盤。'],
+  ['mode','dialY',{x:2.05,z:.1,r:1.02,h:.8,lab:['AUTO','P','A','S','M','1','2','影片','S&Q','SCN'],ix:-90},'模式轉盤','在觀景窗右邊。A 是光圈先決，S 是快門先決，1、2 是自訂記憶，SCN 是場景選擇。'],
+  ['evd','dialY',{x:5.5,z:.95,r:.9,h:.55,y:2.8,lab:EV7,half:1},'曝光補償轉盤','機頂右後角，直接轉到 ±3。往 + 轉照片變亮，往 − 轉變暗。M 模式要用自動 ISO 才有作用。',d=>go.ev(-d)],
+  ['front','dialX',{x:4.9,y:2.0,z:-3.95,r:.6,w:.95},'前轉盤','握把前側，用食指轉。M 和 A 模式調光圈，S 模式調快門。',frontA7],
+  ['rearl','dialY',{x:3.4,z:1.62,r:.76,h:.42,y:2.5,thumb:1},'後轉盤','機背上緣，在 AF-ON 和 AEL 中間，用拇指轉。M 和 S 模式調快門，A 模式調光圈。',rearA7],
+  ['shoot','shutter',{x:4.95,y:2.95,z:-3.05,ring:1},'快門鈕','半按對焦，按到底拍照。外圈是電源開關。',act.shoot],
+  ['power','ringsw',{x:4.95,y:2.88,z:-3.05},'電源開關','轉動快門外圈的 ON/OFF 撥桿開關機。',act.power],
+  ['c2','topb',{x:3.35,y:2.95,z:-1.15,r:.26,t:'C2'},'C2 自訂鍵','機頂靠模式轉盤的那一顆。出廠設定是對焦區域，可以改成自己常用的功能。',()=>App.msg('C2 出廠設定是對焦區域。這裡直接點螢幕選對焦點')],
+  ['c1','topb',{x:4.3,y:2.95,z:-1.65,r:.26,t:'C1'},'C1 自訂鍵','機頂靠快門鈕的那一顆。出廠設定是白平衡，可以改成自己常用的功能。',wbA7],
+  ['c3','rear',{x:-5.95,y:2.15,r:.27,t:'C3'},'C3 自訂鍵','機背最左邊。出廠設定是對焦模式，看照片時是保護照片。',()=>App.msg('C3 出廠設定是對焦模式。這裡轉鏡頭的對焦環就會切到手動')],
+  ['menu','rear',{x:-5.0,y:2.15,r:.3,t:'MENU',side:1},'MENU 選單','在 C3 和觀景窗中間，打開選單。',act.menu],
+  dio(.05,3.6,2.15),
+  ['rec','rear',{x:.6,y:2.15,r:.27,dot:1},'MOVIE 錄影鍵','在電子觀景窗右側，紅色圓點。開始和停止錄影。',act.rec],
+  ['af','rear',{x:2.0,y:2.2,r:.3,t:'AF-ON'},'AF-ON','後轉盤左邊，用拇指對焦，快門鈕就只負責拍照。',act.af],
+  ['ael','rear',{x:4.95,y:2.2,r:.3,t:'AEL'},'AEL 曝光鎖定','後轉盤右邊。先對著臉測光，按住不放鎖住曝光，再重新構圖。',()=>App.msg('AEL：按住不放可以鎖住曝光，這裡只示範位置')],
+  ['stick','stick',{x:2.5,y:1.15},'多重選擇器','AF-ON 下方的搖桿，推動來移動對焦點，按下回到臉部。',act.af],
+  ['q','rear',{x:2.45,y:-.05,r:.3,t:'Fn'},'Fn 功能鍵','打開常用設定。',act.q],
+  ...wheelC(3.3,-1.8,1.05,{w:'先按右鍵選定 ISO 再轉動。上鍵 DISP、左鍵過片模式。下鍵和單獨轉動在出廠時沒有指定功能。',c:'確定選擇。拍照時的出廠設定是眼部對焦。',r:'按一下選定 ISO，再轉控制轉輪。前轉盤一次 1/3 級，後轉盤一次 1 級。'},{f:wheelA7,iso:()=>{ armS('iso')(); if(armed) App.msg('ISO：轉控制轉輪或前轉盤一次 1/3 級，後轉盤一次 1 級'); }}),
+  ['play','rear',{x:2.45,y:-3.65,r:.3,t:'▶'},'播放鍵','看剛拍的照片。',act.play],
+  ['del','rear',{x:3.9,y:-3.65,r:.3,t:'🗑'},'C4／刪除鍵','看照片時是刪除。拍照時是 C4 自訂鍵，出廠設定是觸控操作。',act.del]],
+  how:{mode:['mode','轉觀景窗右邊的模式轉盤。'],
     ap:['front','轉到 A 或 M，用食指轉握把前側的前轉盤。'],
-    sh:['rearl','轉到 S 或 M，用拇指轉機背右上的後轉盤。'],
+    sh:['rearl','轉到 S 或 M，用拇指轉機背上緣的後轉盤。'],
     iso:[['wR','wheel'],'先按控制轉輪右鍵 ISO，再轉動控制轉輪或前轉盤。最小值再往下就是自動。'],
-    ev:['evd','拇指轉機頂最右邊的曝光補償轉盤，直接轉到 ±。']}},
-a7ii:{n:'Sony α7 II',sony:1,modes:['P','Av','Tv','M'],wl:{dn:'WB'},
-  hump:[[-2.7,2.5,.1],[-2.3,4.2,.25],[-1.65,4.6,.2],[1.65,4.6,.2],[2.3,4.2,.25],[2.7,2.5,.1]],sh:[2.8,2.85],
+    ev:['evd','拇指轉機頂右後角的曝光補償轉盤，直接轉到 ±。']}},
+a7ii:{n:'Sony α7 II',sony:1,modes:['P','Av','Tv','M'],wl:{dn:''},hx:-1.9,mon:[-2.45,-1.2,8.1,5.75],rel:1,lamp:[2.35,1.95],
+  hump:[[-2.7,2.5,.1],[-2.3,4.5,.3],[-1.55,5.05,.2],[1.55,5.05,.2],[2.3,4.5,.3],[2.7,2.5,.1]],sh:[2.8,2.85],ey:3.7,
   c:[
-  ['mode','dialY',{x:2.55,z:.15,r:1.02,h:.8,lab:['AUTO','P','A','S','M','1','2','影片','全景'],off:0},'模式轉盤','右肩。A 是光圈先決，S 是快門先決，有全景模式。'],
-  ['evd','dialY',{x:5.55,z:.95,r:.84,h:.55,y:2.8,lab:['+3','+2','+1','0','-1','-2','-3'],half:1},'曝光補償轉盤','機頂最右邊，直接轉到 ±3。',d=>go.ev(-d)],
-  ['front','dialX',{x:5.0,y:2.0,z:-3.95,r:.6,w:.95},'前轉盤','握把前側，用食指轉。A 和 M 模式調光圈，S 模式調快門。',frontA72],
-  ['rearl','dialY',{x:4.55,z:1.62,r:.8,h:.42,y:2.5,thumb:1},'後轉盤','機背右上，用拇指轉。S 和 M 模式調快門，A 模式調光圈。',rearA72],
-  ['shoot','shutter',{x:5.05,y:2.95,z:-3.05,ring:1},'快門鈕','半按對焦，按到底拍照。外圈是電源撥桿。',act.shoot],
-  ['power','ringsw',{x:5.05,y:2.88,z:-3.05},'電源撥桿','轉動快門外圈的 ON/OFF 撥桿開關機。',act.power],
-  ['c1','topb',{x:3.95,y:2.95,z:-1.85,r:.26,t:'C1'},'C1 自訂鍵','可以指定成自己常用的功能。',act.c],
-  ['c2','topb',{x:4.75,y:2.93,z:-1.35,r:.26,t:'C2'},'C2 自訂鍵','可以指定成自己常用的功能。',act.c],
-  ['rec','sideb',{x:6.95,y:1.55,z:-1.3,r:.26},'MOVIE 錄影鍵','在右側握把斜肩的側面，不在觀景窗旁。開始和停止錄影。',act.rec],
-  ['menu','rear',{x:-5.6,y:2.1,r:.3,t:'MENU',side:1},'MENU 選單','打開選單。',act.menu],
-  ['c3','rear',{x:-4.35,y:2.1,r:.27,t:'C3'},'C3 自訂鍵','可以指定成自己常用的功能。',act.c],
-  ['afsw','afsw',{x:4.6,y:1.7},'AF/MF・AEL 撥桿','α7 II 沒有搖桿，也沒有獨立 AF-ON。撥桿切換 AF/MF 或 AEL，按中間的鍵執行。',()=>{S.mf=!S.mf;App.msg(S.mf?'已切到手動對焦 MF':'已切回自動對焦 AF');}],
-  ['q','rear',{x:2.95,y:.2,r:.3,t:'Fn'},'Fn 功能鍵','打開常用設定。',act.q],
-  ['wheel','dialZ',{x:4.35,y:-1.35,r:1.12,in:.5},'控制轉輪','轉動調整。右鍵 ISO。',wheelS],
-  ['set','rear',{x:4.35,y:-1.35,r:.4,t:'●'},'中央鍵','確定選擇。',()=>{armed=null;act.q();}],
-  ['wR','wdir',{x:4.35,y:-1.35,dx:1,dy:0,t:'ISO'},'右鍵 ISO','按一下選定 ISO，再轉動控制轉輪調整。',armS('iso')],
-  ['wU','wdir',{x:4.35,y:-1.35,dx:0,dy:1,t:'DISP'},'上鍵 DISP','切換螢幕顯示的資訊。',act.info],
-  ['wL','wdir',{x:4.35,y:-1.35,dx:-1,dy:0,t:'過片'},'左鍵 過片','選擇單張、連拍或自拍定時。',act.drive],
-  ['wD','wdir',{x:4.35,y:-1.35,dx:0,dy:-1,t:'WB'},'下鍵 WB','選擇白平衡。',()=>App.msg('下鍵：白平衡。這裡可在曝光分頁選白平衡')],
-  ['play','rear',{x:3.0,y:-3.2,r:.3,t:'▶'},'播放鍵','看剛拍的照片。',act.play],
-  ['del','rear',{x:5.65,y:-3.2,r:.3,t:'🗑'},'C4／刪除鍵','刪除照片，平常是 C4 自訂鍵。',act.del]],
-  how:{mode:['mode','轉右肩上的模式轉盤。'],
+  ['mode','dialY',{x:2.05,z:.1,r:1.02,h:.8,lab:['AUTO','P','A','S','M','1','2','影片','全景','SCN'],ix:-90},'模式轉盤','在觀景窗右邊。A 是光圈先決，S 是快門先決，1、2 是自訂記憶，還有全景和場景選擇。'],
+  ['evd','dialY',{x:5.5,z:.95,r:.9,h:.55,y:2.8,lab:EV7,half:1},'曝光補償轉盤','機頂右後角，直接轉到 ±3。',d=>go.ev(-d)],
+  ['front','dialX',{x:4.9,y:2.0,z:-3.95,r:.6,w:.95},'前轉盤','握把前側，用食指轉。A 和 M 模式調光圈，S 模式調快門。',frontA72],
+  ['rearl','dialY',{x:3.4,z:1.62,r:.76,h:.42,y:2.5,thumb:1},'後轉盤','機背上緣，用拇指轉。S 和 M 模式調快門，A 模式調光圈。',rearA72],
+  ['shoot','shutter',{x:4.95,y:2.95,z:-3.05,ring:1},'快門鈕','半按對焦，按到底拍照。外圈是電源開關。',act.shoot],
+  ['power','ringsw',{x:4.95,y:2.88,z:-3.05},'電源開關','轉動快門外圈的 ON/OFF 撥桿開關機。',act.power],
+  ['c2','topb',{x:3.35,y:2.95,z:-1.15,r:.26,t:'C2'},'C2 自訂鍵','機頂靠模式轉盤的那一顆，可以指定成自己常用的功能。',act.c],
+  ['c1','topb',{x:4.3,y:2.95,z:-1.65,r:.26,t:'C1'},'C1 自訂鍵','機頂靠快門鈕的那一顆，可以指定成自己常用的功能。',act.c],
+  ['menu','rear',{x:-5.65,y:2.15,r:.3,t:'MENU',side:1},'MENU 選單','觀景窗左邊只有這一顆，打開選單。',act.menu],
+  dio(.05,3.55,2.15),
+  ['c3','rear',{x:1.1,y:2.2,r:.27,wide:1,t:'C3'},'C3 自訂鍵','在觀景窗右邊，長條形。可以指定成自己常用的功能，看照片時是放大。',act.c],
+  ['rec','rear',{x:6.2,y:1.55,r:.26,dot:1,yaw:.5},'MOVIE 錄影鍵','在機背最右側的斜肩上，不在觀景窗旁。開始和停止錄影。',act.rec],
+  afMf(2.45,1.5),
+  ['q','rear',{x:2.4,y:.2,r:.3,t:'Fn'},'Fn 功能鍵','打開常用設定。',act.q],
+  ...wheelC(3.25,-1.55,1.05,{w:'先按右鍵選定 ISO 再轉動。上鍵 DISP、左鍵過片模式。下鍵和單獨轉動要自己在選單裡指定功能。',c:'確定選擇。拍照時的功能可以在選單裡指定，這裡設成對焦在臉上。'},{f:d=>armed==='iso'?isoArm(d,1):App.msg('先按右鍵 ISO 再轉。單獨轉動的功能要在選單裡指定')}),
+  ['play','rear',{x:2.4,y:-3.4,r:.3,t:'▶'},'播放鍵','看剛拍的照片。',act.play],
+  ['del','rear',{x:3.75,y:-3.5,r:.3,t:'🗑'},'C4／刪除鍵','看照片時是刪除，拍照時是 C4 自訂鍵。',act.del]],
+  how:{mode:['mode','轉觀景窗右邊的模式轉盤。'],
     ap:['front',()=>S.mode==='M'?'M 模式：食指轉握把前側的前轉盤調光圈（後轉盤調快門）。':'轉到 A，用食指轉握把前側的前轉盤。'],
-    sh:['rearl',()=>S.mode==='M'?'M 模式：拇指轉機背右上的後轉盤調快門。':'轉到 S，用拇指轉機背右上的後轉盤。'],
+    sh:['rearl',()=>S.mode==='M'?'M 模式：拇指轉機背上緣的後轉盤調快門。':'轉到 S，用拇指轉機背上緣的後轉盤。'],
     iso:[['wR','wheel'],'先按控制轉輪右鍵 ISO，再轉動控制轉輪。'],
-    ev:['evd','拇指轉機頂最右邊的曝光補償轉盤。']}},
-zve10:{n:'Sony ZV-E10',sony:1,flat:1,noevf:1,mic:1,modes:['P','Av','Tv','M'],wl:{dn:'±'},
+    ev:['evd','拇指轉機頂右後角的曝光補償轉盤。']}},
+zve10:{n:'Sony ZV-E10',sony:1,flat:1,noevf:1,mic:1,vari:1,modes:['P','Av','Tv','M'],wl:{dn:'±'},hx:-1.9,shoe:[-4.5,.3],mon:[-2.0,-1.35,8.7,5.6],rel:1,lamp:[2.6,1.75],
   hump:[[-2.2,2.3,.1],[2.2,2.3,.1]],sh:[2.35,2.4],
   c:[
-  ['modeb','topb',{x:2.2,y:2.42,z:-.9,r:.34,t:'MODE'},'模式切換鍵','沒有模式轉盤。按一下在 靜態／動態／S&Q 之間切換；這裡按一下會依序換 P、A、S、M。',cycleMode],
-  ['rec','topb',{x:3.55,y:2.45,z:-1.7,r:.4,red:1,big:1},'MOVIE 錄影鍵','機頂的大顆紅色錄影鍵。',act.rec],
-  ['c1','topb',{x:3.5,y:2.45,z:-.35,r:.27,t:'C1'},'C1 背景散焦鍵','按一下切換背景散焦：大光圈讓背景模糊，再按回到清楚。',()=>{ if(S.mode!=='Av'&&S.mode!=='M'){ setMode('Av'); } const wide=C.wide(); if(S.ap>wide+0.01){ S.ap=wide; App.msg('背景散焦：開大光圈 F'+S.ap+'，背景變模糊'); } else { S.ap=APS[Math.min(near(APS,S.ap)+6,APS.length-1)]; App.msg('背景清楚：縮小光圈 F'+S.ap); } }],
-  ['shoot','shutter',{x:5.0,y:2.5,z:-2.55,ring:1},'快門鈕','半按對焦，按到底拍照。外圈是 W/T 變焦撥桿。',act.shoot],
-  ['wt','wt',{x:5.0,y:2.42,z:-2.55},'W/T 變焦撥桿','往 T 拉近、往 W 拉遠。這裡撥一下會往長焦變焦。',()=>go.focal(1)],
-  ['power','lever',{x:6.15,z:.55,y:2.4},'電源撥桿','機頂右側的電源撥桿。',act.power],
-  ['dialc','dialY',{x:5.55,z:1.15,r:.78,h:.46,y:2.38},'機頂控制轉盤','機頂右側唯一的轉盤。A 模式調光圈，S 和 M 模式調快門。',topDial],
-  ['menu','rear',{x:-4.9,y:1.75,r:.3,t:'MENU',side:1},'MENU 選單','打開選單。',act.menu],
-  ['q','rear',{x:2.9,y:1.55,r:.3,t:'Fn'},'Fn 功能鍵','打開常用設定，也可以切換拍攝模式。',act.q],
-  ['wheel','dialZ',{x:4.3,y:-1.15,r:1.08,in:.5},'控制轉輪','轉動調整。右鍵 ISO，下鍵曝光補償。M 模式轉動可調光圈。',wheelS],
-  ['set','rear',{x:4.3,y:-1.15,r:.38,t:'●'},'中央鍵','確定選擇。',()=>{armed=null;act.q();}],
-  ['wR','wdir',{x:4.3,y:-1.15,dx:1,dy:0,t:'ISO'},'右鍵 ISO','按一下選定 ISO，再轉動控制轉輪調整。',armS('iso')],
-  ['wU','wdir',{x:4.3,y:-1.15,dx:0,dy:1,t:'DISP'},'上鍵 DISP','切換螢幕顯示的資訊。',act.info],
-  ['wL','wdir',{x:4.3,y:-1.15,dx:-1,dy:0,t:'過片'},'左鍵 過片','選擇單張、連拍或自拍定時。',act.drive],
-  ['wD','wdir',{x:4.3,y:-1.15,dx:0,dy:-1,t:'± EV'},'下鍵 ± EV','按一下選定曝光補償，再轉動控制轉輪調整 ±。',armS('ev')],
-  ['play','rear',{x:2.9,y:-2.95,r:.3,t:'▶'},'播放鍵','看剛拍的照片。',act.play],
-  ['del','rear',{x:5.55,y:-2.95,r:.3,t:'🗑'},'C2／刪除鍵','刪除照片，平常是 C2 自訂鍵。',act.del]],
-  how:{mode:['modeb','按機頂的模式切換鍵，或按 Fn，切到想要的 P、A、S、M。'],
-    ap:[()=>S.mode==='M'?'wheel':'dialc',()=>S.mode==='M'?'M 模式：轉機背的控制轉輪調光圈（機頂控制轉盤調快門）。':'切到 A，轉機頂右側的控制轉盤。'],
-    sh:['dialc','切到 S 或 M，轉機頂右側的控制轉盤。'],
+  ['power','slide',{x:1.75,z:-.35,y:2.38},'電源開關','機頂中間偏右，左右撥動的 ON/OFF 滑桿。',act.power],
+  ['c1','topb',{x:3.0,y:2.4,z:.25,r:.27,t:'C1'},'C1／背景散焦鍵','電源開關右後方。按一下切換背景散焦：大光圈讓背景模糊，再按回到清楚。',()=>{ if(S.mode!=='Av'&&S.mode!=='M'){ setMode('Av'); } const wide=C.wide(); if(S.ap>wide+0.01){ S.ap=wide; App.msg('背景散焦：開大光圈 F'+S.ap+'，背景變模糊'); } else { S.ap=APS[Math.min(near(APS,S.ap)+6,APS.length-1)]; App.msg('背景清楚：縮小光圈 F'+S.ap); } }],
+  ['rec','topb',{x:3.95,y:2.42,z:-.75,r:.42,red:1},'MOVIE 錄影鍵','快門鈕後方，開始和停止錄影。',act.rec],
+  ['modeb','topb',{x:5.65,y:2.42,z:-.95,r:.3,t:'❐▶'},'靜態／動態／S&Q 鍵','控制轉盤前方。實機按一下是在照片、影片、慢動作之間切換，照片的 P、A、S、M 要在 Fn 或選單的拍攝模式裡選。這裡按一下就換 P、A、S、M，方便練習。',()=>{cycleMode();}],
+  ['shoot','shutter',{x:4.8,y:2.5,z:-2.55,ring:1},'快門鈕','半按對焦，按到底拍照。外圈是 W/T 變焦撥桿。',act.shoot],
+  ['wt','wt',{x:4.8,y:2.42,z:-2.55},'W/T 變焦撥桿','快門鈕外圈，不是電源。往 T 拉近、往 W 拉遠，要裝電動變焦鏡頭才有作用。這裡撥一下會往長焦變焦。',()=>go.focal(1)],
+  ['dialc','dialY',{x:5.35,z:.85,r:.9,h:.6,y:2.38},'控制轉盤','機頂右後角唯一的轉盤。A 和 M 模式調光圈，S 模式調快門。',topDial],
+  ['menu','rear',{x:3.55,y:1.35,r:.3,t:'MENU'},'MENU 選單','螢幕右邊最上面，打開選單。',act.menu],
+  ['q','rear',{x:3.55,y:.15,r:.3,t:'Fn'},'Fn 功能鍵','MENU 下面。打開常用設定，也可以換拍攝模式。',act.q],
+  ...wheelC(4.3,-1.75,1.05,{w:'先按右鍵 ISO 或下鍵 ±，再轉動。M 模式直接轉動可調快門。',c:'確定選擇。拍照時的功能可以在選單裡指定，這裡設成對焦在臉上。'},{f:wheelS,ev:1}),
+  ['play','rear',{x:3.65,y:-3.7,r:.3,t:'▶'},'播放鍵','看剛拍的照片。',act.play],
+  ['del','rear',{x:5.1,y:-3.7,r:.3,t:'🗑'},'刪除／產品展示鍵','看照片時是刪除，錄影時是產品展示設定。',act.del]],
+  how:{mode:['modeb','實機沒有模式轉盤：按 Fn 或 MENU，在拍攝模式裡選 P、A、S、M。這裡按機頂的切換鍵就能換。'],
+    ap:['dialc',()=>S.mode==='M'?'M 模式：轉機頂的控制轉盤調光圈（機背的控制轉輪調快門）。':'切到 A，轉機頂右後角的控制轉盤。'],
+    sh:[()=>S.mode==='M'?'wheel':'dialc',()=>S.mode==='M'?'M 模式：轉機背的控制轉輪調快門（機頂的控制轉盤調光圈）。':'切到 S，轉機頂右後角的控制轉盤。'],
     iso:[['wR','wheel'],'先按控制轉輪右鍵 ISO，再轉動控制轉輪。'],
     ev:[['wD','wheel'],'先按控制轉輪下鍵 ±，再轉動控制轉輪。']}},
-a6400:{n:'Sony α6400',sony:1,flat:1,evfLeft:1,flash:1,modes:['P','Av','Tv','M'],wl:{dn:'±'},
+a6400:{n:'Sony α6400',sony:1,flat:1,evfLeft:1,flash:1,modes:['P','Av','Tv','M'],wl:{dn:'±'},hx:-2.0,mon:[-2.0,-1.6,8.9,5.2],rel:1,lamp:[2.6,1.75],
   hump:[[-2.2,2.3,.1],[2.2,2.3,.1]],sh:[2.4,2.45],
   c:[
-  ['mode','dialY',{x:2.7,z:.2,r:.98,h:.72,lab:['AUTO','P','A','S','M','MR','影片','S&Q','SCN'],off:0},'模式轉盤','右肩。A 是光圈先決，S 是快門先決。'],
-  ['dialc','dialY',{x:5.5,z:1.05,r:.8,h:.46,y:2.42},'機頂控制轉盤','機頂右後方。A 模式調光圈，S 和 M 模式調快門。',topDial],
-  ['shoot','shutter',{x:5.0,y:2.55,z:-2.6,ring:1},'快門鈕','半按對焦，按到底拍照。外圈是電源撥桿。',act.shoot],
-  ['power','ringsw',{x:5.0,y:2.48,z:-2.6},'電源撥桿','轉動快門外圈的 ON/OFF 撥桿開關機。',act.power],
-  ['c1','topb',{x:3.95,y:2.5,z:-1.55,r:.26,t:'C1'},'C1 自訂鍵','可以指定成自己常用的功能。',act.c],
-  ['menu','rear',{x:-5.3,y:1.8,r:.3,t:'MENU',side:1},'MENU 選單','打開選單。',act.menu],
-  ['flashb','rear',{x:1.3,y:1.85,r:.24,t:'⚡'},'閃光燈彈出鍵','彈出內建閃光燈。',()=>App.msg('閃光燈彈出鍵：彈出機頂的內建閃光燈')],
-  ['afsw','afsw',{x:4.55,y:1.7},'AF/MF・AEL 撥桿','撥桿切換 AF/MF 或 AEL，按中間的鍵執行。',()=>{S.mf=!S.mf;App.msg(S.mf?'已切到手動對焦 MF':'已切回自動對焦 AF');}],
-  ['rec','rear',{x:6.05,y:1.85,r:.24,dot:1},'MOVIE 錄影鍵','機背右上角的紅色圓點。',act.rec],
-  ['q','rear',{x:2.9,y:.25,r:.3,t:'Fn'},'Fn 功能鍵','打開常用設定。',act.q],
-  ['wheel','dialZ',{x:4.3,y:-1.2,r:1.08,in:.5},'控制轉輪','轉動調整。右鍵 ISO，下鍵曝光補償。M 模式轉動調光圈。',wheelS],
-  ['set','rear',{x:4.3,y:-1.2,r:.38,t:'●'},'中央鍵','確定選擇。',()=>{armed=null;act.q();}],
-  ['wR','wdir',{x:4.3,y:-1.2,dx:1,dy:0,t:'ISO'},'右鍵 ISO','按一下選定 ISO，再轉動控制轉輪調整。',armS('iso')],
-  ['wU','wdir',{x:4.3,y:-1.2,dx:0,dy:1,t:'DISP'},'上鍵 DISP','切換螢幕顯示的資訊。',act.info],
-  ['wL','wdir',{x:4.3,y:-1.2,dx:-1,dy:0,t:'過片'},'左鍵 過片','選擇單張、連拍或自拍定時。',act.drive],
-  ['wD','wdir',{x:4.3,y:-1.2,dx:0,dy:-1,t:'± EV'},'下鍵 ± EV','按一下選定曝光補償，再轉動控制轉輪調整 ±。',armS('ev')],
-  ['play','rear',{x:2.9,y:-3.0,r:.3,t:'▶'},'播放鍵','看剛拍的照片。',act.play],
-  ['del','rear',{x:5.55,y:-3.0,r:.3,t:'🗑'},'C2／刪除鍵','刪除照片，平常是 C2 自訂鍵。',act.del]],
-  how:{mode:['mode','轉右肩上的模式轉盤。'],
-    ap:[()=>S.mode==='M'?'wheel':'dialc',()=>S.mode==='M'?'M 模式：轉機背的控制轉輪調光圈（機頂控制轉盤調快門）。':'轉到 A，轉機頂右側的控制轉盤。'],
-    sh:['dialc','轉到 S 或 M，轉機頂右側的控制轉盤。'],
+  ['mode','dialY',{x:3.3,z:.1,r:.98,h:.62,lab:['AUTO','P','A','S','M','MR','影片','S&Q','全景','SCN'],ix:-90},'模式轉盤','在閃光燈和控制轉盤中間。A 是光圈先決，S 是快門先決，MR 是自訂記憶。'],
+  ['dialc','dialY',{x:5.5,z:.65,r:.95,h:.62,y:2.42},'控制轉盤','機頂右後角。A 和 M 模式調光圈，S 模式調快門。',topDial],
+  ['shoot','shutter',{x:4.55,y:2.55,z:-2.6,ring:1},'快門鈕','半按對焦，按到底拍照。外圈是電源開關。',act.shoot],
+  ['power','ringsw',{x:4.55,y:2.48,z:-2.6},'電源開關','轉動快門外圈的 ON/OFF 撥桿開關機。',act.power],
+  ['c1','topb',{x:5.85,y:2.44,z:-2.3,r:.26,t:'C1'},'C1 自訂鍵','快門鈕外側，可以指定成自己常用的功能。',act.c],
+  dio(-3.0,1.75,2.0,{rear:1}),
+  ['flashb','rear',{x:.25,y:1.85,r:.24,wide:1,t:'⚡'},'閃光燈彈出鍵','螢幕上方，彈出內建閃光燈。',()=>App.msg('閃光燈彈出鍵：彈出機頂的內建閃光燈')],
+  ['menu','rear',{x:1.6,y:1.85,r:.24,wide:1,t:'MENU'},'MENU 選單','螢幕上方，閃光燈鍵的右邊，打開選單。',act.menu],
+  afMf(3.35,1.65),
+  ['rec','sideb',{x:6.78,y:1.75,z:1.15,r:.24},'MOVIE 錄影鍵','在機身最右側，不在機背平面上。',act.rec],
+  ['q','rear',{x:3.65,y:.2,r:.3,t:'Fn'},'Fn 功能鍵','打開常用設定。',act.q],
+  ...wheelC(4.3,-1.65,1.05,{w:'先按右鍵 ISO 或下鍵 ±，再轉動。M 模式直接轉動可調快門。',c:'確定選擇。拍照時的出廠設定是眼部對焦。'},{f:wheelS,ev:1}),
+  ['play','rear',{x:3.65,y:-3.65,r:.3,t:'▶'},'播放鍵','看剛拍的照片。',act.play],
+  ['del','rear',{x:5.3,y:-3.65,r:.3,t:'🗑'},'C2／刪除鍵','看照片時是刪除，拍照時是 C2 自訂鍵。',act.del]],
+  how:{mode:['mode','轉機頂的模式轉盤。'],
+    ap:['dialc',()=>S.mode==='M'?'M 模式：轉機頂的控制轉盤調光圈（機背的控制轉輪調快門）。':'轉到 A，轉機頂右後角的控制轉盤。'],
+    sh:[()=>S.mode==='M'?'wheel':'dialc',()=>S.mode==='M'?'M 模式：轉機背的控制轉輪調快門（機頂的控制轉盤調光圈）。':'轉到 S，轉機頂右後角的控制轉盤。'],
     iso:[['wR','wheel'],'先按控制轉輪右鍵 ISO，再轉動控制轉輪。'],
     ev:[['wD','wheel'],'先按控制轉輪下鍵 ±，再轉動控制轉輪。']}}
 };
 
 const B={
-canon:{n:'Canon 配置',modes:['P','Tv','Av','M'],
-  hump:[[-3.1,2.6,.3],[-2.2,4.3,.7],[-1.5,4.95,.6],[1.5,4.95,.6],[2.2,4.3,.7],[3.1,2.6,.3]],sh:[3.0,3.15],
+canon:{n:'Canon EOS R6',modes:['P','Tv','Av','M'],hx:-1.5,mon:[-1.95,-1.35,8.1,5.75],rel:-1,vari:1,lamp:[2.35,2.1],
+  hump:[[-3.1,2.6,.3],[-2.2,4.3,.7],[-1.5,5.0,.6],[1.5,5.0,.6],[2.2,4.3,.7],[3.1,2.6,.3]],sh:[3.0,3.15],
   c:[
-  ['mode','dialY',{x:2.75,r:1.02,h:.75,lab:['P','Tv','Av','M','B','C1','C2','C3','▶▮','A⁺'],off:0},'模式轉盤','轉動來選 P、Tv、Av、M。Tv 是快門先決，Av 是光圈先決。'],
-  ['main','dialX',{x:4.7,y:3.12,z:-1.95,r:.72,w:.95},'主轉盤','在食指後方。Av 調光圈，Tv 和 M 調快門。',d=>S.mode==='Av'?go.ap(d):S.mode==='P'?App.msg('P 模式由相機決定光圈和快門'):go.sh(d)],
-  ['qd1','dialY',{x:5.45,z:1.0,r:.98,h:.5,y:3.1},'快速控制轉盤 1','在右肩後方，用拇指轉。M 調光圈，其他模式調曝光補償。',d=>S.mode==='M'?go.ap(d):go.ev(d)],
-  ['qd2','dialZ',{x:4.35,y:-1.35,r:1.32,in:.78},'快速控制轉盤 2','在機背，用拇指轉。直接改 ISO。',go.iso],
-  ['set','rear',{x:4.35,y:-1.35,r:.62,t:'SET'},'SET 確定鍵','確定選擇。',act.q],
-  ['shoot','shutter',{x:5.1,y:3.02,z:-3.05},'快門鈕','半按對焦，按到底拍照。',act.shoot],
-  ['mfn','topb',{x:4.1,y:3.05,z:-2.7,r:.2},'M-Fn 多功能鍵','按一下再轉主轉盤，可以切換 ISO、驅動和白平衡。',act.q],
-  ['rec','topb',{x:3.9,y:3.17,z:-1.1,r:.24,red:1},'錄影鍵','開始和停止錄影。',act.rec],
-  ['power','lever',{x:-5.2,z:.2},'電源開關','ON 開機，OFF 關機。',act.power],
-  ['menu','rear',{x:-5.75,y:2.3,r:.3,t:'MENU',side:1},'MENU 選單','打開選單。',act.menu],
-  ['af','rear',{x:3.85,y:2.05,r:.33,t:'AF-ON'},'AF-ON','用拇指對焦，快門鈕就只負責拍照。',act.af],
-  ['lock','rear',{x:4.95,y:2.05,r:.27,t:'✱'},'✱ 曝光鎖定','先對著臉測光並鎖住，再重新構圖。',act.lock],
-  ['afp','rear',{x:5.9,y:2.05,r:.27,t:'▦'},'對焦點選擇','選擇對焦的位置和範圍。',act.af],
-  ['stick','stick',{x:2.75,y:1.95},'多功能搖桿','推動來移動對焦點，按下回到臉部。',act.af],
-  ['q','rear',{x:3.0,y:.45,r:.3,t:'Q'},'Q 快速控制','常用設定排在螢幕兩側，點一下就能換。',act.q],
-  ['info','rear',{x:5.75,y:.45,r:.27,t:'INFO'},'INFO','切換螢幕顯示的資訊。',act.info],
-  ['play','rear',{x:3.0,y:-3.35,r:.3,t:'▶',blue:1},'播放鍵','看剛拍的照片。',act.play],
-  ['del','rear',{x:5.75,y:-3.35,r:.3,t:'🗑',blue:1},'刪除鍵','刪除照片。',act.del]],
-  how:{mode:['mode','轉右肩上的模式轉盤。'],ap:[()=>S.mode==='M'?'qd1':'main',()=>S.mode==='M'?'M 模式：拇指轉右肩後方的快速控制轉盤 1。':'先轉到 Av，再用食指轉快門後面的主轉盤。'],sh:['main','轉到 Tv 或 M，用食指轉主轉盤。'],iso:['qd2','拇指轉機背的快速控制轉盤 2。最小值再往下就是自動。'],ev:['qd1','P、Tv、Av 模式下，拇指轉右肩後方的快速控制轉盤 1。']}},
-nikon:{n:'Nikon 配置',modes:['P','Tv','Av','M'],
-  hump:[[-3.0,2.6,.15],[-2.1,3.5,.2],[-1.45,5.0,.25],[1.45,5.0,.25],[2.1,3.5,.2],[3.0,2.6,.15]],sh:[2.95,3.05],oled:1,
+  ['mode','dialY',{x:2.65,z:.0,r:1.02,h:.75,lab:['A⁺','Fv','P','Tv','Av','M','B','C1','C2','C3','影片'],ix:-122},'模式轉盤','在觀景窗右邊。Tv 是快門先決，Av 是光圈先決，Fv 是彈性先決，C1 到 C3 是自訂。'],
+  ['main','dialX',{x:5.0,y:3.12,z:-1.95,r:.72,w:.95},'主轉盤','在快門鈕後方，用食指轉。Av 調光圈，Tv 和 M 調快門。',d=>S.mode==='Av'?go.ap(d):S.mode==='P'?App.msg('P 模式由相機決定光圈和快門'):go.sh(d)],
+  ['qd2','dialY',{x:4.8,z:1.0,r:.95,h:.5,y:3.1},'快速控制轉盤 2','在機頂右後方，用拇指轉。直接改 ISO。',go.iso],
+  ['qd1','dialZ',{x:3.75,y:-1.75,r:1.2,in:.7},'快速控制轉盤 1','在機背，用拇指轉。M 調光圈，P、Tv、Av 調曝光補償。',d=>S.mode==='M'?go.ap(d):go.ev(d)],
+  ['set','rear',{x:3.75,y:-1.75,r:.5,t:'SET'},'SET 確定鍵','在快速控制轉盤 1 中間，確定選擇。',act.q],
+  ['shoot','shutter',{x:5.0,y:3.02,z:-3.1},'快門鈕','半按對焦，按到底拍照。',act.shoot],
+  ['mfn','topb',{x:4.1,y:3.05,z:-2.55,r:.2},'M-Fn 多功能鍵','在快門鈕和主轉盤旁邊。按一下再轉轉盤，可以切換 ISO、驅動和白平衡等設定。',act.q],
+  ['rec','topb',{x:3.75,y:3.15,z:-1.3,r:.27,red:1},'錄影鍵','在模式轉盤前方，開始和停止錄影。',act.rec],
+  ['lockb','topb',{x:5.35,y:3.14,z:-.5,r:.22,t:'LOCK'},'多功能鎖定鍵','鎖住轉盤，避免不小心轉到。',act.lock],
+  ['power','lever',{x:-5.3,z:-.35},'電源開關','在左肩。ON 開機，OFF 關機。',act.power],
+  ['rate','rear',{x:-5.5,y:2.35,r:.28,t:'RATE',ins:1},'RATE 評分鍵','機背最左邊。看照片時給照片打星號評分。',()=>App.msg('RATE：看照片時給照片打星號評分')],
+  ['menu','rear',{x:-4.55,y:2.35,r:.28,t:'MENU',side:1,ins:1},'MENU 選單','在 RATE 和觀景窗中間，打開選單。',act.menu],
+  dio(.45,3.7,2.1),
+  ['stick','stick',{x:2.3,y:2.0,s:1.1},'多功能搖桿','觀景窗右邊。推動來移動對焦點，也可以直接按下。',act.af],
+  ['af','rear',{x:3.55,y:2.3,r:.33,t:'AF-ON'},'AF-ON','用拇指對焦，快門鈕就只負責拍照。',act.af],
+  ['lock','rear',{x:5.3,y:2.25,r:.27,t:'✱'},'✱ 曝光鎖定','先對著臉測光並鎖住，再重新構圖。',()=>App.msg('✱：鎖住現在的曝光，再重新構圖。這裡只示範位置')],
+  ['afp','rear',{x:6.15,y:2.2,r:.27,t:'▦'},'對焦點選擇','選擇對焦的位置和範圍。',act.af],
+  ['mag','rear',{x:2.8,y:.95,r:.28,t:'＋'},'放大／縮小鍵','搖桿下方，放大畫面檢查對焦。',act.zoom],
+  ['info','rear',{x:2.8,y:.05,r:.28,t:'INFO',ins:1},'INFO','切換螢幕顯示的資訊。',act.info],
+  ['q','rear',{x:3.95,y:.05,r:.28,t:'Q'},'Q 快速控制','在 INFO 右邊。常用設定排在螢幕兩側，點一下就能換。',act.q],
+  ['play','rear',{x:3.25,y:-3.65,r:.3,t:'▶',blue:1},'播放鍵','看剛拍的照片。',act.play],
+  ['del','rear',{x:4.35,y:-3.65,r:.3,t:'🗑',blue:1},'刪除鍵','刪除照片。',act.del],
+  ['dof','frontb',{x:1.9,y:-2.9,r:.42},'景深預覽鍵','在鏡頭旁下方。按住會縮到設定的光圈，可以先看清楚的範圍。',()=>App.msg('景深預覽：按住縮到設定的光圈。這裡的畫面已經直接顯示景深')]],
+  how:{mode:['mode','轉觀景窗右邊的模式轉盤。'],ap:[()=>S.mode==='M'?'qd1':'main',()=>S.mode==='M'?'M 模式：拇指轉機背的快速控制轉盤 1。':'先轉到 Av，再用食指轉快門後面的主轉盤。'],sh:['main','轉到 Tv 或 M，用食指轉主轉盤。'],iso:['qd2','拇指轉機頂右後方的快速控制轉盤 2。最小值再往下就是自動。'],ev:['qd1','P、Tv、Av 模式下，拇指轉機背的快速控制轉盤 1。']}},
+nikon:{n:'Nikon Z6II',modes:['M','Av','Tv','P'],hx:-1.9,mon:[-1.96,-1.4,9.1,5.8],rel:-1,lamp:[-5.3,2.0],ey:3.4,
+  hump:[[-2.55,2.6,.15],[-2.0,3.5,.2],[-1.4,5.05,.25],[1.4,5.05,.25],[2.0,3.5,.2],[2.55,2.6,.15]],sh:[2.95,3.05],oled:[1.85,-.05,2.2,1.7],
   c:[
-  ['mode','dialY',{x:-5.05,r:1.05,h:.8,lab:['P','S','A','M','U1','U2','U3','AUTO'],off:0},'模式轉盤','在左肩。按住中間的鎖再轉。S 是快門先決，A 是光圈先決。'],
-  ['main','dialY',{x:5.55,z:1.45,r:.95,h:.5,y:2.62,thumb:1},'主指令轉盤','機背右上，用拇指轉。S 和 M 調快門。',mainN],
-  ['sub','dialX',{x:4.95,y:1.75,z:-4.0,r:.62,w:.95},'副指令轉盤','快門鈕前下方，用食指轉。A 和 M 調光圈。',d=>go.ap(d)],
-  ['shoot','shutter',{x:5.05,y:3.0,z:-3.15,ring:1},'快門鈕','半按對焦，按到底拍照。外圈是電源開關。',act.shoot],
-  ['power','ringsw',{x:5.05,y:2.93,z:-3.15},'電源開關','轉動快門外圈開關機。',act.power],
-  ['iso','topb',{x:5.35,y:3.08,z:-1.75,r:.26,t:'ISO'},'ISO 鍵','按住 ISO 鍵，同時轉主指令轉盤。這裡按一下就會記住。',act.iso],
-  ['ev','topb',{x:6.0,y:3.02,z:-1.3,r:.26,t:'±'},'± 曝光補償鍵','按住 ± 鍵，同時轉主指令轉盤。這裡按一下就會記住。',act.ev],
-  ['rec','topb',{x:4.55,y:3.1,z:-1.45,r:.22,red:1},'錄影鍵','開始和停止錄影。',act.rec],
-  ['play','rear',{x:-5.95,y:2.2,r:.3,t:'▶'},'播放鍵','看剛拍的照片。',act.play],
-  ['del','rear',{x:-5.0,y:2.2,r:.3,t:'🗑'},'刪除鍵','刪除照片。',act.del],
-  ['info','rear',{x:2.75,y:2.15,r:.27,t:'DISP'},'DISP','切換螢幕顯示的資訊。',act.info],
-  ['af','rear',{x:4.05,y:1.75,r:.33,t:'AF-ON'},'AF-ON','用拇指對焦，快門鈕就只負責拍照。',act.af],
-  ['stick','stick',{x:3.1,y:.95},'副選擇器','推動來移動對焦點，按下回到臉部。',act.af],
-  ['q','rear',{x:4.75,y:.55,r:.3,t:'i'},'i 鍵','打開兩排常用設定。',act.q],
-  ['pad','pad',{x:3.95,y:-.85,r:.95},'多重選擇器','上下左右選擇，中間是 OK。',act.q],
-  ['zin','rear',{x:3.15,y:-2.3,r:.28,t:'＋'},'放大鍵','播放時放大檢查對焦。',act.zoom],
-  ['zout','rear',{x:4.6,y:-2.3,r:.28,t:'－'},'縮小鍵','播放時縮小，也是說明鍵。',act.zoom],
-  ['menu','rear',{x:4.6,y:-3.2,r:.3,t:'MENU'},'MENU 選單','打開選單。',act.menu],
-  ['drive','rear',{x:3.15,y:-3.2,r:.28,t:'❐'},'連拍與自拍','選擇單張、連拍或自拍定時。',act.drive]],
-  how:{mode:['mode','轉左肩上的模式轉盤。'],ap:['sub','轉到 A 或 M，用食指轉快門前下方的副指令轉盤。'],sh:['main','轉到 S 或 M，用拇指轉機背的主指令轉盤。'],iso:[['iso','main'],'先按快門後方的 ISO 鍵，再用拇指轉主指令轉盤。'],ev:[['ev','main'],'先按 ± 鍵，再用拇指轉主指令轉盤。']}},
+  ['mode','dialY',{x:-5.33,z:-.2,r:1.03,h:.8,lab:['AUTO','U1','U2','U3','M','A','S','P'],ix:90,lock:1},'模式轉盤','在左肩。先按住中間的鎖定解除鈕再轉。S 是快門先決，A 是光圈先決，U1 到 U3 是自訂。'],
+  ['main','dialY',{x:5.3,z:1.05,r:1.0,h:.5,y:2.72,thumb:1},'主指令轉盤','機頂右後角，用拇指轉。S 和 M 調快門。',mainN],
+  ['sub','dialX',{x:4.7,y:1.75,z:-4.0,r:.62,w:.95},'副指令轉盤','快門鈕前下方，用食指轉。A 和 M 調光圈。',d=>go.ap(d)],
+  ['shoot','shutter',{x:4.7,y:3.0,z:-3.15,ring:1},'快門鈕','半按對焦，按到底拍照。外圈是電源開關。',act.shoot],
+  ['power','ringsw',{x:4.7,y:2.93,z:-3.15},'電源開關','轉動快門外圈開關機。',act.power],
+  ['rec','topb',{x:3.5,y:3.06,z:-2.25,r:.24,red:1},'錄影鍵','快門鈕左後方，開始和停止錄影。',act.rec],
+  ['iso','topb',{x:4.45,y:3.08,z:-1.85,r:.27,t:'ISO'},'ISO 鍵','快門鈕正後方。按住 ISO 鍵，同時轉主指令轉盤。這裡按一下就會記住。',act.iso],
+  ['ev','topb',{x:5.75,y:3.03,z:-2.35,r:.27,t:'±'},'± 曝光補償鍵','快門鈕右後方。按住 ± 鍵，同時轉主指令轉盤。這裡按一下就會記住。',act.ev],
+  ['play','rear',{x:-5.95,y:2.2,r:.3,t:'▶'},'播放鍵','機背最左邊，看剛拍的照片。',act.play],
+  ['del','rear',{x:-4.95,y:2.2,r:.3,t:'🗑'},'刪除鍵','播放鍵右邊，刪除照片。',act.del],
+  dio(.1,3.45,2.0,{side:1}),
+  ['pv','rsel',{x:1.55,y:2.3},'照片／影片切換桿','DISP 鍵外圈，往上是照片，往下是影片。',()=>App.msg('照片／影片切換桿：這裡只練習拍照')],
+  ['info','rear',{x:1.55,y:2.3,r:.3,t:'DISP',up:.12,ins:1},'DISP','切換螢幕顯示的資訊。',act.info],
+  ['af','rear',{x:3.65,y:2.3,r:.33,t:'AF-ON',ins:1},'AF-ON','用拇指對焦，快門鈕就只負責拍照。',act.af],
+  ['stick','stick',{x:3.55,y:1.1},'副選擇器','AF-ON 下方。推動來移動對焦點，從正面按下是鎖定。',act.af],
+  ['q','rear',{x:3.3,y:.0,r:.3,t:'i'},'i 鍵','打開兩排常用設定。',act.q],
+  ['pad','pad',{x:3.85,y:-1.5,r:.92},'多重選擇器','上下左右選擇，中間是 OK。',act.q],
+  ['zin','rear',{x:3.35,y:-2.88,r:.28,t:'＋'},'放大鍵','放大檢查對焦。',act.zoom],
+  ['menu','rear',{x:4.4,y:-2.88,r:.28,t:'MENU',ins:1},'MENU 選單','放大鍵右邊，打開選單。',act.menu],
+  ['zout','rear',{x:3.35,y:-3.75,r:.28,t:'－'},'縮小／說明鍵','縮小或看縮圖，也是說明鍵。',act.zoom],
+  ['drive','rear',{x:4.4,y:-3.75,r:.28,t:'❐'},'釋放模式鍵','選擇單張、連拍或自拍定時。',act.drive],
+  ['fn1','frontb',{x:2.25,y:.55,r:.24,tall:1},'Fn1','在鏡頭和握把中間，上面那顆。可以指定成自己常用的功能。',act.c],
+  ['fn2','frontb',{x:2.3,y:-1.1,r:.24,tall:1},'Fn2','在鏡頭和握把中間，下面那顆。可以指定成自己常用的功能。',act.c]],
+  how:{mode:['mode','轉左肩上的模式轉盤，實機要按住中間的鎖定解除鈕。'],ap:['sub','轉到 A 或 M，用食指轉快門前下方的副指令轉盤。'],sh:['main','轉到 S 或 M，用拇指轉機頂右後角的主指令轉盤。'],iso:[['iso','main'],'先按快門後方的 ISO 鍵，再用拇指轉主指令轉盤。'],ev:[['ev','main'],'先按 ± 鍵，再用拇指轉主指令轉盤。']}},
 sony:SB.a7iii,
-fuji:{n:'FUJIFILM 配置',modes:['P','Av','Tv','M'],silver:1,
-  hump:[[-2.5,2.6,.1],[-1.75,3.7,.12],[-1.25,4.7,.15],[1.25,4.7,.15],[1.75,3.7,.12],[2.5,2.6,.1]],sh:[2.85,2.85],
+fuji:{n:'FUJIFILM X-T5',modes:['P','Av','Tv','M'],silver:1,hx:-1.2,mon:[-2.1,-1.35,8.7,5.7],rel:1,lamp:[2.5,2.2],
+  hump:[[-2.5,2.6,.1],[-1.75,3.7,.12],[-1.25,4.8,.15],[1.25,4.8,.15],[1.75,3.7,.12],[2.5,2.6,.1]],sh:[2.85,2.85],
   c:[
-  ['apr','ring',{},'光圈環','在鏡頭上。直接轉到想要的光圈，轉到 A 就交給相機。',d=>fAp(d)],
-  ['shd','dialY',{x:2.75,z:.1,r:1.05,h:.72,lab:['A','8000','4000','2000','1000','500','250','125','60','30','15','8','4','2','1','T','B'],small:1},'快門轉盤','右肩的大轉盤，數字是幾分之一秒。轉到 A 就交給相機。',d=>fSh(d)],
-  ['isod','dialY',{x:-4.9,z:.1,r:1.05,h:.72,lab:['A','100','200','400','800','1600','3200','6400','12800','H','C','L'],small:1},'感光度轉盤','左肩的大轉盤，直接看到 ISO 數字。',d=>fIso(d)],
-  ['evd','dialY',{x:5.65,z:.75,r:.82,h:.6,lab:['3','2','1','0','-1','-2','-3'],half:1},'曝光補償轉盤','右肩角落，用拇指轉，轉到正數會變亮。',d=>go.ev(-d)],
-  ['front','dialX',{x:5.05,y:1.7,z:-3.45,r:.5,w:.85},'前指令轉盤','用食指轉，以 1/3 級微調 ISO。',go.iso],
-  ['rearD','dialY',{x:4.75,z:1.55,r:.72,h:.4,y:2.25,thumb:1},'後指令轉盤','用拇指轉，以 1/3 級微調快門。',go.sh],
-  ['shoot','shutter',{x:5.0,y:2.95,z:-1.9,ring:1,flat:1},'快門鈕','半按對焦，按到底拍照。外圈是電源開關。',act.shoot],
-  ['power','ringsw',{x:5.0,y:2.88,z:-1.9},'電源開關','轉動快門外圈開關機。',act.power],
-  ['fn','topb',{x:6.05,y:2.88,z:-.6,r:.2},'Fn1 自訂鍵','可以指定成自己常用的功能。',act.c],
-  ['del','rear',{x:-5.9,y:2.0,r:.27,t:'🗑'},'刪除鍵','刪除照片。',act.del],
-  ['play','rear',{x:-4.95,y:2.0,r:.27,t:'▶'},'播放鍵','看剛拍的照片。',act.play],
-  ['af','rear',{x:3.4,y:1.6,r:.3,t:'AF-ON'},'AF-ON','用拇指對焦，快門鈕就只負責拍照。',act.af],
-  ['q','rear',{x:6.0,y:1.35,r:.24,t:'Q'},'Q 快速選單','打開常用設定。',act.q],
-  ['stick','stick',{x:3.1,y:.45},'對焦桿','推動來移動對焦點，按下回到臉部。',act.af],
-  ['ael','rear',{x:5.4,y:.45,r:.27,t:'AEL'},'AEL 曝光鎖定','先對著臉測光並鎖住，再重新構圖。',act.lock],
-  ['pad','pad',{x:4.1,y:-1.35,r:1.0,ok:'OK'},'選擇鍵與 MENU/OK','上下左右選擇，中間是選單和確定。',act.menu],
-  ['info','rear',{x:4.1,y:-3.25,r:.28,t:'DISP'},'DISP/BACK','切換資訊，或回上一頁。',act.info]],
-  how:{mode:[['apr','shd'],'沒有模式轉盤。光圈環離開 A 是光圈先決，快門轉盤離開 A 是快門先決，兩個都離開就是 M。'],ap:['apr','直接轉鏡頭上的光圈環。'],sh:['shd','直接轉右肩的快門轉盤，後指令轉盤可以微調。'],iso:['isod','直接轉左肩的感光度轉盤。'],ev:['evd','拇指轉右肩角落的曝光補償轉盤。']}}};
+  ['apr','ring',{},'光圈環','在鏡頭上。直接轉到想要的光圈，轉到 A 就交給相機。有些鏡頭是用旁邊的切換鈕選 A。',d=>fAp(d)],
+  ['shd','dialY',{x:2.7,z:.05,r:1.05,h:.72,lab:['A','B','T','1','2','4','8','15','30','60','125','250X','500','1000','2000','4000','8000'],small:1,ix:-90,lock:1},'快門速度轉盤','觀景窗右邊的大轉盤，數字是幾分之一秒。轉到 A 就交給相機。實機先按中間的鎖定解除鈕再轉。',d=>fSh(d)],
+  ['movl','ulev',{x:2.7,z:.05,r:1.05,t:'STILL'},'STILL／MOVIE 轉盤','快門轉盤下面那一圈，切換照片和影片。',()=>App.msg('STILL／MOVIE：這裡只練習拍照')],
+  ['isod','dialY',{x:-5.2,z:.05,r:1.05,h:.72,lab:['A','12800','6400','3200','1600','800','400','200','125','C'],small:1,ix:90,lock:1},'感光度轉盤','左肩的大轉盤，直接看到 ISO 數字。轉到 C 才交給前指令轉盤。實機先按中間的鎖定解除鈕再轉。',d=>fIso(d)],
+  ['drvl','ulev',{x:-5.2,z:.05,r:1.05,t:'S'},'驅動轉盤','感光度轉盤下面那一圈，選單張、連拍、包圍或全景。',act.drive],
+  ['evd','dialY',{x:5.6,z:.45,r:1.0,h:.6,lab:['0','+1','+2','+3','C','-3','-2','-1'],ix:-90,ev8:1},'曝光補償轉盤','右肩角落，用拇指轉，轉到正數會變亮。',d=>go.ev(d)],
+  ['front','dialX',{x:4.55,y:1.7,z:-3.45,r:.5,w:.85},'前指令轉盤','快門鈕前下方，用食指轉。感光度轉盤轉到 C 時用它調 ISO，沒有光圈環的鏡頭用它調光圈。',()=>App.msg('前指令轉盤：感光度轉盤轉到 C，或鏡頭沒有光圈環時才有作用。現在直接轉感光度轉盤或光圈環')],
+  ['rearD','dialY',{x:4.1,z:1.55,r:.72,h:.4,y:2.3,thumb:1},'後指令轉盤','機背上緣，在 AF-ON 和 Q 中間，用拇指轉，以 1/3 級微調快門。',go.sh],
+  ['shoot','shutter',{x:4.5,y:2.95,z:-1.9,ring:1,flat:1},'快門鈕','半按對焦，按到底拍照。外圈是電源開關。',act.shoot],
+  ['power','ringsw',{x:4.5,y:2.88,z:-1.9},'電源開關','轉動快門外圈開關機。',act.power],
+  ['fn','topb',{x:5.75,y:2.88,z:-1.3,r:.2},'Fn1 自訂鍵','快門鈕外側。出廠設定是臉部偵測開關。',()=>App.msg('Fn1 出廠設定是臉部偵測開關')],
+  ['del','rear',{x:-5.85,y:2.05,r:.27,t:'🗑'},'刪除鍵','機背最左邊，刪除照片。',act.del],
+  ['play','rear',{x:-4.85,y:2.05,r:.27,t:'▶'},'播放鍵','刪除鍵右邊，看剛拍的照片。',act.play],
+  ['vm','rear',{x:.95,y:2.5,r:.16,wide:1,t:'VIEW MODE'},'VIEW MODE','在觀景窗右側，切換用觀景窗或螢幕看畫面。',()=>App.msg('VIEW MODE：切換觀景窗和螢幕')],
+  dio(-2.95,3.7,1.0,{side:-1}),
+  ['af','rear',{x:2.85,y:2.15,r:.27,t:'AFON',ins:1},'AFON','後指令轉盤左邊，用拇指對焦，快門鈕就只負責拍照。',act.af],
+  ['q','rear',{x:5.4,y:2.15,r:.27,t:'Q'},'Q 快速選單','後指令轉盤右邊，打開常用設定。',act.q],
+  ['ael','rear',{x:2.95,y:1.25,r:.27,t:'AEL'},'AEL 曝光鎖定','AFON 下方。先對著臉測光並鎖住，再重新構圖。',()=>App.msg('AEL：鎖住現在的曝光，再重新構圖。這裡只示範位置')],
+  ['stick','stick',{x:3.05,y:.3,s:.85},'對焦桿','推動來移動對焦點，按下回到中央。',act.af],
+  ['pad','pad',{x:3.7,y:-1.35,r:1.0,ok:'OK'},'選擇鍵與 MENU/OK','上下左右選擇，中間是選單和確定。四個方向出廠時是測光、白平衡、效能和底片模擬。',act.menu],
+  ['info','rear',{x:2.95,y:-2.85,r:.28,t:'DISP'},'DISP/BACK','切換資訊，或回上一頁。',act.info],
+  ['fn2','frontb',{x:2.35,y:1.35,r:.24},'Fn2 自訂鍵','在鏡頭旁的正面。出廠設定是驅動設定。',()=>App.msg('Fn2 出廠設定是驅動設定')],
+  ['fsel','frontb',{x:-5.6,y:-3.3,r:.36},'對焦模式切換','機身正面下方，切換 S 單次、C 連續、M 手動對焦。',()=>{S.mf=!S.mf;App.msg(S.mf?'已切到 M 手動對焦':'已切回自動對焦');}]],
+  how:{mode:[['apr','shd'],'沒有模式轉盤。光圈環離開 A 是光圈先決，快門轉盤離開 A 是快門先決，兩個都離開就是 M。'],ap:['apr','直接轉鏡頭上的光圈環。'],sh:['shd','直接轉觀景窗右邊的快門速度轉盤，後指令轉盤可以微調。'],iso:['isod','直接轉左肩的感光度轉盤。'],ev:['evd','拇指轉右肩角落的曝光補償轉盤。']}}};
 
 const bb=()=>brand==='sony'?SB[model]:B[brand];
 
@@ -279,20 +289,20 @@ function label(t,w,h,o={}){ // 印在機身上的字
   const tx=canvasTex(256,Math.round(256*h/w),(g,W,H)=>{ g.clearRect(0,0,W,H); g.fillStyle=o.col||'#e9e9e6'; let fs=H*.8; const F=()=>g.font=t==='Q'?`700 ${fs*.9}px "Noto Sans TC",Arial,sans-serif`:`600 ${fs}px "Barlow Semi Condensed","Noto Sans TC",sans-serif`; F(); const m=g.measureText(t).width; if(m>W*.94){fs*=W*.94/m;F();} g.textAlign='center'; g.textBaseline='middle'; g.fillText(t,W/2,H*.54); }); const m=mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:tx,transparent:true,roughness:.6,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2})); m.castShadow=false; return m; }
 function icon(k,s,col){ const tx=canvasTex(128,128,(g)=>{ g.strokeStyle=g.fillStyle=col; g.lineWidth=8; g.lineJoin='round'; if(k==='▶'){ g.strokeRect(22,28,84,72); g.beginPath();g.moveTo(52,46);g.lineTo(84,64);g.lineTo(52,82);g.fill(); } else if(k==='🗑'){ g.strokeRect(40,46,48,58); g.beginPath();g.moveTo(28,42);g.lineTo(100,42);g.moveTo(54,28);g.lineTo(74,28);g.moveTo(56,58);g.lineTo(56,92);g.moveTo(72,58);g.lineTo(72,92);g.stroke(); } else if(k==='▦'){ g.strokeRect(24,34,80,60); g.fillRect(56,56,16,16); } else if(k==='❐'){ g.strokeRect(24,48,60,46); g.beginPath();g.moveTo(40,34);g.lineTo(104,34);g.lineTo(104,80);g.stroke(); } }); const m=mesh(new T.PlaneGeometry(s,s),new T.MeshStandardMaterial({map:tx,transparent:true,roughness:.6,depthWrite:false})); m.castShadow=false; return m; }
 const own=m=>{const c=m.clone();c.emissive=new T.Color('#ff5b3a');c.emissiveIntensity=0;return c;};
-function dialFace(L,r,o){ return canvasTex(512,512,(g)=>{ const n=o.half?14:L.length; g.fillStyle=o.silver?'#c3c4c1':'#1a1b1d'; g.fillRect(0,0,512,512); g.fillStyle=o.silver?'#17181a':'#efefec'; g.textAlign='center'; g.textBaseline='middle'; L.forEach((t,i)=>{ const a=i/n*2*PI; g.save(); g.translate(256,256); g.rotate(a); const fs=o.small?(t.length>4?40:t.length>3?46:54):t.length>3?46:t.length>1?66:78; if(t==='A'||t==='AUTO'||t==='A⁺') g.fillStyle=o.silver?'#c02a1c':'#7fd86a'; g.font=`600 ${fs}px "Barlow Semi Condensed",sans-serif`; g.translate(0,196); g.rotate(o.small?PI/2*0:0); g.fillText(t,0,0,o.small?92:120); g.restore(); }); }); }
-function build(){ if(root){ scene.remove(root); root.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material&&o.material.map&&o.material.map!==stex) o.material.map.dispose(); }); } root=new T.Group(); scene.add(root); ctl={}; hot=[]; picked=null; const b=bb(),top=b.silver?M.silver:M.body,hx=-1.0; const add=o=>{root.add(o);return o;};
+function dialFace(L,r,o){ return canvasTex(512,512,(g)=>{ const n=o.half?14:L.length; g.fillStyle=o.silver?'#c3c4c1':'#1a1b1d'; g.fillRect(0,0,512,512); g.fillStyle=o.silver?'#17181a':'#efefec'; g.textAlign='center'; g.textBaseline='middle'; L.forEach((t,i)=>{ const a=i/n*2*PI; g.save(); g.translate(256,256); g.rotate(a); const fs=o.small?(t.length>4?38:t.length>3?44:50):t.length>3?46:t.length>1?66:78; if(t==='A'||t==='AUTO'||t==='A⁺') g.fillStyle=o.silver?'#c02a1c':'#7fd86a'; g.font=`600 ${fs}px "Barlow Semi Condensed",sans-serif`; g.translate(0,o.ix?(o.small?190:186):196); if(o.ix) g.rotate(o.ix<0?-PI/2:PI/2); g.fillText(t,0,0,o.small?92:110); g.restore(); }); }); }
+function build(){ if(root){ scene.remove(root); root.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material&&o.material.map&&o.material.map!==stex) o.material.map.dispose(); }); } root=new T.Group(); scene.add(root); ctl={}; hot=[]; picked=null; const b=bb(),top=b.silver?M.silver:M.body,hx=b.hx; const add=o=>{root.add(o);return o;};
   // 機身主體
   const [yl,yr]=b.sh; add(mesh(ext(shape([[-6.75,-4.45,.75],[6.75,-4.45,.75],[6.75,yr,brand==='canon'?1.1:.55],[-6.75,yl,brand==='canon'?1.1:.55]]),3.7,.32,5),top));
   const lea=ext(shape([[-6.82,-3.95,.6],[6.82,-3.95,.6],[6.82,b.silver?1.75:1.95,.35],[-6.82,b.silver?1.75:1.95,.35]]),2.3,.14); add(mesh(lea,M.leather,0,0,-.78));
   add(mesh(ext(shape([[-6.7,-4.4,.7],[6.7,-4.4,.7],[6.7,2.45,.4],[-6.7,2.45,.4]]),1.0,.2),M.body,0,0,1.42));
   // 稜鏡罩與觀景窗（Sony 平頂機：α6400 的觀景窗在左上角，ZV-E10 沒有觀景窗）
   if(!b.flat) add(mesh(ext(shape(b.hump.map(p=>[p[0],p[1],p[2]])),brand==='fuji'?3.9:4.7,.2,4),top,hx,0,brand==='fuji'?0:-.1));
-  if(b.evfLeft){ const eyeG=new T.Group(); eyeG.position.set(-5.15,1.55,1.9); const eyeM=own(M.rubber); eyeG.add(mesh(ext(rr(2.5,1.55,.4),.55,.18,4),eyeM,0,0,.05)); eyeG.add(mesh(ext(rr(1.7,.95,.25),.08,.03),M.glass,0,0,.36)); add(eyeG); reg('evf',eyeG,eyeM,'btn',{n:'電子觀景窗（左上角）',d:'α6400 的觀景窗在機背左上角，不是中央。點這裡會回到練習場的觀景窗。',f:act.evf,ax:[0,0,1]}); }
-  else if(!b.noevf){ const eyeG=new T.Group(); eyeG.position.set(hx,3.55,2.35); const eyeM=own(M.rubber); eyeG.add(mesh(ext(rr(3.5,2.1,.55),1.1,.25,5),eyeM,0,0,.1)); eyeG.add(mesh(ext(rr(2.35,1.25,.3),.1,.04),M.glass,0,0,.63)); add(eyeG); reg('evf',eyeG,eyeM,'btn',{n:'電子觀景窗',d:'把眼睛靠上去看畫面。點這裡會回到練習場的觀景窗。',f:act.evf,ax:[0,0,1]}); }
-  if(b.flash){ const fl=mesh(ext(rr(2.6,1.5,.3),.9,.15,4),top,-3.3,b.sh[0]+.35,-.2); add(fl); const ft=label('⚡',.5,.4); ft.rotation.x=-PI/2; ft.position.set(-3.3,b.sh[0]+.82,-.2); add(ft); }
-  if(b.mic){ const mg=new T.Group(); mg.position.set(hx,b.sh[0]+.02,-1.25); mg.add(mesh(ext(rr(3.2,1.5,.5),.22,.06),M.rubber)); mg.children[0].rotation.x=-PI/2; for(let i=0;i<3;i++){ const c=mesh(new T.CylinderGeometry(.42,.42,.12,24),M.dark,-.95+i*.95,.2,0); mg.add(c); for(let k=0;k<7;k++){ const a=k/7*2*PI; mg.add(mesh(new T.CylinderGeometry(.05,.05,.13,8),M.btn,-.95+i*.95+.22*Math.cos(a),.21,.22*Math.sin(a))); } } add(mg); }
+  if(b.evfLeft){ const eyeG=new T.Group(); eyeG.position.set(-4.85,1.8,1.9); const eyeM=own(M.rubber); eyeG.add(mesh(ext(rr(2.5,1.55,.4),.55,.18,4),eyeM,0,0,.05)); eyeG.add(mesh(ext(rr(1.7,.95,.25),.08,.03),M.glass,0,0,.36)); add(eyeG); reg('evf',eyeG,eyeM,'btn',{n:'電子觀景窗（左上角）',d:'α6400 的觀景窗在機背左上角，不是中央。點這裡會回到練習場的觀景窗。',f:act.evf,ax:[0,0,1]}); }
+  else if(!b.noevf){ const eyeG=new T.Group(); eyeG.position.set(hx,b.ey||3.55,2.35); const eyeM=own(M.rubber); eyeG.add(mesh(ext(rr(3.5,2.1,.55),1.1,.25,5),eyeM,0,0,.1)); eyeG.add(mesh(ext(rr(2.35,1.25,.3),.1,.04),M.glass,0,0,.63)); add(eyeG); reg('evf',eyeG,eyeM,'btn',{n:'電子觀景窗',d:'把眼睛靠上去看畫面。點這裡會回到練習場的觀景窗。',f:act.evf,ax:[0,0,1]}); }
+  if(b.flash){ const fl=mesh(ext(rr(2.6,1.5,.3),.9,.15,4),top,.6,b.sh[0]-.12,-.15); fl.scale.y=.6; add(fl); const ft=label('⚡',.5,.4); ft.rotation.x=-PI/2; ft.position.set(.6,b.sh[0]+.17,-.15); add(ft); }
+  if(b.mic){ const mg=new T.Group(); mg.position.set(hx+.25,b.sh[0]+.03,-.35); const mb=mesh(ext(rr(3.7,1.75,.15),.14,.04),M.rubber); mb.rotation.x=-PI/2; mg.add(mb); const mt=canvasTex(512,242,(g,W,H)=>{ g.fillStyle='#17181a'; g.fillRect(0,0,W,H); g.fillStyle='#020202'; for(let y=12;y<H-4;y+=15)for(let x=12;x<W-4;x+=15){g.beginPath();g.arc(x,y,4.6,0,7);g.fill();} }); const mf=mesh(new T.PlaneGeometry(3.5,1.6),new T.MeshStandardMaterial({map:mt,roughness:.7}),0,.075,0); mf.rotation.x=-PI/2; mf.castShadow=false; mg.add(mf); add(mg); }
   // 熱靴
-  const hs=new T.Group(); hs.position.set(hx,b.flat?b.sh[0]+.02:b.hump[2][1]+.02,b.mic?.55:.35); hs.add(mesh(ext(rr(2.0,1.85,.08),.12,.03),M.metal)); hs.children[0].rotation.x=-PI/2; [[-.92],[.92]].forEach(([x])=>{hs.add(mesh(new T.BoxGeometry(.12,.3,1.7),M.metal,x,.15,0));hs.add(mesh(new T.BoxGeometry(.32,.06,1.7),M.metal,x*.89,.3,0));}); hs.add(mesh(new T.BoxGeometry(1.35,.06,1.6),M.dark,0,.08,0)); [[0,0],[-.35,.45],[.35,.45],[0,.45]].forEach(([x,z])=>hs.add(mesh(disc(.09,.03,.01,16),M.metal,x,.1,z-.2))); add(hs);
+  const hs=new T.Group(); hs.position.set(b.shoe?b.shoe[0]:hx,b.flat?b.sh[0]+.02:b.hump[2][1]+.02,b.shoe?b.shoe[1]:.35); hs.add(mesh(ext(rr(2.0,1.85,.08),.12,.03),M.metal)); hs.children[0].rotation.x=-PI/2; [[-.92],[.92]].forEach(([x])=>{hs.add(mesh(new T.BoxGeometry(.12,.3,1.7),M.metal,x,.15,0));hs.add(mesh(new T.BoxGeometry(.32,.06,1.7),M.metal,x*.89,.3,0));}); hs.add(mesh(new T.BoxGeometry(1.35,.06,1.6),M.dark,0,.08,0)); [[0,0],[-.35,.45],[.35,.45],[0,.45]].forEach(([x,z])=>hs.add(mesh(disc(.09,.03,.01,16),M.metal,x,.1,z-.2))); add(hs);
   // 握把
   const gz=b.silver?-3.0:-4.25, gs=shape([[3.0,1.2,.1],[3.35,-gz-.35,.95],[4.4,-gz,1.0],[6.1,-gz-.15,1.1],[6.8,2.2,.9],[6.82,.6,.1]]); const gg=ext(gs,b.silver?6.0:6.75,.3,5); gg.rotateX(-PI/2); add(mesh(gg,M.leather,0,b.silver?-1.2:-.85,0));
   if(!b.silver){ const ct=ext(shape([[3.05,1.0,.1],[3.4,-gz-.42,.9],[4.4,-gz-.08,.95],[6.05,-gz-.22,1.05],[6.72,2.2,.85],[6.72,.6,.1]]),.75,.28,5); ct.rotateX(-PI/2); add(mesh(ct,M.body,0,yr-.62,0)); }
@@ -300,9 +310,11 @@ function build(){ if(root){ scene.remove(root); root.traverse(o=>{ if(o.geometry
   // 背帶環
   [[-6.95,1],[6.95,-1]].forEach(([x])=>{const l=mesh(new T.TorusGeometry(.32,.075,12,28),M.metal,x,2.05,0);l.rotation.y=PI/2*.15;add(l);});
   // 螢幕
-  const px=-1.95,py=-1.05; add(mesh(ext(rr(8.0,5.55,.35),.42,.12),M.body,px,py,1.95)); add(mesh(ext(rr(7.75,5.3,.3),.12,.04),M.gloss,px,py,2.14)); const sm=new T.MeshBasicMaterial({map:stex,toneMapped:false}); const scrM=mesh(new T.PlaneGeometry(7.2,4.8),sm,px,py,2.206); scrM.castShadow=scrM.receiveShadow=false; add(scrM); scrM.userData.screen=true; ctl._scr=scrM;
-  const gl=mesh(new T.PlaneGeometry(7.7,5.25),new T.MeshPhysicalMaterial({color:'#000',transparent:true,opacity:.07,roughness:.04,metalness:0,envMapIntensity:1.6,depthWrite:false}),px,py,2.215); gl.castShadow=false; add(gl);
-  if(b.oled){ const o=mesh(ext(rr(1.75,1.35,.15),.08,.03),M.gloss,2.95,3.08,.35); o.rotation.x=-PI/2; add(o); ctl._oled=document.createElement('canvas'); ctl._oled.width=350; ctl._oled.height=270; ctl._ot=new T.CanvasTexture(ctl._oled); ctl._ot.encoding=T.sRGBEncoding; const f=mesh(new T.PlaneGeometry(1.6,1.23),new T.MeshBasicMaterial({map:ctl._ot,toneMapped:false}),2.95,3.13,.35); f.rotation.x=-PI/2; f.castShadow=false; add(f); }
+  const [px,py,mw,mh]=b.mon, pw=Math.min(mw-.7,(mh-.6)*1.5); add(mesh(ext(rr(mw,mh,.35),.42,.12),M.body,px,py,1.95)); add(mesh(ext(rr(mw-.25,mh-.25,.3),.12,.04),M.gloss,px,py,2.14)); const sm=new T.MeshBasicMaterial({map:stex,toneMapped:false}); const scrM=mesh(new T.PlaneGeometry(pw,pw/1.5),sm,px,py,2.206); scrM.castShadow=scrM.receiveShadow=false; add(scrM); scrM.userData.screen=true; ctl._scr=scrM;
+  const gl=mesh(new T.PlaneGeometry(mw-.3,mh-.3),new T.MeshPhysicalMaterial({color:'#000',transparent:true,opacity:.07,roughness:.04,metalness:0,envMapIntensity:1.6,depthWrite:false}),px,py,2.215); gl.castShadow=false; add(gl);
+  if(b.vari){ const hg=mesh(ext(rr(.5,1.9,.12),.5,.08),M.body,px-mw/2-.18,py,1.95); add(hg); [-.55,.55].forEach(y=>add(mesh(new T.BoxGeometry(.52,.03,.52),M.dark,px-mw/2-.18,py+y,1.96))); }
+  if(b.oled){ const [ox,oz,ow,oh]=b.oled, o=mesh(ext(rr(ow,oh,.15),.08,.03),M.gloss,ox,3.08,oz); o.rotation.x=-PI/2; add(o); ctl._oled=document.createElement('canvas'); ctl._oled.width=350; ctl._oled.height=270; ctl._ot=new T.CanvasTexture(ctl._oled); ctl._ot.encoding=T.sRGBEncoding; const f=mesh(new T.PlaneGeometry(ow-.15,oh-.15),new T.MeshBasicMaterial({map:ctl._ot,toneMapped:false}),ox,3.13,oz); f.rotation.x=-PI/2; f.castShadow=false; add(f); }
+  if(b.lamp){ const q=disc(.2,.07,.03); q.rotateX(-PI/2); add(mesh(q,M.glass,b.lamp[0],b.lamp[1],-1.9)); }
   lens(b,hx); b.c.forEach(c=>control(c,b,top)); R.shadowMap.needsUpdate=true; need=true; }
 
 function lens(b,hx){ const g=new T.Group(); g.position.set(hx,-.55,-1.85); g.rotation.x=-PI/2; root.add(g); /* 之後 y 軸就是往前的光軸 */ const L=(P,m)=>{const o=mesh(lathe(P,96),m);g.add(o);return o;};
@@ -319,25 +331,30 @@ function lens(b,hx){ const g=new T.Group(); g.position.set(hx,-.55,-1.85); g.rot
   { const tw=`${l.f[0]===l.f[1]?l.f[0]:l.f[0]+'-'+l.f[1]}mm  1:${w}     Ø 72`; const tx=canvasTex(1024,1024,(q)=>{ q.translate(512,512); q.fillStyle='#d9d9d5'; q.font='600 58px "Barlow Semi Condensed",sans-serif'; q.textAlign='center'; let a=-.95; for(const ch of tw){ const wd=q.measureText(ch).width/440; a+=wd/2; q.save(); q.rotate(a); q.fillText(ch,0,-436); q.restore(); a+=wd/2+.012; } }); const rg=mesh(new T.RingGeometry(2.2,2.72,72,1),new T.MeshStandardMaterial({map:tx,transparent:true,roughness:.6,depthWrite:false}),0,y+.515,0); const uv=rg.geometry.attributes.uv,ps=rg.geometry.attributes.position; for(let i=0;i<uv.count;i++) uv.setXY(i,ps.getX(i)/5.44+.5,ps.getY(i)/5.44+.5); rg.rotation.x=-PI/2; rg.rotation.z=PI; rg.castShadow=false; g.add(rg); }
   const mk1=(yy,rr1)=>{ const k=mesh(new T.BoxGeometry(.07,.26,.03),new T.MeshBasicMaterial({color:'#fff'}),0,yy,rr1); k.castShadow=false; g.add(k); }; if(b.silver) mk1(1.86,3.31); if(zoom) mk1(ctl.zoom.twin.position.y+.72,3.64);
   // 快拆鈕與對位點
-  const dot=mesh(new T.SphereGeometry(.13,16,12),M.red,0,.3,3.5); g.add(dot); root.add(Object.assign(mesh((()=>{const q=disc(.42,.25,.08);q.rotateX(-PI/2);return q;})(),M.btn,hx+3.9*(b.silver?-1:.93),-1.6,-1.95),{})); }
+  const dot=mesh(new T.SphereGeometry(.13,16,12),M.red,0,.3,3.5); g.add(dot); root.add(Object.assign(mesh((()=>{const q=disc(.42,.25,.08);q.rotateX(-PI/2);return q;})(),M.btn,hx+3.9*.93*b.rel,b.rel<0?-.75:-1.9,-1.95),{})); }
 const info3=id=>{ const c=bb().c.find(x=>x[0]===id); return {n:c[3],d:c[4],f:c[5]}; };
 function reg(id,g,m,kind,o){ g.userData.id=id; ctl[id]={id,g,m,kind,a:0,acc:0,press:0,det:.2,dir:1,...o}; return ctl[id]; }
 
 function control([id,type,p,n,d,f],b,top){ if(type==='ring') return; const G=new T.Group(),sil=b.silver; root.add(G); let m; const hitbox=(w,h,dp)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,dp),new T.MeshBasicMaterial({visible:false}));G.add(o);return o;}; const base={n,d,f};
-  if(type==='dialY'){ m=own(sil?M.dialS:M.dial); const y=p.y!==undefined?p.y-(p.thumb?0:.02):(p.x<0?b.sh[0]:b.sh[1])-.02; G.position.set(p.x,y,p.z===undefined?.05:p.z); const sp=new T.Group(); G.add(sp); if(!p.thumb) G.add(mesh(disc(p.r+.1,.1,.04),top,0,0,0)); sp.add(mesh(gear(p.r,p.h,Math.round(p.r*44),.055,.05),m,0,.08,0)); const L=p.lab; if(L){ const f3=mesh(new T.CircleGeometry(p.r-.08,56),new T.MeshStandardMaterial({map:dialFace(L,p.r,{small:p.small,half:p.half,silver:sil}),color:sil?'#8f8f8d':'#ffffff',roughness:.6,metalness:0}),0,.085+p.h,0); f3.rotation.x=-PI/2; f3.castShadow=false; sp.add(f3); const ix=mesh(new T.BoxGeometry(.07,.03,.3),new T.MeshBasicMaterial({color:'#ffffff'}),0,.11,p.r+.22); ix.castShadow=false; G.add(ix); } else sp.add(mesh(disc(p.r-.14,.03,.01),sil?M.dialS:M.btn,0,.07+p.h,0));
-    const st=2*PI/(p.half?14:(L||[]).length||20); const o={...base,ax:[0,1,0],det:st,r:p.r}; if(id==='mode'){ const md=b.modes; o.f=modeStep(md); o.idx=()=>md.indexOf(S.mode); } if(id==='shd') o.idx=()=>fShA()?0:1+nearL(FS,S.sh); if(id==='isod') o.idx=()=>S.isoAuto?0:1+nearL(FI,S.iso); if(id==='evd'&&p.lab){ o.det=2*PI/42; o.idx=()=>9-Math.round(S.comp*3); } reg(id,G,m,'dial',o); ctl[id].spin=sp; }
+  if(type==='dialY'){ m=own(sil?M.dialS:M.dial); const y=p.y!==undefined?p.y-(p.thumb?0:.02):(p.x<0?b.sh[0]:b.sh[1])-.02; G.position.set(p.x,y,p.z===undefined?.05:p.z); const sp=new T.Group(); G.add(sp); if(!p.thumb) G.add(mesh(disc(p.r+.1,.1,.04),top,0,0,0)); sp.add(mesh(gear(p.r,p.h,Math.round(p.r*44),.055,.05),m,0,.08,0)); const L=p.lab; if(L){ const f3=mesh(new T.CircleGeometry(p.r-.08,56),new T.MeshStandardMaterial({map:dialFace(L,p.r,{small:p.small,half:p.half,silver:sil,ix:p.ix}),color:sil?'#8f8f8d':'#ffffff',roughness:.6,metalness:0}),0,.085+p.h,0); f3.rotation.x=-PI/2; f3.castShadow=false; sp.add(f3); const th=(p.ix||0)*PI/180,ix=mesh(new T.BoxGeometry(.07,.03,.3),new T.MeshBasicMaterial({color:sil?'#111':'#ffffff'}),Math.sin(th)*(p.r+.22),.11,Math.cos(th)*(p.r+.22)); ix.rotation.y=th; ix.castShadow=false; G.add(ix); sp.rotation.y=th; if(p.lock){ G.add(mesh(disc(.3,.14,.04),sil?M.dialS:M.btn,0,.08+p.h,0)); } } else sp.add(mesh(disc(p.r-.14,.03,.01),sil?M.dialS:M.btn,0,.07+p.h,0));
+    const st=2*PI/(p.half?14:(L||[]).length||20); const o={...base,ax:[0,1,0],det:st,r:p.r,off:(p.ix||0)*PI/180}; if(id==='mode'){ const md=b.modes; o.f=modeStep(md); const nm=brand==='canon'?{}:{Av:'A',Tv:'S'}; o.idx=()=>L.indexOf(nm[S.mode]||S.mode); } if(id==='shd'){ o.dir=-1; o.idx=()=>fShA()?0:1+nearL(FS,S.sh); } if(id==='isod'){ o.dir=-1; o.idx=()=>S.isoAuto?0:2+nearL(FI,S.iso); } if(id==='evd'&&p.lab){ o.det=p.ev8?2*PI/24:2*PI/42; o.idx=()=>p.ev8?Math.round(S.comp*3):9-Math.round(S.comp*3); } reg(id,G,m,'dial',o); ctl[id].spin=sp; }
   else if(type==='dialX'){ m=own(sil?M.dialS:M.dial); G.position.set(p.x,p.y,p.z); G.rotation.set(0,p.z<-3?.12:0,p.z<-3?.05:0); const sp=new T.Group(); const g=gear(p.r,p.w,Math.round(p.r*40),.07,.05); g.translate(0,-p.w/2,0); g.rotateZ(-PI/2); sp.add(mesh(g,m)); G.add(sp); reg(id,G,m,'dial',{...base,ax:[1,0,0],r:p.r,det:2*PI/20}); ctl[id].spin=sp; }
   else if(type==='dialZ'){ m=own(M.dial); G.position.set(p.x,p.y,1.86); const sp=new T.Group(); const s=new T.Group(); const g=gear(p.r,.3,64,.05,.04); g.rotateX(PI/2); s.add(mesh(g,m)); const q=disc(p.r-.12,.33,.05); q.rotateX(PI/2); s.add(mesh(q,M.btn)); for(let i=0;i<4;i++){const a=i*PI/2;const dt=mesh(new T.CircleGeometry(.05,12),new T.MeshBasicMaterial({color:'#8d9198'}),Math.cos(a)*(p.r-.28),Math.sin(a)*(p.r-.28),.336);s.add(dt);} sp.add(s); G.add(sp); reg(id,G,m,'dial',{...base,ax:[0,0,1],dir:-1,r:p.r,det:2*PI/20}); ctl[id].spin=sp; }
-  else if(type==='rear'){ m=own(M.btn); const set=id==='set'; G.position.set(p.x,p.y,set?2.17:1.9); const q=disc(p.r,.16,.05); q.rotateX(PI/2); G.add(mesh(q,m)); const col=p.blue?'#86b8ff':'#e9e9e6'; let t; if(p.dot){ t=mesh(disc(p.r*.5,.03,.008),M.red); t.rotation.x=PI/2; t.position.z=.17; } else if('▶🗑▦❐'.includes(p.t)){t=icon(p.t,p.r*1.35,col);t.position.z=.17;} else if(p.t.length>2&&!set){ t=label(p.t,Math.max(.6,p.r*2.3),.24,{col}); t.position.set(0,p.r+.17,.045); } else { t=label(p.t,p.r*1.3,p.r*.95,{col}); t.position.z=.168; } G.add(t); const hs=set&&isS()?p.r*2:p.r*2+.2; const h=hitbox(hs,hs,.3); h.position.z=.1; reg(id,G,m,'btn',{...base,ax:[0,0,1]}); }
+  else if(type==='rear'){ m=own(M.btn); const set=id==='set'; G.position.set(p.x,p.y,(set?2.17:1.9)+(p.up||0)); if(p.yaw) G.rotation.y=p.yaw; if(p.wide) G.add(mesh(ext(rr(p.r*3.1,p.r*1.5,p.r*.72),.32,.05),m)); else { const q=disc(p.r,.16,.05); q.rotateX(PI/2); G.add(mesh(q,m)); } const col=p.blue?'#86b8ff':'#e9e9e6'; let t; if(p.dot){ t=mesh(disc(p.r*.5,.03,.008),M.red); t.rotation.x=PI/2; t.position.z=.17; } else if('▶🗑▦❐'.includes(p.t)){t=icon(p.t,p.r*1.35,col);t.position.z=.17;} else if(p.ins){ t=label(p.t,p.r*1.75,p.r*.72,{col}); t.position.z=.168; } else if(p.t.length>2&&!set){ t=label(p.t,Math.max(.6,p.r*2.3),.24,{col}); t.position.set(0,p.r+.17,.045); } else { t=label(p.t,p.r*1.3,p.r*.95,{col}); t.position.z=.168; } G.add(t); const hs=set&&isS()?p.r*2:p.r*2+.2; const h=hitbox(p.wide?p.r*3.1+.1:hs,hs,.3); h.position.z=.1; reg(id,G,m,'btn',{...base,ax:[0,0,1]}); }
   else if(type==='topb'){ m=own(p.red?M.btn:M.btn); G.position.set(p.x,p.y,p.z); if(p.z<-1.2&&!sil) G.rotation.x=-.12; G.add(mesh(disc(p.r,.17,.05),p.big?M.red:m)); if(p.red&&!p.big){const r=mesh(disc(p.r*.55,.02,.005),M.red,0,.17,0);G.add(r);} if(p.big){const r=mesh(new T.TorusGeometry(p.r*.62,.035,8,32),M.btn,0,.18,0);r.rotation.x=PI/2;G.add(r);} if(p.t){const t=label(p.t,p.r*1.5,p.r*1.0);t.rotation.x=-PI/2;t.position.y=.176;G.add(t);} const h=hitbox(p.r*2+.2,.3,p.r*2+.2); h.position.y=.1; reg(id,G,m,'btn',{...base,ax:[0,1,0]}); }
   else if(type==='shutter'){ m=own(sil?M.metal:M.metal); G.position.set(p.x,p.y,p.z); if(!p.flat) G.rotation.x=-.32; G.add(mesh(disc(.66,.14,.05),sil?M.dialS:M.body)); const c=mesh(lathe([[0,.3],[.2,.31],[.4,.35],[.47,.33],[.5,.26],[.5,.1],[0,.1]],48),m); G.add(c); reg(id,G,m,'btn',{...base,ax:[0,1,0]}); ctl[id].cap=c; }
   else if(type==='ringsw'){ m=own(sil?M.dialS:M.dial); G.position.set(p.x,p.y,p.z); if(!sil) G.rotation.x=-.32; const sp=new T.Group(); sp.add(mesh(gear(.86,.17,40,.04,.03),m)); sp.add(mesh(ext(rr(.4,.3,.08),.17,.03),m,-.92,.09,0)); sp.children[1].rotation.x=-PI/2; G.add(sp); reg(id,G,m,'btn',{...base,ax:[0,1,0],sw:sp}); }
-  else if(type==='lever'){ m=own(M.dial); G.position.set(p.x,p.y!==undefined?p.y:b.sh[0]-.02,p.z); G.add(mesh(disc(.8,.1,.03),M.body)); const sp=new T.Group(); sp.add(mesh(disc(.62,.3,.06),m)); sp.add(mesh(ext(rr(.32,.95,.1),.22,.04),m,0,.36,.25)); sp.children[1].rotation.x=-PI/2; G.add(sp); const t1=label('ON',.5,.26),t2=label('OFF',.5,.26); t1.rotation.x=t2.rotation.x=-PI/2; t1.position.set(.5,.12,.98); t2.position.set(-.5,.12,.98); G.add(t1,t2); reg(id,G,m,'btn',{...base,ax:[0,1,0],sw:sp}); }
-  else if(type==='stick'){ m=own(M.rubber); G.position.set(p.x,p.y,1.9); const q=disc(.5,.06,.02); q.rotateX(PI/2); G.add(mesh(q,M.dial)); const s=disc(.34,.42,.1); s.rotateX(PI/2); G.add(mesh(s,m)); for(let i=0;i<9;i++){const k=mesh(new T.SphereGeometry(.045,8,6),M.btn,(i%3-1)*.15,((i/3|0)-1)*.15,.42);G.add(k);} const h=hitbox(.9,.9,.4); h.position.z=.1; reg(id,G,m,'btn',{...base,ax:[0,0,1]}); }
+  else if(type==='lever'){ m=own(M.dial); G.position.set(p.x,p.y!==undefined?p.y:b.sh[0]-.02,p.z); G.add(mesh(disc(.8,.1,.03),M.body)); const sp=new T.Group(); sp.add(mesh(disc(.62,.3,.06),m)); sp.add(mesh(ext(rr(.32,.95,.1),.22,.04),m,0,.36,.25)); sp.children[1].rotation.x=-PI/2; G.add(sp); const t1=label('ON',.5,.26),t2=label('OFF',.5,.26); t1.rotation.x=t2.rotation.x=-PI/2; t1.position.set(-.35,.12,-1.0); t2.position.set(.35,.12,-1.0); G.add(t1,t2); reg(id,G,m,'btn',{...base,ax:[0,1,0],sw:sp}); }
+  else if(type==='stick'){ m=own(M.rubber); G.position.set(p.x,p.y,1.9); if(p.s) G.scale.set(p.s,p.s,1); const q=disc(.5,.06,.02); q.rotateX(PI/2); G.add(mesh(q,M.dial)); const s=disc(.34,.42,.1); s.rotateX(PI/2); G.add(mesh(s,m)); for(let i=0;i<9;i++){const k=mesh(new T.SphereGeometry(.045,8,6),M.btn,(i%3-1)*.15,((i/3|0)-1)*.15,.42);G.add(k);} const h=hitbox(.9,.9,.4); h.position.z=.1; reg(id,G,m,'btn',{...base,ax:[0,0,1]}); }
   else if(type==='pad'){ m=own(M.btn); G.position.set(p.x,p.y,1.88); const q=lathe([[0,.1],[p.r*.42,.1],[p.r*.55,.14],[p.r*.9,.2],[p.r,.12],[p.r,0],[0,0]]); q.rotateX(PI/2); G.add(mesh(q,m)); const k=disc(p.r*.4,.2,.05); k.rotateX(PI/2); G.add(mesh(k,M.dial)); const t=label('OK',p.r*.52,p.r*.34); t.position.z=.206; G.add(t); for(let i=0;i<4;i++){const a=i*PI/2+PI/2;const tr=mesh(new T.CircleGeometry(.075,3),new T.MeshBasicMaterial({color:'#b9bab8'}),Math.cos(a)*p.r*.76,Math.sin(a)*p.r*.76,.205);tr.rotation.z=a;tr.castShadow=false;G.add(tr);} reg(id,G,m,'btn',{...base,ax:[0,0,1]}); }
-  else if(type==='wdir'){ m=own(M.btn); const wr=(ctl.wheel&&ctl.wheel.r)||1.1; G.position.set(p.x+p.dx*wr*.74,p.y+p.dy*wr*.74,2.2); const q=disc(.2,.05,.02); q.rotateX(PI/2); G.add(mesh(q,m)); const h=hitbox(.5,.5,.3); h.position.z=.05; const t=label(p.t,.78,.3); t.position.set(p.dx*(wr*.74+.42),p.dy*(wr*.74+.36),.02); if(p.dx||p.dy) G.add(t); reg(id,G,m,'btn',{...base,ax:[0,0,1],r:.24,tag:.95}); }
+  else if(type==='wdir'){ m=own(M.btn); const wr=(ctl.wheel&&ctl.wheel.r)||1.1; G.position.set(p.x+p.dx*wr*.74,p.y+p.dy*wr*.74,2.2); const q=disc(.2,.05,.02); q.rotateX(PI/2); G.add(mesh(q,m)); const h=hitbox(.5,.5,.3); h.position.z=.05; const t=label(p.t,.6,.26); t.position.set(p.dx*(wr*.26+.36),p.dy*(wr*.26+.2),-.24); if(p.dx||p.dy) G.add(t); reg(id,G,m,'btn',{...base,ax:[0,0,1],r:.24,tag:.95}); }
   else if(type==='sideb'){ m=own(M.btn); G.position.set(p.x,p.y,p.z); const q=disc(p.r,.16,.05); q.rotateZ(-PI/2); G.add(mesh(q,m)); const r=mesh(disc(p.r*.5,.03,.008),M.red); r.rotation.z=-PI/2; r.position.x=.17; G.add(r); const h=hitbox(.3,p.r*2+.3,p.r*2+.3); h.position.x=.08; reg(id,G,m,'btn',{...base,ax:[1,0,0],r:p.r}); }
-  else if(type==='afsw'){ m=own(M.btn); G.position.set(p.x,p.y,1.9); const sw=mesh(ext(rr(2.3,.62,.28),.16,.05),M.dial); G.add(sw); const lv=mesh(ext(rr(.7,.42,.16),.2,.05),M.btn,-.62,0,.12); G.add(lv); const k=disc(.27,.2,.05); k.rotateX(PI/2); G.add(mesh(k,m, .42,0,.1)); const t1=label('AF/MF',.8,.22),t2=label('AEL',.6,.22); t1.position.set(-.62,.5,.04); t2.position.set(.5,.5,.04); G.add(t1,t2); const h=hitbox(2.5,.9,.4); h.position.z=.1; reg(id,G,m,'btn',{...base,ax:[0,0,1],r:.9}); }
+  else if(type==='afsw'){ m=own(M.btn); G.position.set(p.x,p.y,1.9); const rg=disc(.5,.12,.04); rg.rotateX(PI/2); G.add(mesh(rg,M.dial)); const lv=mesh(ext(rr(.42,.24,.08),.24,.05),M.btn,-.48,.26,.1); lv.rotation.z=-.5; G.add(lv); const k=disc(.3,.24,.06); k.rotateX(PI/2); G.add(mesh(k,m)); const t1=label('AF/MF',.62,.2),t2=label('AEL',.42,.2); t1.position.set(-.5,.62,.04); t2.position.set(.2,.66,.04); G.add(t1,t2); const h=hitbox(1.15,1.1,.4); h.position.z=.1; reg(id,G,m,'btn',{...base,ax:[0,0,1],r:.5}); }
+  else if(type==='slide'){ m=own(M.btn); G.position.set(p.x,p.y,p.z); const bs=mesh(ext(rr(1.25,.42,.2),.1,.03),M.dark); bs.rotation.x=-PI/2; G.add(bs); const pv=new T.Group(); pv.position.z=.8; const kn=mesh(ext(rr(.5,.3,.12),.2,.05),m,0,.12,-.8); kn.rotation.x=-PI/2; pv.add(kn); for(let i=-1;i<2;i++) pv.add(mesh(new T.BoxGeometry(.03,.04,.22),M.dark,i*.1,.23,-.8)); G.add(pv); const t=label('ON   OFF',1.2,.24); t.rotation.x=-PI/2; t.position.set(0,.06,.38); G.add(t); const h=hitbox(1.4,.3,.7); h.position.y=.1; reg(id,G,m,'btn',{...base,ax:[0,1,0],sw:pv}); }
+  else if(type==='dio'){ m=own(M.dial); G.position.set(p.x,p.y,p.z); const g=gear(.3,.24,22,.04,.03); if(p.rear) g.rotateX(PI/2); else g.rotateZ((p.side||1)*-PI/2); G.add(mesh(g,m)); reg(id,G,m,'btn',{...base,ax:p.rear?[0,0,1]:[p.side||1,0,0],r:.3}); }
+  else if(type==='rsel'){ m=own(M.dial); G.position.set(p.x,p.y,1.9); const q=disc(.5,.12,.04); q.rotateX(PI/2); G.add(mesh(q,m)); const nb=mesh(ext(rr(.34,.26,.08),.24,.05),m,.55,-.12,.1); nb.rotation.z=-.25; G.add(nb); const c1=mesh(new T.CircleGeometry(.05,12),new T.MeshBasicMaterial({color:'#fff'}),-.62,.14,.04),c2=mesh(new T.CircleGeometry(.05,12),new T.MeshBasicMaterial({color:'#9aa0a6'}),-.62,-.14,.04); G.add(c1,c2); reg(id,G,m,'btn',{...base,ax:[0,0,1],r:.5}); }
+  else if(type==='ulev'){ m=own(M.dialS); G.position.set(p.x,b.sh[1]-.04,p.z); G.add(mesh(disc(p.r+.13,.13,.04),m)); const nb=mesh(ext(rr(.5,.3,.1),.16,.04),m,0,.09,-p.r-.22); nb.rotation.x=-PI/2; G.add(nb); reg(id,G,m,'btn',{...base,ax:[0,1,0],r:.3,p0z:1}); G.userData.lev=1; }
+  else if(type==='frontb'){ m=own(M.btn); G.position.set(p.x,p.y,-1.9); G.add(mesh(p.tall?ext(rr(.42,.95,.2),.3,.06):(()=>{const q=disc(p.r,.2,.06);q.rotateX(-PI/2);return q;})(),m)); if(p.r>.3&&!p.tall){ const k=disc(p.r*.6,.28,.05); k.rotateX(-PI/2); G.add(mesh(k,M.dial)); } const h=hitbox(p.r*2+.25,p.tall?1.15:p.r*2+.25,.5); reg(id,G,m,'btn',{...base,ax:[0,0,-1],r:p.r}); }
   else if(type==='wt'){ m=own(M.dial); G.position.set(p.x,p.y,p.z); G.rotation.x=-.32; const sp=new T.Group(); sp.add(mesh(new T.TorusGeometry(.92,.1,10,36),m)); sp.children[0].rotation.x=PI/2; const a=mesh(ext(rr(.34,.5,.1),.16,.04),m,.95,.08,.2); a.rotation.x=-PI/2; sp.add(a); G.add(sp); const t=label('W  T',.8,.24); t.rotation.x=-PI/2; t.position.set(0,.12,1.2); G.add(t); reg(id,G,m,'btn',{...base,ax:[0,1,0]}); } }
 
 // ---------- 機背螢幕
@@ -351,12 +368,12 @@ function paint(V){ if(!on||!sg) return; const W=960,H=640,D=C.D,col=COL[brand]; 
   if(!(info&&!qOpen)){ sg.fillStyle='#000a'; sg.fillRect(0,H-74,W,74); sg.fillStyle='#fff'; F(46); const m=sk().ml(S.mode),y=H-36; const ua=S.mode==='Av'||S.mode==='M',us=S.mode==='Tv'||S.mode==='M'; sg.textAlign='center'; if(brand==='nikon'){sg.fillStyle=col;sg.fillRect(20,y-26,66,52);sg.fillStyle='#111';} else {sg.strokeStyle='#fff';sg.lineWidth=3;sg.strokeRect(20,y-26,74,52);} sg.fillText(m,brand==='nikon'?53:57,y+2); sg.textAlign='left'; const r=App.roll[0],sh=playImg&&r?r.sh:D.sh,ap=playImg&&r?r.ap:D.ap,is=playImg&&r?r.iso:D.iso; sg.fillStyle=us?col:'#fff'; sg.fillText(fmtSh(sh),126,y+2); sg.fillStyle=ua?col:'#fff'; sg.fillText('F'+ap,292,y+2); const man=S.mode==='M'&&!S.isoAuto; if(brand==='sony'){ sg.fillStyle=man?'#fff':col; const v=man||D.clamped?D.diff:S.comp; sg.fillText((man?'M.M. ':'± ')+(v>0?'+':'')+v.toFixed(1),440,y+2); } else meterDraw(430,y-2,210,man||D.clamped?D.diff:S.comp,col); sg.textAlign='right'; F(28); sg.fillStyle=S.isoAuto?'#fff':col; sg.fillText(S.isoAuto?'ISO A':'ISO',756,y+4); F(46); sg.fillText(is,860,y+2); F(26); sg.fillStyle='#fff'; sg.fillText(sk().wb(),946,y+4); }
   if(isS()&&!playImg){ sg.fillStyle='#000b'; sg.fillRect(0,0,W,58); sg.textAlign=M640()?'center':'left'; sg.fillStyle='#fff'; F(34); sg.fillText(SM[model],M640()?W/2:18,30); sg.textAlign='right'; F(30); if(armed){ sg.fillStyle='#ffb347'; sg.fillText(armed==='iso'?'已選定：ISO ▸ 轉控制轉輪':'已選定：曝光補償 ± ▸ 轉控制轉輪',W-18,30); } else { sg.fillStyle='#c9ccc9'; sg.fillText(SB[model].flat?'平頂 APS-C':'全片幅',W-18,30); } }
   if(qOpen){ const IT=sk().IT; cells().forEach((c,i)=>{ sg.fillStyle='#121315dd'; sg.fillRect(...c); sg.strokeStyle='#8a8f95'; sg.lineWidth=2; sg.strokeRect(...c); sg.textAlign='left'; sg.fillStyle='#b9bcb9'; F(27,500); sg.fillText(IT[i][0],c[0]+14,c[1]+34); sg.fillStyle='#fff'; F(38); sg.fillText(IT[i][1](),c[0]+14,c[1]+84,c[2]-24); }); }
-  if(ctl._oled){ const g=ctl._oled.getContext('2d'); g.fillStyle='#000'; g.fillRect(0,0,350,270); g.fillStyle='#e8efe9'; g.font='600 92px "Barlow Semi Condensed",sans-serif'; g.textBaseline='middle'; g.textAlign='left'; g.fillText(fmtSh(D.sh),18,66,170); g.textAlign='right'; g.fillText('F'+D.ap,334,66,150); g.font='600 60px "Barlow Semi Condensed",sans-serif'; g.textAlign='left'; g.fillText((S.isoAuto?'ISO-A ':'ISO ')+D.iso,18,170,316); g.font='600 42px "Barlow Semi Condensed",sans-serif'; g.fillText(armed==='ev'?'± '+S.comp.toFixed(1):armed==='iso'?'ISO ▸':'S   ± '+S.comp.toFixed(1),18,236,316); ctl._ot.needsUpdate=true; }
+  if(ctl._oled){ const g=ctl._oled.getContext('2d'); g.fillStyle='#000'; g.fillRect(0,0,350,270); g.fillStyle='#e8efe9'; g.font='600 78px "Barlow Semi Condensed",sans-serif'; g.textBaseline='middle'; g.textAlign='left'; g.fillText(fmtSh(D.sh),18,66,155); g.textAlign='right'; g.fillText('F'+D.ap,334,66,125); g.font='600 60px "Barlow Semi Condensed",sans-serif'; g.textAlign='left'; g.fillText((S.isoAuto?'ISO-A ':'ISO ')+D.iso,18,170,316); g.font='600 42px "Barlow Semi Condensed",sans-serif'; g.fillText(armed==='ev'?'± '+S.comp.toFixed(1):armed==='iso'?'ISO ▸':'S   ± '+S.comp.toFixed(1),18,236,316); ctl._ot.needsUpdate=true; }
   stex.needsUpdate=true; need=true; }
 
 // ---------- 視角與畫面
 const RINGS=['apr','zoom','focus'];
-const VIEWS={back:[.0,.12,1],top:[.12,1.18,.98],dial:[.42,.72,.92],front:[PI-.55,.22,1.02],lens:[-.72,.72,1.05],front2:[PI+.6,.35,.95]};
+const VIEWS={back:[.0,.12,1],top:[.12,1.18,.98],dial:[.42,.72,.92],front:[PI-.55,.22,1.02],lens:[-1.0,.6,1.05],front2:[PI+.6,.35,.95]};
 function look(v,z){ const g=VIEWS[v]; let y=g[0]; while(y-view.yaw>PI) y-=2*PI; while(y-view.yaw<-PI) y+=2*PI; goal={yaw:y,pitch:g[1],d:g[2],x:0,y:0,z:0}; if(z){ const p=new T.Vector3(); root.updateMatrixWorld(); ctl[z].g.getWorldPosition(p); if(RINGS.includes(z)) {p.y+=2.6;p.z-=ctl[z].h/2;} goal.d=g[2]*.66; goal.x=(p.x+.1)*.72; goal.y=(p.y-.15)*.62; goal.z=(p.z+1.1)*.62; } document.querySelectorAll('[data-bv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bv===v)); need=true; }
 function place(){ const a=cam.aspect,fit=Math.max(17.2/a,12.6)/2/Math.tan(cam.fov*PI/360)+3.2; const r=fit*view.d,cp=Math.cos(view.pitch); const t=new T.Vector3(-.1+view.x,.15+view.y,-1.1-.6*Math.abs(Math.sin(view.yaw))+view.z); cam.position.set(t.x+Math.sin(view.yaw)*cp*r,t.y+Math.sin(view.pitch)*r,t.z+Math.cos(view.yaw)*cp*r); cam.lookAt(t); cam.updateMatrixWorld(); }
 function size(){ const b=$('b3').getBoundingClientRect(); if(b.width<10) return; const pr=Math.min(App.small?2:2,window.devicePixelRatio||1); if(size.w!==b.width||size.h!==b.height){ size.w=b.width; size.h=b.height; R.setPixelRatio(pr); R.setSize(b.width,b.height,false); cam.aspect=b.width/b.height; cam.updateProjectionMatrix(); need=true; } }
@@ -385,7 +402,7 @@ function wire(){ const box=$('b3'),ray=new T.Raycaster(); let dr=null; const pts
 
 // ---------- 右側面板
 const HOW=[['mode','模式'],['ap','光圈'],['sh','快門'],['iso','ISO'],['ev','曝光補償'],['shoot','拍照']];
-const VW={mode:'top',main:'dial',qd1:'dial',qd2:'back',sub:'front',evd:'top',front:'front',rearl:'dial',wheel:'back',apr:'lens',shd:'top',isod:'top',iso:'top',ev:'top',shoot:'top',rearD:'dial',dialc:'top',modeb:'top',wR:'back',wD:'back',wU:'back',wL:'back'};
+const VW={mode:'top',main:'dial',qd1:'back',qd2:'dial',sub:'front',evd:'top',front:'front',rearl:'dial',wheel:'back',apr:'lens',shd:'top',isod:'top',iso:'top',ev:'top',shoot:'top',rearD:'dial',dialc:'top',modeb:'top',wR:'back',wD:'back',wU:'back',wL:'back'};
 const val=()=>{ const D=C.D; return {mode:sk().ml(S.mode),ap:'F'+D.ap,sh:fmtSh(D.sh),iso:(S.isoAuto?'自動 ':'')+D.iso,ev:(S.comp>0?'+':'')+S.comp.toFixed(1)}; };
 let ask=null,tk=null; const v_=x=>typeof x==='function'?x():x;
 const TK=[['ap','把模式切到光圈先決',()=>S.mode==='Av','mode'],['ap','光圈開到 F2.8',()=>S.mode==='Av'&&S.ap===2.8,'ap'],['ev','讓照片亮 1 級，曝光補償 +1',()=>Math.abs(S.comp-1)<.02,'ev'],['iso','ISO 固定在 800',()=>!S.isoAuto&&S.iso===800,'iso'],['sh','改成快門先決，快門 1/500',()=>S.mode==='Tv'&&Math.abs(S.sh*500-1)<.02,'sh'],['shoot','按下快門',()=>false,'shoot']];
@@ -400,7 +417,7 @@ function panel(){ const e=$('pBody'),b=bb(),done=App.store.get('b3',{}); const h
   e.innerHTML=`<div class="seg" id="b3B" role="group" aria-label="機身配置">${Object.keys(B).map(k=>`<button type="button" data-b="${k}" aria-pressed="${k===brand}">${sk().SK[k].n}</button>`).join('')}</div>${brand==='sony'?`<div class="b3M" id="b3M" role="group" aria-label="Sony 實機型號"><small>Sony 實機</small>${SMS.map(([k,t,s])=>`<button type="button" data-m="${k}" aria-pressed="${k===model}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>`:''}${run?task:''}
   <h2>想調什麼？</h2><div id="b3H">${HOW.map(([k,t])=>`<button type="button" data-h="${k}" aria-pressed="${ask===k}"><b>${t}</b><span></span></button>`).join('')}</div>${run?'':how}
   <div id="b3C" hidden></div>${run?'':task}
-  <label class="sw"><input type="checkbox" id="b3N" ${labels?'checked':''}><i></i>標示轉盤名稱</label><p class="note">拖曳空白處轉動機身，拖曳轉盤改設定，按鍵用點的。機身是重畫的教學示意，${brand==='sony'?`目前是 ${SM[model]}，按鍵位置依這台實機排列。`:'按鍵位置依各廠牌常見機型整理，不同型號會有差異。'}</p>`;
+  <label class="sw"><input type="checkbox" id="b3N" ${labels?'checked':''}><i></i>標示轉盤名稱</label><p class="note">拖曳空白處轉動機身，拖曳轉盤改設定，按鍵用點的。機身是重畫的教學示意，${brand==='sony'?`目前是 ${SM[model]}，按鍵位置依官方說明書的部位圖排列。`:`目前是 ${b.n}，按鍵位置依官方說明書的部位圖排列，同廠其他型號會有差異。`}</p>`;
   e.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{ setBrand(x.dataset.b); }); e.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{ setModel(x.dataset.m); const n=$('b3M')&&$('b3M').querySelector(`[data-m="${x.dataset.m}"]`); if(n) n.focus({preventScroll:true}); }); e.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>{ hint(x.dataset.h); const n=e.querySelector(`[data-h="${x.dataset.h}"]`); if(n) n.focus({preventScroll:true}); });
   if($('b3Go')) $('b3Go').onclick=()=>{ Object.assign(S,{mode:'P',isoAuto:true,comp:0}); if(C.scene().auto){} power=true; tk={i:0,h:0}; ask=null; hot=[]; sync(); panel(); $('panels').scrollTop=0; }; if($('b3Hint')) $('b3Hint').onclick=()=>{ tk.h++; const i=tk.i; hint(i===4&&S.mode!=='Tv'&&brand!=='fuji'?'mode':i===1&&S.mode!=='Av'?'mode':TK[i][3]); }; if($('b3End')) $('b3End').onclick=()=>{ tk=null; hot=[]; panel(); };
   $('b3N').onchange=x=>{ labels=x.target.checked; need=true; }; card(); }
